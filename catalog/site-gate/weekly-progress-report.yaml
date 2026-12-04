@@ -1,0 +1,38 @@
+id: site-gate.weekly-progress-report
+name: Weekly progress report (Wochenbericht)
+purpose: A week of signed daily site reports is rolled into progress against the week's plan, a list of photo references, and a short issues summary, then the project manager edits and issues the report.
+department: site-gate
+starred: false
+status: engine   # derived by scripts/derive_status.py; vocabulary there
+signoff_by: Project manager
+signoff:
+  by: Project manager
+  options: [issue, send back, reject]
+spec: specs/site-gate/weekly-progress-report.md   # source: PR #66, branch seat/site-reporting/workflow-02-*
+inputs:
+  - {id: week_plan, desc: "CSV period_start,period_end,activity,zone,planned_qty,unit"}
+  - {id: signed_dailies, desc: "Signed daily report rows (quantities, people, labour h, plant op/idle h, delay h, notes); unsigned days excluded"}
+  - {id: photo_refs, desc: "Photo identifiers named on the dailies"}
+outputs:
+  - {id: weekly_report, desc: "Draft WPR-<year>-W<nn>: progress vs plan with variance and percent, labour and plant totals, delays, photo list"}
+  - {id: findings, desc: "Flags with severity"}
+steps:
+  - {id: gather, kind: agent, title: "Get data: week pack of signed dailies, plan, photo list"}
+  - {id: normalise, kind: code, title: "Normalise: units, dates, activity ids aligned to the plan"}
+  - {id: study, kind: agent, title: "Study: issues outline and questions"}
+  - {id: calculate, kind: code, title: "Calculate: sums, variance, percent of plan, labour and plant totals, avg and peak headcount"}
+  - {id: check, kind: code, title: "Check: missing/unsigned day, plan line without actual, idle vs delay, photo ids"}
+  - {id: draft, kind: agent, title: "Produce output: issues narrative using only code figures"}
+  - {id: signoff, kind: human, title: "Project manager edits wording, accepts tables, issues or sends a day back"}
+findings: [day_missing_or_unsigned, plan_line_no_actual, actual_no_plan_line, unit_mismatch, behind_plan, idle_delay_match, idle_delay_differ, not_a_notice, photo_not_on_daily, arithmetic_mismatch]
+demo: {project: Kronenbach Culvert (fictional), week: "2027-06-14..18", expected: "60.4 / 49.2 / 80.0; 100.7 / 98.4 / 100.0 %; 1,184 h; avg 29.6; peak 31; 110 op + 10 idle; delay 10"}
+tests: tools/site-gate/weekly-progress-report/test_weekly_calc.py
+assumptions:
+  - "ASSUMPTION: Plan activity names map to daily columns (Rebar soffit -> rebar_m2, Pipe jacking -> jacking_m, Concrete -> concrete_m3) as in the spec demo; other activities show 'no actual'."
+  - "ASSUMPTION: The spec heading says '7 items' for photo references but its list and CSV hold 8; the tool counts 8 from the data."
+  - "ASSUMPTION: Percent of plan is rounded to one decimal, half away from zero (spec text)."
+  - "ASSUMPTION: Missing working days are Monday-Friday inside the plan window with no signed daily; Saturdays count only if a signed daily exists."
+  - "ASSUMPTION: Optional daily columns rebar_unit, jacking_unit, concrete_unit override the plan unit for that day. When absent, the plan unit is assumed (the demo CSV has no unit columns and all units match)."
+  - "ASSUMPTION: Optional pack field stated_totals (alias cached_totals) holds previously-stated weekly totals (labour_h, plant_operating_h, plant_idle_h, delay_h, people_days, and/or actuals by activity). Totals are always recomputed from the source rows; arithmetic_mismatch is raised if a supplied figure disagrees (a daily edited after a stale cache). The recomputed figures are used; the cached figures are not."
+  - "ASSUMPTION: behind_plan is an extra finding (variance < 0) not named in the spec's flag list; the issues narrative still carries the shortfall."
+legal_note: "Researched summaries of public sources, not law. Official VOB/B text and FIDIC books were not bought or opened."

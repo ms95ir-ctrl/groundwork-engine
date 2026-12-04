@@ -1,0 +1,19 @@
+{
+  "project": "Helmsford Riverside Cycle Bridge (fictional)",
+  "topic": "What was agreed about omitting the soffit access scaffold at Pier 2?",
+  "as_of": "2026-06-15",
+  "documents": [
+    {"id": "RCB-EML-0142", "date": "2026-03-03", "kind": "email", "text": "We propose to omit the soffit access scaffold at Pier 2 and to use a MEWP from the east berm instead. This avoids a mid-river tie-in. Please confirm whether the Engineer will accept this arrangement."},
+    {"id": "RCB-MOM-0009", "date": "2026-03-10", "kind": "minutes", "text": "Agreed in principle to omit the soffit access scaffold at Pier 2, subject to the Engineer's written confirmation and a contractor method statement."},
+    {"id": "RCB-EML-0160", "date": "2026-03-12", "kind": "email", "text": "Please issue the method statement for Pier 2 access without the soffit scaffold. We will review it before any written confirmation is given."},
+    {"id": "RCB-REG-SUB-044", "date": "2026-03-20", "kind": "register", "text": "Method statement MS-P2-ACC-03, Pier 2 access by MEWP, accepted with comments on 2026-03-20."},
+    {"id": "RCB-EML-0188", "date": "2026-03-25", "kind": "email", "text": "We will proceed with the MEWP access at Pier 2 from Monday, as agreed at Progress Meeting 9."}
+  ],
+  "classification": [
+    {"id": "RCB-EML-0142", "class": "proposal", "quote": "We propose to omit the soffit access scaffold at Pier 2 and to use a MEWP from the east berm instead."},
+    {"id": "RCB-MOM-0009", "class": "in_principle", "quote": "Agreed in principle to omit the soffit access scaffold at Pier 2, subject to the Engineer's written confirmation and a contractor method statement."},
+    {"id": "RCB-EML-0160", "class": "qualification", "quote": "Please issue the method statement for Pier 2 access without the soffit scaffold."},
+    {"id": "RCB-REG-SUB-044", "class": "submittal_accepted", "quote": "Method statement MS-P2-ACC-03, Pier 2 access by MEWP, accepted with comments on 2026-03-20."},
+    {"id": "RCB-EML-0188", "class": "statement_of_intent", "quote": "We will proceed with the MEWP access at Pier 2 from Monday, as agreed at Progress Meeting 9."}
+  ]
+}

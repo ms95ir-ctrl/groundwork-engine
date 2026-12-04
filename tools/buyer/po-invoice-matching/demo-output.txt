@@ -1,0 +1,445 @@
+buyer.po-invoice-matching demo (mode=mock, offline, no key)
+run RUN_ID: done
+Answers supplied for human steps: {'signoff': 'approve'}
+  step get-data   [agent] done
+  step normalise  [agent] done
+  step study      [agent] done
+  step calculate  [code ] done
+  step check      [agent] done
+  step output     [code ] done
+  step display    [code ] done
+  step signoff    [human] done
+  step record     [code ] done
+
+SIGN-OFF 1 ASKED: Accounts: approve, hold or part-pay these invoices? Approving the match is the payment decision. options=['approve', 'hold', 'part-pay', 'reject']
+  shows.queue: {
+     "columns": [
+      "Invoice",
+      "Date",
+      "Billed",
+      "Matched at PO rates",
+      "Recommend pay",
+      "Flags"
+     ],
+     "queue": "clear matches first, then held items",
+     "rows": [
+      [
+       "INV-9001",
+       "2026-10-22",
+       "3,362.50",
+       "3,362.50",
+       "3,362.50",
+       "none"
+      ],
+      [
+       "INV-9001",
+       "2026-10-23",
+       "3,362.50",
+       "0.00",
+       "0.00",
+       "duplicate-invoice"
+      ],
+      [
+       "INV-9002",
+       "2026-10-30",
+       "2,917.50",
+       "2,867.50",
+       "0.00",
+       "price"
+      ],
+      [
+       "INV-9003",
+       "2026-11-02",
+       "80.00",
+       "0.00",
+       "0.00",
+       "quantity, missing-delivery"
+      ],
+      [
+       "INV-9004",
+       "2026-11-03",
+       "640.00",
+       "0.00",
+       "0.00",
+       "quantity"
+      ]
+     ],
+     "rule": "unit price within the PO rate +/- EUR 0.01; payable qty = min(invoiced, remaining received, remaining ordered)"
+    }
+  shows.report: Three-way match report — PO-1042 BetonNord GmbH
+    Tolerance: unit price must match the PO within EUR 0.01. Payable quantity is the minimum of invoiced, remaining received and remaining ordered. Matched amounts are at PO rates.
+    
+    INV-9001  2026-10-22  billed 3,362.50  matched 3,362.50  recommend pay 3,362.50  flags: none
+      L1  inv 25 m3 x 128.00 = 3,200.00  received 40  prior claimed 0  payable 25  matched 3,200.00
+      L3  inv 25 m3 x 6.50 = 162.50      received 40  prior claimed 0  payable 25  matched 162.50
+      Action: approve payment of the invoice total (three-way match).
+    
+    INV-9001  2026-10-23  billed 3,362.50  matched 0.00  recommend pay 0.00  flags: duplicate-invoice
+      Action: hold — duplicate invoice number for this supplier. Claimed quantities are unchanged.
+    
+    INV-9002  2026-10-30  billed 2,917.50  matched 2,867.50  recommend pay 0.00  flags: price
+      L1  inv 15 m3 x 128.00 = 1,920.00  received 40  prior claimed 25  payable 15  matched 1,920.00
+      L2  inv 1 ls x 900.00 = 900.00     received 1   prior claimed 0   payable 1  matched 850.00
+          price variance +50.00 against PO rate 850.00
+      L3  inv 15 m3 x 6.50 = 97.50       received 40  prior claimed 25  payable 15  matched 97.50
+      Action: hold — price flag on L2. Accounts may release 2,867.50 at PO rates, or reject the line, after checking the invoice.
+    
+    INV-9003  2026-11-02  billed 80.00  matched 0.00  recommend pay 0.00  flags: quantity, missing-delivery
+      L4  inv 20 L x 4.00 = 80.00  received 0  prior claimed 0  payable 0  matched 0.00
+      Action: hold — no delivery note for curing compound. Pay nothing until a receipt is posted and the row is re-run.
+    
+    INV-9004  2026-11-03  billed 640.00  matched 0.00  recommend pay 0.00  flags: quantity
+      L1  inv 5 m3 x 128.00 = 640.00  received 40  prior claimed 40  payable 0  matched 0.00
+      Action: hold residual / pay matched quantity at PO rates only (here 0.00). L1 is already fully received and fully claimed on earlier invoices.
+    
+    PO residual after this pack
+      L1  ordered 40  received 40  claimed 45  (over-claimed by 5 on INV-9004)
+      L2  ordered 1   received 1   claimed 1   (held with INV-9002 because of the price flag)
+      L3  ordered 40  received 40  claimed 40
+      L4  ordered 20  received 0   claimed 20  (held: missing delivery)
+    Total recommended payable: 3,362.50
+  shows.total_recommended: 3362.50
+  shows.options_meaning: {
+     "approve": "release the recommended payables shown",
+     "hold": "pay nothing yet; wait for delivery notes or a corrected invoice",
+     "part-pay": "also release the matched amount at PO rates on invoices held only for a price flag",
+     "reject": "reject the pack (for example a duplicate)"
+    }
+Answered 'approve' -> options were ['approve', 'hold', 'part-pay', 'reject']
+
+=== RESULTS ===
+{
+ "calculate": {
+  "held_claims": [
+   {
+    "claimed_total": "45",
+    "invoice": "INV-9002",
+    "line": "L1",
+    "occupied": "15",
+    "room_left": "0"
+   },
+   {
+    "claimed_total": "1",
+    "invoice": "INV-9002",
+    "line": "L2",
+    "occupied": "1",
+    "room_left": "0"
+   },
+   {
+    "claimed_total": "40",
+    "invoice": "INV-9002",
+    "line": "L3",
+    "occupied": "15",
+    "room_left": "0"
+   }
+  ],
+  "invoices": [
+   {
+    "billed": "3362.50",
+    "date": "2026-10-22",
+    "duplicate": false,
+    "flags": [],
+    "invoice": "INV-9001",
+    "lines": [
+     {
+      "description": "Ready-mix C30/37",
+      "flags": [],
+      "inv_amount": "3200.00",
+      "inv_qty": "25",
+      "inv_rate": "128.00",
+      "line": "L1",
+      "matched": "3200.00",
+      "payable_qty": "25",
+      "po_rate": "128.00",
+      "price_variance": null,
+      "prior_claimed": "0",
+      "received": "40",
+      "unit": "m3"
+     },
+     {
+      "description": "Fibre additive",
+      "flags": [],
+      "inv_amount": "162.50",
+      "inv_qty": "25",
+      "inv_rate": "6.50",
+      "line": "L3",
+      "matched": "162.50",
+      "payable_qty": "25",
+      "po_rate": "6.50",
+      "price_variance": null,
+      "prior_claimed": "0",
+      "received": "40",
+      "unit": "m3"
+     }
+    ],
+    "matched": "3362.50",
+    "recommend": "3362.50",
+    "supplier": "BetonNord GmbH"
+   },
+   {
+    "billed": "3362.50",
+    "date": "2026-10-23",
+    "duplicate": true,
+    "flags": [
+     "duplicate-invoice"
+    ],
+    "invoice": "INV-9001",
+    "lines": [],
+    "matched": "0",
+    "recommend": "0",
+    "supplier": "BetonNord GmbH"
+   },
+   {
+    "billed": "2917.50",
+    "date": "2026-10-30",
+    "duplicate": false,
+    "flags": [
+     "price"
+    ],
+    "invoice": "INV-9002",
+    "lines": [
+     {
+      "description": "Ready-mix C30/37",
+      "flags": [],
+      "inv_amount": "1920.00",
+      "inv_qty": "15",
+      "inv_rate": "128.00",
+      "line": "L1",
+      "matched": "1920.00",
+      "payable_qty": "15",
+      "po_rate": "128.00",
+      "price_variance": null,
+      "prior_claimed": "25",
+      "received": "40",
+      "unit": "m3"
+     },
+     {
+      "description": "Concrete pump hire",
+      "flags": [
+       "price"
+      ],
+      "inv_amount": "900.00",
+      "inv_qty": "1",
+      "inv_rate": "900.00",
+      "line": "L2",
+      "matched": "850.00",
+      "payable_qty": "1",
+      "po_rate": "850.00",
+      "price_variance": "50.00",
+      "prior_claimed": "0",
+      "received": "1",
+      "unit": "ls"
+     },
+     {
+      "description": "Fibre additive",
+      "flags": [],
+      "inv_amount": "97.50",
+      "inv_qty": "15",
+      "inv_rate": "6.50",
+      "line": "L3",
+      "matched": "97.50",
+      "payable_qty": "15",
+      "po_rate": "6.50",
+      "price_variance": null,
+      "prior_claimed": "25",
+      "received": "40",
+      "unit": "m3"
+     }
+    ],
+    "matched": "2867.50",
+    "recommend": "0",
+    "supplier": "BetonNord GmbH"
+   },
+   {
+    "billed": "80.00",
+    "date": "2026-11-02",
+    "duplicate": false,
+    "flags": [
+     "quantity",
+     "missing-delivery"
+    ],
+    "invoice": "INV-9003",
+    "lines": [
+     {
+      "description": "Curing compound",
+      "flags": [
+       "quantity",
+       "missing-delivery"
+      ],
+      "inv_amount": "80.00",
+      "inv_qty": "20",
+      "inv_rate": "4.00",
+      "line": "L4",
+      "matched": "0.00",
+      "payable_qty": "0",
+      "po_rate": "4.00",
+      "price_variance": null,
+      "prior_claimed": "0",
+      "received": "0",
+      "unit": "L"
+     }
+    ],
+    "matched": "0.00",
+    "recommend": "0.00",
+    "supplier": "BetonNord GmbH"
+   },
+   {
+    "billed": "640.00",
+    "date": "2026-11-03",
+    "duplicate": false,
+    "flags": [
+     "quantity"
+    ],
+    "invoice": "INV-9004",
+    "lines": [
+     {
+      "description": "Ready-mix C30/37",
+      "flags": [
+       "quantity"
+      ],
+      "inv_amount": "640.00",
+      "inv_qty": "5",
+      "inv_rate": "128.00",
+      "line": "L1",
+      "matched": "0.00",
+      "payable_qty": "0",
+      "po_rate": "128.00",
+      "price_variance": null,
+      "prior_claimed": "40",
+      "received": "40",
+      "unit": "m3"
+     }
+    ],
+    "matched": "0.00",
+    "recommend": "0.00",
+    "supplier": "BetonNord GmbH"
+   }
+  ],
+  "po_total": "6310.00",
+  "report": "Three-way match report — PO-1042 BetonNord GmbH\nTolerance: unit price must match the PO within EUR 0.01. Payable quantity is the minimum of invoiced, remaining received and remaining ordered. Matched amounts are at PO rates.\n\nINV-9001  2026-10-22  billed 3,362.50  matched 3,362.50  recommend pay 3,362.50  flags: none\n  L1  inv 25 m3 x 128.00 = 3,200.00  received 40  prior claimed 0  payable 25  matched 3,200.00\n  L3  inv 25 m3 x 6.50 = 162.50      received 40  prior claimed 0  payable 25  matched 162.50\n  Action: approve payment of the invoice total (three-way match).\n\nINV-9001  2026-10-23  billed 3,362.50  matched 0.00  recommend pay 0.00  flags: duplicate-invoice\n  Action: hold — duplicate invoice number for this supplier. Claimed quantities are unchanged.\n\nINV-9002  2026-10-30  billed 2,917.50  matched 2,867.50  recommend pay 0.00  flags: price\n  L1  inv 15 m3 x 128.00 = 1,920.00  received 40  prior claimed 25  payable 15  matched 1,920.00\n  L2  inv 1 ls x 900.00 = 900.00     received 1   prior claimed 0   payable 1  matched 850.00\n      price variance +50.00 against PO rate 850.00\n  L3  inv 15 m3 x 6.50 = 97.50       received 40  prior claimed 25  payable 15  matched 97.50\n  Action: hold — price flag on L2. Accounts may release 2,867.50 at PO rates, or reject the line, after checking the invoice.\n\nINV-9003  2026-11-02  billed 80.00  matched 0.00  recommend pay 0.00  flags: quantity, missing-delivery\n  L4  inv 20 L x 4.00 = 80.00  received 0  prior claimed 0  payable 0  matched 0.00\n  Action: hold — no delivery note for curing compound. Pay nothing until a receipt is posted and the row is re-run.\n\nINV-9004  2026-11-03  billed 640.00  matched 0.00  recommend pay 0.00  flags: quantity\n  L1  inv 5 m3 x 128.00 = 640.00  received 40  prior claimed 40  payable 0  matched 0.00\n  Action: hold residual / pay matched quantity at PO rates only (here 0.00). L1 is already fully received and fully claimed on earlier invoices.\n\nPO residual after this pack\n  L1  ordered 40  received 40  claimed 45  (over-claimed by 5 on INV-9004)\n  L2  ordered 1   received 1   claimed 1   (held with INV-9002 because of the price flag)\n  L3  ordered 40  received 40  claimed 40\n  L4  ordered 20  received 0   claimed 20  (held: missing delivery)\nTotal recommended payable: 3,362.50\n",
+  "residual": [
+   {
+    "claimed": "45",
+    "line": "L1",
+    "notes": [
+     "over-claimed by 5 on INV-9004"
+    ],
+    "ordered": "40",
+    "received": "40"
+   },
+   {
+    "claimed": "1",
+    "line": "L2",
+    "notes": [
+     "held with INV-9002 because of the price flag"
+    ],
+    "ordered": "1",
+    "received": "1"
+   },
+   {
+    "claimed": "40",
+    "line": "L3",
+    "notes": [],
+    "ordered": "40",
+    "received": "40"
+   },
+   {
+    "claimed": "20",
+    "line": "L4",
+    "notes": [
+     "held: missing delivery"
+    ],
+    "ordered": "20",
+    "received": "0"
+   }
+  ],
+  "total_recommended": "3362.50"
+ },
+ "check": "[mock draft: po-invoice-matching.check] Based on the supplied data only: {\"invoices\": [{\"billed\": \"3362.50\", \"date\": \"2026-10-22\", \"flags\": [], \"invoice\": \"INV-9001\", \"matched\": \"3362.50\", \"recommend\": \"3362.50\"}, {\"billed\": \"3362.50\", \"date\": \"2026-10-23\", \"flags\": [\"duplicate-invoice\"], \"invoice\": \"INV-9001\", \"matched\": \"0\", \"recommend\": \"0\"}, {\"billed\": \"2917.50\", \"date\": \"2026-10-30\", \"flags\": [\"price\"], \"invoice\": \"INV-9002\", \"matched\": \"2867.50\", \"recommend\": \"0\"}, {\"billed\": \"80.00\", \"date\": \"2026-11-02\", \"flags\": [\"quantity\", \"missing-delivery\"], \"invoice\": \"INV-9003\", \"matched\": \"0.00\", \"recommend\": \"0.00\"}, {\"billed\": \"640.00\", \"date\": \"2026-11-03\", \"flags\": [\"quantity\"], \"invoice\": \"INV-9004\", \"matched\": \"0.00\", \"recommend\": \"0.00\"}], \"residual\": [{\"claimed\": \"45\", \"line\": \"L1\", \"notes\": [\"over-claimed by 5 on INV-9004\"], \"ordered\": \"40\", \"received\": \"40\"}, {\"claimed\": \"1\", \"line\": \"L2\", \"notes\": [\"held with INV-9002 because of the price flag\"], \"ordered\": \"1\", \"received\": \"1\"}, {\"claimed\": \"40\", \"line\": \"L3\", \"notes\": [], \"ordered\": \"40\", \"received\": \"40\"}, {\"claimed\": \"20\", \"line\": \"L4\", \"notes\": [\"held: missing delivery\"], \"ordered\": \"20\", \"received\": \"0\"}], \"total_recommended\": \"3362.50\"}",
+ "display": {
+  "columns": [
+   "Invoice",
+   "Date",
+   "Billed",
+   "Matched at PO rates",
+   "Recommend pay",
+   "Flags"
+  ],
+  "queue": "clear matches first, then held items",
+  "rows": [
+   [
+    "INV-9001",
+    "2026-10-22",
+    "3,362.50",
+    "3,362.50",
+    "3,362.50",
+    "none"
+   ],
+   [
+    "INV-9001",
+    "2026-10-23",
+    "3,362.50",
+    "0.00",
+    "0.00",
+    "duplicate-invoice"
+   ],
+   [
+    "INV-9002",
+    "2026-10-30",
+    "2,917.50",
+    "2,867.50",
+    "0.00",
+    "price"
+   ],
+   [
+    "INV-9003",
+    "2026-11-02",
+    "80.00",
+    "0.00",
+    "0.00",
+    "quantity, missing-delivery"
+   ],
+   [
+    "INV-9004",
+    "2026-11-03",
+    "640.00",
+    "0.00",
+    "0.00",
+    "quantity"
+   ]
+  ],
+  "rule": "unit price within the PO rate +/- EUR 0.01; payable qty = min(invoiced, remaining received, remaining ordered)"
+ },
+ "get-data": "[mock draft: po-invoice-matching.get-data] Based on the supplied data only: {\"delivery_notes\": [\"DN-551\", \"DN-552\"], \"invoices\": [[\"INV-9001\", \"2026-10-22\"], [\"INV-9001\", \"2026-10-23\"], [\"INV-9002\", \"2026-10-30\"], [\"INV-9003\", \"2026-11-02\"], [\"INV-9004\", \"2026-11-03\"]], \"po\": \"PO-1042\", \"supplier\": \"BetonNord GmbH\"}",
+ "normalise": "[mock draft: po-invoice-matching.normalise] Based on the supplied data only: {\"delivery_notes\": [{\"date\": \"2026-10-20\", \"dn\": \"DN-551\", \"line\": \"L1\", \"qty\": \"25\"}, {\"date\": \"2026-10-20\", \"dn\": \"DN-551\", \"line\": \"L3\", \"qty\": \"25\"}, {\"date\": \"2026-10-28\", \"dn\": \"DN-552\", \"line\": \"L1\", \"qty\": \"15\"}, {\"date\": \"2026-10-28\", \"dn\": \"DN-552\", \"line\": \"L2\", \"qty\": \"1\"}, {\"date\": \"2026-10-28\", \"dn\": \"DN-552\", \"line\": \"L3\", \"qty\": \"15\"}], \"invoices\": [{\"amount\": \"3200.00\", \"date\": \"2026-10-22\", \"invoice\": \"INV-9001\", \"line\": \"L1\", \"qty\": \"25\", \"rate\": \"128.00\"}, {\"amount\": \"162.50\", \"date\": \"2026-10-22\", \"invoice\": \"INV-9001\", \"line\": \"L3\", \"qty\": \"25\", \"rate\": \"6.50\"}, {\"amount\": \"3200.00\", \"date\": \"2026-10-23\", \"invoice\": \"INV-9001\", \"line\": \"L1\", \"qty\": \"25\", \"rate\": \"128.00\"}, {\"amount\": \"162.50\", \"date\": \"2026-10-23\", \"invoice\": \"INV-9001\", \"line\": \"L3\", \"qty\": \"25\", \"rate\": \"6.50\"}, {\"amount\": \"1920.00\", \"date\": \"2026-10-30\", \"invoice\": \"INV-9002\", \"line\": \"L1\", \"qty\": \"15\", \"rate\": \"128.00\"}, {\"amount\": \"900.00\", \"date\": \"2026-10-30\", \"invoice\": \"INV-9002\", \"line\": \"L2\", \"qty\": \"1\", \"rate\": \"900.00\"}, {\"amount\": \"97.50\", \"date\": \"2026-10-30\", \"invoice\": \"INV-9002\", \"line\": \"L3\", \"qty\": \"15\", \"rate\": \"6.50\"}, {\"amount\": \"80.00\", \"date\": \"2026-11-02\", \"invoice\": \"INV-9003\", \"line\": \"L4\", \"qty\": \"20\", \"rate\": \"4.00\"}, {\"amount\": \"640.00\", \"date\": \"2026-11-03\", \"invoice\": \"INV-9004\", \"line\": \"L1\", \"qty\": \"5\", \"rate\": \"128.00\"}], \"po_lines\": [{\"description\": \"Ready-mix C30/37\", \"line\": \"L1\", \"qty\": \"40\", \"rate\": \"128.00\", \"unit\": \"m3\"}, {\"description\": \"Concrete pump hire\", \"line\": \"L2\", \"qty\": \"1\", \"rate\": \"850.00\", \"unit\": \"ls\"}, {\"description\": \"Fibre additive\", \"line\": \"L3\", \"qty\": \"40\", \"rate\": \"6.50\", \"unit\": \"m3\"}, {\"description\": \"Curing compound\", \"line\": \"L4\", \"qty\": \"20\", \"rate\": \"4.00\", \"unit\": \"L\"}]}",
+ "output": {
+  "note": "A match recommendation is not a payment.",
+  "report": "Three-way match report — PO-1042 BetonNord GmbH\nTolerance: unit price must match the PO within EUR 0.01. Payable quantity is the minimum of invoiced, remaining received and remaining ordered. Matched amounts are at PO rates.\n\nINV-9001  2026-10-22  billed 3,362.50  matched 3,362.50  recommend pay 3,362.50  flags: none\n  L1  inv 25 m3 x 128.00 = 3,200.00  received 40  prior claimed 0  payable 25  matched 3,200.00\n  L3  inv 25 m3 x 6.50 = 162.50      received 40  prior claimed 0  payable 25  matched 162.50\n  Action: approve payment of the invoice total (three-way match).\n\nINV-9001  2026-10-23  billed 3,362.50  matched 0.00  recommend pay 0.00  flags: duplicate-invoice\n  Action: hold — duplicate invoice number for this supplier. Claimed quantities are unchanged.\n\nINV-9002  2026-10-30  billed 2,917.50  matched 2,867.50  recommend pay 0.00  flags: price\n  L1  inv 15 m3 x 128.00 = 1,920.00  received 40  prior claimed 25  payable 15  matched 1,920.00\n  L2  inv 1 ls x 900.00 = 900.00     received 1   prior claimed 0   payable 1  matched 850.00\n      price variance +50.00 against PO rate 850.00\n  L3  inv 15 m3 x 6.50 = 97.50       received 40  prior claimed 25  payable 15  matched 97.50\n  Action: hold — price flag on L2. Accounts may release 2,867.50 at PO rates, or reject the line, after checking the invoice.\n\nINV-9003  2026-11-02  billed 80.00  matched 0.00  recommend pay 0.00  flags: quantity, missing-delivery\n  L4  inv 20 L x 4.00 = 80.00  received 0  prior claimed 0  payable 0  matched 0.00\n  Action: hold — no delivery note for curing compound. Pay nothing until a receipt is posted and the row is re-run.\n\nINV-9004  2026-11-03  billed 640.00  matched 0.00  recommend pay 0.00  flags: quantity\n  L1  inv 5 m3 x 128.00 = 640.00  received 40  prior claimed 40  payable 0  matched 0.00\n  Action: hold residual / pay matched quantity at PO rates only (here 0.00). L1 is already fully received and fully claimed on earlier invoices.\n\nPO residual after this pack\n  L1  ordered 40  received 40  claimed 45  (over-claimed by 5 on INV-9004)\n  L2  ordered 1   received 1   claimed 1   (held with INV-9002 because of the price flag)\n  L3  ordered 40  received 40  claimed 40\n  L4  ordered 20  received 0   claimed 20  (held: missing delivery)\nTotal recommended payable: 3,362.50\n",
+  "title": "Three-way match report",
+  "total_recommended": "3362.50"
+ },
+ "record": {
+  "amount_released_to_payment_run": "3362.50",
+  "decision": "approve",
+  "status": "decision recorded; this tool does not release funds"
+ },
+ "signoff": {
+  "answer": "approve",
+  "note": "",
+  "outcome": "continue",
+  "payload": null
+ },
+ "study": "[mock draft: po-invoice-matching.study] Based on the supplied data only: {\"invoice_numbers_seen_more_than_once\": [\"INV-9001\"], \"po_lines_with_no_delivery_note\": [\"L4\"]}"
+}
+findings:
+  [high] INV-9001 (2026-10-23): duplicate invoice: Same supplier and invoice number already on file; billed 3,362.50 held at 0.00
+  [medium] INV-9002 (2026-10-30): price differs from PO on L2: +50.00 against PO rate 850.00
+  [high] INV-9003 (2026-11-02): invoiced quantity above remaining on L4: invoiced 20, received 0, prior claimed 0, payable 0
+  [high] INV-9003 (2026-11-02): no delivery record for L4: Curing compound: received 0 to date
+  [high] INV-9004 (2026-11-03): invoiced quantity above remaining on L1: invoiced 5, received 40, prior claimed 40, payable 0
+  [info] INV-9002: held invoice still occupies its claimed quantity on L1: claimed quantity 15 stays used (total claimed 45, room left 0), so a second invoice cannot be paid for the same goods
+  [info] INV-9002: held invoice still occupies its claimed quantity on L2: claimed quantity 1 stays used (total claimed 1, room left 0), so a second invoice cannot be paid for the same goods
+  [info] INV-9002: held invoice still occupies its claimed quantity on L3: claimed quantity 15 stays used (total claimed 40, room left 0), so a second invoice cannot be paid for the same goods
+  [medium] L1 over-claimed against the PO: ordered 40, claimed 45
+cost log total: USD 0.00
+DEMO OK

@@ -1,0 +1,46 @@
+id: buyer.procurement-schedule
+name: Procurement schedule
+department: buyer
+star: false
+signoff_by: Procurement lead
+status: engine   # derived by scripts/derive_status.py; vocabulary there
+spec: specs/buyer/procurement-schedule.md   # source: PR #59, workflows/procurement/02-procurement-schedule.md
+summary: Order-by dates worked back from the programme need-by dates, with overdue and long-lead flags.
+inputs:
+  - as_of: the as-of date
+  - packages: package id, name, programme activity, need_by, five integer leads (design, submittal, fabrication, delivery, float), leads_confirmed yes/no
+outputs:
+  - procurement schedule and look-ahead (every date computed in code)
+  - findings (overdue, long-lead, unconfirmed leads)
+steps:
+  - {id: get-data,  title: Get data,          kind: agent}
+  - {id: normalise, title: Normalise,         kind: agent}
+  - {id: study,     title: Study,             kind: agent}
+  - {id: calculate, title: Calculate in code, kind: code}
+  - {id: check,     title: Check,             kind: agent}
+  - {id: output,    title: Produce output,    kind: code}
+  - {id: display,   title: Display,           kind: code}
+  - {id: signoff,   title: Procurement lead confirms, kind: human}
+signoff:
+  by: Procurement lead
+  shows: need-by dates and activities, lead times with confirmed/assumed flag, every computed date, overdue and long-lead flags
+  options: [confirm, replace-lead-time, add-float, agree-recovery]
+  also_shown_to: Planner (packages already late against the current programme)
+findings_rules:
+  - {severity: high,   when: order_by or design_release_by is before the as-of date (overdue)}
+  - {severity: medium, when: lead times are assumed, not confirmed}
+  - {severity: medium, when: chain is 84 calendar days or more (long-lead)}
+  - {severity: info,   when: order_by falls within 60 calendar days of as-of}
+  - {severity: high,   when: an unconfirmed package is not labelled assumed in the schedule, a date is blank, or a stated date differs from the recomputed one (edited by hand, not re-run)}
+not_doing: [placing orders, sending enquiries, changing the programme, inventing lead times, working-day or holiday calendars]
+assumptions:
+  - "ASSUMPTION: calendar days, no holiday calendar (spec open question 1)."
+  - "ASSUMPTION: serial chain design -> order -> submittal -> fabrication -> delivery -> float; no approve-then-order sequence (spec open question 2)."
+  - "ASSUMPTION: long-lead means chain >= 84 calendar days; a working rule, not a standard (spec open question 3)."
+  - "ASSUMPTION: need-by dates arrive as a structured list (file export from the planner), no live link (spec open question 4)."
+  - "ASSUMPTION: look-ahead order is overdue first, then order_by ascending. The spec text says 'ordered by design-release-by and order-by', but its demo output puts PKG-DR-01 (order_by 2027-01-03, design_release_by 2027-01-03) before PKG-EL-01 (order_by 2027-01-05, design_release_by 2026-12-26), which only order_by explains. The code follows the demo."
+  - "ASSUMPTION: the 'N calendar days from as-of' note is shown on order_by only, as in the spec demo."
+  - "Standards note: CIOB guides were not bought or opened; sources are public method notes."
+  - "ASSUMPTION: 'a programme change has been re-run rather than edited by hand' is checked by comparing optional pack fields stated_order_by and stated_design_release_by (a date typed into the pack) with the recomputed dates; a package without those fields cannot be checked and is not flagged (spec gives no other signal)."
+  - "ASSUMPTION: the Check that unconfirmed leads are still labelled assumed uses an optional boolean `lead_times_assumed` on each pack line (or on the result row) when present; the flag wins over the report text. When the flag is absent, the check falls back to looking for 'Lead times: assumed' in that package's report block. The demo pack has no flag, so the text fallback is used and the demo output is unchanged."
+  - "ASSUMPTION: the Check step's code part (calc.check_schedule) runs inside the Check step; its findings are emitted there, the agent draft is unchanged."

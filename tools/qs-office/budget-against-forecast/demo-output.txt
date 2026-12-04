@@ -1,0 +1,845 @@
+qs-office.budget-against-forecast demo (mode=mock, offline, no key)
+run RUN_ID: done
+Answers supplied for human steps: {'signoff': 'Accept commitment forecast'}
+  step get-data   [agent] done
+  step normalise  [code ] done
+  step study      [agent] done
+  step calculate  [code ] done
+  step check      [code ] done
+  step summary    [agent] done
+  step produce-output [code ] done
+  step signoff    [human] done
+  step record     [code ] done
+
+SIGN-OFF 1 ASKED: Commercial manager: choose the forecast you believe and accept or drop each risk line. Code does not average the two forecasts. options=['Accept commitment forecast', 'Substitute forecast', 'Accept risks', 'Drop risks', 'Send back']
+  shows.portfolio: {
+     "budget": "€465,400.00",
+     "committed": "€477,400.00",
+     "eac_commit_recommended": "€480,400.00",
+     "eac_cpi_comparison_only": "€376,833.36",
+     "ev": "€379,080.96",
+     "invoiced": "€297,100.00",
+     "vac_commit": "-€15,000.00"
+    }
+  shows.packages: [
+     {
+      "budget": "€85,000.00",
+      "committed": "€82,000.00",
+      "eac_commit": "€85,000.00",
+      "eac_cpi": "€62,448.98",
+      "ev": "€69,416.67",
+      "flag": "26.53%",
+      "invoiced": "€51,000.00",
+      "package": "P-EXC",
+      "progress": "980 / 1200",
+      "vac_commit": "€0.00"
+     },
+     {
+      "budget": "€210,000.00",
+      "committed": "€225,000.00",
+      "eac_commit": "€225,000.00",
+      "eac_cpi": "€144,000.00",
+      "ev": "€183,750.00",
+      "flag": "38.57%",
+      "invoiced": "€126,000.00",
+      "package": "P-CON",
+      "progress": "280 / 320",
+      "vac_commit": "-€15,000.00"
+     },
+     {
+      "budget": "€78,000.00",
+      "committed": "€78,000.00",
+      "eac_commit": "€78,000.00",
+      "eac_cpi": "€63,984.38",
+      "ev": "€71,314.29",
+      "flag": "17.97%",
+      "invoiced": "€58,500.00",
+      "package": "P-RFT",
+      "progress": "38.400 / 42.000",
+      "vac_commit": "€0.00"
+     },
+     {
+      "budget": "€50,400.00",
+      "committed": "€50,400.00",
+      "eac_commit": "€50,400.00",
+      "eac_cpi": "€50,400.00",
+      "ev": "€33,600.00",
+      "flag": null,
+      "invoiced": "€33,600.00",
+      "package": "P-PRE",
+      "progress": "8 / 12",
+      "vac_commit": "€0.00"
+     },
+     {
+      "budget": "€42,000.00",
+      "committed": "€42,000.00",
+      "eac_commit": "€42,000.00",
+      "eac_cpi": "€56,000.00",
+      "ev": "€21,000.00",
+      "flag": "33.33%",
+      "invoiced": "€28,000.00",
+      "package": "P-PRM",
+      "progress": "stated 0.50 (time-related, a project assumption)",
+      "vac_commit": "€0.00"
+     }
+    ]
+  shows.risks_unaccepted: [
+     {
+      "full_allowance": "€12,500.00",
+      "risk": "R-VO07",
+      "status": "unaccepted"
+     },
+     {
+      "full_allowance": "€6,000.00",
+      "risk": "R-WX",
+      "status": "unaccepted"
+     }
+    ]
+  shows.totals_with_both_risks: {
+     "eac_commit": "€498,900.00",
+     "etc_commit": "€201,800.00",
+     "vac_commit": "-€33,500.00"
+    }
+  shows.draft_summary: [mock draft: summary] Based on the supplied data only: {"budget": "465,400.00", "eac_commit": "480,400.00", "eac_cpi": "376,833.36", "eac_with_risks": "498,900.00", "flagged": "P-EXC 26.53%; P-CON 38.57%; P-RFT 17.97%; P-PRM 33.33%", "risks": "18,500.00", "vac_commit": "-€15,000.00"}
+  shows.caveat: Replay of one precomputed run. The engine is not live. Nothing is sent and no budget is changed.
+  shows.footer: Replay · synthetic data · researched summary, not a revised budget
+Answered 'Accept commitment forecast' -> options were ['Accept commitment forecast', 'Substitute forecast', 'Accept risks', 'Drop risks', 'Send back']
+
+=== RESULTS ===
+{
+ "calculate": {
+  "flagged": [
+   "P-EXC",
+   "P-CON",
+   "P-RFT",
+   "P-PRM"
+  ],
+  "note": "Portfolio figures are sums of the lines, not a second method. Risks are at full allowance, unaccepted, outside EAC_commit.",
+  "packages": [
+   {
+    "budget_cents": 8500000,
+    "committed_cents": 8200000,
+    "cpi": "1.3611",
+    "cpi_text": "69,416.67 / 51,000.00 = 1.3611",
+    "description": "Earthworks",
+    "divergence": "26.53%",
+    "eac_commit_cents": 8500000,
+    "eac_cpi_cents": 6244898,
+    "etc_commit_cents": 3400000,
+    "etc_cpi_cents": 1144898,
+    "ev_cents": 6941667,
+    "flag": true,
+    "formulas": {
+     "eac_commit": "invoiced + ETC_commit",
+     "eac_cpi": "invoiced × qty_budget / qty_installed",
+     "etc_commit": "open commitment + uncommitted budget",
+     "ev": "budget × progress",
+     "flag": "|EAC_commit − EAC_cpi| / budget ≥ 10.00%",
+     "open_commitment": "max(committed − invoiced, 0)",
+     "uncommitted_budget": "max(budget − committed, 0)",
+     "vac": "budget − EAC"
+    },
+    "invoiced_cents": 5100000,
+    "open_commitment_cents": 3100000,
+    "package": "P-EXC",
+    "progress": "0.8166666666666666666666666667",
+    "progress_kind": "quantity",
+    "progress_text": "980 / 1200",
+    "uncommitted_budget_cents": 300000,
+    "vac_commit_cents": 0,
+    "vac_cpi_cents": 2255102
+   },
+   {
+    "budget_cents": 21000000,
+    "committed_cents": 22500000,
+    "cpi": "1.4583",
+    "cpi_text": "183,750.00 / 126,000.00 = 1.4583",
+    "description": "Concrete",
+    "divergence": "38.57%",
+    "eac_commit_cents": 22500000,
+    "eac_cpi_cents": 14400000,
+    "etc_commit_cents": 9900000,
+    "etc_cpi_cents": 1800000,
+    "ev_cents": 18375000,
+    "flag": true,
+    "formulas": {
+     "eac_commit": "invoiced + ETC_commit",
+     "eac_cpi": "invoiced × qty_budget / qty_installed",
+     "etc_commit": "open commitment + uncommitted budget",
+     "ev": "budget × progress",
+     "flag": "|EAC_commit − EAC_cpi| / budget ≥ 10.00%",
+     "open_commitment": "max(committed − invoiced, 0)",
+     "uncommitted_budget": "max(budget − committed, 0)",
+     "vac": "budget − EAC"
+    },
+    "invoiced_cents": 12600000,
+    "open_commitment_cents": 9900000,
+    "package": "P-CON",
+    "progress": "0.875",
+    "progress_kind": "quantity",
+    "progress_text": "280 / 320",
+    "uncommitted_budget_cents": 0,
+    "vac_commit_cents": -1500000,
+    "vac_cpi_cents": 6600000
+   },
+   {
+    "budget_cents": 7800000,
+    "committed_cents": 7800000,
+    "cpi": "1.2190",
+    "cpi_text": "71,314.29 / 58,500.00 = 1.2190",
+    "description": "Reinforcement",
+    "divergence": "17.97%",
+    "eac_commit_cents": 7800000,
+    "eac_cpi_cents": 6398438,
+    "etc_commit_cents": 1950000,
+    "etc_cpi_cents": 548438,
+    "ev_cents": 7131429,
+    "flag": true,
+    "formulas": {
+     "eac_commit": "invoiced + ETC_commit",
+     "eac_cpi": "invoiced × qty_budget / qty_installed",
+     "etc_commit": "open commitment + uncommitted budget",
+     "ev": "budget × progress",
+     "flag": "|EAC_commit − EAC_cpi| / budget ≥ 10.00%",
+     "open_commitment": "max(committed − invoiced, 0)",
+     "uncommitted_budget": "max(budget − committed, 0)",
+     "vac": "budget − EAC"
+    },
+    "invoiced_cents": 5850000,
+    "open_commitment_cents": 1950000,
+    "package": "P-RFT",
+    "progress": "0.9142857142857142857142857143",
+    "progress_kind": "quantity",
+    "progress_text": "38.400 / 42.000",
+    "uncommitted_budget_cents": 0,
+    "vac_commit_cents": 0,
+    "vac_cpi_cents": 1401562
+   },
+   {
+    "budget_cents": 5040000,
+    "committed_cents": 5040000,
+    "cpi": "1.0000",
+    "cpi_text": "33,600.00 / 33,600.00 = 1.0000",
+    "description": "Precast culvert units",
+    "divergence": "0.00%",
+    "eac_commit_cents": 5040000,
+    "eac_cpi_cents": 5040000,
+    "etc_commit_cents": 1680000,
+    "etc_cpi_cents": 1680000,
+    "ev_cents": 3360000,
+    "flag": false,
+    "formulas": {
+     "eac_commit": "invoiced + ETC_commit",
+     "eac_cpi": "invoiced × qty_budget / qty_installed",
+     "etc_commit": "open commitment + uncommitted budget",
+     "ev": "budget × progress",
+     "flag": "|EAC_commit − EAC_cpi| / budget ≥ 10.00%",
+     "open_commitment": "max(committed − invoiced, 0)",
+     "uncommitted_budget": "max(budget − committed, 0)",
+     "vac": "budget − EAC"
+    },
+    "invoiced_cents": 3360000,
+    "open_commitment_cents": 1680000,
+    "package": "P-PRE",
+    "progress": "0.6666666666666666666666666667",
+    "progress_kind": "quantity",
+    "progress_text": "8 / 12",
+    "uncommitted_budget_cents": 0,
+    "vac_commit_cents": 0,
+    "vac_cpi_cents": 0
+   },
+   {
+    "budget_cents": 4200000,
+    "committed_cents": 4200000,
+    "cpi": "0.7500",
+    "cpi_text": "21,000.00 / 28,000.00 = 0.7500",
+    "description": "Preliminaries",
+    "divergence": "33.33%",
+    "eac_commit_cents": 4200000,
+    "eac_cpi_cents": 5600000,
+    "etc_commit_cents": 1400000,
+    "etc_cpi_cents": 2800000,
+    "ev_cents": 2100000,
+    "flag": true,
+    "formulas": {
+     "eac_commit": "invoiced + ETC_commit",
+     "eac_cpi": "invoiced / progress",
+     "etc_commit": "open commitment + uncommitted budget",
+     "ev": "budget × progress",
+     "flag": "|EAC_commit − EAC_cpi| / budget ≥ 10.00%",
+     "open_commitment": "max(committed − invoiced, 0)",
+     "uncommitted_budget": "max(budget − committed, 0)",
+     "vac": "budget − EAC"
+    },
+    "invoiced_cents": 2800000,
+    "open_commitment_cents": 1400000,
+    "package": "P-PRM",
+    "progress": "0.50",
+    "progress_kind": "stated",
+    "progress_text": "stated 0.50 (time-related, a project assumption)",
+    "uncommitted_budget_cents": 0,
+    "vac_commit_cents": 0,
+    "vac_cpi_cents": -1400000
+   }
+  ],
+  "risks": [
+   {
+    "allowance_cents": 1250000,
+    "description": "Pending variation VO-07 outlet apron (not instructed)",
+    "risk_id": "R-VO07",
+    "status": "unaccepted"
+   },
+   {
+    "allowance_cents": 600000,
+    "description": "Winter working allowance (uninstructed)",
+    "risk_id": "R-WX",
+    "status": "unaccepted"
+   }
+  ],
+  "totals": {
+   "budget_cents": 46540000,
+   "committed_cents": 47740000,
+   "eac_commit_cents": 48040000,
+   "eac_commit_with_risks_cents": 49890000,
+   "eac_cpi_cents": 37683336,
+   "etc_commit_cents": 18330000,
+   "etc_commit_with_risks_cents": 20180000,
+   "ev_cents": 37908096,
+   "invoiced_cents": 29710000,
+   "risks_cents": 1850000,
+   "vac_commit_cents": -1500000,
+   "vac_commit_with_risks_cents": -3350000
+  }
+ },
+ "check": {
+  "failures": [],
+  "identities": [
+   "EAC = invoiced + ETC",
+   "VAC = budget − EAC",
+   "package totals add"
+  ],
+  "ok": true
+ },
+ "get-data": "[mock draft: get_data] Based on the supplied data only: {\"cutoff_date\": \"2026-10-31\", \"package_rows\": 5, \"project\": \"SYN-Willow Reach Outfall (synthetic)\", \"risk_rows\": 2}",
+ "normalise": {
+  "bundle": {
+   "packages": [
+    {
+     "budget_eur": "85000.00",
+     "committed_eur": "82000.00",
+     "description": "Earthworks",
+     "invoiced_eur": "51000.00",
+     "package": "P-EXC",
+     "progress_basis": "quantity",
+     "qty_budget": "1200",
+     "qty_installed": "980",
+     "unit": "m3"
+    },
+    {
+     "budget_eur": "210000.00",
+     "committed_eur": "225000.00",
+     "description": "Concrete",
+     "invoiced_eur": "126000.00",
+     "package": "P-CON",
+     "progress_basis": "quantity",
+     "qty_budget": "320",
+     "qty_installed": "280",
+     "unit": "m3"
+    },
+    {
+     "budget_eur": "78000.00",
+     "committed_eur": "78000.00",
+     "description": "Reinforcement",
+     "invoiced_eur": "58500.00",
+     "package": "P-RFT",
+     "progress_basis": "quantity",
+     "qty_budget": "42.000",
+     "qty_installed": "38.400",
+     "unit": "t"
+    },
+    {
+     "budget_eur": "50400.00",
+     "committed_eur": "50400.00",
+     "description": "Precast culvert units",
+     "invoiced_eur": "33600.00",
+     "package": "P-PRE",
+     "progress_basis": "quantity",
+     "qty_budget": "12",
+     "qty_installed": "8",
+     "unit": "nr"
+    },
+    {
+     "budget_eur": "42000.00",
+     "committed_eur": "42000.00",
+     "description": "Preliminaries",
+     "invoiced_eur": "28000.00",
+     "package": "P-PRM",
+     "progress_basis": "stated_0.50",
+     "qty_budget": "",
+     "qty_installed": "",
+     "unit": ""
+    }
+   ],
+   "project": {
+    "currency": "EUR, exclusive of VAT/USt",
+    "cutoff_date": "2026-10-31",
+    "divergence_flag_threshold": "0.10",
+    "project": "SYN-Willow Reach Outfall (synthetic)"
+   },
+   "risks": [
+    {
+     "allowance_eur": "12500.00",
+     "description": "Pending variation VO-07 outlet apron (not instructed)",
+     "risk_id": "R-VO07",
+     "status": "unaccepted"
+    },
+    {
+     "allowance_eur": "6000.00",
+     "description": "Winter working allowance (uninstructed)",
+     "risk_id": "R-WX",
+     "status": "unaccepted"
+    }
+   ]
+  },
+  "issues": [
+   "P-CON: commitment above budget"
+  ],
+  "package_rows": 5,
+  "risk_rows": 2
+ },
+ "produce-output": {
+  "cutoff_date": "2026-10-31",
+  "flagged": [
+   "P-EXC",
+   "P-CON",
+   "P-RFT",
+   "P-PRM"
+  ],
+  "notice": "Draft cost report. Not a revised budget and not an instruction.",
+  "packages": [
+   {
+    "budget_cents": 8500000,
+    "committed_cents": 8200000,
+    "cpi": "1.3611",
+    "cpi_text": "69,416.67 / 51,000.00 = 1.3611",
+    "description": "Earthworks",
+    "divergence": "26.53%",
+    "eac_commit_cents": 8500000,
+    "eac_cpi_cents": 6244898,
+    "etc_commit_cents": 3400000,
+    "etc_cpi_cents": 1144898,
+    "ev_cents": 6941667,
+    "flag": true,
+    "formulas": {
+     "eac_commit": "invoiced + ETC_commit",
+     "eac_cpi": "invoiced × qty_budget / qty_installed",
+     "etc_commit": "open commitment + uncommitted budget",
+     "ev": "budget × progress",
+     "flag": "|EAC_commit − EAC_cpi| / budget ≥ 10.00%",
+     "open_commitment": "max(committed − invoiced, 0)",
+     "uncommitted_budget": "max(budget − committed, 0)",
+     "vac": "budget − EAC"
+    },
+    "invoiced_cents": 5100000,
+    "open_commitment_cents": 3100000,
+    "package": "P-EXC",
+    "progress": "0.8166666666666666666666666667",
+    "progress_kind": "quantity",
+    "progress_text": "980 / 1200",
+    "uncommitted_budget_cents": 300000,
+    "vac_commit_cents": 0,
+    "vac_cpi_cents": 2255102
+   },
+   {
+    "budget_cents": 21000000,
+    "committed_cents": 22500000,
+    "cpi": "1.4583",
+    "cpi_text": "183,750.00 / 126,000.00 = 1.4583",
+    "description": "Concrete",
+    "divergence": "38.57%",
+    "eac_commit_cents": 22500000,
+    "eac_cpi_cents": 14400000,
+    "etc_commit_cents": 9900000,
+    "etc_cpi_cents": 1800000,
+    "ev_cents": 18375000,
+    "flag": true,
+    "formulas": {
+     "eac_commit": "invoiced + ETC_commit",
+     "eac_cpi": "invoiced × qty_budget / qty_installed",
+     "etc_commit": "open commitment + uncommitted budget",
+     "ev": "budget × progress",
+     "flag": "|EAC_commit − EAC_cpi| / budget ≥ 10.00%",
+     "open_commitment": "max(committed − invoiced, 0)",
+     "uncommitted_budget": "max(budget − committed, 0)",
+     "vac": "budget − EAC"
+    },
+    "invoiced_cents": 12600000,
+    "open_commitment_cents": 9900000,
+    "package": "P-CON",
+    "progress": "0.875",
+    "progress_kind": "quantity",
+    "progress_text": "280 / 320",
+    "uncommitted_budget_cents": 0,
+    "vac_commit_cents": -1500000,
+    "vac_cpi_cents": 6600000
+   },
+   {
+    "budget_cents": 7800000,
+    "committed_cents": 7800000,
+    "cpi": "1.2190",
+    "cpi_text": "71,314.29 / 58,500.00 = 1.2190",
+    "description": "Reinforcement",
+    "divergence": "17.97%",
+    "eac_commit_cents": 7800000,
+    "eac_cpi_cents": 6398438,
+    "etc_commit_cents": 1950000,
+    "etc_cpi_cents": 548438,
+    "ev_cents": 7131429,
+    "flag": true,
+    "formulas": {
+     "eac_commit": "invoiced + ETC_commit",
+     "eac_cpi": "invoiced × qty_budget / qty_installed",
+     "etc_commit": "open commitment + uncommitted budget",
+     "ev": "budget × progress",
+     "flag": "|EAC_commit − EAC_cpi| / budget ≥ 10.00%",
+     "open_commitment": "max(committed − invoiced, 0)",
+     "uncommitted_budget": "max(budget − committed, 0)",
+     "vac": "budget − EAC"
+    },
+    "invoiced_cents": 5850000,
+    "open_commitment_cents": 1950000,
+    "package": "P-RFT",
+    "progress": "0.9142857142857142857142857143",
+    "progress_kind": "quantity",
+    "progress_text": "38.400 / 42.000",
+    "uncommitted_budget_cents": 0,
+    "vac_commit_cents": 0,
+    "vac_cpi_cents": 1401562
+   },
+   {
+    "budget_cents": 5040000,
+    "committed_cents": 5040000,
+    "cpi": "1.0000",
+    "cpi_text": "33,600.00 / 33,600.00 = 1.0000",
+    "description": "Precast culvert units",
+    "divergence": "0.00%",
+    "eac_commit_cents": 5040000,
+    "eac_cpi_cents": 5040000,
+    "etc_commit_cents": 1680000,
+    "etc_cpi_cents": 1680000,
+    "ev_cents": 3360000,
+    "flag": false,
+    "formulas": {
+     "eac_commit": "invoiced + ETC_commit",
+     "eac_cpi": "invoiced × qty_budget / qty_installed",
+     "etc_commit": "open commitment + uncommitted budget",
+     "ev": "budget × progress",
+     "flag": "|EAC_commit − EAC_cpi| / budget ≥ 10.00%",
+     "open_commitment": "max(committed − invoiced, 0)",
+     "uncommitted_budget": "max(budget − committed, 0)",
+     "vac": "budget − EAC"
+    },
+    "invoiced_cents": 3360000,
+    "open_commitment_cents": 1680000,
+    "package": "P-PRE",
+    "progress": "0.6666666666666666666666666667",
+    "progress_kind": "quantity",
+    "progress_text": "8 / 12",
+    "uncommitted_budget_cents": 0,
+    "vac_commit_cents": 0,
+    "vac_cpi_cents": 0
+   },
+   {
+    "budget_cents": 4200000,
+    "committed_cents": 4200000,
+    "cpi": "0.7500",
+    "cpi_text": "21,000.00 / 28,000.00 = 0.7500",
+    "description": "Preliminaries",
+    "divergence": "33.33%",
+    "eac_commit_cents": 4200000,
+    "eac_cpi_cents": 5600000,
+    "etc_commit_cents": 1400000,
+    "etc_cpi_cents": 2800000,
+    "ev_cents": 2100000,
+    "flag": true,
+    "formulas": {
+     "eac_commit": "invoiced + ETC_commit",
+     "eac_cpi": "invoiced / progress",
+     "etc_commit": "open commitment + uncommitted budget",
+     "ev": "budget × progress",
+     "flag": "|EAC_commit − EAC_cpi| / budget ≥ 10.00%",
+     "open_commitment": "max(committed − invoiced, 0)",
+     "uncommitted_budget": "max(budget − committed, 0)",
+     "vac": "budget − EAC"
+    },
+    "invoiced_cents": 2800000,
+    "open_commitment_cents": 1400000,
+    "package": "P-PRM",
+    "progress": "0.50",
+    "progress_kind": "stated",
+    "progress_text": "stated 0.50 (time-related, a project assumption)",
+    "uncommitted_budget_cents": 0,
+    "vac_commit_cents": 0,
+    "vac_cpi_cents": -1400000
+   }
+  ],
+  "project": "SYN-Willow Reach Outfall (synthetic)",
+  "risks": [
+   {
+    "allowance_cents": 1250000,
+    "description": "Pending variation VO-07 outlet apron (not instructed)",
+    "risk_id": "R-VO07",
+    "status": "unaccepted"
+   },
+   {
+    "allowance_cents": 600000,
+    "description": "Winter working allowance (uninstructed)",
+    "risk_id": "R-WX",
+    "status": "unaccepted"
+   }
+  ],
+  "status": "draft",
+  "totals": {
+   "budget_cents": 46540000,
+   "committed_cents": 47740000,
+   "eac_commit_cents": 48040000,
+   "eac_commit_with_risks_cents": 49890000,
+   "eac_cpi_cents": 37683336,
+   "etc_commit_cents": 18330000,
+   "etc_commit_with_risks_cents": 20180000,
+   "ev_cents": 37908096,
+   "invoiced_cents": 29710000,
+   "risks_cents": 1850000,
+   "vac_commit_cents": -1500000,
+   "vac_commit_with_risks_cents": -3350000
+  }
+ },
+ "record": {
+  "cutoff_date": "2026-10-31",
+  "decision": "Accept commitment forecast",
+  "flagged": [
+   "P-EXC",
+   "P-CON",
+   "P-RFT",
+   "P-PRM"
+  ],
+  "note": "Commitment-based forecast accepted as the draft recommendation. Not a revised budget.",
+  "notice": "Draft cost report. Not a revised budget and not an instruction.",
+  "packages": [
+   {
+    "budget_cents": 8500000,
+    "committed_cents": 8200000,
+    "cpi": "1.3611",
+    "cpi_text": "69,416.67 / 51,000.00 = 1.3611",
+    "description": "Earthworks",
+    "divergence": "26.53%",
+    "eac_commit_cents": 8500000,
+    "eac_cpi_cents": 6244898,
+    "etc_commit_cents": 3400000,
+    "etc_cpi_cents": 1144898,
+    "ev_cents": 6941667,
+    "flag": true,
+    "formulas": {
+     "eac_commit": "invoiced + ETC_commit",
+     "eac_cpi": "invoiced × qty_budget / qty_installed",
+     "etc_commit": "open commitment + uncommitted budget",
+     "ev": "budget × progress",
+     "flag": "|EAC_commit − EAC_cpi| / budget ≥ 10.00%",
+     "open_commitment": "max(committed − invoiced, 0)",
+     "uncommitted_budget": "max(budget − committed, 0)",
+     "vac": "budget − EAC"
+    },
+    "invoiced_cents": 5100000,
+    "open_commitment_cents": 3100000,
+    "package": "P-EXC",
+    "progress": "0.8166666666666666666666666667",
+    "progress_kind": "quantity",
+    "progress_text": "980 / 1200",
+    "uncommitted_budget_cents": 300000,
+    "vac_commit_cents": 0,
+    "vac_cpi_cents": 2255102
+   },
+   {
+    "budget_cents": 21000000,
+    "committed_cents": 22500000,
+    "cpi": "1.4583",
+    "cpi_text": "183,750.00 / 126,000.00 = 1.4583",
+    "description": "Concrete",
+    "divergence": "38.57%",
+    "eac_commit_cents": 22500000,
+    "eac_cpi_cents": 14400000,
+    "etc_commit_cents": 9900000,
+    "etc_cpi_cents": 1800000,
+    "ev_cents": 18375000,
+    "flag": true,
+    "formulas": {
+     "eac_commit": "invoiced + ETC_commit",
+     "eac_cpi": "invoiced × qty_budget / qty_installed",
+     "etc_commit": "open commitment + uncommitted budget",
+     "ev": "budget × progress",
+     "flag": "|EAC_commit − EAC_cpi| / budget ≥ 10.00%",
+     "open_commitment": "max(committed − invoiced, 0)",
+     "uncommitted_budget": "max(budget − committed, 0)",
+     "vac": "budget − EAC"
+    },
+    "invoiced_cents": 12600000,
+    "open_commitment_cents": 9900000,
+    "package": "P-CON",
+    "progress": "0.875",
+    "progress_kind": "quantity",
+    "progress_text": "280 / 320",
+    "uncommitted_budget_cents": 0,
+    "vac_commit_cents": -1500000,
+    "vac_cpi_cents": 6600000
+   },
+   {
+    "budget_cents": 7800000,
+    "committed_cents": 7800000,
+    "cpi": "1.2190",
+    "cpi_text": "71,314.29 / 58,500.00 = 1.2190",
+    "description": "Reinforcement",
+    "divergence": "17.97%",
+    "eac_commit_cents": 7800000,
+    "eac_cpi_cents": 6398438,
+    "etc_commit_cents": 1950000,
+    "etc_cpi_cents": 548438,
+    "ev_cents": 7131429,
+    "flag": true,
+    "formulas": {
+     "eac_commit": "invoiced + ETC_commit",
+     "eac_cpi": "invoiced × qty_budget / qty_installed",
+     "etc_commit": "open commitment + uncommitted budget",
+     "ev": "budget × progress",
+     "flag": "|EAC_commit − EAC_cpi| / budget ≥ 10.00%",
+     "open_commitment": "max(committed − invoiced, 0)",
+     "uncommitted_budget": "max(budget − committed, 0)",
+     "vac": "budget − EAC"
+    },
+    "invoiced_cents": 5850000,
+    "open_commitment_cents": 1950000,
+    "package": "P-RFT",
+    "progress": "0.9142857142857142857142857143",
+    "progress_kind": "quantity",
+    "progress_text": "38.400 / 42.000",
+    "uncommitted_budget_cents": 0,
+    "vac_commit_cents": 0,
+    "vac_cpi_cents": 1401562
+   },
+   {
+    "budget_cents": 5040000,
+    "committed_cents": 5040000,
+    "cpi": "1.0000",
+    "cpi_text": "33,600.00 / 33,600.00 = 1.0000",
+    "description": "Precast culvert units",
+    "divergence": "0.00%",
+    "eac_commit_cents": 5040000,
+    "eac_cpi_cents": 5040000,
+    "etc_commit_cents": 1680000,
+    "etc_cpi_cents": 1680000,
+    "ev_cents": 3360000,
+    "flag": false,
+    "formulas": {
+     "eac_commit": "invoiced + ETC_commit",
+     "eac_cpi": "invoiced × qty_budget / qty_installed",
+     "etc_commit": "open commitment + uncommitted budget",
+     "ev": "budget × progress",
+     "flag": "|EAC_commit − EAC_cpi| / budget ≥ 10.00%",
+     "open_commitment": "max(committed − invoiced, 0)",
+     "uncommitted_budget": "max(budget − committed, 0)",
+     "vac": "budget − EAC"
+    },
+    "invoiced_cents": 3360000,
+    "open_commitment_cents": 1680000,
+    "package": "P-PRE",
+    "progress": "0.6666666666666666666666666667",
+    "progress_kind": "quantity",
+    "progress_text": "8 / 12",
+    "uncommitted_budget_cents": 0,
+    "vac_commit_cents": 0,
+    "vac_cpi_cents": 0
+   },
+   {
+    "budget_cents": 4200000,
+    "committed_cents": 4200000,
+    "cpi": "0.7500",
+    "cpi_text": "21,000.00 / 28,000.00 = 0.7500",
+    "description": "Preliminaries",
+    "divergence": "33.33%",
+    "eac_commit_cents": 4200000,
+    "eac_cpi_cents": 5600000,
+    "etc_commit_cents": 1400000,
+    "etc_cpi_cents": 2800000,
+    "ev_cents": 2100000,
+    "flag": true,
+    "formulas": {
+     "eac_commit": "invoiced + ETC_commit",
+     "eac_cpi": "invoiced / progress",
+     "etc_commit": "open commitment + uncommitted budget",
+     "ev": "budget × progress",
+     "flag": "|EAC_commit − EAC_cpi| / budget ≥ 10.00%",
+     "open_commitment": "max(committed − invoiced, 0)",
+     "uncommitted_budget": "max(budget − committed, 0)",
+     "vac": "budget − EAC"
+    },
+    "invoiced_cents": 2800000,
+    "open_commitment_cents": 1400000,
+    "package": "P-PRM",
+    "progress": "0.50",
+    "progress_kind": "stated",
+    "progress_text": "stated 0.50 (time-related, a project assumption)",
+    "uncommitted_budget_cents": 0,
+    "vac_commit_cents": 0,
+    "vac_cpi_cents": -1400000
+   }
+  ],
+  "project": "SYN-Willow Reach Outfall (synthetic)",
+  "risks": [
+   {
+    "allowance_cents": 1250000,
+    "description": "Pending variation VO-07 outlet apron (not instructed)",
+    "risk_id": "R-VO07",
+    "status": "unaccepted"
+   },
+   {
+    "allowance_cents": 600000,
+    "description": "Winter working allowance (uninstructed)",
+    "risk_id": "R-WX",
+    "status": "unaccepted"
+   }
+  ],
+  "status": "accepted_by_commercial_manager",
+  "totals": {
+   "budget_cents": 46540000,
+   "committed_cents": 47740000,
+   "eac_commit_cents": 48040000,
+   "eac_commit_with_risks_cents": 49890000,
+   "eac_cpi_cents": 37683336,
+   "etc_commit_cents": 18330000,
+   "etc_commit_with_risks_cents": 20180000,
+   "ev_cents": 37908096,
+   "invoiced_cents": 29710000,
+   "risks_cents": 1850000,
+   "vac_commit_cents": -1500000,
+   "vac_commit_with_risks_cents": -3350000
+  }
+ },
+ "signoff": {
+  "answer": "Accept commitment forecast",
+  "note": "",
+  "outcome": "continue",
+  "payload": null
+ },
+ "study": "[mock draft: study] Based on the supplied data only: {\"issue_lines\": \"P-CON: commitment above budget\"}",
+ "summary": "[mock draft: summary] Based on the supplied data only: {\"budget\": \"465,400.00\", \"eac_commit\": \"480,400.00\", \"eac_cpi\": \"376,833.36\", \"eac_with_risks\": \"498,900.00\", \"flagged\": \"P-EXC 26.53%; P-CON 38.57%; P-RFT 17.97%; P-PRM 33.33%\", \"risks\": \"18,500.00\", \"vac_commit\": \"-€15,000.00\"}"
+}
+findings:
+  [medium] Normalise: data issue: P-CON: commitment above budget
+  [medium] Forecast divergence: P-EXC: |EAC_commit − EAC_cpi| / budget = 26.53% (≥ 10%). EAC_commit €85,000.00, EAC_cpi €62,448.98.
+  [medium] Forecast divergence: P-CON: |EAC_commit − EAC_cpi| / budget = 38.57% (≥ 10%). EAC_commit €225,000.00, EAC_cpi €144,000.00.
+  [high] Commitment-based overrun: P-CON: VAC_commit -€15,000.00 (EAC_commit €225,000.00 against budget €210,000.00).
+  [medium] Forecast divergence: P-RFT: |EAC_commit − EAC_cpi| / budget = 17.97% (≥ 10%). EAC_commit €78,000.00, EAC_cpi €63,984.38.
+  [medium] Forecast divergence: P-PRM: |EAC_commit − EAC_cpi| / budget = 33.33% (≥ 10%). EAC_commit €42,000.00, EAC_cpi €56,000.00.
+  [info] Risk R-VO07 unaccepted: Full allowance €12,500.00; outside EAC_commit until accepted.
+  [info] Risk R-WX unaccepted: Full allowance €6,000.00; outside EAC_commit until accepted.
+cost log total: USD 0.00
+DEMO OK

@@ -1,0 +1,16 @@
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/600.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+html, body { background: #0b0e13; }
+@layer components {
+  .panel { @apply bg-panel border border-line rounded-md; }
+  .panel-h { @apply px-3 py-2 border-b border-line text-xs uppercase tracking-widest text-mute font-mono flex items-center justify-between gap-2; }
+  .btn { @apply px-3 py-1.5 rounded border border-line text-sm hover:bg-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-info; }
+}
+@keyframes pulse-dot { 50% { opacity: .35; } }
+.pulse { animation: pulse-dot 1.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }

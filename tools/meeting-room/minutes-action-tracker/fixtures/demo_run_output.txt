@@ -1,0 +1,29 @@
+Meeting room / Project information: minutes action tracker (mode=mock)
+run 581bc9d3b8da: waiting at chair_12_1
+count line (before chair): Meeting RCB-MOM-0012 (2026-05-04). Tracked as of 2026-06-15. Counts (code): 4 actions extracted; 2 with candidate evidence (1 early, 1 late); 0 closed (the chair has not confirmed yet); 2 open and overdue (21, 14 days).
+  12.3  due 2026-05-25 Open — evidence not found            vs_due=None overdue=21
+  12.4  due 2026-06-01 Open — evidence not found            vs_due=None overdue=14
+  12.1  due 2026-05-11 Candidate — awaiting chair           vs_due=1 day early overdue=None
+  12.2  due 2026-05-18 Candidate — awaiting chair           vs_due=2 days late overdue=None
+sign-off [chair_12_1] Action 12.1: does the later document complete the action? Confirm closure, or reject the match (stays open).
+   shows: {"action": "12.1", "minutes_id": "RCB-MOM-0012", "minutes_quote": "Contractor to issue the revised MEWP method statement for Pier 2 by 2026-05-11.", "owner": "Contractor", "due": "2026-05-11", "evidence": {"doc_id": "RCB-EML-0240", "date": "2026-05-10", "cited_text": "Please find attached the revised MEWP method statement for Pi
+   chair answers: Confirm closure
+sign-off [chair_12_2] Action 12.2: does the later document complete the action? Confirm closure, or reject the match (stays open).
+   shows: {"action": "12.2", "minutes_id": "RCB-MOM-0012", "minutes_quote": "Engineer to confirm the pile-cap bolt layout at Pier 2 by 2026-05-18.", "owner": "Engineer", "due": "2026-05-18", "evidence": {"doc_id": "RCB-LET-0031", "date": "2026-05-20", "cited_text": "We confirm the pile-cap bolt layout at Pier 2 is as shown on drawing RCB-
+   chair answers: Reject match (stays open)
+sign-off [chair_agenda] Confirm the open-actions agenda section? Either choice ends the run.
+   shows: {"draft": "[mock draft: draft_agenda] Based on the supplied data only: {\"agenda_rows\": [{\"due\": \"2026-05-18\", \"id\": \"12.2\", \"overdue_days\": 28, \"owner\": \"Engineer\", \"quote\": \"Engineer to confirm the pile-cap bolt layout at Pier 2 by 2026-05-18.\", \"status\": \"Open — match rejected by chair\"}, {\"due\": \"20
+   chair answers: Confirm agenda
+count line (after chair): Meeting RCB-MOM-0012 (2026-05-04). Tracked as of 2026-06-15. Counts (code): 4 actions extracted; 1 closed (0 late); 3 open and overdue (28, 21, 14 days).
+  12.2  Open — match rejected by chair       overdue=28
+  12.3  Open — evidence not found            overdue=21
+  12.4  Open — evidence not found            overdue=14
+  12.1  Closed                               overdue=None
+agenda draft: [mock draft: draft_agenda] Based on the supplied data only: {"agenda_rows": [{"due": "2026-05-18", "id": "12.2", "overdue_days": 28, "owner": "Engineer", "quote": "Engineer to confirm the pile-cap bolt layout at Pier 2 by 2026-05-18.", "status": "Open — match rejected by chair"}, {"due": "2026-05-25 ...
+finding [info] Demo mode: canned proposal for read_minutes
+finding [info] Demo mode: canned proposal for match_replies
+finding [high] Action 12.2 open and overdue 28 days
+finding [medium] Action 12.3 open and overdue 21 days
+finding [medium] Action 12.4 open and overdue 14 days
+events: run.created > run.started > step.started > finding > step.done > step.started > finding > step.done > step.started > step.done > step.started > step.done > step.started > signoff.requested > signoff.answered > run.started > step.started > signoff.requested > signoff.answered > run.started > step.started > finding > finding > finding > step.done > step.started > step.done > step.started > signoff.requested > signoff.answered > run.started > run.done
+run status: done; cost USD 0.00

@@ -1,0 +1,355 @@
+contracts.change-register demo (mode=mock, offline, no key)
+run RUN_ID: done
+Answers supplied for human steps: {'decision': 'need_more_information'}
+  step get_data   [agent] done
+  step normalise  [agent] done
+  step study      [agent] done
+  step calculate  [code ] done
+  step check      [code ] done
+  step produce    [agent] done
+  step decision   [human] done
+
+SIGN-OFF 1 ASKED: Commercial manager: decide per row — pursue, do not pursue, or need more information? options=['pursue', 'do_not_pursue', 'need_more_information']
+  shows.register: Register extract at desk date 2026-03-20 (Europe/Berlin):
+    
+    Aid for the commercial manager. It is not a legal determination, not an agreement of a change, not a notice. Figures come from code; no row is agreed, notified or claimed.
+    Example dates: all dates and figures are synthetic example values from the fictional demo project (WB-CUL-01).
+    Calculator `change-register-lab-0.1`.
+    
+    | Change id | Description | Sources | Qty | Rate (EUR) | Amount (EUR) | Duration (wd) | Status |
+    | --- | --- | --- | --- | --- | --- | ---: | --- |
+    | CR-001 | Additional DN1200 pipe at the west outfall | ENG-012 (2026-02-12) | 40 m | 850.00 /m | 34,000.00 | 5.00 | estimate_ready |
+    | CR-002 | Six trial pits on the west bank | MOM-014 item 4.2 (2026-02-13) | 6 nr | 1,250.00 /nr | 7,500.00 | 3.00 | estimate_ready |
+    | CR-003 | Restricted access hours on the west bank | C-044 (2026-02-16) | not in source | no rate | not calculated — no quantity and no rate | not calculated — no productivity input | estimate_incomplete |
+    
+    Coded workings (locked in the output):
+    - CR-001 amount: 40 × 850.00 = 34,000.00 EUR. Duration: 40 ÷ 8 = 5.00 working days.
+    - CR-002 amount: 6 × 1,250.00 = 7,500.00 EUR. Duration: 6 ÷ 2 = 3.00 working days.
+    - Calculated register total (only CR-001 and CR-002): 34,000.00 + 7,500.00 = 41,500.00 EUR.
+    - CR-003 is excluded from the total.
+    
+    The commercial manager has not yet decided. The output does not mark any row as agreed, notified or claimed.
+  shows.agent_note: CR-001 and CR-002 have coded first estimates and are ready for a pursue / do-not-pursue decision. CR-003 is logged from C-044 but has no quantity or rate, so cost and time are not calculated. A pursue decision would still need an estimate before any quotation is drafted.
+  shows.check_log: {
+     "arithmetic_replay_matches": true,
+     "calculator_version": "change-register-lab-0.1",
+     "duplicate_sources": [],
+     "replay_differences": [],
+     "rows_not_calculated": [
+      "CR-003"
+     ],
+     "unit_mismatches": []
+    }
+  shows.recommended_status: {
+     "CR-001": "pursue (agent suggestion)",
+     "CR-002": "pursue (agent suggestion)",
+     "CR-003": "need more information"
+    }
+  shows.sources: {
+     "CR-001": [
+      {
+       "date": "2026-02-12",
+       "id": "ENG-012",
+       "ref": ""
+      }
+     ],
+     "CR-002": [
+      {
+       "date": "2026-02-13",
+       "id": "MOM-014",
+       "ref": "item 4.2"
+      }
+     ],
+     "CR-003": [
+      {
+       "date": "2026-02-16",
+       "id": "C-044",
+       "ref": ""
+      }
+     ]
+    }
+  shows.disclaimer: Aid for the commercial manager. It is not a legal determination, not an agreement of a change, not a notice. Figures come from code; no row is agreed, notified or claimed.
+Answered 'need_more_information' -> options were ['pursue', 'do_not_pursue', 'need_more_information']
+
+=== RESULTS ===
+{
+ "calculate": {
+  "calculator_version": "change-register-lab-0.1",
+  "disclaimer": "Aid for the commercial manager. It is not a legal determination, not an agreement of a change, not a notice. Figures come from code; no row is agreed, notified or claimed.",
+  "rounding": "half-up to 2 decimals (ASSUMPTION, see catalog YAML)",
+  "rows": [
+   {
+    "amount_eur": "34,000.00",
+    "amount_reason": null,
+    "change_id": "CR-001",
+    "clause_label": "",
+    "description": "Additional DN1200 pipe at the west outfall",
+    "duration_reason": null,
+    "duration_wd": "5.00",
+    "quantity": "40 m",
+    "rate": "850.00 /m",
+    "sources": [
+     {
+      "date": "2026-02-12",
+      "id": "ENG-012",
+      "ref": ""
+     }
+    ],
+    "status": "estimate_ready",
+    "unit_mismatch": false
+   },
+   {
+    "amount_eur": "7,500.00",
+    "amount_reason": null,
+    "change_id": "CR-002",
+    "clause_label": "",
+    "description": "Six trial pits on the west bank",
+    "duration_reason": null,
+    "duration_wd": "3.00",
+    "quantity": "6 nr",
+    "rate": "1,250.00 /nr",
+    "sources": [
+     {
+      "date": "2026-02-13",
+      "id": "MOM-014",
+      "ref": "item 4.2"
+     }
+    ],
+    "status": "estimate_ready",
+    "unit_mismatch": false
+   },
+   {
+    "amount_eur": null,
+    "amount_reason": "no quantity and no rate",
+    "change_id": "CR-003",
+    "clause_label": "",
+    "description": "Restricted access hours on the west bank",
+    "duration_reason": "no productivity input",
+    "duration_wd": null,
+    "quantity": null,
+    "rate": null,
+    "sources": [
+     {
+      "date": "2026-02-16",
+      "id": "C-044",
+      "ref": ""
+     }
+    ],
+    "status": "estimate_incomplete",
+    "unit_mismatch": false
+   }
+  ],
+  "total_eur": "41,500.00",
+  "total_rows": [
+   "CR-001",
+   "CR-002"
+  ],
+  "workings": [
+   "CR-001 amount: 40 × 850.00 = 34,000.00 EUR. Duration: 40 ÷ 8 = 5.00 working days.",
+   "CR-002 amount: 6 × 1,250.00 = 7,500.00 EUR. Duration: 6 ÷ 2 = 3.00 working days.",
+   "Calculated register total (only CR-001 and CR-002): 34,000.00 + 7,500.00 = 41,500.00 EUR.",
+   "CR-003 is excluded from the total."
+  ]
+ },
+ "check": {
+  "arithmetic_replay_matches": true,
+  "calculator_version": "change-register-lab-0.1",
+  "duplicate_sources": [],
+  "replay_differences": [],
+  "rows_not_calculated": [
+   "CR-003"
+  ],
+  "unit_mismatches": []
+ },
+ "decision": {
+  "answer": "need_more_information",
+  "note": "pursue does not send a notice, start a delay claim or amend the contract",
+  "outcome": "continue",
+  "payload": null
+ },
+ "get_data": {
+  "files": [
+   {
+    "date": "2026-02-12",
+    "file": "ENG-012.txt",
+    "source_id": "ENG-012",
+    "type": "instruction"
+   },
+   {
+    "date": "2026-02-13",
+    "file": "MOM-014.txt",
+    "source_id": "MOM-014",
+    "type": "minutes"
+   },
+   {
+    "date": "2026-02-16",
+    "file": "C-044.txt",
+    "source_id": "C-044",
+    "type": "letter"
+   }
+  ],
+  "missing": []
+ },
+ "normalise": {
+  "candidates": [
+   {
+    "change_id": "CR-001",
+    "clause_label": "",
+    "description": "Additional DN1200 pipe at the west outfall",
+    "item_code": "PIPE-1200",
+    "quantity": "40",
+    "sources": [
+     {
+      "date": "2026-02-12",
+      "id": "ENG-012",
+      "ref": ""
+     }
+    ],
+    "unit": "m"
+   },
+   {
+    "change_id": "CR-002",
+    "clause_label": "",
+    "description": "Six trial pits on the west bank",
+    "item_code": "PIT-TRIAL",
+    "quantity": "6",
+    "sources": [
+     {
+      "date": "2026-02-13",
+      "id": "MOM-014",
+      "ref": "item 4.2"
+     }
+    ],
+    "unit": "nr"
+   },
+   {
+    "change_id": "CR-003",
+    "clause_label": "",
+    "description": "Restricted access hours on the west bank",
+    "item_code": null,
+    "quantity": null,
+    "sources": [
+     {
+      "date": "2026-02-16",
+      "id": "C-044",
+      "ref": ""
+     }
+    ],
+    "unit": null
+   }
+  ],
+  "desk_date": "2026-03-20",
+  "example_dates": true,
+  "timezone": "Europe/Berlin"
+ },
+ "produce": {
+  "disclaimer": "Aid for the commercial manager. It is not a legal determination, not an agreement of a change, not a notice. Figures come from code; no row is agreed, notified or claimed.",
+  "estimate_sheets": {
+   "CR-001": "Estimate sheet CR-001 (first estimate, not a quotation) — desk date 2026-03-20\nAdditional DN1200 pipe at the west outfall\nSources: ENG-012\nQuantity 40 m × rate 850.00 /m = 34,000.00 EUR; duration 5.00 working days.\nAid for the commercial manager. It is not a legal determination, not an agreement of a change, not a notice. Figures come from code; no row is agreed, notified or claimed.",
+   "CR-002": "Estimate sheet CR-002 (first estimate, not a quotation) — desk date 2026-03-20\nSix trial pits on the west bank\nSources: MOM-014\nQuantity 6 nr × rate 1,250.00 /nr = 7,500.00 EUR; duration 3.00 working days.\nAid for the commercial manager. It is not a legal determination, not an agreement of a change, not a notice. Figures come from code; no row is agreed, notified or claimed."
+  },
+  "note": "CR-001 and CR-002 have coded first estimates and are ready for a pursue / do-not-pursue decision. CR-003 is logged from C-044 but has no quantity or rate, so cost and time are not calculated. A pursue decision would still need an estimate before any quotation is drafted.\n",
+  "note_source": "agent",
+  "register_json": {
+   "calculator_version": "change-register-lab-0.1",
+   "disclaimer": "Aid for the commercial manager. It is not a legal determination, not an agreement of a change, not a notice. Figures come from code; no row is agreed, notified or claimed.",
+   "rounding": "half-up to 2 decimals (ASSUMPTION, see catalog YAML)",
+   "rows": [
+    {
+     "amount_eur": "34,000.00",
+     "amount_reason": null,
+     "change_id": "CR-001",
+     "clause_label": "",
+     "description": "Additional DN1200 pipe at the west outfall",
+     "duration_reason": null,
+     "duration_wd": "5.00",
+     "quantity": "40 m",
+     "rate": "850.00 /m",
+     "sources": [
+      {
+       "date": "2026-02-12",
+       "id": "ENG-012",
+       "ref": ""
+      }
+     ],
+     "status": "estimate_ready",
+     "unit_mismatch": false
+    },
+    {
+     "amount_eur": "7,500.00",
+     "amount_reason": null,
+     "change_id": "CR-002",
+     "clause_label": "",
+     "description": "Six trial pits on the west bank",
+     "duration_reason": null,
+     "duration_wd": "3.00",
+     "quantity": "6 nr",
+     "rate": "1,250.00 /nr",
+     "sources": [
+      {
+       "date": "2026-02-13",
+       "id": "MOM-014",
+       "ref": "item 4.2"
+      }
+     ],
+     "status": "estimate_ready",
+     "unit_mismatch": false
+    },
+    {
+     "amount_eur": null,
+     "amount_reason": "no quantity and no rate",
+     "change_id": "CR-003",
+     "clause_label": "",
+     "description": "Restricted access hours on the west bank",
+     "duration_reason": "no productivity input",
+     "duration_wd": null,
+     "quantity": null,
+     "rate": null,
+     "sources": [
+      {
+       "date": "2026-02-16",
+       "id": "C-044",
+       "ref": ""
+      }
+     ],
+     "status": "estimate_incomplete",
+     "unit_mismatch": false
+    }
+   ],
+   "total_eur": "41,500.00",
+   "total_rows": [
+    "CR-001",
+    "CR-002"
+   ],
+   "workings": [
+    "CR-001 amount: 40 × 850.00 = 34,000.00 EUR. Duration: 40 ÷ 8 = 5.00 working days.",
+    "CR-002 amount: 6 × 1,250.00 = 7,500.00 EUR. Duration: 6 ÷ 2 = 3.00 working days.",
+    "Calculated register total (only CR-001 and CR-002): 34,000.00 + 7,500.00 = 41,500.00 EUR.",
+    "CR-003 is excluded from the total."
+   ]
+  },
+  "register_table": "Register extract at desk date 2026-03-20 (Europe/Berlin):\n\nAid for the commercial manager. It is not a legal determination, not an agreement of a change, not a notice. Figures come from code; no row is agreed, notified or claimed.\nExample dates: all dates and figures are synthetic example values from the fictional demo project (WB-CUL-01).\nCalculator `change-register-lab-0.1`.\n\n| Change id | Description | Sources | Qty | Rate (EUR) | Amount (EUR) | Duration (wd) | Status |\n| --- | --- | --- | --- | --- | --- | ---: | --- |\n| CR-001 | Additional DN1200 pipe at the west outfall | ENG-012 (2026-02-12) | 40 m | 850.00 /m | 34,000.00 | 5.00 | estimate_ready |\n| CR-002 | Six trial pits on the west bank | MOM-014 item 4.2 (2026-02-13) | 6 nr | 1,250.00 /nr | 7,500.00 | 3.00 | estimate_ready |\n| CR-003 | Restricted access hours on the west bank | C-044 (2026-02-16) | not in source | no rate | not calculated — no quantity and no rate | not calculated — no productivity input | estimate_incomplete |\n\nCoded workings (locked in the output):\n- CR-001 amount: 40 × 850.00 = 34,000.00 EUR. Duration: 40 ÷ 8 = 5.00 working days.\n- CR-002 amount: 6 × 1,250.00 = 7,500.00 EUR. Duration: 6 ÷ 2 = 3.00 working days.\n- Calculated register total (only CR-001 and CR-002): 34,000.00 + 7,500.00 = 41,500.00 EUR.\n- CR-003 is excluded from the total.\n\nThe commercial manager has not yet decided. The output does not mark any row as agreed, notified or claimed."
+ },
+ "study": {
+  "rows": [
+   {
+    "action": "new",
+    "change_id": "CR-001"
+   },
+   {
+    "action": "new",
+    "change_id": "CR-002"
+   },
+   {
+    "action": "new",
+    "change_id": "CR-003"
+   }
+  ]
+ }
+}
+findings:
+  [info] CR-001 ready for pursue / do-not-pursue decision: 34,000.00 EUR, 5.00 working days (coded).
+  [info] CR-002 ready for pursue / do-not-pursue decision: 7,500.00 EUR, 3.00 working days (coded).
+  [medium] CR-003 has no coded estimate: not calculated — no quantity and no rate.
+cost log total: USD 0.00
+DEMO OK

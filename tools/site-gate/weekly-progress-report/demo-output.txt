@@ -1,0 +1,364 @@
+site-gate.weekly-progress-report demo (mode=mock, offline, no key)
+run RUN_ID: done
+Answers supplied for human steps: {'signoff': 'issue'}
+  step gather     [code ] done
+  step normalise  [code ] done
+  step study      [agent] done
+  step calculate  [code ] done
+  step check      [code ] done
+  step draft      [agent] done
+  step signoff    [human] done
+  step finalise   [code ] done
+
+SIGN-OFF 1 ASKED: Project manager: issue this weekly progress report, send a day back, or reject? options=['issue', 'send back', 'reject']
+  shows.report: KRONENBACH CULVERT — WEEKLY PROGRESS REPORT
+    Period: 2027-06-14 to 2027-06-18 (Monday–Friday)
+    Report id: WPR-2027-W24
+    Status: DRAFT — awaiting project manager edit and issue
+    Sources: five signed daily reports (DSR-2027-06-14 … 06-18)
+             and week-plan-2027-W24.csv
+    All totals and variances were computed from those files.
+    
+    1. Progress against the week plan
+    
+       Activity            Plan     Actual    Variance   Of plan
+       Rebar soffit, S4    60.0 m²  60.4 m²   +0.4 m²    100.7 %
+       Pipe jacking, D4    50.0 m   49.2 m    −0.8 m      98.4 %
+       Concrete, Col. A1   80.0 m³  80.0 m³    0.0 m³    100.0 %
+    
+       Actuals by day (m² / m / m³)
+       Mon 14   11.0   9.6   15.0
+       Tue 15   12.2  10.0   16.0
+       Wed 16   12.4  10.4   14.5
+       Thu 17   13.0   8.2   18.0
+       Fri 18   11.8  11.0   16.5
+       Week     60.4  49.2   80.0
+    
+       Checks: 11.0+12.2+12.4+13.0+11.8 = 60.4
+               9.6+10.0+10.4+8.2+11.0 = 49.2
+               15.0+16.0+14.5+18.0+16.5 = 80.0
+               60.4/60.0 = 100.7 %; 49.2/50.0 = 98.4 %; 80.0/80.0 = 100.0 %
+               (percentages rounded to one decimal, half away from zero)
+    
+    2. Labour and plant this week (from the signed dailies)
+    
+       Labour hours     224+232+240+240+248 = 1,184 h
+       People by day    28, 29, 30, 30, 31
+       Average headcount 148/5 = 29.6
+       Peak headcount    31 (Friday 18 June)
+       Average labour    1,184/5 = 236.8 h/day
+       Plant operating   23+24+20+21+22 = 110 h
+       Plant idle        1+0+4+3+2 = 10 h
+       Delay hours       1+0+4+3+2 = 10 h
+       Check: this week, idle plant hours equal recorded delay hours
+       (10 = 10). The two series are totalled separately.
+    
+    3. Issues (draft wording for the project manager to edit)
+    
+       Five working days were signed; none are missing.
+       Pipe jacking finished the week 0.8 m short of the 50 m plan
+       (49.2 m, 98.4 %). Thursday 17 June was the short day (8.2 m),
+       with 3 h MTBM idle in wind. Rebar soffit was 0.4 m² over the
+       60.0 m² plan (60.4 m²). Concrete met the 80.0 m³ plan exactly.
+    
+       Recorded delays, 10 h in all:
+       - Mon 14: 1 h mobile crane waiting on rebar (Bauhof Nord).
+       - Wed 16: 2 h MTBM waiting on segments; 2 h pump, late mixer
+         (Al-Nahr Civil).
+       - Thu 17: 3 h MTBM idle in wind (Al-Nahr Civil).
+       - Fri 18: 2 h pump, late mixer (Al-Nahr Civil).
+       Late mixers appear on two days (4 h combined). Wind idle is
+       one day (3 h).
+    
+       Info flag: this weekly report is a progress summary from signed
+       daily records. It is not a written hindrance notice (as public
+       VOB/B commentaries describe that notice) and not a Notice of
+       Claim (as public FIDIC commentaries describe that notice).
+       This tool did not search the project files for such a document.
+       Researched summary, not law. Official VOB/B and FIDIC books
+       were not bought or opened.
+    
+    4. Photo references this week (8 items; listed only, not analysed)
+    
+       2027-06-14  PHOTO-1401  starter bars at soffit
+       2027-06-14  PHOTO-1402  jacking pit
+       2027-06-15  PHOTO-1501  pipe face
+       2027-06-16  PHOTO-1601  soffit before pour
+       2027-06-16  PHOTO-1602  pipe face
+       2027-06-17  PHOTO-1701  Drive 4 after wind stop
+       2027-06-18  PHOTO-1801  Column A1 after pour
+       2027-06-18  PHOTO-1802  pipe face end of week
+    
+    5. Flags for the project manager
+       I1  Delays present; this report is not a formal notice (section 3).
+       C1  Idle hours and delay hours happen to match this week; both
+           are shown so a future week that disagrees stays visible.
+    
+    Issue
+      Project manager: __________________  Date/time: __________________
+      Issuing accepts the computed tables and the edited narrative
+      as the week's progress report. It does not issue a contractual
+      notice and it does not alter the signed daily reports.
+  shows.flags: [
+     {
+      "code": "behind_plan",
+      "detail": "49.2 against 50.0 m (98.4 % of plan).",
+      "severity": "medium",
+      "title": "Pipe jacking behind plan"
+     },
+     {
+      "code": "idle_delay_match",
+      "detail": "10 = 10. Both are shown so a future week that disagrees stays visible.",
+      "severity": "info",
+      "title": "Idle and delay hours match this week"
+     },
+     {
+      "code": "not_a_notice",
+      "detail": "Progress summary from signed daily records. Not a written hindrance notice (as public VOB/B commentaries describe it) and not a Notice of Claim (as public FIDIC commentaries describe it). Researched summary, not law. Official VOB/B and FIDIC books were not bought or opened.",
+      "severity": "info",
+      "title": "Delays present; this report is not a formal notice"
+     }
+    ]
+  shows.issues_draft: [mock draft: weekly_issues] Based on the supplied data only: {"delays": [{"date": "2027-06-14", "hours": 1, "notes": "mobile crane idle 1 h waiting on rebar (Bauhof Nord)"}, {"date": "2027-06-16", "hours": 4, "notes": "MTBM idle 2 h waiting on segments; pump idle 2 h late mixer (Al-Nahr)"}, {"date": "2027-06-17", "hours": 3, "notes": "MTBM idle 3 h in wind (Al-Nahr)"}, {"date": "2027-06-18", "hours": 2, "notes": "pump idle 2 h late mixer (Al-Nahr)"}], "flags": [{"code": "behind_plan", "detail": "49.2 against 50.0 m (98.4 % of plan).", "severity": "medium", "title": "Pipe jacking behind plan"}, {"code": "idle_delay_match", "detail": "10 = 10. Both are shown so a future week that disagrees stays visible.", "severity": "info", "title": "Idle and delay hours match this week"}, {"code": "not_a_notice", "detail": "Progress summary from signed daily records. Not a written hindrance notice (as public VOB/B commentaries describe it) and not a Notice of Claim (as public FIDIC commentaries describe it). Researched summary, not law. Official VOB/B and FIDIC books were not bought or opened.", "severity": "info", "title": "Delays present; this report is not a formal notice"}], "progress": [{"activity": "Rebar soffit", "actual": "60.4", "by_day": [11, "12.2", "12.4", 13, "11.8"], "pct": "100.7", "plan": 60, "unit": "m2", "variance": "0.4", "zone": "Shaft 4"}, {"activity": "Pipe jacking", "actual": "49.2", "by_day": ["9.6", 10, "10.4", "8.2", 11], "pct": "98.4", "plan": 50, "unit": "m", "variance": "-0.8", "zone": "Drive 4"}, {"activity": "Concrete", "actual": 80, "by_day": [15, 16, "14.5", 18, "16.5"], "pct": 100, "plan": 80, "unit": "m3", "variance": 0, "zone": "Column A1"}], "report_id": "WPR-2027-W24", "totals": {"avg_headcount": "29.6", "avg_labour_h": "236.8", "days": ["2027-06-14", "2027-06-15", "2027-06-16", "2027-06-17", "2027-06-18"], "delay_h": 10, "labour_h": 1184, "peak_dates": ["2027-06-18"], "peak_headcount": 31, "people_by_day": [28, 29, 30, 30, 31], "people_days": 148, "plant_idle_h": 10, "plant_operating_h": 110}}
+Answered 'issue' -> options were ['issue', 'send back', 'reject']
+
+=== RESULTS ===
+{
+ "calculate": {
+  "flags": [
+   {
+    "code": "behind_plan",
+    "detail": "49.2 against 50.0 m (98.4 % of plan).",
+    "severity": "medium",
+    "title": "Pipe jacking behind plan"
+   },
+   {
+    "code": "idle_delay_match",
+    "detail": "10 = 10. Both are shown so a future week that disagrees stays visible.",
+    "severity": "info",
+    "title": "Idle and delay hours match this week"
+   },
+   {
+    "code": "not_a_notice",
+    "detail": "Progress summary from signed daily records. Not a written hindrance notice (as public VOB/B commentaries describe it) and not a Notice of Claim (as public FIDIC commentaries describe it). Researched summary, not law. Official VOB/B and FIDIC books were not bought or opened.",
+    "severity": "info",
+    "title": "Delays present; this report is not a formal notice"
+   }
+  ],
+  "report": "KRONENBACH CULVERT — WEEKLY PROGRESS REPORT\nPeriod: 2027-06-14 to 2027-06-18 (Monday–Friday)\nReport id: WPR-2027-W24\nStatus: DRAFT — awaiting project manager edit and issue\nSources: five signed daily reports (DSR-2027-06-14 … 06-18)\n         and week-plan-2027-W24.csv\nAll totals and variances were computed from those files.\n\n1. Progress against the week plan\n\n   Activity            Plan     Actual    Variance   Of plan\n   Rebar soffit, S4    60.0 m²  60.4 m²   +0.4 m²    100.7 %\n   Pipe jacking, D4    50.0 m   49.2 m    −0.8 m      98.4 %\n   Concrete, Col. A1   80.0 m³  80.0 m³    0.0 m³    100.0 %\n\n   Actuals by day (m² / m / m³)\n   Mon 14   11.0   9.6   15.0\n   Tue 15   12.2  10.0   16.0\n   Wed 16   12.4  10.4   14.5\n   Thu 17   13.0   8.2   18.0\n   Fri 18   11.8  11.0   16.5\n   Week     60.4  49.2   80.0\n\n   Checks: 11.0+12.2+12.4+13.0+11.8 = 60.4\n           9.6+10.0+10.4+8.2+11.0 = 49.2\n           15.0+16.0+14.5+18.0+16.5 = 80.0\n           60.4/60.0 = 100.7 %; 49.2/50.0 = 98.4 %; 80.0/80.0 = 100.0 %\n           (percentages rounded to one decimal, half away from zero)\n\n2. Labour and plant this week (from the signed dailies)\n\n   Labour hours     224+232+240+240+248 = 1,184 h\n   People by day    28, 29, 30, 30, 31\n   Average headcount 148/5 = 29.6\n   Peak headcount    31 (Friday 18 June)\n   Average labour    1,184/5 = 236.8 h/day\n   Plant operating   23+24+20+21+22 = 110 h\n   Plant idle        1+0+4+3+2 = 10 h\n   Delay hours       1+0+4+3+2 = 10 h\n   Check: this week, idle plant hours equal recorded delay hours\n   (10 = 10). The two series are totalled separately.\n\n3. Issues (draft wording for the project manager to edit)\n\n   Five working days were signed; none are missing.\n   Pipe jacking finished the week 0.8 m short of the 50 m plan\n   (49.2 m, 98.4 %). Thursday 17 June was the short day (8.2 m),\n   with 3 h MTBM idle in wind. Rebar soffit was 0.4 m² over the\n   60.0 m² plan (60.4 m²). Concrete met the 80.0 m³ plan exactly.\n\n   Recorded delays, 10 h in all:\n   - Mon 14: 1 h mobile crane waiting on rebar (Bauhof Nord).\n   - Wed 16: 2 h MTBM waiting on segments; 2 h pump, late mixer\n     (Al-Nahr Civil).\n   - Thu 17: 3 h MTBM idle in wind (Al-Nahr Civil).\n   - Fri 18: 2 h pump, late mixer (Al-Nahr Civil).\n   Late mixers appear on two days (4 h combined). Wind idle is\n   one day (3 h).\n\n   Info flag: this weekly report is a progress summary from signed\n   daily records. It is not a written hindrance notice (as public\n   VOB/B commentaries describe that notice) and not a Notice of\n   Claim (as public FIDIC commentaries describe that notice).\n   This tool did not search the project files for such a document.\n   Researched summary, not law. Official VOB/B and FIDIC books\n   were not bought or opened.\n\n4. Photo references this week (8 items; listed only, not analysed)\n\n   2027-06-14  PHOTO-1401  starter bars at soffit\n   2027-06-14  PHOTO-1402  jacking pit\n   2027-06-15  PHOTO-1501  pipe face\n   2027-06-16  PHOTO-1601  soffit before pour\n   2027-06-16  PHOTO-1602  pipe face\n   2027-06-17  PHOTO-1701  Drive 4 after wind stop\n   2027-06-18  PHOTO-1801  Column A1 after pour\n   2027-06-18  PHOTO-1802  pipe face end of week\n\n5. Flags for the project manager\n   I1  Delays present; this report is not a formal notice (section 3).\n   C1  Idle hours and delay hours happen to match this week; both\n       are shown so a future week that disagrees stays visible.\n\nIssue\n  Project manager: __________________  Date/time: __________________\n  Issuing accepts the computed tables and the edited narrative\n  as the week's progress report. It does not issue a contractual\n  notice and it does not alter the signed daily reports.",
+  "week": {
+   "delays": [
+    {
+     "date": "2027-06-14",
+     "hours": 1,
+     "notes": "mobile crane idle 1 h waiting on rebar (Bauhof Nord)"
+    },
+    {
+     "date": "2027-06-16",
+     "hours": 4,
+     "notes": "MTBM idle 2 h waiting on segments; pump idle 2 h late mixer (Al-Nahr)"
+    },
+    {
+     "date": "2027-06-17",
+     "hours": 3,
+     "notes": "MTBM idle 3 h in wind (Al-Nahr)"
+    },
+    {
+     "date": "2027-06-18",
+     "hours": 2,
+     "notes": "pump idle 2 h late mixer (Al-Nahr)"
+    }
+   ],
+   "missing_days": [],
+   "period": [
+    "2027-06-14",
+    "2027-06-18"
+   ],
+   "photo_issues": [],
+   "photos": [
+    {
+     "caption": "starter bars at soffit",
+     "date": "2027-06-14",
+     "named_in": "DSR-2027-06-14",
+     "photo_id": "PHOTO-1401"
+    },
+    {
+     "caption": "jacking pit",
+     "date": "2027-06-14",
+     "named_in": "DSR-2027-06-14",
+     "photo_id": "PHOTO-1402"
+    },
+    {
+     "caption": "pipe face",
+     "date": "2027-06-15",
+     "named_in": "DSR-2027-06-15",
+     "photo_id": "PHOTO-1501"
+    },
+    {
+     "caption": "soffit before pour",
+     "date": "2027-06-16",
+     "named_in": "DSR-2027-06-16",
+     "photo_id": "PHOTO-1601"
+    },
+    {
+     "caption": "pipe face",
+     "date": "2027-06-16",
+     "named_in": "DSR-2027-06-16",
+     "photo_id": "PHOTO-1602"
+    },
+    {
+     "caption": "Drive 4 after wind stop",
+     "date": "2027-06-17",
+     "named_in": "DSR-2027-06-17",
+     "photo_id": "PHOTO-1701"
+    },
+    {
+     "caption": "Column A1 after pour",
+     "date": "2027-06-18",
+     "named_in": "DSR-2027-06-18",
+     "photo_id": "PHOTO-1801"
+    },
+    {
+     "caption": "pipe face end of week",
+     "date": "2027-06-18",
+     "named_in": "DSR-2027-06-18",
+     "photo_id": "PHOTO-1802"
+    }
+   ],
+   "progress": [
+    {
+     "activity": "Rebar soffit",
+     "actual": "60.4",
+     "by_day": [
+      11,
+      "12.2",
+      "12.4",
+      13,
+      "11.8"
+     ],
+     "pct": "100.7",
+     "plan": 60,
+     "unit": "m2",
+     "variance": "0.4",
+     "zone": "Shaft 4"
+    },
+    {
+     "activity": "Pipe jacking",
+     "actual": "49.2",
+     "by_day": [
+      "9.6",
+      10,
+      "10.4",
+      "8.2",
+      11
+     ],
+     "pct": "98.4",
+     "plan": 50,
+     "unit": "m",
+     "variance": "-0.8",
+     "zone": "Drive 4"
+    },
+    {
+     "activity": "Concrete",
+     "actual": 80,
+     "by_day": [
+      15,
+      16,
+      "14.5",
+      18,
+      "16.5"
+     ],
+     "pct": 100,
+     "plan": 80,
+     "unit": "m3",
+     "variance": 0,
+     "zone": "Column A1"
+    }
+   ],
+   "report_id": "WPR-2027-W24",
+   "stated_totals": null,
+   "totals": {
+    "avg_headcount": "29.6",
+    "avg_labour_h": "236.8",
+    "days": [
+     "2027-06-14",
+     "2027-06-15",
+     "2027-06-16",
+     "2027-06-17",
+     "2027-06-18"
+    ],
+    "delay_h": 10,
+    "labour_h": 1184,
+    "peak_dates": [
+     "2027-06-18"
+    ],
+    "peak_headcount": 31,
+    "people_by_day": [
+     28,
+     29,
+     30,
+     30,
+     31
+    ],
+    "people_days": 148,
+    "plant_idle_h": 10,
+    "plant_operating_h": 110
+   },
+   "unit_mismatches": [],
+   "unplanned": [],
+   "unsigned_days": []
+  }
+ },
+ "check": {
+  "count": 3,
+  "flags": [
+   {
+    "code": "behind_plan",
+    "detail": "49.2 against 50.0 m (98.4 % of plan).",
+    "severity": "medium",
+    "title": "Pipe jacking behind plan"
+   },
+   {
+    "code": "idle_delay_match",
+    "detail": "10 = 10. Both are shown so a future week that disagrees stays visible.",
+    "severity": "info",
+    "title": "Idle and delay hours match this week"
+   },
+   {
+    "code": "not_a_notice",
+    "detail": "Progress summary from signed daily records. Not a written hindrance notice (as public VOB/B commentaries describe it) and not a Notice of Claim (as public FIDIC commentaries describe it). Researched summary, not law. Official VOB/B and FIDIC books were not bought or opened.",
+    "severity": "info",
+    "title": "Delays present; this report is not a formal notice"
+   }
+  ]
+ },
+ "draft": "[mock draft: weekly_issues] Based on the supplied data only: {\"delays\": [{\"date\": \"2027-06-14\", \"hours\": 1, \"notes\": \"mobile crane idle 1 h waiting on rebar (Bauhof Nord)\"}, {\"date\": \"2027-06-16\", \"hours\": 4, \"notes\": \"MTBM idle 2 h waiting on segments; pump idle 2 h late mixer (Al-Nahr)\"}, {\"date\": \"2027-06-17\", \"hours\": 3, \"notes\": \"MTBM idle 3 h in wind (Al-Nahr)\"}, {\"date\": \"2027-06-18\", \"hours\": 2, \"notes\": \"pump idle 2 h late mixer (Al-Nahr)\"}], \"flags\": [{\"code\": \"behind_plan\", \"detail\": \"49.2 against 50.0 m (98.4 % of plan).\", \"severity\": \"medium\", \"title\": \"Pipe jacking behind plan\"}, {\"code\": \"idle_delay_match\", \"detail\": \"10 = 10. Both are shown so a future week that disagrees stays visible.\", \"severity\": \"info\", \"title\": \"Idle and delay hours match this week\"}, {\"code\": \"not_a_notice\", \"detail\": \"Progress summary from signed daily records. Not a written hindrance notice (as public VOB/B commentaries describe it) and not a Notice of Claim (as public FIDIC commentaries describe it). Researched summary, not law. Official VOB/B and FIDIC books were not bought or opened.\", \"severity\": \"info\", \"title\": \"Delays present; this report is not a formal notice\"}], \"progress\": [{\"activity\": \"Rebar soffit\", \"actual\": \"60.4\", \"by_day\": [11, \"12.2\", \"12.4\", 13, \"11.8\"], \"pct\": \"100.7\", \"plan\": 60, \"unit\": \"m2\", \"variance\": \"0.4\", \"zone\": \"Shaft 4\"}, {\"activity\": \"Pipe jacking\", \"actual\": \"49.2\", \"by_day\": [\"9.6\", 10, \"10.4\", \"8.2\", 11], \"pct\": \"98.4\", \"plan\": 50, \"unit\": \"m\", \"variance\": \"-0.8\", \"zone\": \"Drive 4\"}, {\"activity\": \"Concrete\", \"actual\": 80, \"by_day\": [15, 16, \"14.5\", 18, \"16.5\"], \"pct\": 100, \"plan\": 80, \"unit\": \"m3\", \"variance\": 0, \"zone\": \"Column A1\"}], \"report_id\": \"WPR-2027-W24\", \"totals\": {\"avg_headcount\": \"29.6\", \"avg_labour_h\": \"236.8\", \"days\": [\"2027-06-14\", \"2027-06-15\", \"2027-06-16\", \"2027-06-17\", \"2027-06-18\"], \"delay_h\": 10, \"labour_h\": 1184, \"peak_dates\": [\"2027-06-18\"], \"peak_headcount\": 31, \"people_by_day\": [28, 29, 30, 30, 31], \"people_days\": 148, \"plant_idle_h\": 10, \"plant_operating_h\": 110}}",
+ "finalise": {
+  "note": "Not a contractual notice, extension of time or valuation.",
+  "report_id": "WPR-2027-W24",
+  "status": "ISSUED"
+ },
+ "gather": {
+  "dailies_csv": "date,signed,rebar_m2,jacking_m,concrete_m3,people,labour_h,plant_op_h,plant_idle_h,delay_h,delay_notes\n2027-06-14,yes,11.0,9.6,15.0,28,224,23,1,1,\"mobile crane idle 1 h waiting on rebar (Bauhof Nord)\"\n2027-06-15,yes,12.2,10.0,16.0,29,232,24,0,0,\"\"\n2027-06-16,yes,12.4,10.4,14.5,30,240,20,4,4,\"MTBM idle 2 h waiting on segments; pump idle 2 h late mixer (Al-Nahr)\"\n2027-06-17,yes,13.0,8.2,18.0,30,240,21,3,3,\"MTBM idle 3 h in wind (Al-Nahr)\"\n2027-06-18,yes,11.8,11.0,16.5,31,248,22,2,2,\"pump idle 2 h late mixer (Al-Nahr)\"\n",
+  "photos_csv": "date,photo_id,named_in,caption_as_filed\n2027-06-14,PHOTO-1401,DSR-2027-06-14,starter bars at soffit\n2027-06-14,PHOTO-1402,DSR-2027-06-14,jacking pit\n2027-06-15,PHOTO-1501,DSR-2027-06-15,pipe face\n2027-06-16,PHOTO-1601,DSR-2027-06-16,soffit before pour\n2027-06-16,PHOTO-1602,DSR-2027-06-16,pipe face\n2027-06-17,PHOTO-1701,DSR-2027-06-17,Drive 4 after wind stop\n2027-06-18,PHOTO-1801,DSR-2027-06-18,Column A1 after pour\n2027-06-18,PHOTO-1802,DSR-2027-06-18,pipe face end of week\n",
+  "plan_csv": "period_start,period_end,activity,zone,planned_qty,unit\n2027-06-14,2027-06-18,Rebar soffit,Shaft 4,60.0,m2\n2027-06-14,2027-06-18,Pipe jacking,Drive 4,50.0,m\n2027-06-14,2027-06-18,Concrete,Column A1,80.0,m3\n"
+ },
+ "normalise": {
+  "daily_rows": 5,
+  "plan_lines": 3,
+  "unsigned": []
+ },
+ "signoff": {
+  "answer": "issue",
+  "note": "",
+  "outcome": "continue",
+  "payload": null
+ },
+ "study": "[mock draft: weekly_study] Based on the supplied data only: {\"daily_rows\": 5, \"plan_lines\": 3, \"unsigned\": []}"
+}
+findings:
+  [medium] Pipe jacking behind plan: 49.2 against 50.0 m (98.4 % of plan).
+  [info] Idle and delay hours match this week: 10 = 10. Both are shown so a future week that disagrees stays visible.
+  [info] Delays present; this report is not a formal notice: Progress summary from signed daily records. Not a written hindrance notice (as public VOB/B commentaries describe it) and not a Notice of Claim (as public FIDIC commentaries describe it). Researched summary, not law. Official VOB/B and FIDIC books were not bought or opened.
+cost log total: USD 0.00
+DEMO OK

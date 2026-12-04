@@ -1,0 +1,40 @@
+import React from 'react';
+import { DEPARTMENTS } from '../departments.js';
+
+export default function ToolPicker({ tools, selected, onSelect, onRun, running }) {
+  // Always show the 6 x 3 catalogue; tools the engine does not serve yet are listed but disabled.
+  const served = new Map(tools.map((t) => [t.id, t]));
+  const known = DEPARTMENTS.map((d) => [d.id, d.name, d.tools.map(([slug, name, star]) => (served.has(`${d.id}.${slug}`) ? { ...served.get(`${d.id}.${slug}`), starred: !!star || served.get(`${d.id}.${slug}`).starred } : null) || { id: `${d.id}.${slug}`, name, department: d.id, starred: !!star, status: 'not built', unavailable: true })]);
+  const extra = [...new Set(tools.filter((t) => !DEPARTMENTS.some((d) => d.id === t.department)).map((t) => t.department))]
+    .map((id) => [id, tools.find((t) => t.department === id).department_name, tools.filter((t) => t.department === id)]);
+  const depts = [...known, ...extra].sort((a, b) => b[2].filter((t) => !t.unavailable).length - a[2].filter((t) => !t.unavailable).length);
+  const sel = tools.find((t) => t.id === selected);
+  return (
+    <section className="panel" aria-labelledby="picker-h" data-testid="tool-picker">
+      <h2 id="picker-h" className="panel-h">Tool picker <span>{tools.length} served</span></h2>
+      <div className="p-2 space-y-3 max-h-[60vh] lg:max-h-none overflow-auto">
+        {depts.map(([id, name, list]) => (
+          <div key={id}>
+            <h3 className="text-xs font-mono text-mute px-1 mb-1">{name.toUpperCase()}</h3>
+            <ul className="space-y-1">
+              {list.map((t) => (
+                <li key={t.id}>
+                  <button data-testid={`tool-${t.id}`} data-starred={t.starred ? 'true' : 'false'} data-available={t.unavailable ? 'false' : 'true'} disabled={t.unavailable} onClick={() => onSelect(t.id)} aria-pressed={t.id === selected}
+                    className={`w-full text-left px-2 py-1.5 rounded border text-sm flex items-center justify-between gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-info ${t.id === selected ? 'border-info bg-info/10' : 'border-line hover:bg-line/60'} disabled:opacity-40 disabled:hover:bg-transparent`}>
+                    <span className="min-w-0"><span className="block">{t.starred && <span aria-label="first tool to run end to end" className="text-run">★ </span>}{t.name}</span><span className="block text-[11px] text-mute">{t.unavailable ? 'not served by the engine yet' : `signs off: ${t.signoff_by}`}</span></span>
+                    <span className="text-[10px] font-mono text-mute uppercase shrink-0">{t.status}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div className="p-2 border-t border-line">
+        <button data-testid="run-start" className="btn w-full bg-ok/20 border-ok/50 disabled:opacity-40" disabled={!sel || running} onClick={() => onRun(sel)}>
+          {running ? 'Run in progress' : sel ? `Run: ${sel.name}` : 'Pick a tool to run'}
+        </button>
+      </div>
+    </section>
+  );
+}

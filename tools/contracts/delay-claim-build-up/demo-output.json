@@ -1,0 +1,14 @@
+{
+  "tool_id": "contracts.delay-claim-build-up",
+  "mode": "mock",
+  "status": "waiting",
+  "steps": [
+    "get_data",
+    "normalise",
+    "study",
+    "calculate",
+    "check",
+    "produce",
+    "review"
+  ]
+}

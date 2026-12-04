@@ -1,0 +1,6 @@
+{
+  "project": "SYN-Willow Reach Outfall (synthetic)",
+  "cutoff_date": "2026-10-31",
+  "currency": "EUR, exclusive of VAT/USt",
+  "divergence_flag_threshold": "0.10"
+}

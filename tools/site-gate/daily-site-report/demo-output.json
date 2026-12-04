@@ -1,0 +1,15 @@
+{
+  "tool_id": "site-gate.daily-site-report",
+  "mode": "mock",
+  "status": "done",
+  "steps": [
+    "gather",
+    "normalise",
+    "study",
+    "calculate",
+    "check",
+    "draft",
+    "signoff",
+    "finalise"
+  ]
+}

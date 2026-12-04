@@ -1,0 +1,266 @@
+buyer.quote-levelling demo (mode=mock, offline, no key)
+run RUN_ID: done
+Answers supplied for human steps: {'signoff': 'approve'}
+  step get-data   [agent] done
+  step normalise  [agent] done
+  step study      [agent] done
+  step calculate  [code ] done
+  step check      [agent] done
+  step output     [code ] done
+  step display    [code ] done
+  step signoff    [human] done
+  step record     [code ] done
+
+SIGN-OFF 1 ASKED: Buyer: sign the levelling sheet before anyone is taken forward to award or negotiation? options=['approve', 'clarify', 'reject']
+  shows.table: {
+     "columns": [
+      "Quoter",
+      "Original",
+      "PW-01 plug",
+      "PW-03 plug",
+      "PW-04 plug",
+      "PW-05 plug",
+      "Adjusted"
+     ],
+     "rows": [
+      [
+       "NordFit",
+       "60,500.00",
+       "4,800.00",
+       "7,800.00",
+       "2,100.00",
+       "0.00",
+       "75,200.00"
+      ],
+      [
+       "WallCraft",
+       "70,700.00",
+       "0.00",
+       "0.00",
+       "0.00",
+       "3,200.00",
+       "73,900.00"
+      ],
+      [
+       "PutzPartner",
+       "80,400.00",
+       "0.00",
+       "0.00",
+       "0.00",
+       "0.00",
+       "80,400.00"
+      ]
+     ],
+     "rule": "Gap-fill rule: shortfall at the quoter's own rate; excluded/silent at the lowest included amount from the other quotes; buyer allowance only if nobody included the item."
+    }
+  shows.plug_reasons: [
+     "- NordFit PW-01: quantity shortfall 100 m2 x quoted rate 48.00 = 4,800.00",
+     "- NordFit PW-03: excluded; lowest included = PutzPartner 7,800.00",
+     "- NordFit PW-04: silent; lowest included = WallCraft 2,100.00",
+     "- WallCraft PW-05: excluded; lowest included = NordFit 3,200.00"
+    ]
+  shows.silences_and_exclusions: [
+     {
+      "gap": "excluded",
+      "item": "PW-03",
+      "quoter": "NordFit"
+     },
+     {
+      "gap": "silent",
+      "item": "PW-04",
+      "quoter": "NordFit"
+     },
+     {
+      "gap": "excluded",
+      "item": "PW-05",
+      "quoter": "WallCraft"
+     }
+    ]
+  shows.provisional_ranking: [
+     {
+      "adjusted": "73900.00",
+      "quoter": "WallCraft",
+      "rank": 1
+     },
+     {
+      "adjusted": "75200.00",
+      "quoter": "NordFit",
+      "rank": 2
+     },
+     {
+      "adjusted": "80400.00",
+      "quoter": "PutzPartner",
+      "rank": 3
+     }
+    ]
+  shows.comparison: On the cover prices, NordFit is 10,200.00 below WallCraft. After levelling, WallCraft is 1,300.00 below NordFit.
+  shows.recommendation: Recommendation (not an award): take WallCraft forward, subject to a written confirmation of scaffold (excluded) and to the buyer's usual checks on programme, qualifications and capacity.
+  shows.options_meaning: {
+     "approve": "accept the plugs and sign the sheet",
+     "clarify": "replace a plug with a written clarification, then re-run",
+     "reject": "refuse to rank a quote that still has an unpriced gap"
+    }
+Answered 'approve' -> options were ['approve', 'clarify', 'reject']
+
+=== RESULTS ===
+{
+ "calculate": {
+  "alternatives": [],
+  "comparison": "On the cover prices, NordFit is 10,200.00 below WallCraft. After levelling, WallCraft is 1,300.00 below NordFit.",
+  "gap_fill_rule": "Gap-fill rule: shortfall at the quoter's own rate; excluded/silent at the lowest included amount from the other quotes; buyer allowance only if nobody included the item.",
+  "ranking": [
+   {
+    "adjusted": "73900.00",
+    "quoter": "WallCraft",
+    "rank": 1
+   },
+   {
+    "adjusted": "75200.00",
+    "quoter": "NordFit",
+    "rank": 2
+   },
+   {
+    "adjusted": "80400.00",
+    "quoter": "PutzPartner",
+    "rank": 3
+   }
+  ],
+  "recommendation": "Recommendation (not an award): take WallCraft forward, subject to a written confirmation of scaffold (excluded) and to the buyer's usual checks on programme, qualifications and capacity.",
+  "rows": [
+   {
+    "adjusted": "75200.00",
+    "original": "60500.00",
+    "plugs": [
+     {
+      "amount": "4800.00",
+      "item": "PW-01",
+      "kind": "shortfall",
+      "qty_gap": "100",
+      "quoter": "NordFit",
+      "rate": "48.00",
+      "reason": "quantity shortfall 100 m2 x quoted rate 48.00 = 4,800.00",
+      "rule": "rule 2: shortfall at the quoter's own rate",
+      "source": "NordFit",
+      "unit": "m2"
+     },
+     {
+      "amount": "7800.00",
+      "item": "PW-03",
+      "kind": "excluded",
+      "quoter": "NordFit",
+      "reason": "excluded; lowest included = PutzPartner 7,800.00",
+      "rule": "rule 3: lowest included amount from the other quotes",
+      "source": "PutzPartner"
+     },
+     {
+      "amount": "2100.00",
+      "item": "PW-04",
+      "kind": "silent",
+      "quoter": "NordFit",
+      "reason": "silent; lowest included = WallCraft 2,100.00",
+      "rule": "rule 3: lowest included amount from the other quotes",
+      "source": "WallCraft"
+     }
+    ],
+    "quoter": "NordFit",
+    "unresolved": []
+   },
+   {
+    "adjusted": "73900.00",
+    "original": "70700.00",
+    "plugs": [
+     {
+      "amount": "3200.00",
+      "item": "PW-05",
+      "kind": "excluded",
+      "quoter": "WallCraft",
+      "reason": "excluded; lowest included = NordFit 3,200.00",
+      "rule": "rule 3: lowest included amount from the other quotes",
+      "source": "NordFit"
+     }
+    ],
+    "quoter": "WallCraft",
+    "unresolved": []
+   },
+   {
+    "adjusted": "80400.00",
+    "original": "80400.00",
+    "plugs": [],
+    "quoter": "PutzPartner",
+    "unresolved": []
+   }
+  ],
+  "sheet": "Levelling sheet — dry lining package (synthetic)\nGap-fill rule: shortfall at the quoter's own rate; excluded/silent at the lowest included amount from the other quotes; buyer allowance only if nobody included the item. Alternatives: none in this pack.\n\nQuoter        Original    PW-01 plug   PW-03 plug   PW-04 plug   PW-05 plug   Adjusted\nNordFit       60,500.00    4,800.00     7,800.00     2,100.00         0.00   75,200.00\nWallCraft     70,700.00        0.00         0.00         0.00     3,200.00   73,900.00\nPutzPartner   80,400.00        0.00         0.00         0.00         0.00   80,400.00\n\nPlug reasons\n- NordFit PW-01: quantity shortfall 100 m2 x quoted rate 48.00 = 4,800.00\n- NordFit PW-03: excluded; lowest included = PutzPartner 7,800.00\n- NordFit PW-04: silent; lowest included = WallCraft 2,100.00\n- WallCraft PW-05: excluded; lowest included = NordFit 3,200.00\n\nRanking by adjusted total: 1 WallCraft 73,900.00; 2 NordFit 75,200.00; 3 PutzPartner 80,400.00\nOn the cover prices, NordFit is 10,200.00 below WallCraft. After levelling, WallCraft is 1,300.00 below NordFit.\nRecommendation (not an award): take WallCraft forward, subject to a written confirmation of scaffold (excluded) and to the buyer's usual checks on programme, qualifications and capacity.\n"
+ },
+ "check": "[mock draft: quote-levelling.check] Based on the supplied data only: {\"adjusted_totals\": {\"NordFit\": \"75200.00\", \"PutzPartner\": \"80400.00\", \"WallCraft\": \"73900.00\"}, \"alternatives_outside_comparison\": [], \"original_totals\": {\"NordFit\": \"60500.00\", \"PutzPartner\": \"80400.00\", \"WallCraft\": \"70700.00\"}, \"plug_reasons\": [\"NordFit PW-01: quantity shortfall 100 m2 x quoted rate 48.00 = 4,800.00\", \"NordFit PW-03: excluded; lowest included = PutzPartner 7,800.00\", \"NordFit PW-04: silent; lowest included = WallCraft 2,100.00\", \"WallCraft PW-05: excluded; lowest included = NordFit 3,200.00\"], \"recommendation\": \"Recommendation (not an award): take WallCraft forward, subject to a written confirmation of scaffold (excluded) and to the buyer's usual checks on programme, qualifications and capacity.\"}",
+ "display": {
+  "columns": [
+   "Quoter",
+   "Original",
+   "PW-01 plug",
+   "PW-03 plug",
+   "PW-04 plug",
+   "PW-05 plug",
+   "Adjusted"
+  ],
+  "rows": [
+   [
+    "NordFit",
+    "60,500.00",
+    "4,800.00",
+    "7,800.00",
+    "2,100.00",
+    "0.00",
+    "75,200.00"
+   ],
+   [
+    "WallCraft",
+    "70,700.00",
+    "0.00",
+    "0.00",
+    "0.00",
+    "3,200.00",
+    "73,900.00"
+   ],
+   [
+    "PutzPartner",
+    "80,400.00",
+    "0.00",
+    "0.00",
+    "0.00",
+    "0.00",
+    "80,400.00"
+   ]
+  ],
+  "rule": "Gap-fill rule: shortfall at the quoter's own rate; excluded/silent at the lowest included amount from the other quotes; buyer allowance only if nobody included the item."
+ },
+ "get-data": "[mock draft: quote-levelling.get-data] Based on the supplied data only: {\"currency\": \"EUR\", \"package\": \"dry lining package\", \"quote_rows\": 15, \"quoters\": [\"NordFit\", \"WallCraft\", \"PutzPartner\"], \"scope_items\": [\"PW-01\", \"PW-02\", \"PW-03\", \"PW-04\", \"PW-05\"]}",
+ "normalise": "[mock draft: quote-levelling.normalise] Based on the supplied data only: {\"quotes\": [{\"amount\": \"52800.00\", \"item\": \"PW-01\", \"qty\": \"1100\", \"quoter\": \"NordFit\", \"rate\": \"48.00\", \"status\": \"included\"}, {\"amount\": \"4500.00\", \"item\": \"PW-02\", \"qty\": \"1\", \"quoter\": \"NordFit\", \"rate\": \"4500.00\", \"status\": \"included\"}, {\"amount\": \"0.00\", \"item\": \"PW-03\", \"qty\": null, \"quoter\": \"NordFit\", \"rate\": null, \"status\": \"excluded\"}, {\"amount\": \"0.00\", \"item\": \"PW-04\", \"qty\": null, \"quoter\": \"NordFit\", \"rate\": null, \"status\": \"silent\"}, {\"amount\": \"3200.00\", \"item\": \"PW-05\", \"qty\": \"1\", \"quoter\": \"NordFit\", \"rate\": \"3200.00\", \"status\": \"included\"}, {\"amount\": \"55200.00\", \"item\": \"PW-01\", \"qty\": \"1200\", \"quoter\": \"WallCraft\", \"rate\": \"46.00\", \"status\": \"included\"}, {\"amount\": \"5000.00\", \"item\": \"PW-02\", \"qty\": \"1\", \"quoter\": \"WallCraft\", \"rate\": \"5000.00\", \"status\": \"included\"}, {\"amount\": \"8400.00\", \"item\": \"PW-03\", \"qty\": \"1\", \"quoter\": \"WallCraft\", \"rate\": \"8400.00\", \"status\": \"included\"}, {\"amount\": \"2100.00\", \"item\": \"PW-04\", \"qty\": \"1\", \"quoter\": \"WallCraft\", \"rate\": \"2100.00\", \"status\": \"included\"}, {\"amount\": \"0.00\", \"item\": \"PW-05\", \"qty\": null, \"quoter\": \"WallCraft\", \"rate\": null, \"status\": \"excluded\"}, {\"amount\": \"62400.00\", \"item\": \"PW-01\", \"qty\": \"1200\", \"quoter\": \"PutzPartner\", \"rate\": \"52.00\", \"status\": \"included\"}, {\"amount\": \"4200.00\", \"item\": \"PW-02\", \"qty\": \"1\", \"quoter\": \"PutzPartner\", \"rate\": \"4200.00\", \"status\": \"included\"}, {\"amount\": \"7800.00\", \"item\": \"PW-03\", \"qty\": \"1\", \"quoter\": \"PutzPartner\", \"rate\": \"7800.00\", \"status\": \"included\"}, {\"amount\": \"2400.00\", \"item\": \"PW-04\", \"qty\": \"1\", \"quoter\": \"PutzPartner\", \"rate\": \"2400.00\", \"status\": \"included\"}, {\"amount\": \"3600.00\", \"item\": \"PW-05\", \"qty\": \"1\", \"quoter\": \"PutzPartner\", \"rate\": \"3600.00\", \"status\": \"included\"}], \"scope\": [{\"description\": \"Metal stud dry lining\", \"item\": \"PW-01\", \"qty\": \"1200\", \"short\": \"dry lining\", \"unit\": \"m2\"}, {\"description\": \"Mobilisation and welfare share\", \"item\": \"PW-02\", \"qty\": \"1\", \"short\": \"mobilisation\", \"unit\": \"ls\"}, {\"description\": \"Fire stopping at penetrations\", \"item\": \"PW-03\", \"qty\": \"1\", \"short\": \"fire stopping\", \"unit\": \"ls\"}, {\"description\": \"Specified testing and certificates\", \"item\": \"PW-04\", \"qty\": \"1\", \"short\": \"testing\", \"unit\": \"ls\"}, {\"description\": \"Scaffold and access\", \"item\": \"PW-05\", \"qty\": \"1\", \"short\": \"scaffold\", \"unit\": \"ls\"}]}",
+ "output": {
+  "note": "A recommendation is not an award. The adjusted total is a comparison figure, not a revised offer.",
+  "recommendation": "Recommendation (not an award): take WallCraft forward, subject to a written confirmation of scaffold (excluded) and to the buyer's usual checks on programme, qualifications and capacity.",
+  "sheet": "Levelling sheet — dry lining package (synthetic)\nGap-fill rule: shortfall at the quoter's own rate; excluded/silent at the lowest included amount from the other quotes; buyer allowance only if nobody included the item. Alternatives: none in this pack.\n\nQuoter        Original    PW-01 plug   PW-03 plug   PW-04 plug   PW-05 plug   Adjusted\nNordFit       60,500.00    4,800.00     7,800.00     2,100.00         0.00   75,200.00\nWallCraft     70,700.00        0.00         0.00         0.00     3,200.00   73,900.00\nPutzPartner   80,400.00        0.00         0.00         0.00         0.00   80,400.00\n\nPlug reasons\n- NordFit PW-01: quantity shortfall 100 m2 x quoted rate 48.00 = 4,800.00\n- NordFit PW-03: excluded; lowest included = PutzPartner 7,800.00\n- NordFit PW-04: silent; lowest included = WallCraft 2,100.00\n- WallCraft PW-05: excluded; lowest included = NordFit 3,200.00\n\nRanking by adjusted total: 1 WallCraft 73,900.00; 2 NordFit 75,200.00; 3 PutzPartner 80,400.00\nOn the cover prices, NordFit is 10,200.00 below WallCraft. After levelling, WallCraft is 1,300.00 below NordFit.\nRecommendation (not an award): take WallCraft forward, subject to a written confirmation of scaffold (excluded) and to the buyer's usual checks on programme, qualifications and capacity.\n",
+  "title": "Levelling sheet"
+ },
+ "record": {
+  "decision": "approve",
+  "recommendation": "Recommendation (not an award): take WallCraft forward, subject to a written confirmation of scaffold (excluded) and to the buyer's usual checks on programme, qualifications and capacity.",
+  "signed_off": true,
+  "status": "signed off; the award is a later human act"
+ },
+ "signoff": {
+  "answer": "approve",
+  "note": "",
+  "outcome": "continue",
+  "payload": null
+ },
+ "study": "[mock draft: quote-levelling.study] Based on the supplied data only: {\"gaps\": [{\"gap\": \"short quantity\", \"item\": \"PW-01\", \"quoted_qty\": \"1100\", \"quoter\": \"NordFit\", \"scope_qty\": \"1200\"}, {\"gap\": \"excluded\", \"item\": \"PW-03\", \"quoter\": \"NordFit\"}, {\"gap\": \"silent\", \"item\": \"PW-04\", \"quoter\": \"NordFit\"}, {\"gap\": \"excluded\", \"item\": \"PW-05\", \"quoter\": \"WallCraft\"}]}"
+}
+findings:
+  [low] NordFit quoted short on PW-01: Metal stud dry lining: quantity shortfall 100 m2 x quoted rate 48.00 = 4,800.00
+  [medium] NordFit excluded on PW-03: Fire stopping at penetrations: plugged at 7,800.00 (excluded; lowest included = PutzPartner 7,800.00)
+  [medium] NordFit silent on PW-04: Specified testing and certificates: plugged at 2,100.00 (silent; lowest included = WallCraft 2,100.00)
+  [medium] WallCraft excluded on PW-05: Scaffold and access: plugged at 3,200.00 (excluded; lowest included = NordFit 3,200.00)
+  [medium] Ranking changes after levelling: On the cover prices, NordFit is 10,200.00 below WallCraft. After levelling, WallCraft is 1,300.00 below NordFit.
+cost log total: USD 0.00
+DEMO OK

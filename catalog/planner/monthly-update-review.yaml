@@ -1,0 +1,84 @@
+id: planner.monthly-update-review
+name: Monthly programme update review
+department: planner
+department_name: Planner
+purpose: Compares this month's programme update with last month's, recalculates the forecast finish and slippage in code and drafts the explanation; the planner signs it off.
+starred: false          # ASSUMPTION: the starred (flagship) tool of the Planner department is not named in the task; not set here.
+signoff_by: Planner
+signoff:
+  by: Planner
+  options: ["Sign off", "Send back", "Annotate"]
+status: engine   # derived by scripts/derive_status.py; vocabulary there
+spec: specs/planner/monthly-update-review.md
+source_pr: 67
+inputs:
+  - {id: activities_csv, kind: csv, desc: "Logic, durations, WBS, key-date constraint (rev 02 baseline logic). XER / P6 XML / MSPDI readers are Platform's port and are not on engine yet."}
+  - {id: rev03_progress_csv, kind: csv, desc: "Last month's progress: id, status (cp/ip/ns), pct, actual_start, actual_finish, remaining_wd"}
+  - {id: rev04_progress_csv, kind: csv, desc: "This month's progress, same columns"}
+  - {id: dates, kind: json, desc: "plan_start, key_date, data dates of both updates"}
+  - {id: logic_mode, kind: option, desc: "retained | override | ask (default ask: the planner is asked only when out-of-sequence progress is found; otherwise retained is applied and the step is skipped)"}
+outputs:
+  - {id: finish_table, kind: table, desc: "Forecast finish, slip (calendar and working days), margin to key date, per file"}
+  - {id: activity_comparison, kind: table}
+  - {id: slip_by_wbs, kind: table}
+  - {id: driving_path, kind: table}
+  - {id: earned_schedule, kind: table, desc: "ES, SPI(t), SV(t), duration-weighted; labelled a time-performance index, not a finish forecast"}
+  - {id: draft_narrative, kind: text, desc: "Every figure bound to a calculated field (figure check)"}
+  - {id: findings, kind: findings}
+steps:
+  - {id: get_data,  title: "Get data",          kind: agent, prompt: gather}
+  - {id: normalise, title: "Normalise",         kind: code,  calc: calc.load_model}
+  - {id: study,     title: "Study",             kind: agent, prompt: study}
+  - {id: logic_choice, title: "Retained logic or progress override", kind: human, options: ["retained logic", "progress override"], when: "out-of-sequence progress found and logic_mode is ask"}
+  - {id: calculate, title: "Calculate in code", kind: code,  calc: calc.compare}
+  - {id: check,     title: "Check",             kind: code,  calc: calc.check_inputs}
+  - {id: narrative, title: "Draft narrative",   kind: agent, prompt: narrative, note: "spec step 5 second half; figure check on the draft"}
+  - {id: produce,   title: "Produce output",    kind: code,  calc: calc.render_pack}
+  - {id: signoff,   title: "Planner sign-off",  kind: human, options: ["Sign off", "Send back", "Annotate"]}
+  - {id: pm_ack,    title: "Project manager acknowledges (optional)", kind: human, options: ["Acknowledge"]}
+demo:
+  project: Northgate Pumping Station (fictional)
+  plan_start: "2026-03-02"
+  key_date: "2026-05-29"
+  data_dates: {rev03: "2026-04-03", rev04: "2026-05-01"}
+  expected:
+    forecast_finish: {rev02: "2026-05-22", rev03: "2026-06-01", rev04: "2026-06-08"}
+    slip_vs_baseline: {rev03: {cal: 10, wd: 6}, rev04: {cal: 17, wd: 11}}
+    margin_to_key_date_cal: {rev02: 7, rev03: -3, rev04: -10}
+    rev04_vs_rev03: {cal: 7, wd: 5}
+    driving_path: [A005, A007, A010, A011, MS12]
+    earned_schedule: {rev03: {es: 19, spi_t: 0.76, sv_t: -6}, rev04: {es: 35.5, spi_t: 0.79, sv_t: -9.5}}
+example_dates: >-
+  The Northgate demo dates (March to June 2026) are example dates and are labelled so in every output.
+legal_content: >-
+  Method and contract references (GAO Schedule Assessment Guide GAO-16-89G, FIDIC 2017 clause 8 commentary,
+  VOB/B para 6) are researched summaries of public sources, not law and not a reading of the paid books.
+  FIDIC, VOB/B (DIN 1961) and DIN 69900 were not bought. The output quotes none of them.
+legal_sources:
+  - "GAO-16-89G Schedule Assessment Guide (22 Dec 2015): https://www.gao.gov/products/gao-16-89g"
+  - "FIDIC 2017 clause 8 public commentary: https://imhora.com/contract-guides/fidic-red-book-2017/clause-8/"
+fictional_data: "Northgate Pumping Station is fictional. No real client data."
+calculation_note: >-
+  Dates are Groundwork's working-day recalculation (Mon-Fri, no holidays), not a P6 F9 reprint.
+  The demo engine is not verified against P6. No computed date is a contractual or legal determination.
+assumptions:
+  - "ASSUMPTION: the forecast runs on lib/cpm.py and the earned schedule on lib/earned_schedule.py (engine, merged 92da96b); calc.py only adapts inputs and outputs. The finish milestone is passed with finMs (lib: a zero-duration activity otherwise occupies one slot and the finish moves a day), the backward pass is anchored on the last working day before the key date (mustFinish), and completed activities report float 0 and not critical (lib gives them NaN float). With these settings every spec number is reproduced unchanged; nothing was tuned."
+  - "ASSUMPTION: input is the CSV form the spec stores for the demo. XER / PMXML / MSPDI readers are Platform's port; this tool does not read them yet."
+  - "ASSUMPTION: only finish-to-start logic with zero lag is implemented (every relationship in the demo). Any other relationship type or lag makes the run fail with a clear error instead of guessing."
+  - "ASSUMPTION: the key date is applied as a finish-no-later-than constraint on the key milestone and the backward pass always hangs from the key date, also when the forecast is later (the spec table shows negative float for rev 03 and rev 04)."
+  - "ASSUMPTION: critical = not complete and total float <= threshold (default 0). Complete activities show float 0 and are never critical, as in the spec table."
+  - "ASSUMPTION: newly critical = critical now and not critical before; dropped = critical before, still incomplete, not critical now."
+  - "ASSUMPTION: the WBS roll-up counts tasks only (the zero-duration key milestone MS12 is excluded; the spec table omits WBS 1.5). Ties for 'largest slip' go to the first activity in file order."
+  - "ASSUMPTION: earned schedule is duration-weighted. PV = planned work done by elapsed working day on the rev 02 baseline; EV = (duration - remaining) / total duration of tasks; ES = C + (EV - PV_C) / (PV_C+1 - PV_C) with C the last working day with PV_C <= EV; SPI(t) = ES / elapsed working days; SV(t) = ES - elapsed. Elapsed working days count from plan start through the data date inclusive. Percentages round half-up to 1 decimal, SPI(t) to 2, ES to 2."
+  - "ASSUMPTION: spec sign-off 1 is the human step logic_choice, with when= so it only appears when out-of-sequence progress is found and logic_mode is 'ask' (the default). If the step is skipped, or the planner chooses retained logic, the calculation uses retained logic. Progress override is passed to lib/cpm as mode=override (in-progress resume dates do not wait on unfinished FS predecessors). A High finding still names the out-of-sequence activities. The choice is not a contractual determination."
+  - "ASSUMPTION: the optional project-manager acknowledgement (spec sign-off 3) is a second human step after the planner's, with the single option 'Acknowledge'."
+  - "ASSUMPTION: the planner's options use the engine defaults (Sign off / Send back / Annotate). 'Send back' ends the run."
+  - "ASSUMPTION: starred is left false because the task does not name the Planner department's flagship tool."
+  - "ASSUMPTION: a calendar-reading note (Check step) is always issued on this CSV-input tool: the comparison uses the lab Monday–Friday calendar with no public holidays, and no project calendar is read from a file. When a file calendar reader is wired, the note should describe what was read or dropped instead."
+  - "ASSUMPTION: the Check sentence 'the agent drafts a short explanation that may only use figures from the code result' is the existing narrative step plus the figure check. If the draft uses a figure not in the code result, a High finding is raised and the code-written narrative is used."
+  - "ASSUMPTION: the Check sentence 'It must not apportion blame or say the contractor is entitled to time' is a prohibition on the narrative, not a finding that is raised. It is enforced by the fixed disclaimer and the figure-locked narrative."
+disclaimer: "Signing off accepts the comparison as the update record. It is not an award of time and not a contractual or legal determination."
+findings_rules:
+  - {severity: info, when: "calendar is the lab Monday–Friday calendar, not read from a file", title: "Calendar-reading note"}
+  - {severity: high, when: "the draft short explanation uses a figure not in the code result", title: "Draft short explanation used figures not in the code result"}
+  - {severity: high, when: "an activity's actual dates sit after the data date, or a progress id is missing", title: "Input check"}

@@ -1,0 +1,9 @@
+{
+ "as_of": "2026-11-11",
+ "long_lead_days": 84,
+ "packages": [
+  {"package_id": "PKG-EL-01", "name": "LV switchboard", "activity": "Install LV switchboard", "need_by": "2027-03-15", "design_days": 10, "submittal_days": 15, "fabrication_days": 42, "delivery_days": 7, "float_days": 5, "leads_confirmed": "yes"},
+  {"package_id": "PKG-FC-01", "name": "Facade panels", "activity": "Start facade install", "need_by": "2027-02-02", "design_days": 21, "submittal_days": 21, "fabrication_days": 70, "delivery_days": 14, "float_days": 7, "leads_confirmed": "yes"},
+  {"package_id": "PKG-DR-01", "name": "Timber door sets", "activity": "First-fix door hanging (level 1)", "need_by": "2027-02-01", "design_days": 0, "submittal_days": 7, "fabrication_days": 14, "delivery_days": 5, "float_days": 3, "leads_confirmed": "no"}
+ ]
+}

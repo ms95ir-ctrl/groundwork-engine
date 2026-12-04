@@ -1,0 +1,18 @@
+{
+  "read_minutes": {
+    "actions": [
+      {"id": "12.1", "owner": "Contractor", "due": "2026-05-11", "quote": "Contractor to issue the revised MEWP method statement for Pier 2 by 2026-05-11."},
+      {"id": "12.2", "owner": "Engineer", "due": "2026-05-18", "quote": "Engineer to confirm the pile-cap bolt layout at Pier 2 by 2026-05-18."},
+      {"id": "12.3", "owner": "Employer", "due": "2026-05-25", "quote": "Employer to issue the east berm access dates for June by 2026-05-25."},
+      {"id": "12.4", "owner": "Contractor", "due": "2026-06-01", "quote": "Contractor to close out NCR-0014 (edge protection on the east berm) by 2026-06-01."}
+    ],
+    "skipped": [{"item": "6.4", "reason": "discussion only: no owner, no due date, not under Actions"}]
+  },
+  "match_replies": {
+    "matches": [
+      {"action_id": "12.1", "doc_id": "RCB-EML-0240", "completes": true, "quote": "Please find attached the revised MEWP method statement for Pier 2, issued today in response to Action 12.1 of Progress Meeting 12."},
+      {"action_id": "12.2", "doc_id": "RCB-LET-0031", "completes": true, "quote": "We confirm the pile-cap bolt layout at Pier 2 is as shown on drawing RCB-STR-221 Rev C, in response to Action 12.2."},
+      {"action_id": "12.4", "doc_id": "RCB-NCR-0014", "completes": false, "quote": "status open, target close 2026-05-20"}
+    ]
+  }
+}

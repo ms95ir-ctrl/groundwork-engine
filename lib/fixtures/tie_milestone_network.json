@@ -1,0 +1,217 @@
+{
+ "activities": [
+  {
+   "af": "2026-03-06",
+   "as": "2026-03-02",
+   "dur": 5,
+   "id": "A001",
+   "name": "Site establishment",
+   "rem": 0,
+   "status": "cp"
+  },
+  {
+   "af": "2026-03-18",
+   "as": "2026-03-09",
+   "dur": 8,
+   "id": "A002",
+   "name": "Excavate wet well",
+   "rem": 0,
+   "status": "cp"
+  },
+  {
+   "af": "2026-04-10",
+   "as": "2026-03-19",
+   "dur": 10,
+   "id": "A003",
+   "name": "Drive piles",
+   "rem": 0,
+   "status": "cp"
+  },
+  {
+   "af": "2026-04-22",
+   "as": "2026-04-13",
+   "dur": 6,
+   "id": "A004",
+   "name": "Cast pile caps",
+   "rem": 0,
+   "status": "cp"
+  },
+  {
+   "as": "2026-04-23",
+   "dur": 12,
+   "id": "A005",
+   "name": "Inlet chamber walls",
+   "rem": 7,
+   "status": "ip"
+  },
+  {
+   "af": "2026-05-01",
+   "as": "2026-04-23",
+   "dur": 8,
+   "id": "A006",
+   "name": "Outlet chamber walls",
+   "rem": 0,
+   "status": "cp"
+  },
+  {
+   "dur": 6,
+   "id": "A007",
+   "name": "Install inlet MEICA",
+   "rem": 6,
+   "status": "ns"
+  },
+  {
+   "dur": 4,
+   "id": "A008",
+   "name": "Install outlet MEICA",
+   "rem": 4,
+   "status": "ns"
+  },
+  {
+   "dur": 5,
+   "id": "A009",
+   "name": "Cast wet well roof",
+   "rem": 5,
+   "status": "ns"
+  },
+  {
+   "dur": 8,
+   "id": "A010",
+   "name": "Electrical and ICA",
+   "rem": 8,
+   "status": "ns"
+  },
+  {
+   "dur": 5,
+   "id": "A011",
+   "name": "Testing and commissioning",
+   "rem": 5,
+   "status": "ns"
+  },
+  {
+   "af": "2026-03-16",
+   "as": "2026-03-09",
+   "dur": 6,
+   "id": "A013",
+   "name": "Landscaping and make-good",
+   "rem": 0,
+   "status": "cp"
+  },
+  {
+   "cstr": {
+    "code": "FNLT",
+    "d": "2026-05-29",
+    "hard": true,
+    "k": "FB"
+   },
+   "dur": 0,
+   "finMs": true,
+   "id": "MS12",
+   "kind": "ms",
+   "name": "Sectional completion",
+   "rem": 0,
+   "status": "ns"
+  }
+ ],
+ "data_date": "2026-05-01",
+ "dd_next": true,
+ "plan_start": "2026-03-02",
+ "relationships": [
+  {
+   "from": "A001",
+   "lag": 0,
+   "to": "A002",
+   "type": "FS"
+  },
+  {
+   "from": "A002",
+   "lag": 0,
+   "to": "A003",
+   "type": "FS"
+  },
+  {
+   "from": "A003",
+   "lag": 0,
+   "to": "A004",
+   "type": "FS"
+  },
+  {
+   "from": "A004",
+   "lag": 0,
+   "to": "A005",
+   "type": "FS"
+  },
+  {
+   "from": "A004",
+   "lag": 0,
+   "to": "A006",
+   "type": "FS"
+  },
+  {
+   "from": "A005",
+   "lag": 0,
+   "to": "A007",
+   "type": "FS"
+  },
+  {
+   "from": "A006",
+   "lag": 0,
+   "to": "A008",
+   "type": "FS"
+  },
+  {
+   "from": "A005",
+   "lag": 0,
+   "to": "A009",
+   "type": "FS"
+  },
+  {
+   "from": "A006",
+   "lag": 0,
+   "to": "A009",
+   "type": "FS"
+  },
+  {
+   "from": "A007",
+   "lag": 0,
+   "to": "A010",
+   "type": "FS"
+  },
+  {
+   "from": "A008",
+   "lag": 0,
+   "to": "A010",
+   "type": "FS"
+  },
+  {
+   "from": "A009",
+   "lag": 0,
+   "to": "A010",
+   "type": "FS"
+  },
+  {
+   "from": "A010",
+   "lag": 0,
+   "to": "A011",
+   "type": "FS"
+  },
+  {
+   "from": "A001",
+   "lag": 0,
+   "to": "A013",
+   "type": "FS"
+  },
+  {
+   "from": "A011",
+   "lag": 0,
+   "to": "MS12",
+   "type": "FS"
+  },
+  {
+   "from": "A013",
+   "lag": 0,
+   "to": "MS12",
+   "type": "FS"
+  }
+ ]
+}

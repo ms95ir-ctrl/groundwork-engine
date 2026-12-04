@@ -1,0 +1,55 @@
+id: meeting-room.handover-pack
+name: Handover pack
+star: false
+department: meeting-room
+department_display: Meeting room / Project information
+signoff_by: "Outgoing manager (demo: Tom Reeve); incoming acknowledgement optional (demo: Ana Soler)"
+status: engine   # derived by scripts/derive_status.py; vocabulary there
+spec: specs/meeting-room/handover-pack.md
+line: Everything open on a package, so a new manager starts from a checked list.
+inputs:
+  - package: id (demo TW-P2)
+  - registers: RFI, NCR, submittal, variation proposal, early warning rows (CSV/dicts) plus quote text per row
+  - expected_deliverables: list with source of the expectation
+  - as_of: YYYY-MM-DD (demo 2026-06-15)
+outputs:
+  - cover counts; open and overdue table; open without due date; not found; recently closed
+steps:
+  - {id: get_data,  title: Get data,  kind: agent, note: "rows from the registers"}
+  - {id: normalise, title: Normalise, kind: agent, note: "one status model; coverage check of registers"}
+  - {id: study,     title: Study,     kind: agent, note: "group by register"}
+  - {id: calculate, title: Calculate in code, kind: code, note: "age, overdue days, counts, sort (overdue desc, due, id), dedupe, recently closed"}
+  - {id: check,     title: Check cited text, kind: code, note: "quotes verified against cited document only; unsourced row -> not found"}
+  - {id: produce,   title: Produce output, kind: agent, note: "cover sheet wording from code figures only"}
+  - {id: outgoing_manager_confirms, title: Outgoing manager confirms pack, kind: human, note: "options: Confirm pack / Mark item handed to someone else / Note missing document"}
+signoffs:
+  - who: Outgoing manager
+    by: Outgoing manager
+    step: outgoing_manager_confirms
+    options: [Confirm pack, Mark item handed to someone else, Note missing document]
+    sees: "cover counts, every open row with id, due, overdue days, owner, verified quote, closed-recently list, every not-found"
+  - who: Incoming manager (optional, later)
+    step: not in v1
+    sees: "receipt of confirmed pack; not a technical check"
+findings:
+  - {severity: high,   rule: "open item overdue 21 days or more"}
+  - {severity: medium, rule: "open item overdue 1 to 20 days"}
+  - {severity: medium, rule: "expected deliverable not found"}
+  - {severity: low,    rule: "open item with no due date"}
+  - {severity: high,   rule: "closed item stays closed only if the register date supports it (close date present and not after as-of)"}
+demo:
+  project: Helmsford Riverside Cycle Bridge (fictional)
+  package: TW-P2
+  as_of: 2026-06-15
+  expected:
+    overdue: {RCB-NCR-0014: 26, RCB-RFI-0061: 14, RCB-SUB-0077: 10}
+    ages: {RCB-NCR-0014: 48, RCB-RFI-0061: 28, RCB-SUB-0077: 24, RCB-VOP-0008: 42, RCB-EW-0003: 61}
+    counts: {open: 5, overdue: 3, no_due: 2, pending_decision_no_due: 1, not_found: 1, recently_closed: 1}
+assumptions:
+  - "ASSUMPTION: cover_line uses counts.pending_decision_no_due so it prints the spec's '1 pending decision with no due date' (specs/meeting-room/handover-pack.md:119). Structured counts still include no_due=2 (VOP-0008 pending, 42 days; EW-0003 open, 61 days)."
+  - "ASSUMPTION: the 'Open, no due date' table (specs/meeting-room/handover-pack.md:133-134) prints VOP-0008 (42 d) before EW-0003 (61 d), but no stated rule explains that order (not by id, not 'decisions before early warnings', not register order, and the only sort in the spec, line 40, is for overdue items: overdue first, then due date, then id). Calc keeps age descending, then id (EW-0003 then VOP-0008)."
+  - "ASSUMPTION: age start date per register: RFI issued, NCR raised_on, submittal issued, variation submitted, early warning notified."
+  - "ASSUMPTION: due date per register: RFI response_required_by, NCR target_close, submittal review_due; variation and early warning have none."
+  - "ASSUMPTION: 'recently closed' = status closed; days late = max(0, answered - due); early days reported separately."
+  - "ASSUMPTION: owner on file is supplied by the agent/normalise step from the register extract (not computed)."
+  - "ASSUMPTION: incoming acknowledgement is out of v1 (spec says version 1 can stop after the outgoing check)."

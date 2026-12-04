@@ -1,0 +1,11 @@
+{
+  "tool_id": "contracts.notice-deadline-tracking",
+  "mode": "mock",
+  "status": "waiting",
+  "steps": [
+    "get_data",
+    "normalise",
+    "study",
+    "confirm_awareness"
+  ]
+}

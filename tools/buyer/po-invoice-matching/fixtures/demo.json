@@ -1,0 +1,145 @@
+{
+ "as_of": "2026-11-11",
+ "po": {
+  "po": "PO-1042",
+  "supplier": "BetonNord GmbH",
+  "currency": "EUR",
+  "price_tolerance": "0.01",
+  "lines": [
+   {
+    "line": "L1",
+    "description": "Ready-mix C30/37",
+    "unit": "m3",
+    "qty": "40",
+    "rate": "128.00"
+   },
+   {
+    "line": "L2",
+    "description": "Concrete pump hire",
+    "unit": "ls",
+    "qty": "1",
+    "rate": "850.00"
+   },
+   {
+    "line": "L3",
+    "description": "Fibre additive",
+    "unit": "m3",
+    "qty": "40",
+    "rate": "6.50"
+   },
+   {
+    "line": "L4",
+    "description": "Curing compound",
+    "unit": "L",
+    "qty": "20",
+    "rate": "4.00"
+   }
+  ]
+ },
+ "delivery_notes": [
+  {
+   "dn": "DN-551",
+   "date": "2026-10-20",
+   "line": "L1",
+   "qty": "25"
+  },
+  {
+   "dn": "DN-551",
+   "date": "2026-10-20",
+   "line": "L3",
+   "qty": "25"
+  },
+  {
+   "dn": "DN-552",
+   "date": "2026-10-28",
+   "line": "L1",
+   "qty": "15"
+  },
+  {
+   "dn": "DN-552",
+   "date": "2026-10-28",
+   "line": "L2",
+   "qty": "1"
+  },
+  {
+   "dn": "DN-552",
+   "date": "2026-10-28",
+   "line": "L3",
+   "qty": "15"
+  }
+ ],
+ "invoices": [
+  {
+   "invoice": "INV-9001",
+   "date": "2026-10-22",
+   "line": "L1",
+   "qty": "25",
+   "rate": "128.00",
+   "amount": "3200.00"
+  },
+  {
+   "invoice": "INV-9001",
+   "date": "2026-10-22",
+   "line": "L3",
+   "qty": "25",
+   "rate": "6.50",
+   "amount": "162.50"
+  },
+  {
+   "invoice": "INV-9001",
+   "date": "2026-10-23",
+   "line": "L1",
+   "qty": "25",
+   "rate": "128.00",
+   "amount": "3200.00"
+  },
+  {
+   "invoice": "INV-9001",
+   "date": "2026-10-23",
+   "line": "L3",
+   "qty": "25",
+   "rate": "6.50",
+   "amount": "162.50"
+  },
+  {
+   "invoice": "INV-9002",
+   "date": "2026-10-30",
+   "line": "L1",
+   "qty": "15",
+   "rate": "128.00",
+   "amount": "1920.00"
+  },
+  {
+   "invoice": "INV-9002",
+   "date": "2026-10-30",
+   "line": "L2",
+   "qty": "1",
+   "rate": "900.00",
+   "amount": "900.00"
+  },
+  {
+   "invoice": "INV-9002",
+   "date": "2026-10-30",
+   "line": "L3",
+   "qty": "15",
+   "rate": "6.50",
+   "amount": "97.50"
+  },
+  {
+   "invoice": "INV-9003",
+   "date": "2026-11-02",
+   "line": "L4",
+   "qty": "20",
+   "rate": "4.00",
+   "amount": "80.00"
+  },
+  {
+   "invoice": "INV-9004",
+   "date": "2026-11-03",
+   "line": "L1",
+   "qty": "5",
+   "rate": "128.00",
+   "amount": "640.00"
+  }
+ ]
+}

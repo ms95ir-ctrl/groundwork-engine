@@ -1,0 +1,14 @@
+id,name,wbs,dur_wd,predecessors,constraint,constraint_date,crew,material
+A001,Site establishment,1.1 Preliminaries,5,,,,General,"Temporary fencing, welfare"
+A002,Excavate wet well,1.2 Civils,8,A001FS,,,Earthworks,—
+A003,Drive piles,1.2 Civils,10,A002FS,,,Piling,Precast piles (24 no.)
+A004,Cast pile caps,1.2 Civils,6,A003FS,,,Concrete,"Ready-mix, cages"
+A005,Inlet chamber walls,1.2 Civils,12,A004FS,,,Concrete,"Formwork, ready-mix"
+A006,Outlet chamber walls,1.2 Civils,8,A004FS,,,Concrete,"Formwork, ready-mix"
+A007,Install inlet MEICA,1.3 MEICA,6,A005FS,,,MEICA,"Inlet pumps, valves"
+A008,Install outlet MEICA,1.3 MEICA,4,A006FS,,,MEICA,Outlet valves
+A009,Cast wet well roof,1.2 Civils,5,A005FS;A006FS,,,Concrete,Precast roof units
+A010,Electrical and ICA,1.3 MEICA,8,A007FS;A008FS;A009FS,,,Electrical,ICA panels
+A011,Testing and commissioning,1.3 MEICA,5,A010FS,,,MEICA,—
+A013,Landscaping and make-good,1.4 External,6,A001FS,,,General,"Topsoil, fencing"
+MS12,Sectional completion,1.5 Completion,0,A011FS;A013FS,FNLT,2026-05-29,—,—

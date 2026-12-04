@@ -1,0 +1,554 @@
+contracts.notice-deadline-tracking demo (mode=mock, offline, no key)
+run RUN_ID: done
+Answers supplied for human steps: {'confirm_awareness': 'confirm', 'decision': 'send'}
+  step get_data   [agent] done
+  step normalise  [agent] done
+  step study      [agent] done
+  step confirm_awareness [human] done
+  step calculate  [code ] done
+  step check      [code ] done
+  step produce    [agent] done
+  step decision   [human] done
+
+SIGN-OFF 1 ASKED: Confirm each awareness date below? No deadline is calculated until you confirm. options=['confirm', 'correct', 'reject']
+  shows.events: [
+     {
+      "awareness_date": "2026-03-03",
+      "description": "Late access to the west bank",
+      "event": "EV-01",
+      "notice_already_sent": "no",
+      "rule_pack": "FIDIC-2017-20.2-lab-v1",
+      "source_check": "awareness date found in source text",
+      "stated_in": "C-061 (2026-03-03)",
+      "stated_in_a_source": true
+     },
+     {
+      "awareness_date": "2026-01-06",
+      "description": "Unforeseen ground at pit 3",
+      "event": "EV-02",
+      "notice_already_sent": "no",
+      "rule_pack": "NEC4-ECC-61.3-lab-v1",
+      "source_check": "source text not in file set",
+      "stated_in": "SITE-017 (2026-01-06)",
+      "stated_in_a_source": true
+     },
+     {
+      "awareness_date": "2026-03-18",
+      "description": "Missing client setting-out for the east wing wall",
+      "event": "EV-03",
+      "notice_already_sent": "no",
+      "rule_pack": "VOB-B-2016-para6-lab-v1",
+      "source_check": "source text not in file set",
+      "stated_in": "C-070 (2026-03-18)",
+      "stated_in_a_source": true
+     },
+     {
+      "awareness_date": "2026-03-10",
+      "description": "Delayed issue of the parapet drawing",
+      "event": "EV-04",
+      "notice_already_sent": "no",
+      "rule_pack": "JCT-SBC-2.27-lab-v1",
+      "source_check": "source text not in file set",
+      "stated_in": "MOM-018 item 3.1 (2026-03-10)",
+      "stated_in_a_source": true
+     }
+    ]
+  shows.disclaimer: Every date is an aid for the director, not a legal determination. It is computed in code from an authored lab rule pack, not from the contract text, and it is not a finding that a claim is lost or time-barred.
+  shows.example_dates: Example dates: all dates in this output are synthetic example dates from the fictional demo project (March 2026 demo), not real events.
+Answered 'confirm' -> options were ['confirm', 'correct', 'reject']
+
+SIGN-OFF 2 ASKED: Director: send, do not send, or take advice? Send is a proposal until you confirm; nothing is transmitted by the agent. options=['send', 'do_not_send', 'take_advice']
+  shows.events_and_sources: [
+     {
+      "description": "Late access to the west bank",
+      "event": "EV-01",
+      "stated_in": "C-061 (2026-03-03)"
+     },
+     {
+      "description": "Unforeseen ground at pit 3",
+      "event": "EV-02",
+      "stated_in": "SITE-017 (2026-01-06)"
+     },
+     {
+      "description": "Missing client setting-out for the east wing wall",
+      "event": "EV-03",
+      "stated_in": "C-070 (2026-03-18)"
+     },
+     {
+      "description": "Delayed issue of the parapet drawing",
+      "event": "EV-04",
+      "stated_in": "MOM-018 item 3.1 (2026-03-10)"
+     }
+    ]
+  shows.awareness: [
+     {
+      "date": "2026-03-03",
+      "event": "EV-01",
+      "person_confirmed": true,
+      "stated_in_file": true
+     },
+     {
+      "date": "2026-01-06",
+      "event": "EV-02",
+      "person_confirmed": true,
+      "stated_in_file": true
+     },
+     {
+      "date": "2026-03-18",
+      "event": "EV-03",
+      "person_confirmed": true,
+      "stated_in_file": true
+     },
+     {
+      "date": "2026-03-10",
+      "event": "EV-04",
+      "person_confirmed": true,
+      "stated_in_file": true
+     }
+    ]
+  shows.rule_pack_and_version: {
+     "calculator": "notice-clock-lab-0.1",
+     "packs": [
+      "FIDIC-2017-20.2-lab-v1",
+      "JCT-SBC-2.27-lab-v1",
+      "NEC4-ECC-61.3-lab-v1",
+      "VOB-B-2016-para6-lab-v1"
+     ]
+    }
+  shows.clock_sheet: Clock sheet at desk date 2026-03-20 (Europe/Berlin). Calculator version: `notice-clock-lab-0.1`. Every date is an aid for the director, not a legal determination.
+    It is computed in code from an authored lab rule pack, not from the contract text, and it is not a finding that a claim is lost or time-barred.
+    Example dates: all dates in this output are synthetic example dates from the fictional demo project (March 2026 demo), not real events.
+    
+    | Event | Rule pack | Start (stated) | Clock | Deadline | Slack at desk date | Result |
+    | --- | --- | --- | --- | --- | --- | --- |
+    | EV-01 Late west-bank access | FIDIC-2017-20.2-lab-v1 | 2026-03-03 (C-061) | Notice, 28 calendar days | 2026-03-31 | 11 calendar days remaining | Calculated |
+    | EV-01 Late west-bank access | FIDIC-2017-20.2-lab-v1 | 2026-03-03 (C-061) | Fully detailed claim, 84 calendar days | 2026-05-26 | 67 calendar days remaining | Calculated |
+    | EV-02 Unforeseen ground at pit 3 | NEC4-ECC-61.3-lab-v1 | 2026-01-06 (SITE-017) | Compensation-event notice, 8 weeks | 2026-03-03 | 17 calendar days after the coded deadline | Calculated — past the coded deadline |
+    | EV-03 Missing setting-out | VOB-B-2016-para6-lab-v1 | 2026-03-18 (C-070) | Behinderungsanzeige (*unverzüglich*) | not calculated | not calculated | No fixed day count in the rule pack |
+    | EV-04 Delayed parapet drawing | JCT-SBC-2.27-lab-v1 | 2026-03-10 (MOM-018) | Delay notice (forthwith / when reasonably apparent) | not calculated | not calculated | No fixed day count in the rule pack |
+    
+    Coded workings (locked in the output):
+    - EV-01 notice: 2026-03-03 plus 28 calendar days, event day not counted, no roll-over = 2026-03-31. Slack: 2026-03-31 minus 2026-03-20 = 11 days.
+    - EV-01 particulars: 2026-03-03 plus 84 calendar days, same rule = 2026-05-26. Slack: 2026-05-26 minus 2026-03-20 = 67 days. The 84-day clock is not 28 plus 84.
+    - EV-02: 2026-01-06 was a Tuesday; eight weeks later is Tuesday 2026-03-03. Desk date 2026-03-20 is 17 days later. The sheet does not say the compensation event is lost.
+  shows.drafts: {
+     "EV-01 | Notice, 28 calendar days": {
+      "draft": "Northspan Civil Ltd  —  Willow Brook Culvert (WB-CUL-01)  [fictional]\nDraft notice  |  not sent  |  desk date 2026-03-20 (Europe/Berlin)\n\nTo: the Engineer, Riverside Lab Authority\n\nNotice of Claim, for the director's decision only.\nEvent: late access to the west bank, as recorded in our letter C-061\nof 3 March 2026, which is the stated awareness date.\nLab clock (FIDIC-2017-20.2-lab-v1, notice-clock-lab-0.1):\nthe coded notice deadline is 31 March 2026, which is 11 calendar days\nafter this desk date. This figure is an aid. It is not a legal\ndetermination.\n\nWe will issue this notice only if the director decides to send it.\n\n[Example dates: all dates in this output are synthetic example dates from the fictional demo project (March 2026 demo), not real events. Draft only, not sent.]",
+      "source": "agent (figure check passed)"
+     },
+     "EV-02 | Compensation-event notice, 8 weeks": {
+      "draft": null,
+      "recommendation": "take advice: the coded clock is after the desk date. Not shown as 'send' or as 'in time'.",
+      "source": "none"
+     },
+     "EV-03 | Behinderungsanzeige (*unverzüglich*)": {
+      "draft": "Northspan Civil Ltd  —  Willow Brook Culvert (WB-CUL-01)  [fictional]\nDraft notice  |  not sent  |  desk date 2026-03-20 (Europe/Berlin)\n\nTo: the Engineer, Riverside Lab Authority\n\nNotice, for the director's decision only.\nEvent EV-03: missing client setting-out for the east wing wall, stated awareness date 18 March 2026 (C-070 (2026-03-18)).\nLab clock (VOB-B-2016-para6-lab-v1, notice-clock-lab-0.1): Behinderungsanzeige (*unverzüglich*): not calculated — No fixed day count in the rule pack. No deadline is stated. This is an aid. It is not a legal determination.\n\nWe will issue this notice only if the director decides to send it.\n\n[Example dates: all dates in this output are synthetic example dates from the fictional demo project (March 2026 demo), not real events. Draft only, not sent.]",
+      "source": "code-template"
+     },
+     "EV-04 | Delay notice (forthwith / when reasonably apparent)": {
+      "draft": "Northspan Civil Ltd  —  Willow Brook Culvert (WB-CUL-01)  [fictional]\nDraft notice  |  not sent  |  desk date 2026-03-20 (Europe/Berlin)\n\nTo: the Engineer, Riverside Lab Authority\n\nNotice, for the director's decision only.\nEvent EV-04: delayed issue of the parapet drawing, stated awareness date 10 March 2026 (MOM-018 item 3.1 (2026-03-10)).\nLab clock (JCT-SBC-2.27-lab-v1, notice-clock-lab-0.1): Delay notice (forthwith / when reasonably apparent): not calculated — No fixed day count in the rule pack. No deadline is stated. This is an aid. It is not a legal determination.\n\nWe will issue this notice only if the director decides to send it.\n\n[Example dates: all dates in this output are synthetic example dates from the fictional demo project (March 2026 demo), not real events. Draft only, not sent.]",
+      "source": "code-template"
+     }
+    }
+  shows.notice_already_on_file: {
+     "EV-01": "no",
+     "EV-02": "no",
+     "EV-03": "no",
+     "EV-04": "no"
+    }
+  shows.example_dates: Example dates: all dates in this output are synthetic example dates from the fictional demo project (March 2026 demo), not real events.
+  shows.plain_sentence: This is an aid, not a legal determination. Every date is an aid for the director, not a legal determination. It is computed in code from an authored lab rule pack, not from the contract text, and it is not a finding that a claim is lost or time-barred.
+  shows.past_deadline_wording: A past-deadline result means 'the coded clock is after the desk date'. It does not mean the claim is lost.
+  shows.legal_sources: Contract and method content is a researched summary of public sources, not law. The paid NEC4, FIDIC, JCT and VOB/B (Beuth/DIN) texts and AACE 29R-03 were not bought.
+Answered 'send' -> options were ['send', 'do_not_send', 'take_advice']
+
+=== RESULTS ===
+{
+ "calculate": {
+  "calculator_version": "notice-clock-lab-0.1",
+  "clocks": [
+   {
+    "clock": "Notice, 28 calendar days",
+    "deadline": "2026-03-31",
+    "description": "Late access to the west bank",
+    "display_name": "Late west-bank access",
+    "event_id": "EV-01",
+    "period_days": 28,
+    "reason": null,
+    "result": "Calculated",
+    "rule_pack": "FIDIC-2017-20.2-lab-v1",
+    "slack_days": 11,
+    "slack_text": "11 calendar days remaining",
+    "start": "2026-03-03",
+    "start_source": "C-061 (2026-03-03)",
+    "start_stated": "2026-03-03 (C-061)",
+    "status": "calculated"
+   },
+   {
+    "clock": "Fully detailed claim, 84 calendar days",
+    "deadline": "2026-05-26",
+    "description": "Late access to the west bank",
+    "display_name": "Late west-bank access",
+    "event_id": "EV-01",
+    "period_days": 84,
+    "reason": null,
+    "result": "Calculated",
+    "rule_pack": "FIDIC-2017-20.2-lab-v1",
+    "slack_days": 67,
+    "slack_text": "67 calendar days remaining",
+    "start": "2026-03-03",
+    "start_source": "C-061 (2026-03-03)",
+    "start_stated": "2026-03-03 (C-061)",
+    "status": "calculated"
+   },
+   {
+    "clock": "Compensation-event notice, 8 weeks",
+    "deadline": "2026-03-03",
+    "description": "Unforeseen ground at pit 3",
+    "display_name": "Unforeseen ground at pit 3",
+    "event_id": "EV-02",
+    "period_days": 56,
+    "reason": null,
+    "result": "Calculated — past the coded deadline",
+    "rule_pack": "NEC4-ECC-61.3-lab-v1",
+    "slack_days": -17,
+    "slack_text": "17 calendar days after the coded deadline",
+    "start": "2026-01-06",
+    "start_source": "SITE-017 (2026-01-06)",
+    "start_stated": "2026-01-06 (SITE-017)",
+    "status": "past_coded_deadline"
+   },
+   {
+    "clock": "Behinderungsanzeige (*unverzüglich*)",
+    "deadline": null,
+    "description": "Missing client setting-out for the east wing wall",
+    "display_name": "Missing setting-out",
+    "event_id": "EV-03",
+    "period_days": null,
+    "reason": "No fixed day count in the rule pack",
+    "result": "No fixed day count in the rule pack",
+    "rule_pack": "VOB-B-2016-para6-lab-v1",
+    "slack_days": null,
+    "slack_text": "not calculated",
+    "start": "2026-03-18",
+    "start_source": "C-070 (2026-03-18)",
+    "start_stated": "2026-03-18 (C-070)",
+    "status": "not_calculated"
+   },
+   {
+    "clock": "Delay notice (forthwith / when reasonably apparent)",
+    "deadline": null,
+    "description": "Delayed issue of the parapet drawing",
+    "display_name": "Delayed parapet drawing",
+    "event_id": "EV-04",
+    "period_days": null,
+    "reason": "No fixed day count in the rule pack",
+    "result": "No fixed day count in the rule pack",
+    "rule_pack": "JCT-SBC-2.27-lab-v1",
+    "slack_days": null,
+    "slack_text": "not calculated",
+    "start": "2026-03-10",
+    "start_source": "MOM-018 item 3.1 (2026-03-10)",
+    "start_stated": "2026-03-10 (MOM-018)",
+    "status": "not_calculated"
+   }
+  ],
+  "desk_date": "2026-03-20",
+  "disclaimer": "Every date is an aid for the director, not a legal determination. It is computed in code from an authored lab rule pack, not from the contract text, and it is not a finding that a claim is lost or time-barred.",
+  "example_dates": true,
+  "example_label": "Example dates: all dates in this output are synthetic example dates from the fictional demo project (March 2026 demo), not real events.",
+  "timezone": "Europe/Berlin",
+  "workings": [
+   "EV-01 notice: 2026-03-03 plus 28 calendar days, event day not counted, no roll-over = 2026-03-31. Slack: 2026-03-31 minus 2026-03-20 = 11 days.",
+   "EV-01 particulars: 2026-03-03 plus 84 calendar days, same rule = 2026-05-26. Slack: 2026-05-26 minus 2026-03-20 = 67 days. The 84-day clock is not 28 plus 84.",
+   "EV-02: 2026-01-06 was a Tuesday; eight weeks later is Tuesday 2026-03-03. Desk date 2026-03-20 is 17 days later. The sheet does not say the compensation event is lost."
+  ]
+ },
+ "check": {
+  "calculator_version": "notice-clock-lab-0.1",
+  "not_calculated": [
+   "EV-03 Behinderungsanzeige (*unverzüglich*): No fixed day count in the rule pack",
+   "EV-04 Delay notice (forthwith / when reasonably apparent): No fixed day count in the rule pack"
+  ],
+  "replay_differences": [],
+  "replay_matches": true,
+  "rule_packs": [
+   "FIDIC-2017-20.2-lab-v1",
+   "JCT-SBC-2.27-lab-v1",
+   "NEC4-ECC-61.3-lab-v1",
+   "VOB-B-2016-para6-lab-v1"
+  ],
+  "start_dates": {
+   "EV-01": "C-061 (2026-03-03)",
+   "EV-02": "SITE-017 (2026-01-06)",
+   "EV-03": "C-070 (2026-03-18)",
+   "EV-04": "MOM-018 item 3.1 (2026-03-10)"
+  }
+ },
+ "confirm_awareness": {
+  "answer": "confirm",
+  "by": "person (answer supplied to the run)",
+  "note": "",
+  "outcome": "continue",
+  "payload": null
+ },
+ "decision": {
+  "answer": "send",
+  "note": "send is a proposal until the director confirms; the agent does not transmit anything",
+  "outcome": "continue",
+  "payload": null
+ },
+ "get_data": {
+  "desk_date": "2026-03-20",
+  "files": [
+   {
+    "file": "C-061.txt",
+    "source_id": "C-061"
+   }
+  ],
+  "notices_already_sent": [],
+  "rule_packs_loaded": [
+   "FIDIC-2017-20.2-lab-v1",
+   "JCT-SBC-2.27-lab-v1",
+   "NEC4-ECC-61.3-lab-v1",
+   "VOB-B-2016-para6-lab-v1"
+  ],
+  "timezone": "Europe/Berlin"
+ },
+ "normalise": {
+  "desk_date": "2026-03-20",
+  "events": [
+   {
+    "awareness_date": "2026-03-03",
+    "awareness_date_valid": true,
+    "awareness_stated": true,
+    "awareness_stated_in": "C-061 (2026-03-03)",
+    "description": "Late access to the west bank",
+    "event_id": "EV-01",
+    "notice_already_sent": "no",
+    "rule_pack": "FIDIC-2017-20.2-lab-v1",
+    "source_check": "awareness date found in source text"
+   },
+   {
+    "awareness_date": "2026-01-06",
+    "awareness_date_valid": true,
+    "awareness_stated": true,
+    "awareness_stated_in": "SITE-017 (2026-01-06)",
+    "description": "Unforeseen ground at pit 3",
+    "event_id": "EV-02",
+    "notice_already_sent": "no",
+    "rule_pack": "NEC4-ECC-61.3-lab-v1",
+    "source_check": "source text not in file set"
+   },
+   {
+    "awareness_date": "2026-03-18",
+    "awareness_date_valid": true,
+    "awareness_stated": true,
+    "awareness_stated_in": "C-070 (2026-03-18)",
+    "description": "Missing client setting-out for the east wing wall",
+    "event_id": "EV-03",
+    "notice_already_sent": "no",
+    "rule_pack": "VOB-B-2016-para6-lab-v1",
+    "source_check": "source text not in file set"
+   },
+   {
+    "awareness_date": "2026-03-10",
+    "awareness_date_valid": true,
+    "awareness_stated": true,
+    "awareness_stated_in": "MOM-018 item 3.1 (2026-03-10)",
+    "description": "Delayed issue of the parapet drawing",
+    "event_id": "EV-04",
+    "notice_already_sent": "no",
+    "rule_pack": "JCT-SBC-2.27-lab-v1",
+    "source_check": "source text not in file set"
+   }
+  ],
+  "example_dates": true,
+  "timezone": "Europe/Berlin"
+ },
+ "produce": {
+  "check_log": {
+   "calculator_version": "notice-clock-lab-0.1",
+   "not_calculated": [
+    "EV-03 Behinderungsanzeige (*unverzüglich*): No fixed day count in the rule pack",
+    "EV-04 Delay notice (forthwith / when reasonably apparent): No fixed day count in the rule pack"
+   ],
+   "replay_differences": [],
+   "replay_matches": true,
+   "rule_packs": [
+    "FIDIC-2017-20.2-lab-v1",
+    "JCT-SBC-2.27-lab-v1",
+    "NEC4-ECC-61.3-lab-v1",
+    "VOB-B-2016-para6-lab-v1"
+   ],
+   "start_dates": {
+    "EV-01": "C-061 (2026-03-03)",
+    "EV-02": "SITE-017 (2026-01-06)",
+    "EV-03": "C-070 (2026-03-18)",
+    "EV-04": "MOM-018 item 3.1 (2026-03-10)"
+   }
+  },
+  "clock_sheet": "Clock sheet at desk date 2026-03-20 (Europe/Berlin). Calculator version: `notice-clock-lab-0.1`. Every date is an aid for the director, not a legal determination.\nIt is computed in code from an authored lab rule pack, not from the contract text, and it is not a finding that a claim is lost or time-barred.\nExample dates: all dates in this output are synthetic example dates from the fictional demo project (March 2026 demo), not real events.\n\n| Event | Rule pack | Start (stated) | Clock | Deadline | Slack at desk date | Result |\n| --- | --- | --- | --- | --- | --- | --- |\n| EV-01 Late west-bank access | FIDIC-2017-20.2-lab-v1 | 2026-03-03 (C-061) | Notice, 28 calendar days | 2026-03-31 | 11 calendar days remaining | Calculated |\n| EV-01 Late west-bank access | FIDIC-2017-20.2-lab-v1 | 2026-03-03 (C-061) | Fully detailed claim, 84 calendar days | 2026-05-26 | 67 calendar days remaining | Calculated |\n| EV-02 Unforeseen ground at pit 3 | NEC4-ECC-61.3-lab-v1 | 2026-01-06 (SITE-017) | Compensation-event notice, 8 weeks | 2026-03-03 | 17 calendar days after the coded deadline | Calculated — past the coded deadline |\n| EV-03 Missing setting-out | VOB-B-2016-para6-lab-v1 | 2026-03-18 (C-070) | Behinderungsanzeige (*unverzüglich*) | not calculated | not calculated | No fixed day count in the rule pack |\n| EV-04 Delayed parapet drawing | JCT-SBC-2.27-lab-v1 | 2026-03-10 (MOM-018) | Delay notice (forthwith / when reasonably apparent) | not calculated | not calculated | No fixed day count in the rule pack |\n\nCoded workings (locked in the output):\n- EV-01 notice: 2026-03-03 plus 28 calendar days, event day not counted, no roll-over = 2026-03-31. Slack: 2026-03-31 minus 2026-03-20 = 11 days.\n- EV-01 particulars: 2026-03-03 plus 84 calendar days, same rule = 2026-05-26. Slack: 2026-05-26 minus 2026-03-20 = 67 days. The 84-day clock is not 28 plus 84.\n- EV-02: 2026-01-06 was a Tuesday; eight weeks later is Tuesday 2026-03-03. Desk date 2026-03-20 is 17 days later. The sheet does not say the compensation event is lost.",
+  "clock_sheet_json": {
+   "calculator_version": "notice-clock-lab-0.1",
+   "clocks": [
+    {
+     "clock": "Notice, 28 calendar days",
+     "deadline": "2026-03-31",
+     "description": "Late access to the west bank",
+     "display_name": "Late west-bank access",
+     "event_id": "EV-01",
+     "period_days": 28,
+     "reason": null,
+     "result": "Calculated",
+     "rule_pack": "FIDIC-2017-20.2-lab-v1",
+     "slack_days": 11,
+     "slack_text": "11 calendar days remaining",
+     "start": "2026-03-03",
+     "start_source": "C-061 (2026-03-03)",
+     "start_stated": "2026-03-03 (C-061)",
+     "status": "calculated"
+    },
+    {
+     "clock": "Fully detailed claim, 84 calendar days",
+     "deadline": "2026-05-26",
+     "description": "Late access to the west bank",
+     "display_name": "Late west-bank access",
+     "event_id": "EV-01",
+     "period_days": 84,
+     "reason": null,
+     "result": "Calculated",
+     "rule_pack": "FIDIC-2017-20.2-lab-v1",
+     "slack_days": 67,
+     "slack_text": "67 calendar days remaining",
+     "start": "2026-03-03",
+     "start_source": "C-061 (2026-03-03)",
+     "start_stated": "2026-03-03 (C-061)",
+     "status": "calculated"
+    },
+    {
+     "clock": "Compensation-event notice, 8 weeks",
+     "deadline": "2026-03-03",
+     "description": "Unforeseen ground at pit 3",
+     "display_name": "Unforeseen ground at pit 3",
+     "event_id": "EV-02",
+     "period_days": 56,
+     "reason": null,
+     "result": "Calculated — past the coded deadline",
+     "rule_pack": "NEC4-ECC-61.3-lab-v1",
+     "slack_days": -17,
+     "slack_text": "17 calendar days after the coded deadline",
+     "start": "2026-01-06",
+     "start_source": "SITE-017 (2026-01-06)",
+     "start_stated": "2026-01-06 (SITE-017)",
+     "status": "past_coded_deadline"
+    },
+    {
+     "clock": "Behinderungsanzeige (*unverzüglich*)",
+     "deadline": null,
+     "description": "Missing client setting-out for the east wing wall",
+     "display_name": "Missing setting-out",
+     "event_id": "EV-03",
+     "period_days": null,
+     "reason": "No fixed day count in the rule pack",
+     "result": "No fixed day count in the rule pack",
+     "rule_pack": "VOB-B-2016-para6-lab-v1",
+     "slack_days": null,
+     "slack_text": "not calculated",
+     "start": "2026-03-18",
+     "start_source": "C-070 (2026-03-18)",
+     "start_stated": "2026-03-18 (C-070)",
+     "status": "not_calculated"
+    },
+    {
+     "clock": "Delay notice (forthwith / when reasonably apparent)",
+     "deadline": null,
+     "description": "Delayed issue of the parapet drawing",
+     "display_name": "Delayed parapet drawing",
+     "event_id": "EV-04",
+     "period_days": null,
+     "reason": "No fixed day count in the rule pack",
+     "result": "No fixed day count in the rule pack",
+     "rule_pack": "JCT-SBC-2.27-lab-v1",
+     "slack_days": null,
+     "slack_text": "not calculated",
+     "start": "2026-03-10",
+     "start_source": "MOM-018 item 3.1 (2026-03-10)",
+     "start_stated": "2026-03-10 (MOM-018)",
+     "status": "not_calculated"
+    }
+   ],
+   "desk_date": "2026-03-20",
+   "disclaimer": "Every date is an aid for the director, not a legal determination. It is computed in code from an authored lab rule pack, not from the contract text, and it is not a finding that a claim is lost or time-barred.",
+   "example_dates": true,
+   "example_label": "Example dates: all dates in this output are synthetic example dates from the fictional demo project (March 2026 demo), not real events.",
+   "timezone": "Europe/Berlin",
+   "workings": [
+    "EV-01 notice: 2026-03-03 plus 28 calendar days, event day not counted, no roll-over = 2026-03-31. Slack: 2026-03-31 minus 2026-03-20 = 11 days.",
+    "EV-01 particulars: 2026-03-03 plus 84 calendar days, same rule = 2026-05-26. Slack: 2026-05-26 minus 2026-03-20 = 67 days. The 84-day clock is not 28 plus 84.",
+    "EV-02: 2026-01-06 was a Tuesday; eight weeks later is Tuesday 2026-03-03. Desk date 2026-03-20 is 17 days later. The sheet does not say the compensation event is lost."
+   ]
+  },
+  "disclaimer": "Every date is an aid for the director, not a legal determination. It is computed in code from an authored lab rule pack, not from the contract text, and it is not a finding that a claim is lost or time-barred.",
+  "drafts": {
+   "EV-01 | Notice, 28 calendar days": {
+    "draft": "Northspan Civil Ltd  —  Willow Brook Culvert (WB-CUL-01)  [fictional]\nDraft notice  |  not sent  |  desk date 2026-03-20 (Europe/Berlin)\n\nTo: the Engineer, Riverside Lab Authority\n\nNotice of Claim, for the director's decision only.\nEvent: late access to the west bank, as recorded in our letter C-061\nof 3 March 2026, which is the stated awareness date.\nLab clock (FIDIC-2017-20.2-lab-v1, notice-clock-lab-0.1):\nthe coded notice deadline is 31 March 2026, which is 11 calendar days\nafter this desk date. This figure is an aid. It is not a legal\ndetermination.\n\nWe will issue this notice only if the director decides to send it.\n\n[Example dates: all dates in this output are synthetic example dates from the fictional demo project (March 2026 demo), not real events. Draft only, not sent.]",
+    "source": "agent (figure check passed)"
+   },
+   "EV-02 | Compensation-event notice, 8 weeks": {
+    "draft": null,
+    "recommendation": "take advice: the coded clock is after the desk date. Not shown as 'send' or as 'in time'.",
+    "source": "none"
+   },
+   "EV-03 | Behinderungsanzeige (*unverzüglich*)": {
+    "draft": "Northspan Civil Ltd  —  Willow Brook Culvert (WB-CUL-01)  [fictional]\nDraft notice  |  not sent  |  desk date 2026-03-20 (Europe/Berlin)\n\nTo: the Engineer, Riverside Lab Authority\n\nNotice, for the director's decision only.\nEvent EV-03: missing client setting-out for the east wing wall, stated awareness date 18 March 2026 (C-070 (2026-03-18)).\nLab clock (VOB-B-2016-para6-lab-v1, notice-clock-lab-0.1): Behinderungsanzeige (*unverzüglich*): not calculated — No fixed day count in the rule pack. No deadline is stated. This is an aid. It is not a legal determination.\n\nWe will issue this notice only if the director decides to send it.\n\n[Example dates: all dates in this output are synthetic example dates from the fictional demo project (March 2026 demo), not real events. Draft only, not sent.]",
+    "source": "code-template"
+   },
+   "EV-04 | Delay notice (forthwith / when reasonably apparent)": {
+    "draft": "Northspan Civil Ltd  —  Willow Brook Culvert (WB-CUL-01)  [fictional]\nDraft notice  |  not sent  |  desk date 2026-03-20 (Europe/Berlin)\n\nTo: the Engineer, Riverside Lab Authority\n\nNotice, for the director's decision only.\nEvent EV-04: delayed issue of the parapet drawing, stated awareness date 10 March 2026 (MOM-018 item 3.1 (2026-03-10)).\nLab clock (JCT-SBC-2.27-lab-v1, notice-clock-lab-0.1): Delay notice (forthwith / when reasonably apparent): not calculated — No fixed day count in the rule pack. No deadline is stated. This is an aid. It is not a legal determination.\n\nWe will issue this notice only if the director decides to send it.\n\n[Example dates: all dates in this output are synthetic example dates from the fictional demo project (March 2026 demo), not real events. Draft only, not sent.]",
+    "source": "code-template"
+   }
+  },
+  "legal_sources": "Contract and method content is a researched summary of public sources, not law. The paid NEC4, FIDIC, JCT and VOB/B (Beuth/DIN) texts and AACE 29R-03 were not bought."
+ },
+ "study": {
+  "clocks_to_run": [
+   {
+    "clocks": [
+     "notice",
+     "particulars"
+    ],
+    "event_id": "EV-01"
+   },
+   {
+    "clocks": [
+     "notice"
+    ],
+    "event_id": "EV-02"
+   },
+   {
+    "clocks": [
+     "no_fixed_day_count"
+    ],
+    "event_id": "EV-03"
+   },
+   {
+    "clocks": [
+     "no_fixed_day_count"
+    ],
+    "event_id": "EV-04"
+   }
+  ]
+ }
+}
+findings:
+  [low] EV-02: source text not in file set: Awareness date 2026-01-06 is taken from events.csv; the cited source text was not provided.
+  [low] EV-03: source text not in file set: Awareness date 2026-03-18 is taken from events.csv; the cited source text was not provided.
+  [low] EV-04: source text not in file set: Awareness date 2026-03-10 is taken from events.csv; the cited source text was not provided.
+  [info] EV-03: obligation has no fixed day count: unverzueglich_written_notice; no deadline is calculated.
+  [info] EV-04: obligation has no fixed day count: forthwith_when_delay_reasonably_apparent; no deadline is calculated.
+  [medium] EV-01 Notice, 28 calendar days: 11 calendar days remaining: coded deadline 2026-03-31
+  [info] EV-01 Fully detailed claim, 84 calendar days: 67 calendar days remaining: coded deadline 2026-05-26
+  [high] EV-02 Compensation-event notice, 8 weeks: the coded clock is after the desk date: 17 calendar days after the coded deadline (coded deadline 2026-03-03). Not a finding that anything is lost; take advice.
+cost log total: USD 0.00
+DEMO OK

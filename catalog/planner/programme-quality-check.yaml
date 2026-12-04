@@ -1,0 +1,58 @@
+id: planner.programme-quality-check
+name: Programme quality check
+department: planner
+star: true
+signoff_by: Planner
+status: live   # derived by scripts/derive_status.py; vocabulary there
+spec: specs/planner/programme-quality-check.md   # source: PR #68
+summary: A reviewer inspects a submitted programme for missing logic, open ends, odd constraints and unrealistic durations, then decides what to return to the planner.
+inputs:
+  - {id: programme, kind: file, desc: "Submitted programme as CSV (columns id, name, dur_wd, predecessors, constraint, constraint_date) or Primavera P6 XER, read by lib/xer.py"}
+  - {id: key_date, kind: date, desc: "Optional contract completion date; for an XER it is read from the file unless given"}
+  - {id: thresholds, kind: json, desc: "Optional overrides of the default threshold set"}
+outputs:
+  - pack (one row per check, activity lists per fail, recomputed finish and driving path, draft return comments, threshold note, P6 disclaimer)
+  - findings (one per failed check)
+steps:
+  - {id: get-data,   title: Get data,                  kind: agent}   # the human's file/threshold input arrives as the run input
+  - {id: normalise,  title: Normalise,                 kind: code}
+  - {id: study,      title: Study,                     kind: agent}
+  - {id: thresholds, title: Confirm threshold set,     kind: human}   # spec sign-off point 1, before the calculation
+  - {id: calculate,  title: Calculate in code,         kind: code}
+  - {id: check,      title: Check (agent drafts comments), kind: agent}
+  - {id: output,     title: Produce output,            kind: code}
+  - {id: display,    title: Display,                   kind: code}
+  - {id: signoff,    title: Reviewer decision,         kind: human}   # spec sign-off point 2
+  - {id: record,     title: Record decision,           kind: code}
+signoff:
+  by: Planner   # the programme reviewer (spec: client's or contractor's reviewer, or the planner as self-check)
+  shows: every failed check, activity IDs, recomputed finish, why the critical-path test passed or failed, draft comment list
+  options: [Return, Accept with comments, Accept]
+  threshold_step_options: ["Confirm thresholds", "Send back"]   # sign-off point 1
+demo_answers: {signoff: Return}  # spec: specs/planner/programme-quality-check.md:51,99,127 — 2nd sign-off is Return (9/10 checks failed; reviewer decides what to return). Default-approve would pick Accept with comments.
+findings_rules:
+  - {severity: high,   when: critical_path_test fails, or negative float against the key date}
+  - {severity: medium, when: any other check fails}
+  - {severity: info,   when: the headline (N of 10 checks failed)}
+not_doing: [accepting or rejecting the programme, treating thresholds as contract requirements, claiming equivalence with P6 or Acumen, repairing logic, delay analysis, importing GPL xerparser]
+assumptions:
+  - "ASSUMPTION: the spec's demo (CSV) is the truth: 9 of 10 checks fail, finish 2026-07-29, margin -61 calendar days. The earlier site room's '4 of 10' was a different replay and is not used."
+  - "ASSUMPTION: natural open start (earliest activity with no predecessor) and natural open finish (latest with no successor) are excluded from missing-logic and open-end counts, as in the spec."
+  - "ASSUMPTION: missing logic counts unique activities (A014 lacks both and counts once: 2 of 15 = 13.3%), as the spec table shows."
+  - "ASSUMPTION: spec 'Key date 2026-05-29 as finish-no-later-than on MS12' is FNLT = hard constraint; MS12 looks contractual (a milestone) and is excluded from the hard-constraint share."
+  - "ASSUMPTION: CSV constraint codes map MSO->must-start-on, FNLT->finish-no-later-than; other codes (SNET, FNET, MFO, SNLT) are accepted but untested."
+  - "ASSUMPTION: critical-path test delays the first non-milestone activity on the driving path by 10 working days (demo); real-file default is 200 and is a parameter. 600 (RAMJAC card) is not adopted."
+  - "ASSUMPTION: severity mapping for findings is ours (spec gives none): critical-path test fail = high, other fails = medium."
+  - "ASSUMPTION: the signer is the Planner seat's role for this department; options follow the spec decision box (return / accept with comments / accept)."
+  - "ASSUMPTION: spec checks 'invalid dates', 'resources', 'missed tasks/BEI', 'CPLI' are not in the demo (10 checks) and are not implemented yet."
+  - "CPM note: scheduling uses lib/cpm.py, a Python port of cpm.js from the earlier JS tools (main, blob b7b48700b469b243ad09eba49f927ceabbd1e85e), checked against the original JS on 60 captured cases (lib/test_cpm.py). Our own scheduling code, not verified against P6. The earlier tools/planner/cpm_min.py was replaced and deleted; the demo numbers did not change."
+  - "ASSUMPTION: the driving path in the pack ends at the last activity finishing on the project finish day, so the finish milestone MS12 is included as in the spec demo; cpm.js longestPath() alone stops at A011 on that tie (same dates, same float)."
+  - "Standards note: DCMA-14-style thresholds are a researched summary of secondary sources (Deltek, NASA deck, Bentley; accessed 2026-11-10). The paid DCMA manual was not bought. SCL protocol and CIOB PP21 are pointers only (PP21 not bought)."
+  - "ASSUMPTION: the demo is a synthetic Northgate Pumping Station (fictional)."
+  - "ASSUMPTION: sign-off point 1 (threshold confirmation) always stops the run in the engine, even when the reviewer keeps the defaults, so the stop is visible; spec says 'if the reviewer wants non-default gates'. Sign-off point 3 (planner re-submits) is a new run, not a step."
+  - "ASSUMPTION: the engine's 'Send back' at the threshold step ends the run as rejected; at the final decision 'Return' completes the run (the comment list is signed, the agent sends nothing)."
+  - "ASSUMPTION: input is a CSV or a P6 XER file, read by ONE normaliser (calc.normalise_input): CSV via parse_csv, XER via lib/xer.py (port of the earlier JS tools (xer.js), blob 3da3f1a4). Both end in the same activities, relationships and CPM model, so the same checks and the same pack. The XER fixture is a fictional equivalent of the demo CSV and gives the same headline, finish and floats (tested). P6 XML, MSPDI, MPP and Asta are not read."
+  - "ASSUMPTION: for an XER the key date (the date the margin is measured against) is the earliest finish-on-or-before constraint date on a milestone, else the planned end, else it must be supplied as input key_date; the CSV demo uses 2026-05-29."
+  - "ASSUMPTION: additional checks built (reported separately, not in the N-of-10 headline): invalid dates (actual dates after the data date, actual finish before start, forecast dates stored before the data date on incomplete activities; limit 0) and critical path length index CPLI = (CPL + TF) / CPL, at least 0.95. The demo exercises both: invalid dates passes with 0, CPLI fails at 0.60 (CPL 108 working days, float -43). These limits are a researched summary of public secondary sources (DCMA-EA PAM 200.1 pamphlet, SOMA and Humphreys guides); the paid DCMA manual was not bought; they are not contract rules."
+  - "ASSUMPTION: resources check NOT built: the demo data has no resource assignments, so it cannot be exercised or tested honestly. Listed as not run in the pack."
+  - "ASSUMPTION: missed tasks and baseline execution index (BEI) NOT built: they need baseline finish dates and progress against a status date; the demo has no baseline and no actuals. Listed as not run in the pack."

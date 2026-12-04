@@ -1,0 +1,7 @@
+Source: Kronenbach compound station (labelled logger),
+        logged by site clerk A. Keller
+Time of reading: 2027-06-16 14:00
+Sky: cloudy
+Temperature: 28 °C
+Note: station reading at the Shaft 4 compound only.
+      Not a forecast. Not an observation of every work front.

@@ -1,0 +1,377 @@
+meeting-room.minutes-action-tracker demo (mode=mock, offline, no key)
+run RUN_ID: done
+Answers supplied for human steps: {'chair_12_1': 'Confirm closure', 'chair_12_2': 'Confirm closure', 'chair_agenda': 'Confirm agenda'}
+  step read_minutes [agent] done
+  step match_replies [agent] done
+  step check_cited_text [code ] done
+  step count_overdue [code ] done
+  step chair_12_1 [human] done
+  step chair_12_2 [human] done
+  step recalc_after_chair [code ] done
+  step draft_agenda [agent] done
+  step chair_agenda [human] done
+
+SIGN-OFF 1 ASKED: Action 12.1: does the later document complete the action? Confirm closure, or reject the match (stays open). options=['Confirm closure', 'Reject match (stays open)']
+  shows.action: 12.1
+  shows.minutes_id: RCB-MOM-0012
+  shows.minutes_quote: Contractor to issue the revised MEWP method statement for Pier 2 by 2026-05-11.
+  shows.owner: Contractor
+  shows.due: 2026-05-11
+  shows.evidence: {
+     "cited_text": "Please find attached the revised MEWP method statement for Pier 2, issued today in response to Action 12.1 of Progress Meeting 12.",
+     "date": "2026-05-10",
+     "doc_id": "RCB-EML-0240"
+    }
+  shows.days_vs_due: 1 day early
+  shows.as_of: 2026-06-15
+  shows.if_rejected_overdue_days: 35
+Answered 'Confirm closure' -> options were ['Confirm closure', 'Reject match (stays open)']
+
+SIGN-OFF 2 ASKED: Action 12.2: does the later document complete the action? Confirm closure, or reject the match (stays open). options=['Confirm closure', 'Reject match (stays open)']
+  shows.action: 12.2
+  shows.minutes_id: RCB-MOM-0012
+  shows.minutes_quote: Engineer to confirm the pile-cap bolt layout at Pier 2 by 2026-05-18.
+  shows.owner: Engineer
+  shows.due: 2026-05-18
+  shows.evidence: {
+     "cited_text": "We confirm the pile-cap bolt layout at Pier 2 is as shown on drawing RCB-STR-221 Rev C, in response to Action 12.2.",
+     "date": "2026-05-20",
+     "doc_id": "RCB-LET-0031"
+    }
+  shows.days_vs_due: 2 days late
+  shows.as_of: 2026-06-15
+  shows.if_rejected_overdue_days: 28
+Answered 'Confirm closure' -> options were ['Confirm closure', 'Reject match (stays open)']
+
+SIGN-OFF 3 ASKED: Confirm the open-actions agenda section? Either choice ends the run. options=['Confirm agenda', 'Edit later']
+  shows.draft: [mock draft: draft_agenda] Based on the supplied data only: {"agenda_rows": [{"due": "2026-05-25", "id": "12.3", "overdue_days": 21, "owner": "Employer", "quote": "Employer to issue the east berm access dates for June by 2026-05-25.", "status": "Open — evidence not found"}, {"due": "2026-06-01", "id": "12.4", "overdue_days": 14, "owner": "Contractor", "quote": "Contractor to close out NCR-0014 (edge protection on the east berm) by 2026-06-01.", "status": "Open — evidence not found"}], "count_line": "Meeting RCB-MOM-0012 (2026-05-04). Tracked as of 2026-06-15. Counts (code): 4 actions extracted; 2 closed (1 late); 2 open and overdue (21, 14 days)."}
+  shows.agenda_rows: [
+     {
+      "due": "2026-05-25",
+      "id": "12.3",
+      "overdue_days": 21,
+      "owner": "Employer",
+      "quote": "Employer to issue the east berm access dates for June by 2026-05-25.",
+      "status": "Open — evidence not found"
+     },
+     {
+      "due": "2026-06-01",
+      "id": "12.4",
+      "overdue_days": 14,
+      "owner": "Contractor",
+      "quote": "Contractor to close out NCR-0014 (edge protection on the east berm) by 2026-06-01.",
+      "status": "Open — evidence not found"
+     }
+    ]
+  shows.count_line: Meeting RCB-MOM-0012 (2026-05-04). Tracked as of 2026-06-15. Counts (code): 4 actions extracted; 2 closed (1 late); 2 open and overdue (21, 14 days).
+Answered 'Confirm agenda' -> options were ['Confirm agenda', 'Edit later']
+
+=== RESULTS ===
+{
+ "chair_12_1": {
+  "answer": "Confirm closure",
+  "note": "",
+  "outcome": "continue",
+  "payload": null
+ },
+ "chair_12_2": {
+  "answer": "Confirm closure",
+  "note": "",
+  "outcome": "continue",
+  "payload": null
+ },
+ "chair_agenda": {
+  "answer": "Confirm agenda",
+  "note": "",
+  "outcome": "continue",
+  "payload": null
+ },
+ "check_cited_text": {
+  "actions": [
+   {
+    "due": "2026-05-11",
+    "id": "12.1",
+    "owner": "Contractor",
+    "quote": "Contractor to issue the revised MEWP method statement for Pier 2 by 2026-05-11."
+   },
+   {
+    "due": "2026-05-18",
+    "id": "12.2",
+    "owner": "Engineer",
+    "quote": "Engineer to confirm the pile-cap bolt layout at Pier 2 by 2026-05-18."
+   },
+   {
+    "due": "2026-05-25",
+    "id": "12.3",
+    "owner": "Employer",
+    "quote": "Employer to issue the east berm access dates for June by 2026-05-25."
+   },
+   {
+    "due": "2026-06-01",
+    "id": "12.4",
+    "owner": "Contractor",
+    "quote": "Contractor to close out NCR-0014 (edge protection on the east berm) by 2026-06-01."
+   }
+  ],
+  "dropped": [],
+  "matches": {
+   "12.1": {
+    "action_id": "12.1",
+    "completes": true,
+    "date": "2026-05-10",
+    "doc_id": "RCB-EML-0240",
+    "quote": "Please find attached the revised MEWP method statement for Pier 2, issued today in response to Action 12.1 of Progress Meeting 12."
+   },
+   "12.2": {
+    "action_id": "12.2",
+    "completes": true,
+    "date": "2026-05-20",
+    "doc_id": "RCB-LET-0031",
+    "quote": "We confirm the pile-cap bolt layout at Pier 2 is as shown on drawing RCB-STR-221 Rev C, in response to Action 12.2."
+   },
+   "12.4": {
+    "action_id": "12.4",
+    "completes": false,
+    "date": "2026-06-15",
+    "doc_id": "RCB-NCR-0014",
+    "quote": "status open, target close 2026-05-20"
+   }
+  },
+  "verified_actions": 4,
+  "verified_matches": 3
+ },
+ "count_overdue": {
+  "count_line": "Meeting RCB-MOM-0012 (2026-05-04). Tracked as of 2026-06-15. Counts (code): 4 actions extracted; 2 with candidate evidence (1 early, 1 late); 0 closed (the chair has not confirmed yet); 2 open and overdue (21, 14 days).",
+  "counts": {
+   "candidates": 2,
+   "candidates_early": 1,
+   "candidates_late": 1,
+   "closed": 0,
+   "closed_late": 0,
+   "extracted": 4,
+   "open": 2,
+   "open_evidence_not_found": 2,
+   "open_overdue": 2,
+   "overdue_days": [
+    21,
+    14
+   ]
+  },
+  "rows": [
+   {
+    "days_vs_due": null,
+    "days_vs_due_text": null,
+    "due": "2026-05-25",
+    "evidence_date": null,
+    "evidence_doc": null,
+    "evidence_quote": null,
+    "id": "12.3",
+    "overdue_days": 21,
+    "owner": "Employer",
+    "quote": "Employer to issue the east berm access dates for June by 2026-05-25.",
+    "status": "Open — evidence not found"
+   },
+   {
+    "days_vs_due": null,
+    "days_vs_due_text": null,
+    "due": "2026-06-01",
+    "evidence_date": "2026-06-15",
+    "evidence_doc": "RCB-NCR-0014",
+    "evidence_quote": "status open, target close 2026-05-20",
+    "id": "12.4",
+    "overdue_days": 14,
+    "owner": "Contractor",
+    "quote": "Contractor to close out NCR-0014 (edge protection on the east berm) by 2026-06-01.",
+    "status": "Open — evidence not found"
+   },
+   {
+    "days_vs_due": -1,
+    "days_vs_due_text": "1 day early",
+    "due": "2026-05-11",
+    "evidence_date": "2026-05-10",
+    "evidence_doc": "RCB-EML-0240",
+    "evidence_quote": "Please find attached the revised MEWP method statement for Pier 2, issued today in response to Action 12.1 of Progress Meeting 12.",
+    "id": "12.1",
+    "overdue_days": null,
+    "owner": "Contractor",
+    "quote": "Contractor to issue the revised MEWP method statement for Pier 2 by 2026-05-11.",
+    "status": "Candidate — awaiting chair"
+   },
+   {
+    "days_vs_due": 2,
+    "days_vs_due_text": "2 days late",
+    "due": "2026-05-18",
+    "evidence_date": "2026-05-20",
+    "evidence_doc": "RCB-LET-0031",
+    "evidence_quote": "We confirm the pile-cap bolt layout at Pier 2 is as shown on drawing RCB-STR-221 Rev C, in response to Action 12.2.",
+    "id": "12.2",
+    "overdue_days": null,
+    "owner": "Engineer",
+    "quote": "Engineer to confirm the pile-cap bolt layout at Pier 2 by 2026-05-18.",
+    "status": "Candidate — awaiting chair"
+   }
+  ]
+ },
+ "draft_agenda": "[mock draft: draft_agenda] Based on the supplied data only: {\"agenda_rows\": [{\"due\": \"2026-05-25\", \"id\": \"12.3\", \"overdue_days\": 21, \"owner\": \"Employer\", \"quote\": \"Employer to issue the east berm access dates for June by 2026-05-25.\", \"status\": \"Open — evidence not found\"}, {\"due\": \"2026-06-01\", \"id\": \"12.4\", \"overdue_days\": 14, \"owner\": \"Contractor\", \"quote\": \"Contractor to close out NCR-0014 (edge protection on the east berm) by 2026-06-01.\", \"status\": \"Open — evidence not found\"}], \"count_line\": \"Meeting RCB-MOM-0012 (2026-05-04). Tracked as of 2026-06-15. Counts (code): 4 actions extracted; 2 closed (1 late); 2 open and overdue (21, 14 days).\"}",
+ "match_replies": {
+  "draft": "[mock draft: match_replies] Based on the supplied data only: {\"actions\": [{\"due\": \"2026-05-11\", \"id\": \"12.1\", \"owner\": \"Contractor\", \"quote\": \"Contractor to issue the revised MEWP method statement for Pier 2 by 2026-05-11.\"}, {\"due\": \"2026-05-18\", \"id\": \"12.2\", \"owner\": \"Engineer\", \"quote\": \"Engineer to confirm the pile-cap bolt layout at Pier 2 by 2026-05-18.\"}, {\"due\": \"2026-05-25\", \"id\": \"12.3\", \"owner\": \"Employer\", \"quote\": \"Employer to issue the east berm access dates for June by 2026-05-25.\"}, {\"due\": \"2026-06-01\", \"id\": \"12.4\", \"owner\": \"Contractor\", \"quote\": \"Contractor to close out NCR-0014 (edge protection on the east berm) by 2026-06-01.\"}], \"as_of\": \"2026-06-15\", \"documents\": [{\"date\": \"2026-05-10\", \"id\": \"RCB-EML-0240\", \"kind\": \"email\", \"text\": \"Please find attached the revised MEWP method statement for Pier 2, issued today in response to Action 12.1 of Progress Meeting 12.\"}, {\"date\": \"2026-05-20\", \"id\": \"RCB-LET-0031\", \"kind\": \"letter\", \"text\": \"We confirm the pile-cap bolt layout at Pier 2 is as shown on drawing RCB-STR-221 Rev C, in response to Action 12.2.\"}, {\"date\": \"2026-06-15\", \"id\": \"RCB-NCR-0014\", \"kind\": \"register\", \"text\": \"RCB-NCR-0014 Edge protection on the east berm, status open, target close 2026-05-20.\"}]}",
+  "matches": [
+   {
+    "action_id": "12.1",
+    "completes": true,
+    "doc_id": "RCB-EML-0240",
+    "quote": "Please find attached the revised MEWP method statement for Pier 2, issued today in response to Action 12.1 of Progress Meeting 12."
+   },
+   {
+    "action_id": "12.2",
+    "completes": true,
+    "doc_id": "RCB-LET-0031",
+    "quote": "We confirm the pile-cap bolt layout at Pier 2 is as shown on drawing RCB-STR-221 Rev C, in response to Action 12.2."
+   },
+   {
+    "action_id": "12.4",
+    "completes": false,
+    "doc_id": "RCB-NCR-0014",
+    "quote": "status open, target close 2026-05-20"
+   }
+  ],
+  "source": "canned"
+ },
+ "read_minutes": {
+  "actions": [
+   {
+    "due": "2026-05-11",
+    "id": "12.1",
+    "owner": "Contractor",
+    "quote": "Contractor to issue the revised MEWP method statement for Pier 2 by 2026-05-11."
+   },
+   {
+    "due": "2026-05-18",
+    "id": "12.2",
+    "owner": "Engineer",
+    "quote": "Engineer to confirm the pile-cap bolt layout at Pier 2 by 2026-05-18."
+   },
+   {
+    "due": "2026-05-25",
+    "id": "12.3",
+    "owner": "Employer",
+    "quote": "Employer to issue the east berm access dates for June by 2026-05-25."
+   },
+   {
+    "due": "2026-06-01",
+    "id": "12.4",
+    "owner": "Contractor",
+    "quote": "Contractor to close out NCR-0014 (edge protection on the east berm) by 2026-06-01."
+   }
+  ],
+  "draft": "[mock draft: read_minutes] Based on the supplied data only: {\"as_of\": \"2026-06-15\", \"minutes\": {\"chair\": \"Priya Nair\", \"date\": \"2026-05-04\", \"id\": \"RCB-MOM-0012\", \"text\": \"Action 12.1 — Contractor to issue the revised MEWP method statement for Pier 2 by 2026-05-11.\\nAction 12.2 — Engineer to confirm the pile-cap bolt layout at Pier 2 by 2026-05-18.\\nAction 12.3 — Employer to issue the east berm access dates for June by 2026-05-25.\\nAction 12.4 — Contractor to close out NCR-0014 (edge protection on the east berm) by 2026-06-01.\\nItem 6.4 (discussion only, not listed under Actions): The Contractor noted that river levels would be watched daily.\"}}",
+  "skipped": [
+   {
+    "item": "6.4",
+    "reason": "discussion only: no owner, no due date, not under Actions"
+   }
+  ],
+  "source": "canned"
+ },
+ "recalc_after_chair": {
+  "agenda_rows": [
+   {
+    "due": "2026-05-25",
+    "id": "12.3",
+    "overdue_days": 21,
+    "owner": "Employer",
+    "quote": "Employer to issue the east berm access dates for June by 2026-05-25.",
+    "status": "Open — evidence not found"
+   },
+   {
+    "due": "2026-06-01",
+    "id": "12.4",
+    "overdue_days": 14,
+    "owner": "Contractor",
+    "quote": "Contractor to close out NCR-0014 (edge protection on the east berm) by 2026-06-01.",
+    "status": "Open — evidence not found"
+   }
+  ],
+  "count_line": "Meeting RCB-MOM-0012 (2026-05-04). Tracked as of 2026-06-15. Counts (code): 4 actions extracted; 2 closed (1 late); 2 open and overdue (21, 14 days).",
+  "counts": {
+   "candidates": 0,
+   "candidates_early": 0,
+   "candidates_late": 0,
+   "closed": 2,
+   "closed_late": 1,
+   "extracted": 4,
+   "open": 2,
+   "open_evidence_not_found": 2,
+   "open_overdue": 2,
+   "overdue_days": [
+    21,
+    14
+   ]
+  },
+  "decisions": {
+   "12.1": "confirm",
+   "12.2": "confirm"
+  },
+  "rows": [
+   {
+    "days_vs_due": null,
+    "days_vs_due_text": null,
+    "due": "2026-05-25",
+    "evidence_date": null,
+    "evidence_doc": null,
+    "evidence_quote": null,
+    "id": "12.3",
+    "overdue_days": 21,
+    "owner": "Employer",
+    "quote": "Employer to issue the east berm access dates for June by 2026-05-25.",
+    "status": "Open — evidence not found"
+   },
+   {
+    "days_vs_due": null,
+    "days_vs_due_text": null,
+    "due": "2026-06-01",
+    "evidence_date": "2026-06-15",
+    "evidence_doc": "RCB-NCR-0014",
+    "evidence_quote": "status open, target close 2026-05-20",
+    "id": "12.4",
+    "overdue_days": 14,
+    "owner": "Contractor",
+    "quote": "Contractor to close out NCR-0014 (edge protection on the east berm) by 2026-06-01.",
+    "status": "Open — evidence not found"
+   },
+   {
+    "days_vs_due": -1,
+    "days_vs_due_text": "1 day early",
+    "due": "2026-05-11",
+    "evidence_date": "2026-05-10",
+    "evidence_doc": "RCB-EML-0240",
+    "evidence_quote": "Please find attached the revised MEWP method statement for Pier 2, issued today in response to Action 12.1 of Progress Meeting 12.",
+    "id": "12.1",
+    "overdue_days": null,
+    "owner": "Contractor",
+    "quote": "Contractor to issue the revised MEWP method statement for Pier 2 by 2026-05-11.",
+    "status": "Closed"
+   },
+   {
+    "days_vs_due": 2,
+    "days_vs_due_text": "2 days late",
+    "due": "2026-05-18",
+    "evidence_date": "2026-05-20",
+    "evidence_doc": "RCB-LET-0031",
+    "evidence_quote": "We confirm the pile-cap bolt layout at Pier 2 is as shown on drawing RCB-STR-221 Rev C, in response to Action 12.2.",
+    "id": "12.2",
+    "overdue_days": null,
+    "owner": "Engineer",
+    "quote": "Engineer to confirm the pile-cap bolt layout at Pier 2 by 2026-05-18.",
+    "status": "Closed late"
+   }
+  ]
+ }
+}
+findings:
+  [info] Demo mode: canned proposal for read_minutes: No model JSON was returned; the canned answer for the synthetic minutes was used. Code checks it the same way.
+  [info] Demo mode: canned proposal for match_replies: No model JSON was returned; the canned answer for the synthetic minutes was used. Code checks it the same way.
+  [medium] Action 12.3 open and overdue 21 days: Employer, due 2026-05-25, as of 2026-06-15.
+  [medium] Action 12.4 open and overdue 14 days: Contractor, due 2026-06-01, as of 2026-06-15.
+cost log total: USD 0.00
+DEMO OK

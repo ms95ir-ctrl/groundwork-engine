@@ -1,0 +1,16 @@
+date,party,plant,activity,operating_h,idle_h,idle_reason
+2027-06-14,Bauhof Nord GmbH,Mobile crane,Rebar soffit Shaft 4,7,1,waiting on rebar
+2027-06-15,Bauhof Nord GmbH,Mobile crane,Rebar soffit Shaft 4,8,0,
+2027-06-16,Bauhof Nord GmbH,Mobile crane,Rebar soffit Shaft 4,8,0,
+2027-06-17,Bauhof Nord GmbH,Mobile crane,Rebar soffit Shaft 4,8,0,
+2027-06-18,Bauhof Nord GmbH,Mobile crane,Rebar soffit Shaft 4,8,0,
+2027-06-14,Al-Nahr Civil LLC,MTBM,Pipe jacking Drive 4,8,0,
+2027-06-15,Al-Nahr Civil LLC,MTBM,Pipe jacking Drive 4,8,0,
+2027-06-16,Al-Nahr Civil LLC,MTBM,Pipe jacking Drive 4,6,2,waiting on segments
+2027-06-17,Al-Nahr Civil LLC,MTBM,Pipe jacking Drive 4,5,3,wind
+2027-06-18,Al-Nahr Civil LLC,MTBM,Pipe jacking Drive 4,8,0,
+2027-06-14,Al-Nahr Civil LLC,Concrete pump,Concrete Column A1,8,0,
+2027-06-15,Al-Nahr Civil LLC,Concrete pump,Concrete Column A1,8,0,
+2027-06-16,Al-Nahr Civil LLC,Concrete pump,Concrete Column A1,6,2,late mixer
+2027-06-17,Al-Nahr Civil LLC,Concrete pump,Concrete Column A1,8,0,
+2027-06-18,Al-Nahr Civil LLC,Concrete pump,Concrete Column A1,6,2,late mixer

@@ -1,0 +1,402 @@
+contracts.delay-claim-build-up demo (mode=mock, offline, no key)
+run RUN_ID: done
+Answers supplied for human steps: {'review': 'needs_more_records'}
+  step get_data   [agent] done
+  step normalise  [agent] done
+  step study      [agent] done
+  step calculate  [code ] done
+  step check      [code ] done
+  step produce    [agent] done
+  step review     [human] done
+
+SIGN-OFF 1 ASKED: Claims lead: ready to issue, needs more records, or do not issue? You may reject the method, calendar or an activity link (the run is redone); you may not type over a coded figure. options=['ready_to_issue', 'needs_more_records', 'do_not_issue']
+  shows.case_pack: Delay case at desk date 2026-06-15 (Europe/Berlin). Calculator `delay-case-lab-0.1`.
+    Not an expert determination and not a legal finding of entitlement. Coded result for the claims lead's review, not for issue. Concurrency was not assessed.
+    Example dates: all dates in this output are synthetic example dates from the fictional demo project (June 2026 demo), not real events.
+    
+    Completeness list:
+    
+    | Item | Status |
+    | --- | --- |
+    | Accepted programme P-REV-04 | present |
+    | Event window in a source | present (C-061, SITE-044) |
+    | Lab calendar | present (`lab-weekdays-no-holidays-v1`) |
+    | Method pack | present (`TIA-single-event-lab-v1`) |
+    | Time-related preliminaries rate | present |
+    | Standing-plant record and rate | present (2 working days, 80t crane) |
+    | Head-office overhead rate | missing — cost line not calculated |
+    | Disruption / productivity records | missing — disruption not calculated |
+    | Notice actually sent | not assessed as a legal step; the notice workflow shows a draft only |
+    | Concurrent delay | not assessed (pack does not apply a concurrency rule) |
+    
+    Time-impact result (calendar `lab-weekdays-no-holidays-v1`):
+    
+    | Item | Planned | Impacted |
+    | --- | --- | --- |
+    | C Culvert install (west) | 2026-06-01 to 2026-06-19 (15 wd) | 2026-06-15 to 2026-07-03 (15 wd) |
+    | E Reinstatement | 2026-06-22 to 2026-07-03 (10 wd) | 2026-07-06 to 2026-07-17 (10 wd) |
+    | A, B, D | unchanged | unchanged |
+    | Completion | 2026-07-03 | 2026-07-17 |
+    
+    EOT: 10 working days. Calendar span: 14 days (calendar span, not a second EOT).
+    
+    Cost sheet:
+    
+    | Line | Qty | Rate (EUR) | Amount (EUR) | Basis |
+    | --- | --- | ---: | ---: | --- |
+    | Time-related site preliminaries | 10 wd | 1,150.00 /wd | 11,500.00 | EOT × prelims-sheet-P3 |
+    | 80t crane standing | 2 wd | 1,800.00 /wd | 3,600.00 | SITE-044, 3 and 4 June × plant-hire-005 |
+    | Head-office overhead | — | not in file | not calculated | missing rate |
+    | Disruption | — | no records | not calculated | missing records |
+    | **Calculated case total** |  |  | **15,100.00** | Sum of calculated lines only |
+    
+    Coded workings (locked in the output):
+    - Event window 2026-06-01 to 2026-06-12 on this calendar is 10 working days (1–5 and 8–12 June 2026). 4 June is a Thursday and is a working day in this lab calendar.
+    - Activity C cannot start until 2026-06-15. Fifteen working days from 15 June end on 2026-07-03 (15–19 June, 22–26 June, 29–30 June, 1–3 July).
+    - Activity E starts on the next working day, 2026-07-06, and ten working days end on 2026-07-17 (6–10 and 13–17 July).
+    - Planned completion 2026-07-03, new completion 2026-07-17. Calendar span: 14 calendar days. EOT in the authored unit: 10 working days (6–10 and 13–17 July). The 14-day span is not reported as the EOT.
+    - 11,500.00 + 3,600.00 = 15,100.00 EUR.
+  shows.check_log: {
+     "baseline_replays_planned_dates": true,
+     "calculator_version": "delay-case-lab-0.1",
+     "calendar": "lab-weekdays-no-holidays-v1",
+     "eot_replay": 10,
+     "method": "TIA-single-event-lab-v1",
+     "ok": true,
+     "problems": [],
+     "total_equals_sum_of_calculated_lines": true,
+     "weak_records": [
+      "Head-office overhead: missing rate",
+      "Disruption: missing records"
+     ],
+     "working_day_counts_replay": true
+    }
+  shows.draft_case_header: Willow Brook Culvert (WB-CUL-01)  [fictional]
+    Delay case EV-01  —  late access to the west bank
+    Method: TIA-single-event-lab-v1  |  Calendar: lab-weekdays-no-holidays-v1
+    Calculator: delay-case-lab-0.1  |  Desk date: 2026-06-15 (Europe/Berlin)
+    
+    Coded result, for the claims lead's review, not for issue:
+    extension of time 10 working days; impacted completion 17 July 2026;
+    calculated cost 15,100.00 EUR. Head-office overhead and disruption
+    are not calculated. Concurrency was not assessed. This is not an
+    expert determination and not a legal finding of entitlement.
+  shows.method: TIA-single-event-lab-v1
+  shows.calendar: lab-weekdays-no-holidays-v1
+  shows.disclaimer: Not an expert determination and not a legal finding of entitlement. Coded result for the claims lead's review, not for issue. Concurrency was not assessed.
+  shows.legal_sources: Contract and method content is a researched summary of public sources, not law. The paid NEC4, FIDIC, JCT and VOB/B (Beuth/DIN) texts and AACE 29R-03 were not bought.
+Answered 'needs_more_records' -> options were ['ready_to_issue', 'needs_more_records', 'do_not_issue']
+
+=== RESULTS ===
+{
+ "calculate": {
+  "baseline_replays_planned_dates": true,
+  "calculator_version": "delay-case-lab-0.1",
+  "calendar": "lab-weekdays-no-holidays-v1",
+  "cost_lines": [
+   {
+    "amount_eur": "11,500.00",
+    "basis": "EOT × prelims-sheet-P3",
+    "line": "Time-related site preliminaries",
+    "qty": "10 wd",
+    "rate": "1,150.00 /wd"
+   },
+   {
+    "amount_eur": "3,600.00",
+    "basis": "SITE-044, 3 and 4 June × plant-hire-005",
+    "line": "80t crane standing",
+    "qty": "2 wd",
+    "rate": "1,800.00 /wd"
+   },
+   {
+    "amount_eur": "not calculated",
+    "basis": "missing rate",
+    "line": "Head-office overhead",
+    "qty": "—",
+    "rate": "not in file"
+   },
+   {
+    "amount_eur": "not calculated",
+    "basis": "missing records",
+    "line": "Disruption",
+    "qty": "—",
+    "rate": "no records"
+   }
+  ],
+  "disclaimer": "Not an expert determination and not a legal finding of entitlement. Coded result for the claims lead's review, not for issue. Concurrency was not assessed.",
+  "event_window_working_days": 10,
+  "method": "TIA-single-event-lab-v1",
+  "stated_in": [
+   "C-061 (2026-03-03)",
+   "SITE-044 (2026-06-01)"
+  ],
+  "time_impact": {
+   "calendar_span_days": 14,
+   "eot_working_days": 10,
+   "impacted_completion": "2026-07-17",
+   "planned_completion": "2026-07-03",
+   "release_date": "2026-06-15",
+   "rows": [
+    {
+     "activity_id": "A",
+     "changed": false,
+     "duration_wd": 10,
+     "impacted_finish": "2026-05-15",
+     "impacted_start": "2026-05-04",
+     "name": "Site establishment",
+     "planned_finish": "2026-05-15",
+     "planned_start": "2026-05-04"
+    },
+    {
+     "activity_id": "B",
+     "changed": false,
+     "duration_wd": 10,
+     "impacted_finish": "2026-05-29",
+     "impacted_start": "2026-05-18",
+     "name": "West bank excavation",
+     "planned_finish": "2026-05-29",
+     "planned_start": "2026-05-18"
+    },
+    {
+     "activity_id": "C",
+     "changed": true,
+     "duration_wd": 15,
+     "impacted_finish": "2026-07-03",
+     "impacted_start": "2026-06-15",
+     "name": "Culvert install (west)",
+     "planned_finish": "2026-06-19",
+     "planned_start": "2026-06-01"
+    },
+    {
+     "activity_id": "D",
+     "changed": false,
+     "duration_wd": 15,
+     "impacted_finish": "2026-06-05",
+     "impacted_start": "2026-05-18",
+     "name": "East bank works",
+     "planned_finish": "2026-06-05",
+     "planned_start": "2026-05-18"
+    },
+    {
+     "activity_id": "E",
+     "changed": true,
+     "duration_wd": 10,
+     "impacted_finish": "2026-07-17",
+     "impacted_start": "2026-07-06",
+     "name": "Reinstatement",
+     "planned_finish": "2026-07-03",
+     "planned_start": "2026-06-22"
+    }
+   ],
+   "span_note": "calendar span, not a second EOT",
+   "status": "calculated"
+  },
+  "total_eur": "15,100.00",
+  "total_lines": [
+   "Time-related site preliminaries",
+   "80t crane standing"
+  ],
+  "workings": [
+   "Event window 2026-06-01 to 2026-06-12 on this calendar is 10 working days (1–5 and 8–12 June 2026). 4 June is a Thursday and is a working day in this lab calendar.",
+   "Activity C cannot start until 2026-06-15. Fifteen working days from 15 June end on 2026-07-03 (15–19 June, 22–26 June, 29–30 June, 1–3 July).",
+   "Activity E starts on the next working day, 2026-07-06, and ten working days end on 2026-07-17 (6–10 and 13–17 July).",
+   "Planned completion 2026-07-03, new completion 2026-07-17. Calendar span: 14 calendar days. EOT in the authored unit: 10 working days (6–10 and 13–17 July). The 14-day span is not reported as the EOT.",
+   "11,500.00 + 3,600.00 = 15,100.00 EUR."
+  ]
+ },
+ "check": {
+  "baseline_replays_planned_dates": true,
+  "calculator_version": "delay-case-lab-0.1",
+  "calendar": "lab-weekdays-no-holidays-v1",
+  "eot_replay": 10,
+  "method": "TIA-single-event-lab-v1",
+  "ok": true,
+  "problems": [],
+  "total_equals_sum_of_calculated_lines": true,
+  "weak_records": [
+   "Head-office overhead: missing rate",
+   "Disruption: missing records"
+  ],
+  "working_day_counts_replay": true
+ },
+ "get_data": {
+  "files": [
+   "programme.csv",
+   "event.json",
+   "cost-rates.csv",
+   "SITE-044.csv"
+  ],
+  "missing": [
+   "head-office overhead rate",
+   "disruption records"
+  ]
+ },
+ "normalise": {
+  "calendar": "lab-weekdays-no-holidays-v1",
+  "calendar_notes": [
+   "2026-06-04"
+  ],
+  "desk_date": "2026-06-15",
+  "example_dates": true,
+  "letters": [
+   "C-061 (2026-03-03)"
+  ],
+  "method": "TIA-single-event-lab-v1",
+  "notice_status": "drafted, not sent (notice-deadline workflow shows a draft only)",
+  "programme_ref": "P-REV-04 (2026-05-01)",
+  "timezone": "Europe/Berlin"
+ },
+ "produce": {
+  "case_json": {
+   "baseline_replays_planned_dates": true,
+   "calculator_version": "delay-case-lab-0.1",
+   "calendar": "lab-weekdays-no-holidays-v1",
+   "cost_lines": [
+    {
+     "amount_eur": "11,500.00",
+     "basis": "EOT × prelims-sheet-P3",
+     "line": "Time-related site preliminaries",
+     "qty": "10 wd",
+     "rate": "1,150.00 /wd"
+    },
+    {
+     "amount_eur": "3,600.00",
+     "basis": "SITE-044, 3 and 4 June × plant-hire-005",
+     "line": "80t crane standing",
+     "qty": "2 wd",
+     "rate": "1,800.00 /wd"
+    },
+    {
+     "amount_eur": "not calculated",
+     "basis": "missing rate",
+     "line": "Head-office overhead",
+     "qty": "—",
+     "rate": "not in file"
+    },
+    {
+     "amount_eur": "not calculated",
+     "basis": "missing records",
+     "line": "Disruption",
+     "qty": "—",
+     "rate": "no records"
+    }
+   ],
+   "disclaimer": "Not an expert determination and not a legal finding of entitlement. Coded result for the claims lead's review, not for issue. Concurrency was not assessed.",
+   "event_window_working_days": 10,
+   "method": "TIA-single-event-lab-v1",
+   "stated_in": [
+    "C-061 (2026-03-03)",
+    "SITE-044 (2026-06-01)"
+   ],
+   "time_impact": {
+    "calendar_span_days": 14,
+    "eot_working_days": 10,
+    "impacted_completion": "2026-07-17",
+    "planned_completion": "2026-07-03",
+    "release_date": "2026-06-15",
+    "rows": [
+     {
+      "activity_id": "A",
+      "changed": false,
+      "duration_wd": 10,
+      "impacted_finish": "2026-05-15",
+      "impacted_start": "2026-05-04",
+      "name": "Site establishment",
+      "planned_finish": "2026-05-15",
+      "planned_start": "2026-05-04"
+     },
+     {
+      "activity_id": "B",
+      "changed": false,
+      "duration_wd": 10,
+      "impacted_finish": "2026-05-29",
+      "impacted_start": "2026-05-18",
+      "name": "West bank excavation",
+      "planned_finish": "2026-05-29",
+      "planned_start": "2026-05-18"
+     },
+     {
+      "activity_id": "C",
+      "changed": true,
+      "duration_wd": 15,
+      "impacted_finish": "2026-07-03",
+      "impacted_start": "2026-06-15",
+      "name": "Culvert install (west)",
+      "planned_finish": "2026-06-19",
+      "planned_start": "2026-06-01"
+     },
+     {
+      "activity_id": "D",
+      "changed": false,
+      "duration_wd": 15,
+      "impacted_finish": "2026-06-05",
+      "impacted_start": "2026-05-18",
+      "name": "East bank works",
+      "planned_finish": "2026-06-05",
+      "planned_start": "2026-05-18"
+     },
+     {
+      "activity_id": "E",
+      "changed": true,
+      "duration_wd": 10,
+      "impacted_finish": "2026-07-17",
+      "impacted_start": "2026-07-06",
+      "name": "Reinstatement",
+      "planned_finish": "2026-07-03",
+      "planned_start": "2026-06-22"
+     }
+    ],
+    "span_note": "calendar span, not a second EOT",
+    "status": "calculated"
+   },
+   "total_eur": "15,100.00",
+   "total_lines": [
+    "Time-related site preliminaries",
+    "80t crane standing"
+   ],
+   "workings": [
+    "Event window 2026-06-01 to 2026-06-12 on this calendar is 10 working days (1–5 and 8–12 June 2026). 4 June is a Thursday and is a working day in this lab calendar.",
+    "Activity C cannot start until 2026-06-15. Fifteen working days from 15 June end on 2026-07-03 (15–19 June, 22–26 June, 29–30 June, 1–3 July).",
+    "Activity E starts on the next working day, 2026-07-06, and ten working days end on 2026-07-17 (6–10 and 13–17 July).",
+    "Planned completion 2026-07-03, new completion 2026-07-17. Calendar span: 14 calendar days. EOT in the authored unit: 10 working days (6–10 and 13–17 July). The 14-day span is not reported as the EOT.",
+    "11,500.00 + 3,600.00 = 15,100.00 EUR."
+   ]
+  },
+  "case_pack": "Delay case at desk date 2026-06-15 (Europe/Berlin). Calculator `delay-case-lab-0.1`.\nNot an expert determination and not a legal finding of entitlement. Coded result for the claims lead's review, not for issue. Concurrency was not assessed.\nExample dates: all dates in this output are synthetic example dates from the fictional demo project (June 2026 demo), not real events.\n\nCompleteness list:\n\n| Item | Status |\n| --- | --- |\n| Accepted programme P-REV-04 | present |\n| Event window in a source | present (C-061, SITE-044) |\n| Lab calendar | present (`lab-weekdays-no-holidays-v1`) |\n| Method pack | present (`TIA-single-event-lab-v1`) |\n| Time-related preliminaries rate | present |\n| Standing-plant record and rate | present (2 working days, 80t crane) |\n| Head-office overhead rate | missing — cost line not calculated |\n| Disruption / productivity records | missing — disruption not calculated |\n| Notice actually sent | not assessed as a legal step; the notice workflow shows a draft only |\n| Concurrent delay | not assessed (pack does not apply a concurrency rule) |\n\nTime-impact result (calendar `lab-weekdays-no-holidays-v1`):\n\n| Item | Planned | Impacted |\n| --- | --- | --- |\n| C Culvert install (west) | 2026-06-01 to 2026-06-19 (15 wd) | 2026-06-15 to 2026-07-03 (15 wd) |\n| E Reinstatement | 2026-06-22 to 2026-07-03 (10 wd) | 2026-07-06 to 2026-07-17 (10 wd) |\n| A, B, D | unchanged | unchanged |\n| Completion | 2026-07-03 | 2026-07-17 |\n\nEOT: 10 working days. Calendar span: 14 days (calendar span, not a second EOT).\n\nCost sheet:\n\n| Line | Qty | Rate (EUR) | Amount (EUR) | Basis |\n| --- | --- | ---: | ---: | --- |\n| Time-related site preliminaries | 10 wd | 1,150.00 /wd | 11,500.00 | EOT × prelims-sheet-P3 |\n| 80t crane standing | 2 wd | 1,800.00 /wd | 3,600.00 | SITE-044, 3 and 4 June × plant-hire-005 |\n| Head-office overhead | — | not in file | not calculated | missing rate |\n| Disruption | — | no records | not calculated | missing records |\n| **Calculated case total** |  |  | **15,100.00** | Sum of calculated lines only |\n\nCoded workings (locked in the output):\n- Event window 2026-06-01 to 2026-06-12 on this calendar is 10 working days (1–5 and 8–12 June 2026). 4 June is a Thursday and is a working day in this lab calendar.\n- Activity C cannot start until 2026-06-15. Fifteen working days from 15 June end on 2026-07-03 (15–19 June, 22–26 June, 29–30 June, 1–3 July).\n- Activity E starts on the next working day, 2026-07-06, and ten working days end on 2026-07-17 (6–10 and 13–17 July).\n- Planned completion 2026-07-03, new completion 2026-07-17. Calendar span: 14 calendar days. EOT in the authored unit: 10 working days (6–10 and 13–17 July). The 14-day span is not reported as the EOT.\n- 11,500.00 + 3,600.00 = 15,100.00 EUR.",
+  "disclaimer": "Not an expert determination and not a legal finding of entitlement. Coded result for the claims lead's review, not for issue. Concurrency was not assessed.",
+  "draft_case_header": "Willow Brook Culvert (WB-CUL-01)  [fictional]\nDelay case EV-01  —  late access to the west bank\nMethod: TIA-single-event-lab-v1  |  Calendar: lab-weekdays-no-holidays-v1\nCalculator: delay-case-lab-0.1  |  Desk date: 2026-06-15 (Europe/Berlin)\n\nCoded result, for the claims lead's review, not for issue:\nextension of time 10 working days; impacted completion 17 July 2026;\ncalculated cost 15,100.00 EUR. Head-office overhead and disruption\nare not calculated. Concurrency was not assessed. This is not an\nexpert determination and not a legal finding of entitlement.\n",
+  "draft_source": "agent (figure check passed)",
+  "legal_sources": "Contract and method content is a researched summary of public sources, not law. The paid NEC4, FIDIC, JCT and VOB/B (Beuth/DIN) texts and AACE 29R-03 were not bought."
+ },
+ "review": {
+  "answer": "needs_more_records",
+  "note": "ready to issue is not a transmission; sending stays a director decision",
+  "outcome": "continue",
+  "payload": null
+ },
+ "study": {
+  "affected_activities": [
+   {
+    "activity": "C",
+    "record": "SITE-044"
+   }
+  ],
+  "method": "TIA-single-event-lab-v1",
+  "questions": [
+   "Is a head-office overhead rate available?",
+   "Are disruption records available?"
+  ]
+ }
+}
+findings:
+  [low] Missing: head-office overhead rate: Not filled in; the matching line is 'not calculated'.
+  [low] Missing: disruption records: Not filled in; the matching line is 'not calculated'.
+  [high] Impacted completion 10 working days after planned: planned 2026-07-03, impacted 2026-07-17 (coded, example dates).
+  [medium] Head-office overhead: not calculated: missing rate
+  [medium] Disruption: not calculated: missing records
+  [info] Concurrent delay not assessed: The pack applies no concurrency rule.
+  [info] Notice status: drafted, not sent (notice-deadline workflow shows a draft only)
+  [medium] Weak record: Head-office overhead: missing rate. The agent flags a weak record; the coded numbers are not changed.
+  [medium] Weak record: Disruption: missing records. The agent flags a weak record; the coded numbers are not changed.
+cost log total: USD 0.00
+DEMO OK

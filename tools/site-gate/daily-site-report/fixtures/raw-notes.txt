@@ -1,0 +1,48 @@
+id: N-D16-01
+sent: 2027-06-16 16:40
+channel: WhatsApp
+author: Lukas Weber, Polier, Bauhof Nord GmbH
+text:
+16. Juni 2027, Schacht 4. Wetter laut Baustellenstation, abgelesen 14:00
+durch Polier Weber: bewölkt, 28 °C. Bewehrung Sohle, 12,4 m².
+8 Eisenflechter je 8 Stunden, 2 Tischler je 8 Stunden.
+Autokran 8 Betriebsstunden, 0 Stillstand.
+Lieferung DN-4418: 4,2 t Betonstahl von Stahlwerk Ost.
+Toolbox um 06:30, keine Verletzungen.
+Anweisung Bauleiter: Sohle vor dem Betonieren fotografieren
+(Foto PHOTO-1601).
+
+=====
+id: N-D16-02
+sent: 2027-06-16 17:05
+channel: typed
+author: Samir Haddad, Foreman, Al-Nahr Civil LLC
+text:
+Drive 4, 16 June 2027. Jacked 10.4 m of 1800 mm pipe.
+6 miners 8 hours each, 2 fitters 8 hours each.
+MTBM operating 6 hours, idle 2 hours waiting on segment delivery.
+Toolbox talk held, no injuries. Photo PHOTO-1602 of the pipe face.
+
+=====
+id: N-D16-02-DUP
+sent: 2027-06-16 17:22
+channel: WhatsApp
+author: Samir Haddad, Foreman, Al-Nahr Civil LLC
+text:
+Drive 4, 16 June 2027. Jacked 10.4 m of 1800 mm pipe.
+6 miners 8 hours each, 2 fitters 8 hours each.
+MTBM operating 6 hours, idle 2 hours waiting on segment delivery.
+Toolbox talk held, no injuries. Photo PHOTO-1602 of the pipe face.
+
+=====
+id: N-D16-03
+sent: 2027-06-16 17:31
+channel: WhatsApp
+author: Yusuf Mansour, Foreman, Al-Nahr Civil LLC
+text:
+السلام عليكم. ١٦ يونيو ٢٠٢٧، العمود أ1.
+١٢ نجار، كل واحد ٨ ساعات.
+صبينا ١٤٫٥ م٣ خرسانة.
+المضخة اشتغلت ٦ ساعات وتوقفت ٢ ساعة بسبب تأخر الخلاطة.
+الجو: مشمس، ٣٤ درجة، قاله مراقب الموقع الساعة ١٣:٠٠.
+تم عقد حديث السلامة. لا إصابات.

@@ -1,0 +1,15 @@
+{
+  "tool_id": "site-gate.labour-and-plant-records",
+  "mode": "mock",
+  "status": "done",
+  "steps": [
+    "gather",
+    "normalise",
+    "study",
+    "calculate",
+    "check",
+    "draft",
+    "signoff",
+    "finalise"
+  ]
+}

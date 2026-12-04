@@ -1,0 +1,47 @@
+id: qs-office.budget-against-forecast
+name: Budget against forecast
+department: qs-office
+starred: false
+status: engine   # derived by scripts/derive_status.py; vocabulary there
+signoff_by: Commercial manager (the QS prepares; the commercial manager accepts or substitutes the forecast)
+spec: specs/qs-office/budget-against-forecast.md
+sources_note: Researched summary, not an implementation of AACE RP 80R-13 or ANSI/EIA-748. The 10% divergence flag is a project rule, not an AACE threshold.
+summary: >
+  Per package: progress, earned value, CPI, commitment-based EAC (draft recommendation) and CPI-style EAC
+  (comparison only), VAC under both, a divergence flag, and unaccepted risk lines at full allowance.
+inputs:
+  - {id: packages, file: packages.csv, desc: "Budget, committed, invoiced, quantity budget and installed (or stated progress) per package"}
+  - {id: risks, file: risks.csv, desc: "Risk allowances, not instructed, status unaccepted"}
+  - {id: project, file: project.json, desc: "Cutoff date, currency, divergence threshold"}
+outputs:
+  - Draft cost report (package table, both forecasts, flags, risk lines at full allowance, totals with and without accepted risks)
+  - Findings (flagged packages, commitment above budget, refused divisors)
+steps:
+  - {id: get-data, title: Get data, kind: agent}
+  - {id: normalise, title: Normalise, kind: code}
+  - {id: study, title: Study, kind: agent}
+  - {id: calculate, title: Calculate in code, kind: code}
+  - {id: check, title: Check, kind: code}
+  - {id: summary, title: Draft summary for the commercial manager, kind: agent}
+  - {id: produce-output, title: Produce output, kind: code}
+  - {id: signoff, title: Commercial manager sign-off, kind: human, options: [Accept commitment forecast, Substitute forecast, Accept risks, Drop risks, Send back]}
+  - {id: record, title: Record the decision, kind: code}
+demo:
+  project: SYN-Willow Reach Outfall (synthetic)
+  expected:
+    ev_total_cents: 37908096
+    etc_commit_total_cents: 18330000
+    eac_commit_total_cents: 48040000
+    eac_cpi_total_cents: 37683336
+    vac_commit_total_cents: -1500000
+    eac_commit_with_both_risks_cents: 49890000
+assumptions:
+  - "ASSUMPTION: Display is a Studio step; not a tool step."
+  - "ASSUMPTION: agent steps return narrative text only; the bundle is loaded by code from ctx.input or fixtures."
+  - "ASSUMPTION: EV = round-half-up(budget × installed / qty_budget) to cents, computed from the quantity ratio, not from a rounded progress figure; CPI is shown to 4 decimals and is not used to derive any money figure."
+  - "ASSUMPTION: the portfolio EAC_cpi is the sum of the package lines (spec: not a second method); it is refused (null) if any package's CPI forecast is refused."
+  - "ASSUMPTION: the divergence flag uses >= 10% on the unrounded ratio; the percentage is displayed to 2 decimals."
+  - "ASSUMPTION: a package with zero invoiced gets no CPI and no CPI forecast (refused, not invented), per spec rule 3; it is not flagged."
+  - "ASSUMPTION: sign-off options beyond 'accept commitment forecast' (substitute, blend, accept or drop risks) are recorded as the manager's choice; the demo does not recompute with a substituted figure because the spec defines no input for it."
+  - "ASSUMPTION: Preliminaries progress is the stated 0.50 (4 of 8 months), carried as progress_basis 'stated_0.50' in the data."
+left_for_another_seat: "Real-model run (brief 5) not done: owner guardrails forbid model API calls for this seat."

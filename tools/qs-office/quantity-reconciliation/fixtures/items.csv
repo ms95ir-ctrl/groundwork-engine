@@ -1,0 +1,10 @@
+item,description,unit,design_qty,bill_qty,installed_qty,status,method
+1.1.10,Excavation in soft material,m3,1010.00,1200.00,980.00,complete,none
+1.2.20,In-situ concrete C30/37 in walls,m3,318.50,320.00,280.00,in_progress,none
+1.3.15,Reinforcement bars,t,41.800,42.000,38.400,in_progress,none
+2.1.05,Precast culvert units,nr,12,12,8,in_progress,none
+3.1.10,Outlet headwall concrete,m3,20.62,20.00,20.62,complete,none
+3.2.05,Handrailing posts,nr,16,16,15,complete,none
+4.1.10,Coping stones,m,,8.50,,not_started,none
+4.2.05,Rip-rap at outlet,m3,12.00,,0,not_started,none
+5.1.10,Access chamber covers,nr,4,4,4,complete,none

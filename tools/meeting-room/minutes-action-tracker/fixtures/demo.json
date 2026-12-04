@@ -1,0 +1,16 @@
+{
+  "project": "Helmsford Riverside Cycle Bridge (fictional)",
+  "as_of": "2026-06-15",
+  "minutes": {
+    "id": "RCB-MOM-0012", "date": "2026-05-04", "chair": "Priya Nair",
+    "text": "Action 12.1 \u2014 Contractor to issue the revised MEWP method statement for Pier 2 by 2026-05-11.\nAction 12.2 \u2014 Engineer to confirm the pile-cap bolt layout at Pier 2 by 2026-05-18.\nAction 12.3 \u2014 Employer to issue the east berm access dates for June by 2026-05-25.\nAction 12.4 \u2014 Contractor to close out NCR-0014 (edge protection on the east berm) by 2026-06-01.\nItem 6.4 (discussion only, not listed under Actions): The Contractor noted that river levels would be watched daily."
+  },
+  "documents": [
+    {"id": "RCB-EML-0240", "date": "2026-05-10", "kind": "email",
+     "text": "Please find attached the revised MEWP method statement for Pier 2, issued today in response to Action 12.1 of Progress Meeting 12."},
+    {"id": "RCB-LET-0031", "date": "2026-05-20", "kind": "letter",
+     "text": "We confirm the pile-cap bolt layout at Pier 2 is as shown on drawing RCB-STR-221 Rev C, in response to Action 12.2."},
+    {"id": "RCB-NCR-0014", "date": "2026-06-15", "kind": "register",
+     "text": "RCB-NCR-0014 Edge protection on the east berm, status open, target close 2026-05-20."}
+  ]
+}

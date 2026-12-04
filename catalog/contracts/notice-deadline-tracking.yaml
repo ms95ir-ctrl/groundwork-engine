@@ -1,0 +1,76 @@
+id: contracts.notice-deadline-tracking
+name: Notice deadline tracking
+purpose: "Each event that may need a contract notice is given a clock, the clock is computed in code from an authored rule pack, a draft notice is prepared, and a human decides whether to send it."
+department: contracts
+department_name: Contracts
+starred: true
+signoff_by: Director (or the notice signatory the owner names)
+signoff:
+  by: Director (or the notice signatory the owner names)
+  options: [send, do_not_send, take_advice]
+status: engine   # derived by scripts/derive_status.py; vocabulary there
+spec: specs/contracts/notice-deadline-tracking.md   # Consultant's name-scanned copy (3 Dec). Numbers checked equal to the 11 Nov seat copy.
+source_pr: 62
+inputs:
+  - {id: events, kind: csv, desc: "events.csv: event_id, description, awareness_date, awareness_stated_in, rule_pack, notice_already_sent"}
+  - {id: rule_packs, kind: json, desc: "Authored lab rule packs (rule-packs.json). A clause name in a file never loads a number of days by itself."}
+  - {id: sources, kind: files, desc: "Letters / minutes that state the awareness date"}
+  - {id: desk_date, kind: date, desc: "Desk date (ISO) and timezone, fixed for replay"}
+outputs:
+  - {id: clock_sheet, kind: table+json, desc: "Per clock: deadline_date, slack_calendar_days or 'not calculated' with reason"}
+  - {id: check_log, kind: json}
+  - {id: draft_notice, kind: text, desc: "Draft notice, never sent, deadline labelled a coded aid"}
+  - {id: findings, kind: findings}
+steps:
+  - {id: get_data,          title: "Get data",                       kind: agent, prompt: gather}
+  - {id: normalise,         title: "Normalise",                      kind: agent, prompt: normalise}
+  - {id: study,             title: "Study",                          kind: agent, prompt: study}
+  - {id: confirm_awareness, title: "Person confirms awareness dates", kind: human, options: [confirm, correct, reject], note: "ASSUMPTION gate, see assumptions. No deadline is calculated before this answer is 'confirm'."}
+  - {id: calculate,         title: "Calculate in code",              kind: code,  calc: calc.compute_sheet}
+  - {id: check,             title: "Check",                          kind: code,  calc: calc.check_sheet}
+  - {id: produce,           title: "Produce output",                 kind: agent, prompt: draft_notice, note: "code locks dates; figure check on the draft, code template used if the check fails"}
+  - {id: decision,          title: "Director decision",              kind: human, options: [send, do_not_send, take_advice]}
+fail_closed:
+  - "awareness date not person-confirmed -> every clock not calculated"
+  - "awareness date not stated in a source (inferred) -> not calculated"
+  - "rule pack not loaded / not named -> not calculated"
+  - "pack with no fixed day count (unverzueglich, forthwith, before starting) -> not calculated, obligation shown"
+  - "unit other than calendar_day / calendar_week, period type other than event_exclusive, roll-over other than none -> not calculated"
+  - "past the coded deadline is shown as 'the coded clock is after the desk date', never 'the claim is lost'"
+demo:
+  desk_date: "2026-03-20"
+  timezone: Europe/Berlin
+  calculator_version: notice-clock-lab-0.1
+  expected:
+    EV-01 notice 28 calendar days: {deadline: "2026-03-31", slack: 11}
+    EV-01 particulars 84 calendar days: {deadline: "2026-05-26", slack: 67}
+    EV-02 notice 8 weeks: {deadline: "2026-03-03", slack: -17}
+    EV-03: not calculated
+    EV-04: not calculated
+legal_content: >-
+  Contract, fee and method content is a researched summary of public sources, not law and not
+  a determination on any real contract. The paid NEC4, FIDIC, JCT and VOB/B (Beuth/DIN) texts
+  and AACE 29R-03 were not bought.
+fictional_data: >-
+  Demo project WB-CUL-01 Willow Brook Culvert, employer Riverside Lab Authority, contractor
+  Northspan Civil Ltd. All fictional. No real client data.
+example_dates: >-
+  Demo dates (March 2026 and June 2026) are example dates and are labelled so in every output.
+legal_sources:
+  - "FIDIC 2017 Sub-Clause 20.2 (public commentary): https://fidic.org/sites/default/files/Conditions%20of%20Contract%20for%20Construction%20%28Second%20Ed.%202017%29%20amendments_0.pdf ; https://cms.law/en/int/legal-updates/new-fidic-second-editions-revamped-claims-and-dispute-resolution-provisions ; https://www.fenwickelliott.com/knowledge-hub/international-quarterlies/issue-25/changes-to-the-claims-provisions-in-the-2017-fidic-red-book/"
+  - "NEC4 ECC 61.3 (public commentary): https://www.neccontract.com/news/understanding-the-purposes-of-notifications-in-nec4-contracts"
+  - "JCT 2024 booklet: https://corporate.jctltd.co.uk/wp-content/uploads/2024/04/JCT-new-edition-info-booklet-2024.pdf"
+  - "VOB/B 2016 para 6 and 2: https://www.haufe.de/id/norm/vobb-2016-6-behinderung-und-unterbrechung-der-ausfuehrung-HI10559881_p6.html ; https://www.hoai.de/gesetze-recht/vob/behinderungsanzeige/ ; https://bau-vergabe-recht.de/zusaetzliche-leistung-muss-auftragnehmer-mehrverguetung-ankuendigen/"
+  - "Spec checked these on 2026-11-11 (Europe/Berlin). They describe the contracts; they are not the contract texts. The project's own contract wins."
+assumptions:
+  - "ASSUMPTION: the spec has one sign-off (send decision). A first human gate 'confirm_awareness' is added because the owner's instruction is fail closed: no deadline until a person confirms the awareness date. Demo mode answers it with a scripted 'confirm' and says so; a real run waits for a person."
+  - "ASSUMPTION: lab first-day rule from the spec is used for every calendar_day / calendar_week pack: event day not counted, no weekend or holiday roll-over. It is a lab choice, not a finding about FIDIC or NEC4."
+  - "ASSUMPTION: slack 0 is shown as '0 calendar days remaining' (deadline equals desk date), not past."
+  - "ASSUMPTION: a clock whose rule pack names a non-numeric obligation produces one 'not calculated' row, and a draft for it (spec: drafts for EV-03/04 are prepared)."
+  - "ASSUMPTION: if notice_already_sent is 'yes' the clock is still computed but a finding says a notice is on file; the director sees it. The spec does not say to suppress."
+  - "ASSUMPTION: only the notice and particulars clocks of the spec demo are built; NEC reply/quotation clocks (open question 5) are not."
+  - "ASSUMPTION: the awareness-date check against source text only runs where the source text is in the file set (demo: C-061); other events get a low finding 'source text not in file set'."
+  - "ASSUMPTION: the Exact output uses short Event labels (EV-01 Late west-bank access, EV-03 Missing setting-out, EV-04 Delayed parapet drawing) that differ from the longer events.csv descriptions. The clock sheet uses the Exact output labels. The CSV descriptions stay as source text and are used in the EV-01 draft and the sign-off event list."
+  - "ASSUMPTION: the Exact output Start column is 'YYYY-MM-DD (source-id)', where source-id is the letter or minutes id only (C-061, SITE-017, C-070, MOM-018), not the full awareness_stated_in value from the CSV (which includes a date and, for EV-04, 'item 3.1')."
+  - "ASSUMPTION: the Exact output header line already includes 'Every date is an aid for the director, not a legal determination.' The render keeps that line verbatim and then adds the rest of the required disclaimer (lab pack; not a finding that a claim is lost or time-barred) and the example-dates label, which the Exact output section does not repeat."
+disclaimer: "Every date is an aid for the director, not a legal determination."

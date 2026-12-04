@@ -1,0 +1,3 @@
+{"tool_id": "planner.programme-quality-check", "mode": "live", "model": "openrouter/openai/gpt-4o-mini", "tokens": 207, "usd": 7.155e-05, "ts": "2026-12-04T21:56:13"}
+{"tool_id": "planner.programme-quality-check", "mode": "live", "model": "openrouter/openai/gpt-4o-mini", "tokens": 326, "usd": 0.0001173, "ts": "2026-12-04T21:56:15"}
+{"tool_id": "planner.programme-quality-check", "mode": "live", "model": "openrouter/openai/gpt-4o-mini", "tokens": 1213, "usd": 0.0003093, "ts": "2026-12-04T21:56:20"}

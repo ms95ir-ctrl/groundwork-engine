@@ -1,0 +1,6 @@
+activity_id,name,duration_wd,planned_start,planned_finish,predecessor
+A,Site establishment,10,2026-05-04,2026-05-15,
+B,West bank excavation,10,2026-05-18,2026-05-29,A
+C,Culvert install (west),15,2026-06-01,2026-06-19,B
+D,East bank works,15,2026-05-18,2026-06-05,A
+E,Reinstatement,10,2026-06-22,2026-07-03,"C,D"

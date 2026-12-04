@@ -1,0 +1,248 @@
+meeting-room.handover-pack demo (mode=mock, offline, no key)
+run RUN_ID: done
+Answers supplied for human steps: {'outgoing_manager_confirms': 'Confirm pack'}
+  step get_data   [agent] done
+  step normalise  [agent] done
+  step study      [agent] done
+  step calculate  [code ] done
+  step check      [code ] done
+  step produce    [agent] done
+  step outgoing_manager_confirms [human] done
+
+SIGN-OFF 1 ASKED: Is this pack a fair handover list? Confirmation does not close any item. options=['Confirm pack', 'Mark item handed to someone else', 'Note missing document']
+  shows.cover_line: Package TW-P2, as of 2026-06-15. Counts (code): 5 open items, of which 3 overdue; 1 pending decision with no due date; 1 expected document not found; 1 recently closed.
+  shows.open_overdue: [
+     {
+      "age_days": 48,
+      "due": "2026-05-20",
+      "id": "RCB-NCR-0014",
+      "issued": "2026-04-28",
+      "overdue_days": 26,
+      "owner": "Contractor, TW-P2",
+      "register": "NCR",
+      "status": "open",
+      "title": "Missing edge protection on the east berm",
+      "verified_quote": "Edge protection on the east berm access is incomplete. Target close 2026-05-20."
+     },
+     {
+      "age_days": 28,
+      "due": "2026-06-01",
+      "id": "RCB-RFI-0061",
+      "issued": "2026-05-18",
+      "overdue_days": 14,
+      "owner": "Engineer",
+      "register": "RFI",
+      "status": "open",
+      "title": "MEWP exclusion zone at the east berm",
+      "verified_quote": "Please confirm the exclusion zone for the MEWP operating from the east berm at Pier 2. Response required by 2026-06-01."
+     },
+     {
+      "age_days": 24,
+      "due": "2026-06-05",
+      "id": "RCB-SUB-0077",
+      "issued": "2026-05-22",
+      "overdue_days": 10,
+      "owner": "Engineer review",
+      "register": "Submittal",
+      "status": "pending review",
+      "title": "Revised MEWP lift plan",
+      "verified_quote": "Revised MEWP lift plan for Pier 2 submitted for review, due 2026-06-05."
+     }
+    ]
+  shows.open_no_due: [
+     {
+      "age_days": 61,
+      "due": null,
+      "id": "RCB-EW-0003",
+      "issued": "2026-04-15",
+      "overdue_days": null,
+      "owner": "Contractor",
+      "register": "Early warning",
+      "status": "open",
+      "title": "River level may cut east berm access",
+      "verified_quote": "Early warning: a rise in river level may cut the east berm access used by the MEWP."
+     },
+     {
+      "age_days": 42,
+      "due": null,
+      "id": "RCB-VOP-0008",
+      "issued": "2026-05-04",
+      "overdue_days": null,
+      "owner": "Engineer",
+      "register": "Variation proposal",
+      "status": "pending",
+      "title": "Omit soffit scaffold at Pier 2",
+      "verified_quote": "Proposal to omit the soffit access scaffold at Pier 2 and to proceed by MEWP, submitted 2026-05-04, awaiting instruction."
+     }
+    ]
+  shows.not_found: [
+     {
+      "item": "As-built sketch of the east berm platform",
+      "result": "not found in the file as of 2026-06-15",
+      "source": "RCB-A-012-01, package start-up note"
+     }
+    ]
+  shows.recently_closed: [
+     {
+      "closed_on": "2026-04-15",
+      "days_early": 1,
+      "days_late": 0,
+      "due": "2026-04-16",
+      "id": "RCB-RFI-0044",
+      "issued": "2026-04-02",
+      "owner": "Engineer",
+      "register": "RFI",
+      "register_date_supports_closure": true,
+      "status": "closed",
+      "title": "Cofferdam pump discharge point",
+      "verified_quote": "Closed row: \"Cofferdam pump discharge point\" answered 2026-04-15, required by 2026-04-16."
+     }
+    ]
+  shows.cover_draft: [mock draft: produce] Based on the supplied data only: {"cover_line": "Package TW-P2, as of 2026-06-15. Counts (code): 5 open items, of which 3 overdue; 1 pending decision with no due date; 1 expected document not found; 1 recently closed.", "not_found": [{"item": "As-built sketch of the east berm platform", "result": "not found in the file as of 2026-06-15", "source": "RCB-A-012-01, package start-up note"}], "open_no_due": [{"age_days": 61, "due": null, "id": "RCB-EW-0003", "issued": "2026-04-15", "overdue_days": null, "owner": "Contractor", "register": "Early warning", "status": "open", "title": "River level may cut east berm access"}, {"age_days": 42, "due": null, "id": "RCB-VOP-0008", "issued": "2026-05-04", "overdue_days": null, "owner": "Engineer", "register": "Variation proposal", "status": "pending", "title": "Omit soffit scaffold at Pier 2"}], "open_overdue": [{"age_days": 48, "due": "2026-05-20", "id": "RCB-NCR-0014", "issued": "2026-04-28", "overdue_days": 26, "owner": "Contractor, TW-P2", "register": "NCR", "status": "open", "title": "Missing edge protection on the east berm"}, {"age_days": 28, "due": "2026-06-01", "id": "RCB-RFI-0061", "issued": "2026-05-18", "overdue_days": 14, "owner": "Engineer", "register": "RFI", "status": "open", "title": "MEWP exclusion zone at the east berm"}, {"age_days": 24, "due": "2026-06-05", "id": "RCB-SUB-0077", "issued": "2026-05-22", "overdue_days": 10, "owner": "Engineer review", "register": "Submittal", "status": "pending review", "title": "Revised MEWP lift plan"}], "recently_closed": [{"closed_on": "2026-04-15", "days_early": 1, "days_late": 0, "due": "2026-04-16", "id": "RCB-RFI-0044", "issued": "2026-04-02", "owner": "Engineer", "register": "RFI", "register_date_supports_closure": true, "status": "closed", "title": "Cofferdam pump discharge point"}]}
+Answered 'Confirm pack' -> options were ['Confirm pack', 'Mark item handed to someone else', 'Note missing document']
+
+=== RESULTS ===
+{
+ "calculate": {
+  "closure_unsupported": [],
+  "counts": {
+   "no_due": 2,
+   "not_found": 1,
+   "open": 5,
+   "overdue": 3,
+   "pending_decision_no_due": 1,
+   "recently_closed": 1
+  },
+  "cover_line": "Package TW-P2, as of 2026-06-15. Counts (code): 5 open items, of which 3 overdue; 1 pending decision with no due date; 1 expected document not found; 1 recently closed.",
+  "not_found": [
+   {
+    "item": "As-built sketch of the east berm platform",
+    "result": "not found in the file as of 2026-06-15",
+    "source": "RCB-A-012-01, package start-up note"
+   }
+  ],
+  "open_no_due": [
+   {
+    "age_days": 61,
+    "due": null,
+    "id": "RCB-EW-0003",
+    "issued": "2026-04-15",
+    "overdue_days": null,
+    "owner": "Contractor",
+    "register": "Early warning",
+    "status": "open",
+    "title": "River level may cut east berm access"
+   },
+   {
+    "age_days": 42,
+    "due": null,
+    "id": "RCB-VOP-0008",
+    "issued": "2026-05-04",
+    "overdue_days": null,
+    "owner": "Engineer",
+    "register": "Variation proposal",
+    "status": "pending",
+    "title": "Omit soffit scaffold at Pier 2"
+   }
+  ],
+  "open_not_yet_due": [],
+  "open_overdue": [
+   {
+    "age_days": 48,
+    "due": "2026-05-20",
+    "id": "RCB-NCR-0014",
+    "issued": "2026-04-28",
+    "overdue_days": 26,
+    "owner": "Contractor, TW-P2",
+    "register": "NCR",
+    "status": "open",
+    "title": "Missing edge protection on the east berm"
+   },
+   {
+    "age_days": 28,
+    "due": "2026-06-01",
+    "id": "RCB-RFI-0061",
+    "issued": "2026-05-18",
+    "overdue_days": 14,
+    "owner": "Engineer",
+    "register": "RFI",
+    "status": "open",
+    "title": "MEWP exclusion zone at the east berm"
+   },
+   {
+    "age_days": 24,
+    "due": "2026-06-05",
+    "id": "RCB-SUB-0077",
+    "issued": "2026-05-22",
+    "overdue_days": 10,
+    "owner": "Engineer review",
+    "register": "Submittal",
+    "status": "pending review",
+    "title": "Revised MEWP lift plan"
+   }
+  ],
+  "recently_closed": [
+   {
+    "closed_on": "2026-04-15",
+    "days_early": 1,
+    "days_late": 0,
+    "due": "2026-04-16",
+    "id": "RCB-RFI-0044",
+    "issued": "2026-04-02",
+    "owner": "Engineer",
+    "register": "RFI",
+    "register_date_supports_closure": true,
+    "status": "closed",
+    "title": "Cofferdam pump discharge point"
+   }
+  ]
+ },
+ "check": {
+  "failed": [],
+  "verified_quotes": {
+   "RCB-EW-0003": "Early warning: a rise in river level may cut the east berm access used by the MEWP.",
+   "RCB-NCR-0014": "Edge protection on the east berm access is incomplete. Target close 2026-05-20.",
+   "RCB-RFI-0044": "Closed row: \"Cofferdam pump discharge point\" answered 2026-04-15, required by 2026-04-16.",
+   "RCB-RFI-0061": "Please confirm the exclusion zone for the MEWP operating from the east berm at Pier 2. Response required by 2026-06-01.",
+   "RCB-SUB-0077": "Revised MEWP lift plan for Pier 2 submitted for review, due 2026-06-05.",
+   "RCB-VOP-0008": "Proposal to omit the soffit access scaffold at Pier 2 and to proceed by MEWP, submitted 2026-05-04, awaiting instruction."
+  }
+ },
+ "get_data": {
+  "draft": "[mock draft: get_data] Based on the supplied data only: {\"package\": \"TW-P2\", \"registers\": {\"Early warning\": 1, \"NCR\": 1, \"RFI\": 2, \"Submittal\": 1, \"Variation proposal\": 1}}",
+  "missing_registers": [],
+  "registers": {
+   "Early warning": 1,
+   "NCR": 1,
+   "RFI": 2,
+   "Submittal": 1,
+   "Variation proposal": 1
+  }
+ },
+ "normalise": {
+  "draft": "[mock draft: normalise] Based on the supplied data only: {\"statuses\": [\"closed\", \"open\", \"pending\", \"pending review\"]}",
+  "statuses_seen": [
+   "closed",
+   "open",
+   "pending",
+   "pending review"
+  ]
+ },
+ "outgoing_manager_confirms": {
+  "answer": "Confirm pack",
+  "note": "",
+  "outcome": "continue",
+  "payload": null
+ },
+ "produce": "[mock draft: produce] Based on the supplied data only: {\"cover_line\": \"Package TW-P2, as of 2026-06-15. Counts (code): 5 open items, of which 3 overdue; 1 pending decision with no due date; 1 expected document not found; 1 recently closed.\", \"not_found\": [{\"item\": \"As-built sketch of the east berm platform\", \"result\": \"not found in the file as of 2026-06-15\", \"source\": \"RCB-A-012-01, package start-up note\"}], \"open_no_due\": [{\"age_days\": 61, \"due\": null, \"id\": \"RCB-EW-0003\", \"issued\": \"2026-04-15\", \"overdue_days\": null, \"owner\": \"Contractor\", \"register\": \"Early warning\", \"status\": \"open\", \"title\": \"River level may cut east berm access\"}, {\"age_days\": 42, \"due\": null, \"id\": \"RCB-VOP-0008\", \"issued\": \"2026-05-04\", \"overdue_days\": null, \"owner\": \"Engineer\", \"register\": \"Variation proposal\", \"status\": \"pending\", \"title\": \"Omit soffit scaffold at Pier 2\"}], \"open_overdue\": [{\"age_days\": 48, \"due\": \"2026-05-20\", \"id\": \"RCB-NCR-0014\", \"issued\": \"2026-04-28\", \"overdue_days\": 26, \"owner\": \"Contractor, TW-P2\", \"register\": \"NCR\", \"status\": \"open\", \"title\": \"Missing edge protection on the east berm\"}, {\"age_days\": 28, \"due\": \"2026-06-01\", \"id\": \"RCB-RFI-0061\", \"issued\": \"2026-05-18\", \"overdue_days\": 14, \"owner\": \"Engineer\", \"register\": \"RFI\", \"status\": \"open\", \"title\": \"MEWP exclusion zone at the east berm\"}, {\"age_days\": 24, \"due\": \"2026-06-05\", \"id\": \"RCB-SUB-0077\", \"issued\": \"2026-05-22\", \"overdue_days\": 10, \"owner\": \"Engineer review\", \"register\": \"Submittal\", \"status\": \"pending review\", \"title\": \"Revised MEWP lift plan\"}], \"recently_closed\": [{\"closed_on\": \"2026-04-15\", \"days_early\": 1, \"days_late\": 0, \"due\": \"2026-04-16\", \"id\": \"RCB-RFI-0044\", \"issued\": \"2026-04-02\", \"owner\": \"Engineer\", \"register\": \"RFI\", \"register_date_supports_closure\": true, \"status\": \"closed\", \"title\": \"Cofferdam pump discharge point\"}]}",
+ "study": "[mock draft: study] Based on the supplied data only: {\"registers\": {\"Early warning\": [\"RCB-EW-0003\"], \"NCR\": [\"RCB-NCR-0014\"], \"RFI\": [\"RCB-RFI-0061\", \"RCB-RFI-0044\"], \"Submittal\": [\"RCB-SUB-0077\"], \"Variation proposal\": [\"RCB-VOP-0008\"]}}"
+}
+findings:
+  [high] RCB-NCR-0014 overdue 26 days: NCR, due 2026-05-20, owner Contractor, TW-P2.
+  [medium] RCB-RFI-0061 overdue 14 days: RFI, due 2026-06-01, owner Engineer.
+  [medium] RCB-SUB-0077 overdue 10 days: Submittal, due 2026-06-05, owner Engineer review.
+  [low] RCB-EW-0003 open with no due date: Aged 61 days.
+  [low] RCB-VOP-0008 open with no due date: Aged 42 days.
+  [medium] Expected document not found: As-built sketch of the east berm platform: RCB-A-012-01, package start-up note
+cost log total: USD 0.00
+DEMO OK
