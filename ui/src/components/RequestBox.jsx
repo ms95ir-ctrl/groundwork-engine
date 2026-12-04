@@ -1,0 +1,53 @@
+import React, { useState } from 'react';
+import { routeRequest } from '../api.js';
+import { text as t } from '../copy.js';
+
+// A1: plain request -> Coordinator's pick + one-sentence reason -> Confirm (starts run) or Change (back to the picker).
+export default function RequestBox({ tools, running, onConfirm, onChange }) {
+  const [text, setText] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [route, setRoute] = useState(null);
+  const [err, setErr] = useState('');
+  const submit = async (e) => {
+    e.preventDefault();
+    if (!text.trim()) return;
+    setBusy(true); setErr(''); setRoute(null);
+    try { setRoute(await routeRequest(text.trim())); } catch (x) { setErr(`The Coordinator could not route this: ${x.message}`); }
+    setBusy(false);
+  };
+  const tool = route?.tool_id && tools.find((t) => t.id === route.tool_id);
+  const dept = tool?.department_name || route?.department;
+  return (
+    <section className="panel" aria-labelledby="req-h" data-testid="request-box">
+      <h2 id="req-h" className="panel-h">Ask the Coordinator <span>plain request</span></h2>
+      <form onSubmit={submit} className="p-2 flex flex-col sm:flex-row gap-2">
+        <label htmlFor="req-in" className="sr-only">Describe what you need</label>
+        <input id="req-in" data-testid="request-input" value={text} onChange={(e) => setText(e.target.value)} disabled={running}
+          placeholder="e.g. Check this month's valuation against measured quantities"
+          className="flex-1 min-w-0 bg-bg border border-line rounded px-2 py-1.5 text-sm disabled:opacity-40" />
+        <button data-testid="request-submit" className="btn" disabled={busy || running || !text.trim()}>{busy ? 'Routing' : 'Route request'}</button>
+      </form>
+      {err && <p role="alert" className="px-3 pb-2 text-sm text-bad">{err}</p>}
+      {route && (
+        <div className="px-3 pb-3 text-sm" aria-live="polite">
+          {tool ? (
+            <>
+              <p data-testid="route-pick"><span className="text-mute text-xs font-mono">COORDINATOR PICKS </span><b>{dept}</b> → <b>{t(tool.name)}</b></p>
+              <p data-testid="route-reason" className="text-mute mt-0.5">{t(route.reason)}</p>
+              <div className="flex gap-2 mt-2">
+                <button data-testid="route-confirm" className="btn bg-ok/20 border-ok/50" disabled={running} onClick={() => { onConfirm(tool, route.route_id); setRoute(null); }}>Confirm and start</button>
+                <button data-testid="route-change" className="btn" onClick={() => { setRoute(null); onChange(); }}>Change</button>
+              </div>
+            </>
+          ) : (
+            <>
+              <p data-testid="route-reason" className="text-mute">{t(route.reason) || 'No tool matched this request.'}</p>
+              <p data-testid="route-pick" className="mt-1">{route.tool_id ? 'That tool is not available here.' : 'No pick. Choose a tool from the picker instead.'}</p>
+              <button data-testid="route-change" className="btn mt-2" onClick={() => { setRoute(null); onChange(); }}>Open the picker</button>
+            </>
+          )}
+        </div>
+      )}
+    </section>
+  );
+}

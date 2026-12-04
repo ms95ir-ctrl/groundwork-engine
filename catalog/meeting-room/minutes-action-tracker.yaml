@@ -4,7 +4,7 @@ star: true
 department: meeting-room
 department_display: Meeting room / Project information
 signoff_by: "Chair (demo: Priya Nair, Kite & Rowan)"
-status: engine   # derived by scripts/derive_status.py; vocabulary there
+status: live   # derived by scripts/derive_status.py; vocabulary there
 spec: specs/meeting-room/minutes-action-tracker.md
 line: Finds every meeting action, matches the replies, flags what's still open.
 inputs:

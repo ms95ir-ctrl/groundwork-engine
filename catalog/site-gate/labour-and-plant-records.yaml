@@ -3,7 +3,7 @@ name: Labour and plant records (weekly register)
 purpose: Labour hours and plant hours, including idle time, are totalled by trade and by activity for a day or a week, then the site manager confirms the register.
 department: site-gate
 starred: false
-status: engine   # derived by scripts/derive_status.py; vocabulary there
+status: live   # derived by scripts/derive_status.py; vocabulary there
 signoff_by: Site manager
 signoff:
   by: Site manager

@@ -60,9 +60,18 @@ _LONG = re.compile(r"\b(\d{1,2}) (%s) (\d{4})\b" % "|".join(MONTHS))
 _NUM = re.compile(r"(?<![\w.\-/])-?\d[\d,]*(?:\.\d+)?(?![\w\-])")
 
 
-def figures_in(text: str) -> set[str]:
-    """All dates (as ISO) and bare numbers in a text. Used to prove a draft quotes only coded figures."""
+_LIST_MARKER = re.compile(r"(?m)^([ \t]*)\(?\d+[.)](?=\s)")
+
+
+def figures_in(text: str, skip_list_markers: bool = False) -> set[str]:
+    """All dates (as ISO) and bare numbers in a text. Used to prove a draft quotes only coded figures.
+
+    skip_list_markers: ignore a numbered-list marker, i.e. a number at the start of a line (optionally indented),
+    written `1.`, `2)` or `(3)` and followed by whitespace. Decimals (`1.5`) and numbers inside a sentence still count.
+    """
     out: set[str] = set()
+    if skip_list_markers:
+        text = _LIST_MARKER.sub(r"\1", text)
 
     def iso(m):
         out.add(m.group(0))
@@ -83,7 +92,7 @@ def unsupported_figures(draft: str, *sources) -> set[str]:
     allowed: set[str] = set()
     for s in sources:
         allowed |= figures_in(s if isinstance(s, str) else json.dumps(s, default=str, ensure_ascii=False))
-    return figures_in(draft) - allowed
+    return figures_in(draft, skip_list_markers=True) - allowed  # list markers in the DRAFT are not figures; sources stay lenient
 
 
 def canned_llm(tool_dir: str):

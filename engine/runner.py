@@ -12,9 +12,12 @@ import time
 import uuid
 from typing import Any
 
+from engine.coordinator import handover
 from engine.contract import DEFAULT_OUTCOMES, Answer, Finding, RunContext, SignOff, Tool
 from engine.catalog_status import catalog_starred, catalog_status
+from engine.figure_guard import _check_agent_output
 from engine.registry import discover
+from engine import chat as chat_mod
 from engine.store import Store
 from models.llm import CURRENT_TOOL, Llm
 
@@ -56,11 +59,13 @@ class Engine:
                         "steps": [{"id": s.id, "title": s.title, "kind": s.kind} for s in c().steps()]})
         return out
 
-    def start(self, tool_id: str, input_: dict | None = None) -> str:
+    def start(self, tool_id: str, input_: dict | None = None, route_id: str | None = None) -> str:
         if tool_id not in self.tools:
             raise RunError(f"unknown tool {tool_id}")
         run_id = uuid.uuid4().hex[:12]
         self.store.create_run(run_id, tool_id, input_ or {})
+        if route_id:
+            self.store.link_route(route_id, run_id)
         return run_id
 
     def _ev(self, run_id, type_, **data):
@@ -78,7 +83,8 @@ class Engine:
         def on_finding(f: Finding):
             fid = self.store.add_finding(run_id, cur["step"], f)
             self._ev(run_id, "finding.created", step_id=cur["step"], finding={
-                "id": fid, "severity": f.severity, "title": f.title, "detail": f.detail, "status": "Open"})
+                "id": fid, "severity": f.severity, "title": f.title, "detail": f.detail, "status": "Open",
+                **({"code": f.code, "step_id": cur["step"]} if f.code else {})})
         ctx._on_finding = on_finding
         def call_llm(name, data):
             tok = CURRENT_TOOL.set(run["tool_id"])
@@ -90,6 +96,8 @@ class Engine:
         ctx._cur = cur  # type: ignore[attr-defined]
         for s in steps_done:
             ctx.results[s["step_id"]] = s["result"]
+            if "verified" in s:  # agent step with a figure-check verdict (Store.steps)
+                ctx.checks[s["step_id"]] = {k: s[k] for k in ("verified", "unsupported_figures", "retried")}
             if s["kind"] == "human" and isinstance(s["result"], dict):
                 r = s["result"]
                 ctx.answers[s["step_id"]] = Answer(r.get("answer"), r.get("note", ""), r.get("payload"))
@@ -123,10 +131,7 @@ class Engine:
             if fresh:
                 self._ev(run_id, "run.started", tool_id=run["tool_id"], department=dept,
                          signoff_by=tool_cls.signoff_by, steps=[{"id": s.id, "kind": s.kind, "title": s.title} for s in steps])
-                self._node(run_id, "coordinator", "running")
-                self._ev(run_id, "agent.message", actor="Coordinator",
-                         text=f"Request received. Handing to {dname} for {run['tool_id']}.")
-                self._node(run_id, "coordinator", "done")
+                handover(self, run_id, run, tool_cls, steps)  # A3: coordinator -> department -> first step
             self._node(run_id, f"department:{dept}", "running")
             i = run["next_step"]
             while i < len(steps):
@@ -147,6 +152,9 @@ class Engine:
                 except Exception as e:  # noqa: BLE001
                     self._fail(run_id, dept, st.id, i, st.kind, str(e))
                     return self.store.get_run(run_id)
+                fig = {}  # figure rule for every agent step (engine/figure_guard.py): {verified, unsupported_figures, retried}
+                if st.kind == "agent":
+                    out, fig = _check_agent_output(ctx, st, out)
                 if st.kind == "human":
                     if not isinstance(out, SignOff):
                         self._fail(run_id, dept, st.id, i, st.kind, "human step must return SignOff")
@@ -161,14 +169,16 @@ class Engine:
                     self._ev(run_id, "run.waiting", step_id=st.id)
                     return self.store.get_run(run_id)
                 self.store.save_step(run_id, i, st.id, st.kind, "done", out)
+                if fig:
+                    self.store.save_check(run_id, st.id, fig)
                 if st.kind == "agent":
-                    self._ev(run_id, "agent.message", step_id=st.id, actor=dname, text=str(out))
+                    self._ev(run_id, "agent.message", step_id=st.id, actor=dname, text=str(out), **fig)
                     if self.step_delay_ms and self.llm.mode == "mock":
                         time.sleep(self.step_delay_ms / 1000)
                 else:
                     self._ev(run_id, "code.result", step_id=st.id, text=f"{st.title}: done",
                              data=out if isinstance(out, dict) else {"value": out})
-                self._ev(run_id, "step.finished", step_id=st.id)
+                self._ev(run_id, "step.finished", step_id=st.id, **fig)
                 self._node(run_id, f"step:{st.id}", "done")
                 ctx.results[st.id] = out
                 i += 1
@@ -240,12 +250,14 @@ class Engine:
                 self.store.set_run(run_id, status="running", next_step=i + 1)
         return self.execute(run_id)
 
-    def chat(self, run_id: str, text: str) -> None:
-        if not self.store.get_run(run_id):
-            raise RunError("unknown run")
-        self._ev(run_id, "chat.message", actor="You", text=text)
-        self._ev(run_id, "chat.message", actor="Coordinator",
-                 text="Noted. Figures only ever come from code; I can point you at the step that produced them.")
+    def rerun_from(self, run_id: str, step_id: str) -> dict:
+        """Re-run from a step: earlier results kept, that step and later ones recomputed by execute()."""
+        with self._lock(run_id):
+            info = chat_mod.prepare_rerun(self, run_id, step_id)
+        return {**self.execute(run_id), "rerun": info}
+
+    def chat(self, run_id: str, text: str, **kw) -> dict:
+        return chat_mod.chat(self, run_id, text, **kw)  # answers from the run's own data; see engine/chat.py
 
     def set_finding(self, run_id: str, fid: str, status: str) -> None:
         if status not in ("Open", "Confirmed", "Dismissed"):

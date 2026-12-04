@@ -9,6 +9,15 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 import { DEPARTMENTS } from '../src/departments.js';
 export { DEPARTMENTS };
 
+// Top-level `status:` and `starred:` from catalog/<dept>/<tool>.yaml (regex, no YAML dependency).
+function yamlTop(dept, slug) {
+  const y = path.join(ROOT, 'catalog', dept, `${slug}.yaml`);
+  if (!fs.existsSync(y)) return {};
+  const txt = fs.readFileSync(y, 'utf8');
+  const pick = (k) => (txt.match(new RegExp(`^${k}:\\s*["']?([A-Za-z_-]+)["']?`, 'm')) || [])[1];
+  return { status: pick('status'), starred: pick('starred') };
+}
+
 function signer(dept, slug) {
   const y = path.join(ROOT, 'catalog', dept, `${slug}.yaml`);
   if (fs.existsSync(y)) {
@@ -21,8 +30,10 @@ function signer(dept, slug) {
 
 export const TOOLS = DEPARTMENTS.flatMap((d) => d.tools.map(([slug, name, star]) => {
   const sg = signer(d.id, slug);
+  const y = yamlTop(d.id, slug);
   return { id: `${d.id}.${slug}`, name, department: d.id, department_name: d.name,
-    signoff_by: sg.by, signoff_source: sg.source, signoff_options: sg.options, starred: !!star, status: star ? 'replay' : 'spec' };
+    signoff_by: sg.by, signoff_source: sg.source, signoff_options: sg.options,
+    starred: y.starred !== undefined ? y.starred === 'true' : !!star, status: y.status || 'spec' };
 }));
 
 const FINDINGS = [

@@ -1,8 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
+import Unverified from './Unverified.jsx';
+import { text } from '../copy.js';
 const TABS = ['All', 'Agent', 'Code', 'Sign-off', 'Errors'];
 const COL = { Agent: 'text-info', Code: 'text-ok', 'Sign-off': 'text-run', Errors: 'text-bad', System: 'text-mute' };
 
-export default function Feed({ feed }) {
+export default function Feed({ feed, state }) {
   const [tab, setTab] = useState('All');
   const box = useRef(null);
   const rows = tab === 'All' ? feed : feed.filter((f) => f.cat === tab);
@@ -24,10 +26,10 @@ export default function Feed({ feed }) {
       <ul ref={box} role="tabpanel" aria-live="polite" className="p-2 h-64 overflow-auto font-mono text-xs space-y-1">
         {rows.length === 0 && <li className="text-mute">Nothing here yet.</li>}
         {rows.map((f) => (
-          <li key={f.seq + f.type} className="flex gap-2">
+          <li key={f.seq + f.type} data-testid={f.handover ? 'feed-handover' : undefined} className={`flex gap-2 ${f.handover ? 'border-l-2 border-info pl-1' : ''}`}>
             <span className="text-mute shrink-0">{new Date(f.ts).toLocaleTimeString('en-GB')}</span>
             <span className={`${COL[f.cat]} shrink-0 w-[4.5rem] whitespace-nowrap`}>{f.cat}</span>
-            <span className="break-words min-w-0">{f.actor ? <b className="font-semibold">{f.actor}: </b> : null}{f.text}</span>
+            <span className="break-words min-w-0">{f.actor ? <b className="font-semibold">{text(f.actor)}: </b> : null}{text(f.text)}{f.type === 'agent.message' && state?.stepFlags[f.step_id] && <> <Unverified stepId={f.step_id} flag={state.stepFlags[f.step_id]} findings={state.findings} /></>}</span>
           </li>
         ))}
       </ul>

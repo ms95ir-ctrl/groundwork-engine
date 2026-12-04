@@ -2018,8 +2018,6 @@ Answered 'Accept within-band rows' -> options were ['Accept within-band rows', '
 }
 findings:
   [medium] Normalise: missing or unmatched quantity: 4.1.10: no design quantity (not zero)
-  [info] Remaining work on in-progress item 2.1.05: Precast culvert units: 4 nr remaining against design; 4 nr remaining against bill (verdict in_progress, not a tolerance test).
-  [info] Remaining work on not-started item 4.2.05: Rip-rap at outlet: 12.00 m3 remaining against design (verdict not_started, not a tolerance test).
   [medium] Normalise: missing or unmatched quantity: 4.2.05: no bill quantity (design row with no bill item)
   [high] Surveyor decision needed: 1.1.10 Excavation in soft material: status complete, method none. design_vs_bill -190.00 (-15.83%) outside_tolerance/unexplained; installed_vs_design -30.00 (-2.97%) outside_tolerance/unexplained; installed_vs_bill -220.00 (-18.33%) outside_tolerance/unexplained; price-band flag on (VOB/B § 2 (3) style price conversation, not a measurement verdict)
   [medium] Surveyor decision needed: 3.1.10 Outlet headwall concrete: status complete, method none. design_vs_bill 0.62 (3.10%) outside_tolerance/unexplained; installed_vs_bill 0.62 (3.10%) outside_tolerance/unexplained
@@ -2028,5 +2026,7 @@ findings:
   [medium] Surveyor decision needed: 4.2.05 Rip-rap at outlet: status not_started, method none. design_vs_bill None (None) extra_element/extra_element; installed_vs_bill None (None) extra_element/extra_element
   [info] Remaining work on in-progress item 1.2.20: In-situ concrete C30/37 in walls: 38.50 m3 remaining against design; 40.00 m3 remaining against bill (verdict in_progress, not a tolerance test).
   [info] Remaining work on in-progress item 1.3.15: Reinforcement bars: 3.400 t remaining against design; 3.600 t remaining against bill (verdict in_progress, not a tolerance test).
+  [info] Remaining work on in-progress item 2.1.05: Precast culvert units: 4 nr remaining against design; 4 nr remaining against bill (verdict in_progress, not a tolerance test).
+  [info] Remaining work on not-started item 4.2.05: Rip-rap at outlet: 12.00 m3 remaining against design (verdict not_started, not a tolerance test).
 cost log total: USD 0.00
 DEMO OK

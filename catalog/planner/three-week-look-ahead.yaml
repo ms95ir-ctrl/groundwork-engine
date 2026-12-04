@@ -3,7 +3,7 @@ name: Three-week look-ahead
 star: false
 department: planner
 signoff_by: Site manager (planner confirms crews and materials first)
-status: engine   # derived by scripts/derive_status.py; vocabulary there
+status: live   # derived by scripts/derive_status.py; vocabulary there
 spec: specs/planner/three-week-look-ahead.md
 line: Cuts the master programme into a three-week working list with crews and materials; the site manager adjusts and signs it.
 inputs:

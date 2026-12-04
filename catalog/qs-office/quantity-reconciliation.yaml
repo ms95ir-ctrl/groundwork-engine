@@ -2,7 +2,7 @@ id: qs-office.quantity-reconciliation
 name: Quantity reconciliation
 department: qs-office
 starred: false
-status: engine   # derived by scripts/derive_status.py; vocabulary there
+status: live   # derived by scripts/derive_status.py; vocabulary there
 signoff_by: Quantity surveyor
 spec: specs/qs-office/quantity-reconciliation.md
 sources_note: Researched summary, not a standard. NRM2, CESMM and paid VOB/C ATV texts were not bought, so no measurement rule is applied and every row prints method none. The 10% band is a VOB/B § 2 (3) style price conversation, not a measurement verdict.

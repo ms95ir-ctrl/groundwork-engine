@@ -3,7 +3,7 @@ name: Purchase order and invoice matching (three-way match)
 department: buyer
 star: false
 signoff_by: Accounts payable (with the project buyer if a flag is raised)
-status: engine   # derived by scripts/derive_status.py; vocabulary there
+status: live   # derived by scripts/derive_status.py; vocabulary there
 spec: specs/buyer/po-invoice-matching.md   # source: PR #60, workflows/procurement/03-po-invoice-matching.md
 summary: Line-by-line, cumulative match of PO, delivery notes and supplier invoices; flags and a recommended payable.
 inputs:

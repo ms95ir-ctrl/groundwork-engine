@@ -3,7 +3,7 @@ name: Quote levelling
 department: buyer
 star: true
 signoff_by: Buyer
-status: engine   # derived by scripts/derive_status.py; vocabulary there
+status: live   # derived by scripts/derive_status.py; vocabulary there
 spec: specs/buyer/quote-levelling.md   # source: PR #58, workflows/procurement/01-quote-levelling.md
 summary: Like-for-like comparison of supplier and subcontractor quotes, with gaps priced by a visible rule.
 inputs:

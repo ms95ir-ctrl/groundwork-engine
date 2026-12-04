@@ -40,6 +40,7 @@ SYSTEM = ("You draft wording for a person to sign off. Use ONLY the figures and 
 
 
 # The run loop sets this around each model call so every cost-log line carries the tool id.
+TOOLS_ROOT = Path(__file__).resolve().parent.parent / "tools"
 CURRENT_TOOL: ContextVar[str] = ContextVar("gw_current_tool", default="")
 
 
@@ -185,9 +186,25 @@ class Llm:
     def model_for(self, department: str) -> str:
         return (self.cfg.get("departments") or {}).get(department) or self.cfg.get("default", "openrouter/openai/gpt-4o-mini")
 
-    def _messages(self, prompt_name: str, data: Any) -> list[dict]:
-        prompt = (self.prompt_loader(prompt_name) if self.prompt_loader else None) or f"Task: {prompt_name}."
-        return [{"role": "system", "content": SYSTEM},
+    @staticmethod
+    def _tool_prompt_loader():
+        """Prompt loader of the tool being run (CURRENT_TOOL, set by the run loop): tools/<dept>/<slug>/prompts.md.
+        Used when no loader was passed, so the served app (Llm() with no arguments) still sends the tool's prompt."""
+        tid = CURRENT_TOOL.get()
+        if "." not in tid:
+            return None
+        dept, slug = tid.split(".", 1)
+        d = TOOLS_ROOT / dept / slug
+        if not d.is_dir() or ".." in tid or "/" in tid:
+            return None
+        from engine.registry import prompt_loader_for  # lazy: engine imports models.llm
+        return prompt_loader_for(d)
+
+    def _messages(self, prompt_name: str, data: Any, system: str | None = None) -> list[dict]:
+        loader = self.prompt_loader or self._tool_prompt_loader()
+        prompt = (loader(prompt_name) if loader else None) or f"Task: {prompt_name}."
+        sys_text = f"{system}\n\n{SYSTEM}" if system else SYSTEM  # a role prompt never drops the figure rule
+        return [{"role": "system", "content": sys_text},
                 {"role": "user", "content": f"{prompt}\n\nDATA:\n{json.dumps(data, sort_keys=True, default=str)}"}]
 
     def _comp(self):
@@ -203,42 +220,43 @@ class Llm:
         return {"prompt_tokens": g("prompt_tokens"), "completion_tokens": g("completion_tokens"),
                 "tokens": g("total_tokens") or g("prompt_tokens") + g("completion_tokens")}
 
-    def _mock(self, prompt_name: str, data: Any, department: str) -> str:
+    def _mock(self, prompt_name: str, data: Any, department: str, system: str | None = None) -> str:
         text = mock_text(prompt_name, data)
-        resp = self._comp()(model="gpt-4o-mini", messages=self._messages(prompt_name, data), mock_response=text)
+        resp = self._comp()(model="gpt-4o-mini", messages=self._messages(prompt_name, data, system), mock_response=text)
         out = resp.choices[0].message.content
         self._log(prompt=prompt_name, department=department, model="mock", mode="mock", usd=0.0, **self._tokens(resp))
         return out
 
-    def complete(self, prompt_name: str, data: Any, department: str = "") -> str:
+    def complete(self, prompt_name: str, data: Any, department: str = "", system: str | None = None) -> str:
+        """One model call. `system` (optional) is a role prompt placed before the fixed figure rule (SYSTEM)."""
         with self._lock:
             if os.environ.get("GW_MOCK") == "1":  # checked per call too, so it can't be bypassed later
                 self.mode = "mock"
             if self.mode == "mock":
-                out = self._mock(prompt_name, data, department)
+                out = self._mock(prompt_name, data, department, system)
                 self._report("mock")
                 return out
             if self.spent_total() >= self.cap_usd:  # total, re-read from disk before every live call
                 self.fell_back = True
-                out = self._mock(prompt_name, data, department)  # demo mode after the cap
+                out = self._mock(prompt_name, data, department, system)  # demo mode after the cap
                 self._report("mock (cap reached)")
                 return out
             pcap = self.phase_cap()
             if pcap is not None and self.spent_phase() >= pcap:
                 self.fell_back = True
-                out = self._mock(prompt_name, data, department)
+                out = self._mock(prompt_name, data, department, system)
                 self._report(f"mock (phase cap reached: {self.phase() or 'untagged'} USD {pcap:.2f})")
                 return out
             key = os.environ.get("OPENROUTER_API_KEY")  # read at call time; never printed or logged
             if not key and self._completion is None:
                 self.fell_back = True
-                out = self._mock(prompt_name, data, department)
+                out = self._mock(prompt_name, data, department, system)
                 self._report("mock (no key)")
                 return out
             model = self.model_for(department)
             kw = {"api_key": key} if key else {}
             try:
-                resp = self._comp()(model=model, messages=self._messages(prompt_name, data), **kw)
+                resp = self._comp()(model=model, messages=self._messages(prompt_name, data, system), **kw)
             except Exception as e:  # keep propagating (a test pins it), but leave a line: usd 0, class name only
                 self._log(prompt=prompt_name, department=department, model=model, mode="live", usd=0.0,
                           tokens=0, error=type(e).__name__)

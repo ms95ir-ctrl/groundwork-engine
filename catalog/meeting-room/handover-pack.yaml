@@ -4,7 +4,7 @@ star: false
 department: meeting-room
 department_display: Meeting room / Project information
 signoff_by: "Outgoing manager (demo: Tom Reeve); incoming acknowledgement optional (demo: Ana Soler)"
-status: engine   # derived by scripts/derive_status.py; vocabulary there
+status: live   # derived by scripts/derive_status.py; vocabulary there
 spec: specs/meeting-room/handover-pack.md
 line: Everything open on a package, so a new manager starts from a checked list.
 inputs:

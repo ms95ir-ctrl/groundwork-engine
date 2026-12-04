@@ -18,13 +18,13 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
   await page.getByRole('button', { name: TOOL }).click();
   await page.screenshot({ path: out('1-picker', w), fullPage: true });
   await page.getByRole('button', { name: /^Run:/ }).click();
-  await signoff('Sign off').waitFor({ timeout: 30000 });
+  await page.locator('[data-testid=signoff-option]').first().waitFor({ timeout: 30000 });
   await page.getByPlaceholder('Message the Coordinator').fill('Where does the total come from?');
   await page.getByRole('button', { name: 'Send', exact: true }).click();
   await page.waitForTimeout(900);
   await page.screenshot({ path: out('2-signoff-waiting', w), fullPage: true });
   await page.getByRole('button', { name: 'Confirmed' }).first().click();
-  await signoff('Sign off').click();
+  await page.locator('[data-testid=signoff-option]').first().click();
   await page.getByText('run: finished').waitFor({ timeout: 30000 });
   await page.waitForTimeout(500);
   await page.screenshot({ path: out('3-finished-findings', w), fullPage: true });

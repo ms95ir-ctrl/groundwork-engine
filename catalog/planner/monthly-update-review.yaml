@@ -8,7 +8,7 @@ signoff_by: Planner
 signoff:
   by: Planner
   options: ["Sign off", "Send back", "Annotate"]
-status: engine   # derived by scripts/derive_status.py; vocabulary there
+status: live   # derived by scripts/derive_status.py; vocabulary there
 spec: specs/planner/monthly-update-review.md
 source_pr: 67
 inputs:

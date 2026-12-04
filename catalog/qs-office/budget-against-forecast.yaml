@@ -2,7 +2,7 @@ id: qs-office.budget-against-forecast
 name: Budget against forecast
 department: qs-office
 starred: false
-status: engine   # derived by scripts/derive_status.py; vocabulary there
+status: live   # derived by scripts/derive_status.py; vocabulary there
 signoff_by: Commercial manager (the QS prepares; the commercial manager accepts or substitutes the forecast)
 spec: specs/qs-office/budget-against-forecast.md
 sources_note: Researched summary, not an implementation of AACE RP 80R-13 or ANSI/EIA-748. The 10% divergence flag is a project rule, not an AACE threshold.

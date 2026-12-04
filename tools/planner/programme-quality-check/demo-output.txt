@@ -1196,8 +1196,6 @@ Answered 'Return' -> options were ['Return', 'Accept with comments', 'Accept']
 }
 findings:
   [info] 9 of 10 checks failed. Recommend: return.: Recomputed finish 2026-07-29; margin to key date 2026-05-29: -61 calendar days.
-  [high] Critical path test failed: Adding 10 working days to A001 moved the project finish from 2026-07-29 to 2026-07-29 (0 working days; the path does not carry the delay through). The Must-Start-On on A010 pins the remaining dates, so a delay upstream of that constraint does not move the finish — which is the point of the test.
-  [medium] Additional check failed: Critical path length index: Critical path length 108 working days from 2026-03-02 to 2026-07-29; total float between the forecast finish and the key date 2026-05-29 is -43 working days; CPLI = (108 - 43) / 108 = 0.60; at least 0.95 expected. (not counted in the headline)
   [medium] Missing logic failed: 2 of 15 incomplete activities (13.3%) miss a predecessor (1) or a successor (2); limit 5%. Natural open start A001 and natural open finish MS12 are excluded.
   [medium] Open ends (not the project finish) failed: 2 activities have no successor although they are not the project finish: A014, A015.
   [medium] Leads (negative lags) failed: 1 relationship has a lead (negative lag); limit 0. A005 SS-2 A007.
@@ -1206,5 +1204,7 @@ findings:
   [medium] High total float failed: 3 of 15 incomplete activities (20%) have total float above 44 working days; limit 5%. A013 TF=54; A014 TF=104; A015 TF=88.
   [high] Negative total float failed: 11 incomplete activities have negative total float: A001 TF=-42; A002 TF=-42; A003 TF=-42; A004 TF=-42; A005 TF=-42; A006 TF=-20; A008 TF=-19; A009 TF=-42; A010 TF=-43; A011 TF=-43; MS12 TF=-43.
   [medium] High duration failed: 1 activity (6.7%) has a duration above 44 working days; limit 5%. A005 60 wd.
+  [high] Critical path test failed: Adding 10 working days to A001 moved the project finish from 2026-07-29 to 2026-07-29 (0 working days; the path does not carry the delay through). The Must-Start-On on A010 pins the remaining dates, so a delay upstream of that constraint does not move the finish — which is the point of the test.
+  [medium] Additional check failed: Critical path length index: Critical path length 108 working days from 2026-03-02 to 2026-07-29; total float between the forecast finish and the key date 2026-05-29 is -43 working days; CPLI = (108 - 43) / 108 = 0.60; at least 0.95 expected. (not counted in the headline)
 cost log total: USD 0.00
 DEMO OK

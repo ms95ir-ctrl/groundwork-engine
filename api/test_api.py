@@ -65,8 +65,12 @@ def test_end_to_end_event_sequence_over_http(tmp_path):
     assert [e["seq"] for e in evs] == list(range(1, len(evs) + 1))
     seq = [(e["type"], e.get("node") or e.get("step_id") or "") for e in evs
            if e["type"] != "finding.created"]
+    hand = [(e["from"], e["to"]) for e in evs if e["type"] == "agent.handover"]
+    assert hand == [("coordinator", "department:demo"), ("department:demo", "step:calc")]
     assert seq == [
-        ("run.started", ""), ("node.status", "coordinator"), ("agent.message", ""), ("node.status", "coordinator"),
+        # A3 (brief 4 Dec): the fixed Coordinator sentence became two agent.handover events
+        ("run.started", ""), ("node.status", "coordinator"), ("agent.handover", ""), ("node.status", "coordinator"),
+        ("agent.handover", ""),
         ("node.status", "department:demo"),
         ("step.started", "calc"), ("node.status", "step:calc"), ("code.result", "calc"),
         ("step.finished", "calc"), ("node.status", "step:calc"),
@@ -240,6 +244,48 @@ def test_sse_replays_only_events_after_last_event_id(tmp_path):
     cut = full[3]["seq"]
     rest = parse_sse(c.get(f"/api/runs/{rid}/events", headers={"Last-Event-ID": str(cut)}).text)
     assert [e["seq"] for e in rest] == [e["seq"] for e in full if e["seq"] > cut]
+
+
+# ---- A2 chat over HTTP ---------------------------------------------------------------------
+
+def test_chat_detail_reply_and_errors_over_http(tmp_path):
+    c = mk(tmp_path, sync=True)
+    rid = c.post("/api/runs", json={"tool_id": "demo.totals", "input": {"numbers": [500]}}).json()["run_id"]
+    assert c.post(f"/api/runs/{rid}/chat", json={"text": "status"}).json() == {"ok": True}      # default shape kept
+    r = c.post(f"/api/runs/{rid}/chat", json={"text": "explain finding f1", "detail": True}).json()
+    assert r["ok"] is True and r["intent"] == "explain_finding" and r["verified"] is True and "Sum is 500" in r["reply"]
+    assert c.post(f"/api/runs/{rid}/chat", json={"text": "explain finding f9"}).status_code == 404
+    assert c.post(f"/api/runs/{rid}/chat", json={"text": "re-run from step nope"}).status_code == 404
+    assert c.post(f"/api/runs/{rid}/chat", json={"text": "re-run from step publish"}).status_code == 409   # not run yet
+
+
+def test_chat_rerun_over_http_and_sse_order(tmp_path):
+    c = mk(tmp_path, sync=True)
+    rid = c.post("/api/runs", json={"tool_id": "demo.totals", "input": {"numbers": [500]}}).json()["run_id"]
+    c.post(f"/api/runs/{rid}/signoff", json={"choice": "Sign off"})
+    mark = parse_sse(c.get(f"/api/runs/{rid}/events").text)[-1]["seq"]
+    r = c.post(f"/api/runs/{rid}/chat", json={"text": "re-run from step draft", "detail": True}).json()
+    assert r["intent"] == "rerun_from" and r["run"]["status"] == "waiting" and r["rerun"]["kept"] == ["calc"]
+    evs = parse_sse(c.get(f"/api/runs/{rid}/events", headers={"Last-Event-ID": str(mark)}, params={"timeout": 0.3}).text)
+    t = [e["type"] for e in evs]
+    assert t[0] == "chat.message" and evs[0]["actor"] == "You"
+    assert t.index("run.rerun") < t.index("signoff.requested") < len(t) - 1
+    assert evs[-1]["type"] == "chat.message" and evs[-1]["actor"] == "Coordinator" and evs[-1]["intent"] == "rerun_from"
+    assert [e["seq"] for e in evs] == list(range(mark + 1, mark + 1 + len(evs)))
+
+
+def test_chat_structured_action_and_refs_over_http(tmp_path):
+    c = mk(tmp_path, sync=True)
+    rid = c.post("/api/runs", json={"tool_id": "demo.totals", "input": {"numbers": [500]}}).json()["run_id"]
+    r = c.post(f"/api/runs/{rid}/chat", json={"text": "", "action": "explain", "finding_id": "f1", "detail": True}).json()
+    assert r["intent"] == "explain_finding" and {"type": "finding", "id": "f1", "label": "Large total"} in r["refs"]
+    assert c.post(f"/api/runs/{rid}/chat", json={"text": "", "action": "rerun"}).status_code == 400
+    assert c.post(f"/api/runs/{rid}/chat", json={"text": "", "action": "nuke"}).status_code == 400
+    assert c.post(f"/api/runs/{rid}/chat", json={"text": "", "action": "rerun", "step_id": "zzz"}).status_code == 404
+    r = c.post(f"/api/runs/{rid}/chat", json={"text": "go", "action": "rerun", "step_id": "calc", "detail": True}).json()
+    assert r["intent"] == "rerun_from" and r["run"]["status"] == "waiting"
+    ev = [e for e in parse_sse(c.get(f"/api/runs/{rid}/events", params={"timeout": 0.3}).text) if e["type"] == "chat.message"][-1]
+    assert ev["actor"] == "Coordinator" and isinstance(ev["refs"], list) and ev["refs"][0]["type"] == "step"
 
 
 def test_cost_reports_total_cap_and_phase(tmp_path, monkeypatch):

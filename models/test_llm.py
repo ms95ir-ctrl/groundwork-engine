@@ -357,3 +357,32 @@ def test_no_phase_env_means_no_phase_field(tmp_path, monkeypatch):
     llm = Llm(mode="mock", cost_log=tmp_path / "c.jsonl")
     llm.complete("p", {}, "planner")
     assert "phase" not in json.loads((tmp_path / "c.jsonl").read_text())
+
+
+def test_served_app_style_llm_sends_the_running_tools_prompt(tmp_path):
+    """Llm() with no prompt_loader (as api/app.py builds it) still sends the tool's prompts.md section."""
+    from pathlib import Path
+    from models.llm import CURRENT_TOOL
+    root = Path(__file__).resolve().parent.parent / "tools"
+    md = sorted(root.glob("*/*/prompts.md"))[0]
+    tid = f"{md.parent.parent.name}.{md.parent.name}"
+    name = next(l[3:].strip() for l in md.read_text().splitlines() if l.startswith("## "))
+    seen = []
+
+    def comp(**kw):
+        seen.append(kw["messages"][-1]["content"])
+        return fake_resp(kw.get("mock_response", "x"))
+    llm = Llm(mode="mock", cost_log=tmp_path / "c.jsonl", completion=comp)
+    assert llm.prompt_loader is None
+    tok = CURRENT_TOOL.set(tid)
+    try:
+        out = llm.complete(name, {"a": 1})
+        CURRENT_TOOL.set("no-such.tool")
+        llm.complete(name, {"a": 1})
+        CURRENT_TOOL.set("../../etc.passwd")
+        llm.complete(name, {"a": 1})
+    finally:
+        CURRENT_TOOL.reset(tok)
+    assert out == mock_text(name, {"a": 1})                      # mock output unchanged (byte-identical)
+    assert not seen[0].startswith("Task: ") and "DATA:" in seen[0]   # the section text reached the call
+    assert seen[1].startswith(f"Task: {name}.") and seen[2].startswith(f"Task: {name}.")

@@ -1,0 +1,281 @@
+# Fresh-clone evidence (D1), 4 Dec 2026
+
+Goal: a user with an empty home and no uv, node or npm clones the repo, follows the README, and gets the demo and the UI running.
+Raw output below was captured as that user and passed through a scrubber (the token, its base64 form and any user:secret@ URL credential are replaced by `***`). Nothing here is edited except the scrubbing and the headings.
+
+## Setup (what "fresh" means here)
+
+- New Linux user `gwfresh` (`sudo useradd -m -s /bin/bash gwfresh`), home holds only the default skeleton dotfiles (`.bash_logout .bashrc .profile`). No sudo for that user. Recreated (`userdel -r`, `useradd`) before the final runs.
+- `/usr/local/bin` (where `uv`, `node`, `npm` live on this box) is hidden from that user: each command runs in a private mount namespace (`unshare -m`) with an empty tmpfs mounted over `/usr/local/bin`, then drops to `gwfresh` and starts `env -i HOME=/home/gwfresh PATH=/usr/bin:/bin ...`. `/usr/bin/node` is a symlink into `/usr/local/bin`, so it dangles there. Check as that user: `command -v uv node npm` prints nothing for all three (see below). No docker or podman on the box, so this was the chosen way.
+- GitHub clone: `git clone -b engine https://github.com/ms95ir-ctrl/groundwork-engine.git`, authenticated with an `http.extraHeader` taken from the environment (the token never appears in a command line, the URL or `.git/config`). Right after cloning: `git remote set-url origin https://github.com/ms95ir-ctrl/groundwork-engine.git`; `git remote -v` shows the plain URL and a grep of `.git/config` for the token or an Authorization header finds 0 matches.
+- Cloned GitHub SHA: `e38be73f179b802a3fe466b6050221c6e6052e5b` ("Sync engine 4546383: owner brief 4 Dec"); local `refs/heads/engine` is `454638379bd6e575649ef8e102ebc745e4588e9d`.
+- Repeat runs after fixes use a `file://` clone of my seat branch `seat/info-search/engine` (`git clone -b seat/info-search/engine file:///tmp/gwf/seat`), because the fixes are not on GitHub.
+
+Hiding check as the fresh user (GitHub clone step):
+
+```
+$ id -un; echo "HOME=$HOME PATH=$PATH"; ls -A $HOME; for c in uv node npm; do command -v $c || echo "$c: not found"; done
+gwfresh
+HOME=/home/gwfresh PATH=/usr/bin:/bin
+.bash_logout  .bashrc  .profile
+uv: not found
+node: not found
+npm: not found
+```
+
+## Attempt 1: GitHub clone e38be73, README Quick start as written: `sh demo.sh`
+
+README (then) said: "Needs `uv` ... No API key, no network" and gave no install instructions. Result:
+
+```
+$ sh demo.sh   (PATH=/usr/bin:/bin, uv/node/npm not found; clone = GitHub engine e38be73)
+GROUNDWORK_DATA=/tmp/gw-demo.oXZSUY
+env: ‘uv’: No such file or directory
+exit=1
+```
+
+Failure: raw `env: 'uv': No such file or directory`, exit 1. Cause: nothing checks for uv and the README does not say how to get it.
+
+## Attempt 2: install uv the official way (as a laptop user would, no sudo)
+
+```
+$ curl -LsSf https://astral.sh/uv/install.sh | sh
+downloading uv 0.13.13 x86_64-unknown-linux-gnu
+installing to /home/gwfresh/.local/bin
+  uv
+  uvx
+everything's installed!
+
+To add $HOME/.local/bin to your PATH, either restart your shell or run:
+
+    source $HOME/.local/bin/env (sh, bash, zsh)
+    source $HOME/.local/bin/env.fish (fish)
+exit=0
+env
+env.fish
+uv
+uvx
+fi
+
+. "$HOME/.local/bin/env"
+```
+
+## Attempt 3: install node and npm from the official tarball, no sudo
+
+First try used the `.tar.xz`; second try the `.tar.gz`.
+
+```
+# node via official tarball, no sudo
+tarball: node-v22.23.5-linux-x64.tar.xz
+tar (child): xz: Cannot exec: No such file or directory
+tar (child): Error is not recoverable: exiting now
+tar: Child returned status 2
+tar: Error is not recoverable: exiting now
+# attempt 3b: same, with the .tar.gz tarball (xz is not installed on this machine)
+tarball: node-v22.23.5-linux-x64.tar.gz
+v22.23.5
+10.9.9
+exit=0
+```
+
+Failure and fix: `tar: xz: Cannot exec` - this machine has no `xz`. The README now uses the `.tar.gz` tarball.
+
+## Attempt 4: GitHub clone e38be73 again, now with uv and node on PATH
+
+```
+$ . $HOME/.local/bin/env; sh demo.sh   (GitHub clone e38be73; uv, node, npm now in ~/.local/bin)
+/home/gwfresh/.local/bin/uv
+GROUNDWORK_DATA=/tmp/gw-demo.uxbrrY
+Downloading cpython-3.12.16-linux-x86_64-gnu (download) (33.2MiB)
+ Downloaded cpython-3.12.16-linux-x86_64-gnu (download)
+Using CPython 3.12.16
+Creating virtual environment at: .venv
+Downloading hf-xet (4.1MiB)
+Downloading litellm (52.1MiB)
+Downloading botocore (16.7MiB)
+Downloading tokenizers (3.2MiB)
+Downloading pydantic-core (2.2MiB)
+Downloading tiktoken (1.1MiB)
+Downloading playwright (51.9MiB)
+Downloading aiohttp (1.8MiB)
+Downloading pygments (1.2MiB)
+Downloading openai (2.4MiB)
+ Downloaded tiktoken
+ Downloaded pygments
+ Downloaded aiohttp
+ Downloaded pydantic-core
+ Downloaded tokenizers
+ Downloaded hf-xet
+ Downloaded openai
+ Downloaded botocore
+ Downloaded playwright
+ Downloaded litellm
+Installed 71 packages in 114ms
+[llm] mock call done; running total tonight USD 0.0000 of 5.00
+Groundwork engine demo (mode=mock, no key needed)
+tools: buyer.po-invoice-matching, buyer.procurement-schedule, buyer.quote-levelling, contracts.change-register, contracts.delay-claim-build-up, contracts.notice-deadline-tracking, demo.totals, meeting-room.decision-trail
+run d90dad94a0e9: waiting (paused for sign-off)
+  sign-off asked: Is this summary right? shows sum=100 options=['Sign off', 'Send back', 'Annotate']
+  person answered 'Sign off' -> run done
+  step calc     [code ] done
+  step draft    [agent] done
+  step signoff  [human] done
+  step publish  [code ] done
+  finding [info] Counted: 3 numbers
+  events: run.started > node.status > agent.message > node.status > node.status > step.started > node.status > finding.created > code.result > step.finished > node.status > step.started > node.status > agent.message > st
+cost log: /tmp/gw-demo-twz5ddsg/cost-log.jsonl
+cost log total: USD 0.00 (cap USD 5.00/night)
+DEMO OK
+
+UI: building ui/dist (npm ci && npm run build); log: var/ui-build.log
+UI: built ui/dist
+UI: serving ui/dist
+Groundwork engine demo: http://127.0.0.1:8000  (API: /api/health, /api/tools)
+INFO:     Started server process [1183269]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+{"tools":[{"id":"buyer.po-invoice-matching","name":"Po invoice matching","department":"buyer","department_name":"Buyer","signoff_by":"Accounts payable","starred":false,"status":"engine","steps":[{"id":"get-data","title":"Get data (agent)","kind":"agent"},{"id":"normalise","title":"Normalise (agent)"
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="data:," />
+<title>Groundwork
+```
+
+Works: demo runs, UI is built (`npm ci && npm run build`), `/api/tools` answers, `/` serves HTML. (The pgid listed at the end belongs to another agent's pytest on the box, not this user.) The failure of attempt 1 remains: no preflight, no README instructions. The "no network" claim in the README was also wrong (uv downloads Python 3.12 and packages on first run).
+
+## Fixes on seat branch (6864e99)
+
+- `demo.sh`: preflight for uv (clear message with install command and README pointer, exit 127, works even with a bare PATH: no `dirname`).
+- `scripts/build_ui.sh`: clear message when node/npm are missing (serves API only), and when the build fails (shows the node version, the needed range).
+- README section 3: "Before you start" with the uv and node install commands and what you see if either is missing; `uv run pytest -q` instead of `.venv/bin/pytest -o addopts=""` (no `.venv` exists before the first `uv run`).
+- `pyproject.toml`: `addopts = "-q"` removed; with the command-line `-q` it became `-qq` and the "N passed" line disappeared.
+- `tests/test_demo_preflight.py`: 3 tests (no uv -> message and exit 127; no npm and no ui/dist -> API-only message and exit 0; prebuilt ui/dist -> no npm noise).
+
+## Attempt 5 (final successful run): fresh user recreated, file:// clone of seat branch 6864e99, README steps verbatim
+
+The "Before you start" block was copied from README.md into a script and compared byte for byte with the README block before running.
+
+```
+# attempt 5: fresh user (home recreated), file:// clone of seat branch, README steps verbatim
+Cloning into 'groundwork-engine'...
+6864e99 info-search: demo.sh preflight (uv, node/npm), README prerequisites, preflight tests
+origin	file:///tmp/gwf/seat (fetch)
+
+# attempt 5 (cont.): README "Before you start" block, verbatim, as the fresh user
+downloading uv 0.13.13 x86_64-unknown-linux-gnu
+installing to /home/gwfresh/.local/bin
+  uv
+  uvx
+everything's installed!
+
+To add $HOME/.local/bin to your PATH, either restart your shell or run:
+
+    source $HOME/.local/bin/env (sh, bash, zsh)
+    source $HOME/.local/bin/env.fish (fish)
+/home/gwfresh/.local/bin/uv
+v22.23.5
+10.9.9
+
+# attempt 5 (cont.): sh demo.sh in the fresh clone (seat branch 6864e99); PATH set by ". $HOME/.local/bin/env"
+tools: buyer.po-invoice-matching, buyer.procurement-schedule, buyer.quote-levelling, contracts.change-register, contracts.delay-claim-build-up, contracts.notice-deadline-tracking, demo.totals, meeting
+run f91799d2d570: waiting (paused for sign-off)
+  sign-off asked: Is this summary right? shows sum=100 options=['Sign off', 'Send back', 'Annotate']
+  person answered 'Sign off' -> run done
+  step calc     [code ] done
+  step draft    [agent] done
+  step signoff  [human] done
+  step publish  [code ] done
+  finding [info] Counted: 3 numbers
+  events: run.started > node.status > agent.message > node.status > node.status > step.started > node.status > finding.created > code.result > step.finished > node.status > step.started > node.status 
+cost log: /tmp/gw-demo-k73hij0m/cost-log.jsonl
+cost log total: USD 0.00 (cap USD 5.00/night)
+DEMO OK
+
+UI: building ui/dist (npm ci && npm run build); log: var/ui-build.log
+UI: built ui/dist
+UI: serving ui/dist
+Groundwork engine demo: http://127.0.0.1:8000  (API: /api/health, /api/tools)
+INFO:     Started server process [1207561]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+--- curl
+{"ok":true,"llm_mode":"mock","tools":19}
+18 tools
+GET / -> HTTP 200, 462 bytes, content-type text/html; charset=utf-8
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="
+ui/dist:
+assets
+index.html
+
+ui/dist/assets:
+ibm-plex-mono-cyrillic-400-normal-BSMlKf0J.woff2
+ibm-plex-mono-cyrillic-400-normal-CEL4l2ZJ.woff
+ibm-plex-mono-cyrillic-600-normal-CTOM6hUh.woff2
+ibm-plex-mono-cyrillic-600-normal-fLZuRloM.woff
+ibm-plex-mono-cyrillic-ext-400-normal-DMdlQ8Kv.woff
+pkill: killing pid 1207004 failed: Operation not permitted
+pkill: killing pid 1207005 failed: Operation not permitted
+Terminated
+```
+
+`demo.sh` serves on `127.0.0.1:8000`, `/api/tools` returns 18 tools (`/api/health` says 19: it also counts the hidden `demo.totals`), and `/` returns HTTP 200 with the built `ui/dist/index.html`.
+
+Brief section 4 commands in the same clone:
+
+```
+# attempt 5 (cont.): brief section 4 commands in the fresh clone
+$ uv run pytest -q 2>&1 | tail -5
+  /home/gwfresh/groundwork-engine/tests/test_catalog_schema.py:62: UserWarning: qs-office.quantity-reconciliation: `summary` used as purpose (deprecated alias)
+    warnings.warn(f"{_tid(f)}: `{a}` used as purpose (deprecated alias)")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+911 passed, 55 warnings in 55.04s
+$ sh scripts/demo_smoke.sh 2>&1 | tail -8
+GET /api/health -> {"ok":true,"llm_mode":"mock","tools":19}
+GET /api/tools -> 18 tools
+POST /api/runs -> {"run_id":"f0ec893256ea"}
+SSE first human gate: event=signoff.requested
+data: {"signoff_id": "so-chair_12_1", "step_id": "chair_12_1", "by": "Chair", "question": "Action 12.1: does the later document complete the action? Confirm closure, or reject the match (stays open)."
+port 60203 free: yes
+orphan processes: 0
+SMOKE OK
+```
+
+## Attempt 6: what a user sees when something is missing (seat clone)
+
+```
+# attempt 6: what the fresh user sees when tools are missing (seat clone 6864e99)
+## no uv on PATH
+(uv not found)
+demo.sh: 'uv' is not installed (or not on PATH), and the demo needs it.
+  Install (no sudo):  curl -LsSf https://astral.sh/uv/install.sh | sh   then run:  . "$HOME/.local/bin/env"
+  Details: README.md, section 3 (Quick start), 'Before you start'.
+exit=127
+## uv present, no node/npm, no ui/dist
+(node/npm not found)
+DEMO OK
+
+UI: node/npm not found, so ui/dist cannot be built; serving the API only (no web page at /).
+    Install Node 22 LTS, e.g. from https://nodejs.org/dist/latest-v22.x/ (the linux-x64 .tar.gz, unpacked in ~/.local), then rerun sh demo.sh. See README.md section 3, 'Before you start'.
+UI: ui/dist not built; API only
+Groundwork engine demo: http://127.0.0.1:8011  (API: /api/health, /api/tools)
+INFO:     Started server process [1213130]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8011 (Press CTRL+C to quit)
+{"ok":true,"llm_mode":"mock","tools":19}
+GET / -> HTTP 404
+pkill: killing pid 1212892 failed: Operation not permitted
+pkill: killing pid 1212903 failed: Operation not permitted
+Terminated
+```

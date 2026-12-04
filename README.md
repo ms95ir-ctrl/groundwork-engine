@@ -28,7 +28,18 @@ If a spec gives no options the defaults are `Sign off` (continue), `Send back` (
 
 ## 3. Quick start
 
-Needs `uv` (Python 3.12, pinned in `.python-version`). No API key, no network, nothing is served beyond your own machine.
+**Before you start (once).** You need `uv` (it installs Python 3.12, pinned in `.python-version`, and the packages itself, so the first run needs the network) and, for the web UI, Node.js 20.19+ or 22.12+ with npm. No API key, no model calls, nothing is served beyond your own machine. If `uv` is missing, `sh demo.sh` prints "'uv' is not installed" with the install command and exits 127; if node/npm is missing and `ui/dist` is not built, it prints "UI: node/npm not found" and serves the API only (no page at `/`).
+
+```
+curl -LsSf https://astral.sh/uv/install.sh | sh     # installs uv to ~/.local/bin, no sudo
+. "$HOME/.local/bin/env"                             # puts ~/.local/bin on PATH (or open a new shell)
+# Node + npm, Linux x86-64, no sudo (elsewhere: your distro's nodejs and npm, nvm, or the installer from nodejs.org):
+f=$(curl -fsSL https://nodejs.org/dist/latest-v22.x/SHASUMS256.txt | grep linux-x64.tar.gz | sed 's/.*  //')
+mkdir -p ~/.local/bin && curl -fsSL -o /tmp/node.tar.gz "https://nodejs.org/dist/latest-v22.x/$f"
+tar -xzf /tmp/node.tar.gz -C ~/.local && ln -sf ~/.local/"${f%.tar.gz}"/bin/node ~/.local/bin/node && ln -sf ~/.local/"${f%.tar.gz}"/bin/npm ~/.local/bin/npm
+```
+
+Then, from the cloned folder:
 
 ```
 sh demo.sh             # the demo
@@ -39,9 +50,10 @@ make demo              # the same thing (the Makefile target just runs ./demo.sh
 
 What `demo.sh` does, in order:
 
+0. Checks that `uv` is on PATH (see above).
 1. Removes `OPENROUTER_API_KEY` and `GW_LIVE` from the environment, sets `GW_MOCK=1` and `GW_MOCK_STEP_MS=0` (override the delay with `GW_MOCK_STEP_MS`), and never reads `.env`. Mock mode is forced: no provider is called.
 2. Runs `scripts/demo.py` once: the dummy tool end to end, printing a summary.
-3. Runs `scripts/build_ui.sh`: if `ui/dist` is missing and `npm` is installed, it runs `npm ci && npm run build` in `ui/`; if that is not possible it prints one line and the demo serves the API only.
+3. Runs `scripts/build_ui.sh`: if `ui/dist` is missing and node/npm are installed, it runs `npm ci && npm run build` in `ui/` (log: `var/ui-build.log`); if node/npm is missing or the build fails it prints why and the demo serves the API only.
 4. Serves the app with uvicorn on `http://127.0.0.1:${PORT:-8000}` (default port 8000, bound to 127.0.0.1 only). If `ui/dist` exists, the API app serves it at `/`; the API is under `/api/`.
 
 **Live mode (a real model).** Put `OPENROUTER_API_KEY=...` in `.env` (git-ignored; `.env.example` shows the names) and set `GW_LIVE=1` in `.env` or the environment, then `make run`. `make run` sources `.env` and runs `uvicorn api.app:app --port 8000`. Without `GW_LIVE=1` the wrapper stays in mock mode even if a key is present; `GW_MOCK=1` forces mock even with both. The key is read from the environment at call time only. The checked-in tests and the demo run in mock mode only.
@@ -49,12 +61,14 @@ What `demo.sh` does, in order:
 **Tests and smoke test.**
 
 ```
-.venv/bin/pytest -o addopts=""     # whole suite, mock mode, no key
+uv run pytest -q                   # whole suite, mock mode, no key (prints "N passed" last)
 sh scripts/demo_smoke.sh           # starts demo.sh on a free port, checks /api/health, /api/tools, starts a run and
                                    # reads the SSE stream to the first sign-off, then stops the server and checks no process is left
 ```
 
 `scripts/morning_raw.py` prints one raw status report (recent engine commits, the pytest tail, the demo's first lines, open pull requests via `gh`, the status table if `scripts/status_table.py` exists, and the cost-log total). It reports a failing command as a failure; for instance `gh` not being logged in is shown as an error, not as zero pull requests.
+
+`scripts/status_report.py` prints the data for the STATUS report (brief 4 Dec, section 4) from files only: a per-tool table (live run, figure check, cost from `docs/evidence/live-runs.jsonl` and `docs/evidence/live/<tool-id>.md`), the USD total, and which evidence paths exist. It makes no model calls and exits 0 even when evidence is missing; `--out FILE` and `--date` are optional.
 
 ## 4. Architecture
 
@@ -62,8 +76,8 @@ sh scripts/demo_smoke.sh           # starts demo.sh on a free port, checks /api/
 - **`engine/runner.py`**: `Engine(Store, Llm, tools)` with `start`, `execute`, `resume`, `chat`, `set_finding` and `detail`. It runs steps in order, pauses at a human step, and resumes by re-calling that step with the answer. Terminal statuses: `done`, `ended`, `rejected`, and `failed` if a step raises. `engine/registry.py` discovers tools: every `tools/<dept>/<tool>/tool.py` that defines a `Tool` subclass with an `id`.
 - **Model calls (`models/llm.py`, `config/models.yaml`).** LiteLLM wrapper. Mock mode (the default) still goes through `litellm.completion(mock_response=...)` and returns a deterministic text built only from the data given, at USD 0 (`docs/llm-mock.md`). Models per department are in `config/models.yaml` (OpenRouter ids, used in live mode only). **Cost cap: USD 10.00 total for the whole run** (all tools, all days; owner brief 4 Dec). Spend is the live `usd` in tracked `docs/evidence/live-runs.jsonl` plus the local cost log, a line in both counted once, re-read before every live call (a fresh process or clone cannot reset it); once it is reached calls fall back to mock. Optional per-phase stop on top: `GW_PHASE=<name>` tags cost-log lines and `GW_PHASE_CAP_USD=<usd>` stops live calls for that phase (e.g. `GW_PHASE=B1 GW_PHASE_CAP_USD=2`). **Cost log:** one JSON line per call, with the fields `tool_id`, `mode`, `department`, `model`, `prompt`, `prompt_tokens`, `completion_tokens`, `tokens`, `usd`, `night`, `ts` and, when `GW_PHASE` is set, `phase` (older lines used `cost_usd` instead of `usd`). `Llm` writes to `var/cost-log.jsonl` by default; the served app (`api/app.py`) passes `${GROUNDWORK_DATA:-data}/cost-log.jsonl`. `var/` and `data/` are git-ignored.
 - **Storage.** SQLite via `engine/store.py` (tables: runs, steps, findings, signoffs, events). The served app uses `${GROUNDWORK_DATA:-data}/engine.db`.
-- **API (`api/app.py`, FastAPI).** `GET /api/health`, `GET /api/tools`, `GET /api/cost`, `GET /api/runs`, `GET /api/runs/:id`, `POST /api/runs`, `POST /api/runs/:id/signoff`, `POST /api/runs/:id/chat`, `PATCH /api/runs/:id/findings/:fid`.
-- **Live events (SSE).** `GET /api/runs/:id/events`. The SSE `event:` is the type and `id:` the sequence number; events are stored in SQLite and replay from `Last-Event-ID`. The stream ends after `run.finished` or `run.failed`, or when the client disconnects. Event names: `run.started`, `run.waiting`, `run.finished`, `run.failed`, `node.status`, `step.started`, `step.finished`, `step.failed`, `agent.message`, `code.result`, `finding.created`, `finding.updated`, `signoff.requested`, `signoff.resolved`, `chat.message`.
+- **API (`api/app.py`, FastAPI).** `GET /api/health`, `GET /api/tools`, `GET /api/cost`, `GET /api/runs`, `GET /api/runs/:id`, `POST /api/route {text}` (A1: the Coordinator picks a tool and says why in one sentence; returns `{route_id, tool_id, department, reason}`, `tool_id` null when nothing fits, canned pick in mock), `POST /api/runs {tool_id?, input|inputs?, route_id?}` (a `route_id` confirms that pick: 404 unknown, 409 no match, other tool or already used; `tool_id` alone is picking by hand), `POST /api/runs/:id/signoff`, `POST /api/runs/:id/chat`, `PATCH /api/runs/:id/findings/:fid`.
+- **Live events (SSE).** `GET /api/runs/:id/events`. The SSE `event:` is the type and `id:` the sequence number; events are stored in SQLite and replay from `Last-Event-ID`. The stream ends after `run.finished` or `run.failed`, or when the client disconnects. Event names: `run.started`, `run.waiting`, `run.finished`, `run.failed`, `node.status`, `step.started`, `step.finished`, `step.failed`, `agent.message`, `agent.handover` (A3, `{from, to, text}`, nodes `coordinator` -> `department:<id>` -> `step:<first step>`, once at run start; a model message each in live mode, canned in mock; a text with a figure not in its data is replaced by the canned one), `code.result`, `finding.created`, `finding.updated`, `signoff.requested`, `signoff.resolved`, `chat.message`.
 - **UI (`ui/`).** Studio's war-room front end: React + Vite + Tailwind, dark console. It lists the tools, starts a run, shows the step graph and a feed (tabs All, Agent, Code, Sign-off, Errors), the sign-off panel, findings, and a chat. It only calls relative `/api/...` paths. `ui/README.md` has its own run notes (`npm run dev` uses a fake engine API; the one-origin option and the event contract are described there).
 - **`lib/`**: shared calculation code the tools call (`cpm.py`, `earned_schedule.py`, `xer.py`, `common.py`).
 
@@ -87,24 +101,24 @@ The table is generated from `catalog/*/*.yaml` by `scripts/gen_tools_table.py`; 
 <!-- tools-table:start -->
 | Department | Tool id | Name | Signed off by | Status |
 |---|---|---|---|---|
-| buyer | `buyer.po-invoice-matching` | Purchase order and invoice matching (three-way match) | Accounts payable (with the project buyer if a flag is raised) | engine |
-| buyer | `buyer.procurement-schedule` | Procurement schedule | Procurement lead | engine |
-| buyer | `buyer.quote-levelling` | Quote levelling ★ | Buyer | engine |
-| contracts | `contracts.change-register` | Change register | Commercial manager | engine |
-| contracts | `contracts.delay-claim-build-up` | Delay claim build-up | Claims lead | engine |
-| contracts | `contracts.notice-deadline-tracking` | Notice deadline tracking ★ | Director (or the notice signatory the owner names) | engine |
-| meeting-room | `meeting-room.decision-trail` | Decision trail | Director | engine |
-| meeting-room | `meeting-room.handover-pack` | Handover pack | Outgoing manager; incoming acknowledgement optional | engine |
-| meeting-room | `meeting-room.minutes-action-tracker` | Meeting-minutes action tracker ★ | Chair | engine |
-| planner | `planner.monthly-update-review` | Monthly programme update review | Planner | engine |
+| buyer | `buyer.po-invoice-matching` | Purchase order and invoice matching (three-way match) | Accounts payable (with the project buyer if a flag is raised) | live |
+| buyer | `buyer.procurement-schedule` | Procurement schedule | Procurement lead | live |
+| buyer | `buyer.quote-levelling` | Quote levelling ★ | Buyer | live |
+| contracts | `contracts.change-register` | Change register | Commercial manager | live |
+| contracts | `contracts.delay-claim-build-up` | Delay claim build-up | Claims lead | live |
+| contracts | `contracts.notice-deadline-tracking` | Notice deadline tracking ★ | Director (or the notice signatory the owner names) | live |
+| meeting-room | `meeting-room.decision-trail` | Decision trail | Director | live |
+| meeting-room | `meeting-room.handover-pack` | Handover pack | Outgoing manager; incoming acknowledgement optional | live |
+| meeting-room | `meeting-room.minutes-action-tracker` | Meeting-minutes action tracker ★ | Chair | live |
+| planner | `planner.monthly-update-review` | Monthly programme update review | Planner | live |
 | planner | `planner.programme-quality-check` | Programme quality check ★ | Planner | live |
-| planner | `planner.three-week-look-ahead` | Three-week look-ahead | Site manager (planner confirms crews and materials first) | engine |
-| qs-office | `qs-office.budget-against-forecast` | Budget against forecast | Commercial manager (the QS prepares; the commercial manager accepts or substitutes the forecast) | engine |
-| qs-office | `qs-office.monthly-valuation-check` | Monthly valuation check ★ | Quantity surveyor (the QS recommends; the Engineer certifies) | engine |
-| qs-office | `qs-office.quantity-reconciliation` | Quantity reconciliation | Quantity surveyor | engine |
-| site-gate | `site-gate.daily-site-report` | Daily site report (Tagesbericht) ★ | Site manager | engine |
-| site-gate | `site-gate.labour-and-plant-records` | Labour and plant records (weekly register) | Site manager | engine |
-| site-gate | `site-gate.weekly-progress-report` | Weekly progress report (Wochenbericht) | Project manager | engine |
+| planner | `planner.three-week-look-ahead` | Three-week look-ahead | Site manager (planner confirms crews and materials first) | live |
+| qs-office | `qs-office.budget-against-forecast` | Budget against forecast | Commercial manager (the QS prepares; the commercial manager accepts or substitutes the forecast) | live |
+| qs-office | `qs-office.monthly-valuation-check` | Monthly valuation check ★ | Quantity surveyor (the QS recommends; the Engineer certifies) | live |
+| qs-office | `qs-office.quantity-reconciliation` | Quantity reconciliation | Quantity surveyor | live |
+| site-gate | `site-gate.daily-site-report` | Daily site report (Tagesbericht) ★ | Site manager | live |
+| site-gate | `site-gate.labour-and-plant-records` | Labour and plant records (weekly register) | Site manager | live |
+| site-gate | `site-gate.weekly-progress-report` | Weekly progress report (Wochenbericht) | Project manager | live |
 
 18 tools in 6 departments (★ = the department's flagship in its catalog entry).
 Specs without a catalog YAML: none.

@@ -29,6 +29,7 @@ def test_live_ids_only_mode_live_and_catalog_tool(tmp_path):
         {"tool_id": "planner.programme-quality-check", "mode": "live"},
         {"tool_id": "planner.programme-quality-check", "mode": "mock"},
         {"tool_id": "not.a.tool", "mode": "live"},
+        {"tool_id": "coordinator", "mode": "live"},             # crew routing calls never make a tool live
         {"tool_id": "buyer.quote-levelling", "mode": "LIVE"},
         {"mode": "live"},
         {"tool_id": "buyer.quote-levelling", "mode": "engine"},
@@ -58,7 +59,8 @@ def test_tracked_live_runs_shape_and_counts():
         d = json.loads(line)
         assert set(d) == ALLOWED_LIVE_FIELDS, f"unexpected fields: {sorted(set(d) - ALLOWED_LIVE_FIELDS)}"
         assert d["mode"] == "live"
-        assert d["tool_id"] in catalog
+        # a catalogued tool, or the crew's routing calls (A1), which happen before any tool is chosen
+        assert d["tool_id"] in catalog or d["tool_id"] == "coordinator", d["tool_id"]
         assert isinstance(d["tokens"], int)
         assert isinstance(d["usd"], (int, float))
         n += 1

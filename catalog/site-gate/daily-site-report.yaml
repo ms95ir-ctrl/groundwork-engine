@@ -3,7 +3,7 @@ name: Daily site report (Tagesbericht)
 purpose: The day's notes, the headcount sheet and any labelled weather reading are turned into one standard daily report, then the site manager signs that day.
 department: site-gate
 starred: true
-status: engine   # derived by scripts/derive_status.py; vocabulary there
+status: live   # derived by scripts/derive_status.py; vocabulary there
 signoff_by: Site manager
 signoff:
   by: Site manager

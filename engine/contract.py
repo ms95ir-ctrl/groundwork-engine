@@ -55,6 +55,7 @@ class Finding:
     severity: str
     title: str
     detail: str = ""
+    code: str = ""  # optional machine-readable kind, e.g. "figure_check" (engine/figure_guard.py); "" = none
 
     def __post_init__(self):
         if self.severity not in SEVERITIES:
@@ -99,13 +100,19 @@ class RunContext:
     notes: dict[str, str] = field(default_factory=dict)  # step id -> note given with the choice
     payloads: dict[str, dict | None] = field(default_factory=dict)  # step id -> optional payload with the choice
     findings: list[Finding] = field(default_factory=list)
+    llm_inputs: list = field(default_factory=list)  # data passed to ctx.llm since the last figure check (engine/figure_guard.py)
+    llm_outputs: list = field(default_factory=list)  # what ctx.llm returned over the same span
+    checks: dict[str, dict] = field(default_factory=dict)  # agent step id -> figure-check verdict (verified, unsupported_figures, retried)
     _llm: Callable[[str, Any], str] | None = None
     _on_finding: Callable[[Finding], None] | None = None
 
     def llm(self, prompt_name: str, data: Any) -> str:
         if self._llm is None:
             raise RuntimeError("no llm wired into this RunContext")
-        return self._llm(prompt_name, data)
+        self.llm_inputs.append(data)
+        out = self._llm(prompt_name, data)
+        self.llm_outputs.append(out)
+        return out
 
     def finding(self, f: Finding) -> None:
         self.findings.append(f)

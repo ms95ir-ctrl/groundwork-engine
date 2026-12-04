@@ -1,5 +1,5 @@
 // The 6 departments x 3 tools (names from docs/plans/engine.md). Shared by the UI and mock/catalog.mjs.
-// ★ (third element true) = demo-first tool.
+// The third element (true = starred) is only a fallback for the mock; the UI takes `starred` from the API alone.
 export const DEPARTMENTS = [
   { id: 'planner', name: 'Planner', tools: [
     ['monthly-update-review', 'Monthly update review'],

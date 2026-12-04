@@ -2,14 +2,17 @@
 
   GET   /api/tools                          -> {tools:[...]}  (18 catalogued tools;
                                             demo.totals is omitted unless GW_DEMO_TOOLS=1)
-  POST  /api/runs {tool_id, input}          -> {run_id}
+  POST  /api/route {text}                  -> {route_id, tool_id, department, reason}  (A1 Coordinator pick;
+                                            tool_id null when nothing fits; canned pick in mock)
+  POST  /api/runs {tool_id?, input|inputs?, route_id?} -> {run_id}  (route_id confirms a route: 404 unknown,
+                                            409 no match / tool_id differs / already used; tool_id alone = pick by hand)
   GET   /api/runs/:id/events                SSE: event:=type, id:=seq, data=JSON(type,run_id,seq,ts,...)
                                             replays from Last-Event-ID (or ?after=)
   POST  /api/runs/:id/signoff {signoff_id, choice, note, payload?}
                                             409 if the run is not waiting for a sign-off (e.g. still
                                             running its agent steps: wait for run.waiting, then post);
                                             400 if choice is not one of the offered options
-  POST  /api/runs/:id/chat {text}
+  POST  /api/runs/:id/chat {text, action?, step_id?, finding_id?, detail?}  reply on SSE chat.message; detail=true also returns it (docs/api/chat.md)
   PATCH /api/runs/:id/findings/:fid {status}
 Extras: GET /api/health, /api/cost, /api/runs, /api/runs/:id
 """
@@ -37,8 +40,14 @@ UI_DIST = Path(__file__).resolve().parent.parent / "ui" / "dist"  # Studio's bui
 
 
 class StartBody(BaseModel):
-    tool_id: str
+    tool_id: str | None = None
     input: dict = {}
+    inputs: dict | None = None  # Studio's name; same as input (inputs wins when both are sent)
+    route_id: str | None = None
+
+
+class RouteBody(BaseModel):
+    text: str = ""
 
 
 class SignoffBody(BaseModel):
@@ -50,6 +59,10 @@ class SignoffBody(BaseModel):
 
 class ChatBody(BaseModel):
     text: str
+    detail: bool = False  # additive: true returns the reply and its check in the response (it is always on SSE)
+    action: str | None = None  # additive: 'rerun' (with step_id) or 'explain' (with finding_id); wins over the text
+    step_id: str | None = None
+    finding_id: str | None = None
 
 
 class FindingBody(BaseModel):
@@ -108,10 +121,32 @@ def create_app(engine: Engine | None = None, sync: bool = False) -> FastAPI:
                 "phase": engine.llm.phase() or None, "phase_cap_usd": engine.llm.phase_cap(),
                 "phase_usd": engine.llm.spent_phase() if engine.llm.phase() else None}
 
+    @app.post("/api/route")
+    def route_request(body: RouteBody):
+        from engine.coordinator import route
+        try:
+            return route(engine, body.text)
+        except ValueError as e:
+            raise HTTPException(400, str(e))
+
     @app.post("/api/runs", status_code=201)
     def start(body: StartBody):
+        tool_id, route_id = body.tool_id, body.route_id
+        if route_id:
+            r = engine.store.get_route(route_id)
+            if not r:
+                raise HTTPException(404, "unknown route")
+            if not r["tool_id"]:
+                raise HTTPException(409, "route has no matching tool; pick a tool by hand")
+            if tool_id and tool_id != r["tool_id"]:
+                raise HTTPException(409, f"route picked {r['tool_id']}, not {tool_id}")
+            if r["run_id"]:
+                raise HTTPException(409, "route already used for a run")
+            tool_id = r["tool_id"]
+        if not tool_id:
+            raise HTTPException(400, "tool_id or route_id is required")
         try:
-            rid = engine.start(body.tool_id, body.input)
+            rid = engine.start(tool_id, body.inputs if body.inputs is not None else body.input, route_id=route_id)
         except RunError as e:
             raise HTTPException(404, str(e))
         engine.execute(rid) if sync else engine.run_async(rid)
@@ -147,8 +182,12 @@ def create_app(engine: Engine | None = None, sync: bool = False) -> FastAPI:
     @app.post("/api/runs/{rid}/chat")
     def chat(rid: str, body: ChatBody):
         need_run(rid)
-        engine.chat(rid, body.text)
-        return {"ok": True}
+        try:
+            out = engine.chat(rid, body.text, action=body.action, step_id=body.step_id, finding_id=body.finding_id)
+        except RunError as e:
+            msg = str(e)
+            raise HTTPException(404 if "unknown" in msg else 400 if msg.startswith("bad ") else 409, msg)
+        return out if body.detail else {"ok": True}
 
     @app.patch("/api/runs/{rid}/findings/{fid}")
     def finding(rid: str, fid: str, body: FindingBody):

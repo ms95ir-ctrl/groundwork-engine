@@ -2,7 +2,7 @@ id: qs-office.monthly-valuation-check
 name: Monthly valuation check
 department: qs-office
 starred: true
-status: engine   # derived by scripts/derive_status.py; vocabulary there
+status: live   # derived by scripts/derive_status.py; vocabulary there
 signoff_by: Quantity surveyor (the QS recommends; the Engineer certifies)
 spec: specs/qs-office/monthly-valuation-check.md
 sources_note: Legal, fee and standards content is a researched summary with sources, not law. JCT and NEC4 contract texts were not bought; VOB/B read from public pages only.

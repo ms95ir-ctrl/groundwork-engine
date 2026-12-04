@@ -14,7 +14,6 @@ dev = [
 [tool.pytest.ini_options]
 testpaths = ["engine", "models", "lib", "api", "tools", "scripts", "tests"]
 pythonpath = ["."]
-addopts = "-q"
 
 [tool.setuptools]
 packages = []

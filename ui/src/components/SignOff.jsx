@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { signOff } from '../api.js';
+import { text as t, role, synthNames } from '../copy.js';
 
 // The contract allows shows to be a dict, list or string (engine/contract.py).
 // Dicts become a key/value <dl>; lists one item per line; nested values recurse. Never JSON.
@@ -26,7 +27,7 @@ function Value({ v, depth }) {
     if (entries.length === 0) return <span className="text-mute">–</span>;
     return <Dict entries={entries} depth={depth + 1} />;
   }
-  return <span className="break-words whitespace-pre-wrap">{scalar(v)}</span>;
+  return <span className="break-words whitespace-pre-wrap">{t(scalar(v))}</span>;
 }
 
 // Values that need the full row: nested dicts/lists of dicts, and long or multi-line text.
@@ -39,12 +40,12 @@ function Dict({ entries, depth = 0 }) {
       {entries.map(([k, v]) => (
         isBlock(v) ? (
           <React.Fragment key={k}>
-            <dt className="col-span-2 text-mute text-xs mt-1 break-words">{label(k)}</dt>
+            <dt className="col-span-2 text-mute text-xs mt-1 break-words">{t(label(k))}</dt>
             <dd className="col-span-2 min-w-0 border-l border-line pl-2"><Value v={v} depth={depth} /></dd>
           </React.Fragment>
         ) : (
           <React.Fragment key={k}>
-            <dt className="text-mute text-xs pt-px break-words">{label(k)}</dt>
+            <dt className="text-mute text-xs pt-px break-words">{t(label(k))}</dt>
             <dd className="min-w-0"><Value v={v} depth={depth} /></dd>
           </React.Fragment>
         )
@@ -77,19 +78,19 @@ export default function SignOff({ state: s }) {
       <div className="p-3 text-sm">
         {so ? (
           <>
-            <p className="font-semibold">{so.by}</p>
-            <p className="text-mute mb-2">{so.question}</p>
-            <p className="text-xs font-mono text-mute mb-1">WHAT THE {so.by.toUpperCase()} SEES</p>
+            <p className="font-semibold" title={synthNames(so.by) || undefined}>{role(so.by)}</p>
+            <p className="text-mute mb-2">{t(so.question)}</p>
+            <p className="text-xs font-mono text-mute mb-1">WHAT THE {role(so.by).toUpperCase()} SEES</p>
             <Shows shows={so.shows} />
             <label className="block text-xs font-mono text-mute mb-1" htmlFor="so-note">Note (optional)</label>
             <input id="so-note" data-testid="signoff-note" value={note} onChange={(e) => setNote(e.target.value)} className="w-full bg-bg border border-line rounded px-2 py-1 mb-3" />
             <div className="flex flex-wrap gap-2">
-              {so.options.map((o) => <button key={o} data-testid="signoff-option" data-option={o} className="btn" disabled={busy} onClick={() => act(o)}>{o}</button>)}
+              {so.options.map((o) => <button key={o} data-testid="signoff-option" data-option={o} className="btn" disabled={busy} onClick={() => act(o)}>{t(o)}</button>)}
             </div>
             {err && <p role="alert" className="text-bad mt-2">{err}</p>}
           </>
         ) : s.signoffDone ? (
-          <p>{s.signoffDone.by} chose <b>{s.signoffDone.choice}</b>.{s.signoffDone.note && <span className="text-mute"> Note: {s.signoffDone.note}</span>}</p>
+          <p>{role(s.signoffDone.by)} chose <b>{t(s.signoffDone.choice)}</b>.{s.signoffDone.note && <span className="text-mute"> Note: {t(s.signoffDone.note)}</span>}</p>
         ) : (
           <p className="text-mute">When a spec's sign-off point is reached, the run stops here and waits for the named person.</p>
         )}

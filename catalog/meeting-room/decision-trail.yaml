@@ -4,7 +4,7 @@ star: false
 department: meeting-room
 department_display: Meeting room / Project information
 signoff_by: "Director (demo: Mira Lang)"
-status: engine   # derived by scripts/derive_status.py; vocabulary there
+status: live   # derived by scripts/derive_status.py; vocabulary there
 spec: specs/meeting-room/decision-trail.md
 line: What was agreed, when, and what is still missing from the file.
 inputs:

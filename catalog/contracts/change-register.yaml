@@ -9,7 +9,7 @@ signoff:
   by: Commercial manager
   options: [pursue, do_not_pursue, need_more_information]
 demo_answers: {decision: need_more_information}  # spec: specs/contracts/change-register.md:123 — commercial manager has not yet decided; need_more_information is the existing option that defers rather than pursue or do_not_pursue
-status: engine   # derived by scripts/derive_status.py; vocabulary there
+status: live   # derived by scripts/derive_status.py; vocabulary there
 spec: specs/contracts/change-register.md   # Consultant's name-scanned copy (3 Dec). Numbers checked equal to the 11 Nov seat copy.
 source_pr: 61
 inputs:

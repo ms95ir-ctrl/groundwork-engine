@@ -3,7 +3,7 @@ name: Weekly progress report (Wochenbericht)
 purpose: A week of signed daily site reports is rolled into progress against the week's plan, a list of photo references, and a short issues summary, then the project manager edits and issues the report.
 department: site-gate
 starred: false
-status: engine   # derived by scripts/derive_status.py; vocabulary there
+status: live   # derived by scripts/derive_status.py; vocabulary there
 signoff_by: Project manager
 signoff:
   by: Project manager

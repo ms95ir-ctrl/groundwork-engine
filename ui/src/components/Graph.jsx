@@ -1,41 +1,67 @@
-import React from 'react';
+import React, { useState } from 'react';
+import Unverified from './Unverified.jsx';
+import { text } from '../copy.js';
 
 const DOT = { idle: 'bg-line', running: 'bg-run pulse', done: 'bg-ok', waiting: 'bg-info pulse', failed: 'bg-bad' };
 const KIND = { code: 'CODE', agent: 'AGENT', human: 'PERSON' };
 
-function Node({ title, sub, status = 'idle', kind }) {
+function Node({ title, sub, status = 'idle', kind, extra, id }) {
   return (
-    <div className={`border rounded px-3 py-2 min-w-0 ${status === 'running' ? 'border-run' : status === 'failed' ? 'border-bad' : status === 'waiting' ? 'border-info' : 'border-line'}`}
+    <div data-testid={id ? `node-${id}` : undefined} className={`border rounded px-3 py-2 min-w-0 ${status === 'running' ? 'border-run' : status === 'failed' ? 'border-bad' : status === 'waiting' ? 'border-info' : 'border-line'}`}
       data-status={status}>
       <div className="flex items-center gap-2">
         <span className={`inline-block w-2.5 h-2.5 rounded-full shrink-0 ${DOT[status] || DOT.idle}`} aria-hidden />
         <span className="text-sm break-words min-w-0">{title}</span>
         {kind && <span className="ml-auto text-[10px] font-mono text-mute">{KIND[kind]}</span>}
       </div>
-      <div className="text-[11px] font-mono text-mute pl-4.5 pl-[18px]">{sub || status}</div>
+      <div className="text-[11px] font-mono text-mute pl-[18px]">{sub || status}</div>
+      {extra}
     </div>
   );
 }
 
-export default function Graph({ state: s, tool }) {
+export default function Graph({ state: s, tool, ask }) {
+  const [err, setErr] = useState('');
+  const canRerun = !!s.run && s.status !== 'running';
+  const rerun = (st) => ask(`Re-run from step ${st.id}`, { action: 'rerun', step_id: st.id })
   const dept = (s.run === null && tool?.department_name) || tool?.department_name || s.department || 'Department';
   const stepStatus = (id) => (s.status === 'waiting' && s.signoff?.step_id === id ? 'waiting' : s.stepStatus[id] || 'idle');
   return (
     <section className="panel" aria-labelledby="graph-h" data-testid="graph">
-      <h2 id="graph-h" className="panel-h">Live graph <span>Coordinator → department → steps</span></h2>
+      <h2 id="graph-h" className="panel-h">Run graph <span>Coordinator → department → steps</span></h2>
       {s.run === null && !tool?.steps ? (
         <p className="p-4 text-sm text-mute">No run yet. Pick a tool on the left and press Run.</p>
       ) : (
         <div className="p-3 grid gap-3 md:grid-cols-[10rem_10rem_minmax(0,1fr)] items-start">
           <Node title="Coordinator" status={s.nodes.coordinator} />
-          <Node title={dept} sub={`${s.nodes[`department:${s.department}`] || 'idle'} · owner`} status={s.nodes[`department:${s.department}`]} />
+          <Node title={text(dept)} sub={`${s.nodes[`department:${s.department}`] || 'idle'} · owner`} status={s.nodes[`department:${s.department}`]} />
           <ol className="grid gap-2 sm:grid-cols-2 md:grid-cols-1 xl:grid-cols-2" aria-label="Tool steps">
             {(s.run === null ? tool.steps : s.steps).map((st, i) => (
-              <li key={st.id}><Node title={`${i + 1}. ${st.title}`} kind={st.kind} status={stepStatus(st.id)} /></li>
+              <li key={st.id}><Node id={st.id} title={`${i + 1}. ${text(st.title)}`} kind={st.kind} status={stepStatus(st.id)}
+                extra={s.run !== null && (
+                  <div className="pl-[18px] mt-1 flex flex-wrap items-center gap-1.5">
+                    <Unverified stepId={st.id} flag={s.stepFlags[st.id]} findings={s.findings} />
+                    {st.kind !== 'human' && <button data-testid={`rerun-${st.id}`} className="text-[11px] font-mono text-info underline underline-offset-2 disabled:opacity-40 disabled:no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-info"
+                      disabled={!canRerun} title={canRerun ? 'Ask the Coordinator to re-run from this step' : 'Not while the run is running'} onClick={() => rerun(st)}>re-run from here</button>}
+                  </div>)} /></li>
             ))}
           </ol>
         </div>
       )}
+      {s.handovers.length > 0 && (
+        <div className="px-3 pb-3" data-testid="handover">
+          <h3 className="text-[11px] font-mono text-mute mb-1">CREW HANDOVER</h3>
+          <ol className="space-y-1 text-sm">
+            {s.handovers.map((h) => (
+              <li key={h.seq} data-testid="handover-item" className="border-l-2 border-info pl-2">
+                <span className="font-mono text-xs"><b className="font-semibold">{h.from}</b> → <b className="font-semibold">{h.to}</b></span>
+                <span className="block text-mute break-words">{text(h.text)}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+      {err && <p role="alert" className="px-3 pb-2 text-xs text-bad">{err}</p>}
     </section>
   );
 }

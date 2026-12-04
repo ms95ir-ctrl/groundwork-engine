@@ -9,7 +9,7 @@ signoff:
   by: Claims lead
   options: [ready_to_issue, needs_more_records, do_not_issue]
 demo_answers: {review: needs_more_records}  # spec: specs/contracts/delay-claim-build-up.md:157-159 — coded result is for the claims lead's review, not for issue
-status: engine   # derived by scripts/derive_status.py; vocabulary there
+status: live   # derived by scripts/derive_status.py; vocabulary there
 spec: specs/contracts/delay-claim-build-up.md   # Consultant's name-scanned copy (3 Dec). Numbers checked equal to the 11 Nov seat copy.
 source_pr: 63
 inputs:

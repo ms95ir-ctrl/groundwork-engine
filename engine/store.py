@@ -20,11 +20,15 @@ CREATE TABLE IF NOT EXISTS runs(id TEXT PRIMARY KEY, tool_id TEXT, input TEXT, s
 CREATE TABLE IF NOT EXISTS steps(run_id TEXT, idx INTEGER, step_id TEXT, kind TEXT, status TEXT,
   result TEXT, PRIMARY KEY(run_id, idx));
 CREATE TABLE IF NOT EXISTS findings(id INTEGER PRIMARY KEY AUTOINCREMENT, run_id TEXT, fid TEXT, step_id TEXT,
-  severity TEXT, title TEXT, detail TEXT, status TEXT DEFAULT 'Open');
+  severity TEXT, title TEXT, detail TEXT, status TEXT DEFAULT 'Open', code TEXT);
 CREATE TABLE IF NOT EXISTS signoffs(run_id TEXT, step_id TEXT, question TEXT, shows TEXT, options TEXT,
   answer TEXT, answered REAL, note TEXT, outcomes TEXT, PRIMARY KEY(run_id, step_id));
 CREATE TABLE IF NOT EXISTS events(run_id TEXT, seq INTEGER, type TEXT, data TEXT, ts TEXT,
   PRIMARY KEY(run_id, seq));
+CREATE TABLE IF NOT EXISTS routes(id TEXT PRIMARY KEY, text TEXT, tool_id TEXT, department TEXT,
+  reason TEXT, source TEXT, run_id TEXT, created REAL);
+CREATE TABLE IF NOT EXISTS step_checks(run_id TEXT, step_id TEXT, verified INTEGER, unsupported TEXT, retried INTEGER,
+  PRIMARY KEY(run_id, step_id));
 CREATE TABLE IF NOT EXISTS schema_version(version INTEGER NOT NULL);
 """
 
@@ -44,6 +48,9 @@ class Store:
         with self._lock:
             self._db.executescript(SCHEMA)
             self._migrate()
+            if "findings" in self._tables():  # optional machine code on a finding; idempotent, older files gain the column
+                self._add_column("findings", "code", "TEXT")
+                self._db.commit()
 
     def schema_version(self) -> int:
         row = self._db.execute("SELECT MAX(version) FROM schema_version").fetchone()
@@ -181,6 +188,22 @@ class Store:
         r["input"] = json.loads(r["input"])
         return r
 
+    # routes (A1): one Coordinator pick per request; a run can be started from it once
+    def save_route(self, route_id, text, tool_id, department, reason, source):
+        self._x("INSERT INTO routes(id, text, tool_id, department, reason, source, run_id, created) "
+                "VALUES(?,?,?,?,?,?,NULL,?)", (route_id, text, tool_id, department, reason, source, time.time()))
+
+    def get_route(self, route_id):
+        r = self._all("SELECT * FROM routes WHERE id=?", (route_id,))
+        return r[0] if r else None
+
+    def link_route(self, route_id, run_id):
+        self._x("UPDATE routes SET run_id=? WHERE id=?", (run_id, route_id))
+
+    def route_for_run(self, run_id):
+        r = self._all("SELECT * FROM routes WHERE run_id=?", (run_id,))
+        return r[0] if r else None
+
     def list_runs(self):
         return self._all("SELECT id, tool_id, status, created FROM runs ORDER BY created DESC")
 
@@ -192,11 +215,27 @@ class Store:
     def clear_steps(self, run_id):
         self._x("DELETE FROM steps WHERE run_id=?", (run_id,))
         self._x("DELETE FROM signoffs WHERE run_id=?", (run_id,))
+        self._x("DELETE FROM step_checks WHERE run_id=?", (run_id,))
+
+    def save_check(self, run_id, step_id, chk):
+        """Figure-check verdict of an agent step (engine/figure_guard.py): verified, unsupported_figures, retried."""
+        self._x("INSERT OR REPLACE INTO step_checks VALUES(?,?,?,?,?)",
+                (run_id, step_id, int(bool(chk["verified"])), json.dumps(chk["unsupported_figures"]), int(bool(chk["retried"]))))
+
+    def clear_steps_from(self, run_id, idx, step_ids=()):
+        """Drop step rows from idx on and the sign-offs of those steps (re-run from a step; earlier rows stay)."""
+        self._x("DELETE FROM steps WHERE run_id=? AND idx>=?", (run_id, idx))
+        for sid in step_ids:
+            self._x("DELETE FROM signoffs WHERE run_id=? AND step_id=?", (run_id, sid))
 
     def steps(self, run_id):
         rows = self._all("SELECT * FROM steps WHERE run_id=? ORDER BY idx", (run_id,))
+        checks = {c["step_id"]: c for c in self._all("SELECT * FROM step_checks WHERE run_id=?", (run_id,))}
         for r in rows:
             r["result"] = json.loads(r["result"]) if r["result"] else None
+            c = checks.get(r["step_id"])
+            if c:  # agent steps only; absent for code/human steps and for runs made before the figure check
+                r.update(verified=bool(c["verified"]), unsupported_figures=json.loads(c["unsupported"]), retried=bool(c["retried"]))
         return rows
 
     # findings
@@ -204,12 +243,19 @@ class Store:
         with self._lock:
             n = self._db.execute("SELECT COUNT(*) FROM findings WHERE run_id=?", (run_id,)).fetchone()[0]
             fid = f"f{n + 1}"
-            self._x("INSERT INTO findings(run_id,fid,step_id,severity,title,detail) VALUES(?,?,?,?,?,?)",
-                    (run_id, fid, step_id, f.severity, f.title, f.detail))
+            self._x("INSERT INTO findings(run_id,fid,step_id,severity,title,detail,code) VALUES(?,?,?,?,?,?,?)",
+                    (run_id, fid, step_id, f.severity, f.title, f.detail, f.code or None))
         return fid
 
     def findings(self, run_id):
-        return self._all("SELECT fid AS id,step_id,severity,title,detail,status FROM findings WHERE run_id=? ORDER BY id", (run_id,))
+        # creation order: the integer rowid (findings.id INTEGER PRIMARY KEY AUTOINCREMENT, also in migrated files).
+        # A bare "ORDER BY id" would sort by the "fid AS id" alias as text (f1, f10, f2).
+        rows = self._all("SELECT fid AS id,step_id,severity,title,detail,status,code FROM findings WHERE run_id=? "
+                         "ORDER BY findings.rowid", (run_id,))
+        for r in rows:
+            if not r["code"]:  # optional field: absent unless set, so existing findings keep their shape
+                del r["code"]
+        return rows
 
     def set_finding_status(self, run_id, fid, status):
         cur = self._x("UPDATE findings SET status=? WHERE run_id=? AND fid=?", (status, run_id, fid))

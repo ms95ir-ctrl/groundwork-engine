@@ -8,7 +8,7 @@ signoff_by: Director (or the notice signatory the owner names)
 signoff:
   by: Director (or the notice signatory the owner names)
   options: [send, do_not_send, take_advice]
-status: engine   # derived by scripts/derive_status.py; vocabulary there
+status: live   # derived by scripts/derive_status.py; vocabulary there
 spec: specs/contracts/notice-deadline-tracking.md   # Consultant's name-scanned copy (3 Dec). Numbers checked equal to the 11 Nov seat copy.
 source_pr: 62
 inputs:

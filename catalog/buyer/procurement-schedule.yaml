@@ -3,7 +3,7 @@ name: Procurement schedule
 department: buyer
 star: false
 signoff_by: Procurement lead
-status: engine   # derived by scripts/derive_status.py; vocabulary there
+status: live   # derived by scripts/derive_status.py; vocabulary there
 spec: specs/buyer/procurement-schedule.md   # source: PR #59, workflows/procurement/02-procurement-schedule.md
 summary: Order-by dates worked back from the programme need-by dates, with overdue and long-lead flags.
 inputs:
