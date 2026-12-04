@@ -11,7 +11,9 @@ import { TOOLS, buildSteps } from './catalog.mjs';
 
 const PORT = Number(process.env.MOCK_PORT || 8787);
 const STEP_MS = Number(process.env.MOCK_STEP_MS || 1100);
+const TERMINAL = new Set(['run.finished', 'run.failed']); // like the real API: the stream closes after these
 const runs = new Map();
+const routes = new Map();
 let n = 0;
 
 const send = (res, code, body) => {
@@ -26,7 +28,8 @@ function emit(run, type, data = {}) {
   const ev = { type, run_id: run.id, seq: run.events.length + 1, ts: new Date().toISOString(), ...data };
   run.events.push(ev);
   const frame = `id: ${ev.seq}\nevent: ${type}\ndata: ${JSON.stringify(ev)}\n\n`;
-  for (const c of run.clients) c.write(frame);
+  for (const c of run.clients) { c.write(frame); if (TERMINAL.has(type)) c.end(); }
+  if (TERMINAL.has(type)) run.clients.clear();
   return ev;
 }
 
@@ -48,7 +51,13 @@ async function drive(run) {
   emit(run, 'node.status', { node: `department:${tool.department}`, status: 'running' });
   const firstAgent = run.steps.find((x) => x.kind === 'agent');
   if (firstAgent) emit(run, 'agent.handover', { from: tool.department_name, to: firstAgent.title, text: `Start with "${firstAgent.title}". Use only figures from the code steps. (synthetic)` });
-  for (const s of run.steps) {
+  return execSteps(run, run.steps);
+}
+
+// Runs steps in order; stops at a human step until /signoff answers; exactly one run.finished at the end.
+async function execSteps(run, steps) {
+  const { tool } = run;
+  for (const s of steps) {
     emit(run, 'step.started', { step_id: s.id, kind: s.kind, title: s.title });
     emit(run, 'node.status', { node: `step:${s.id}`, status: 'running' });
     await sleep(STEP_MS);
@@ -77,7 +86,7 @@ async function drive(run) {
       emit(run, 'finding.created', { step_id: s.id, finding: { id: fid, severity: severity.toLowerCase(), title, detail, status: 'Open' } });
     }
     if (s.kind === 'human') {
-      const so = { signoff_id: 'so1', step_id: s.id, ...s.signoff };
+      const so = { signoff_id: `so-${s.id}`, step_id: s.id, ...s.signoff };
       run.pending = so;
       emit(run, 'signoff.requested', so);
       run.state = 'waiting';
@@ -107,14 +116,24 @@ http.createServer(async (req, res) => {
       ['notice', 'contracts.notice-deadline-tracking'], ['deadline', 'contracts.notice-deadline-tracking'], ['site report', 'site-gate.daily-site-report'], ['daily', 'site-gate.daily-site-report']];
     const hit = rules.find(([k]) => text.includes(k));
     const route_id = `route-${++n}`;
-    if (!hit) return send(res, 200, { route_id, tool_id: null, department: null, reason: 'I could not match this request to one of the 18 tools with enough confidence. Please pick a tool.' });
+    if (!hit) { routes.set(route_id, { tool_id: null }); return send(res, 200, { route_id, tool_id: null, department: null, reason: 'I could not match this request to one of the 18 tools with enough confidence. Please pick a tool.' }); }
     const tool = TOOLS.find((t) => t.id === hit[1]);
+    routes.set(route_id, { tool_id: tool.id });
     return send(res, 200, { route_id, tool_id: tool.id, department: tool.department, reason: `Your request mentions "${hit[0]}", which is what ${tool.name} in ${tool.department_name} handles. (synthetic)` });
   }
   if (p === '/api/runs' && req.method === 'POST') {
     const b = await body(req);
-    const tool = TOOLS.find((t) => t.id === b.tool_id);
-    if (!tool) return send(res, 404, { error: 'unknown tool' });
+    let toolId = b.tool_id;
+    if (b.route_id) {
+      const r = routes.get(b.route_id);
+      if (!r) return send(res, 404, { detail: 'unknown route' });
+      if (!r.tool_id) return send(res, 409, { detail: 'route has no matching tool; pick a tool by hand' });
+      if (toolId && toolId !== r.tool_id) return send(res, 409, { detail: `route picked ${r.tool_id}, not ${toolId}` });
+      if (r.used) return send(res, 409, { detail: 'route already used for a run' });
+      r.used = true; toolId = r.tool_id;
+    }
+    const tool = TOOLS.find((t) => t.id === toolId);
+    if (!tool) return send(res, 404, { detail: 'unknown tool' });
     const id = `run-${++n}`;
     const run = { id, tool, steps: buildSteps(tool), events: [], clients: new Set(), findings: [], failAt: b.input?.fail_at, unverified: b.input?.unverified ?? tool.id === 'qs-office.monthly-valuation-check', route_id: b.route_id };
     runs.set(id, run);
@@ -133,7 +152,10 @@ http.createServer(async (req, res) => {
   if (m && m[2] === 'events') {
     res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-cache', connection: 'keep-alive', 'access-control-allow-origin': '*' });
     const last = Number(req.headers['last-event-id'] || url.searchParams.get('after') || 0);
-    for (const ev of run.events.slice(last)) res.write(`id: ${ev.seq}\nevent: ${ev.type}\ndata: ${JSON.stringify(ev)}\n\n`);
+    for (const ev of run.events.slice(last)) {
+      res.write(`id: ${ev.seq}\nevent: ${ev.type}\ndata: ${JSON.stringify(ev)}\n\n`);
+      if (TERMINAL.has(ev.type)) return res.end();
+    }
     run.clients.add(res); req.on('close', () => run.clients.delete(res));
     return;
   }
@@ -159,7 +181,7 @@ http.createServer(async (req, res) => {
     await sleep(400);
     if (rr) {
       const from = run.steps.findIndex((x) => x.id === rr);
-      const redo = run.steps.slice(from).filter((x) => x.kind !== 'human');
+      const redo = run.steps.slice(from);
       run.state = 'running';
       for (const f of run.findings.filter((f) => redo.some((x) => x.id === f.step_id) && f.status !== 'Superseded')) {
         f.status = 'Superseded'; emit(run, 'finding.updated', { finding_id: f.id, status: 'Superseded' });
@@ -167,16 +189,9 @@ http.createServer(async (req, res) => {
       emit(run, 'run.rerun', { from_step: rr, from_index: from, kept: run.steps.slice(0, from).map((x) => x.id), recomputed: redo.map((x) => x.id),
         superseded_findings: [], withdrawn_signoffs: [], previous_status: 'finished' });
       emit(run, 'agent.message', { actor: 'Coordinator', text: `Re-running from step ${rr}; earlier steps are kept.` });
-      for (const st of redo) {
-        emit(run, 'step.started', { step_id: st.id, kind: st.kind, title: st.title });
-        emit(run, 'node.status', { node: `step:${st.id}`, status: 'running' });
-        await sleep(STEP_MS / 2);
-        emit(run, 'step.finished', { step_id: st.id, ...(st.kind === 'agent' ? { verified: true, unsupported_figures: [], retried: false } : {}) });
-        emit(run, 'node.status', { node: `step:${st.id}`, status: 'done' });
-      }
-      run.state = 'finished';
-      emit(run, 'run.finished', { summary: 'Re-run complete (synthetic).' });
+      // As the real engine: same run continues, stops at the next sign-off (status waiting, no run.finished); one run.finished after sign-off.
       emit(run, 'chat.message', { actor: 'Coordinator', text: `Re-ran from step ${rr}; ${from} earlier step(s) kept.`, refs: [{ type: 'step', id: rr, label: run.steps[from].title }], intent: 'rerun_from', verified: true, unsupported_figures: [], retried: false, fallback: false });
+      execSteps(run, redo).then(() => { run.state = run.events.some((x) => x.type === 'run.failed') ? 'failed' : run.state === 'waiting' ? 'waiting' : 'finished'; });
     } else if (ex) {
       const f = run.findings.find((x) => x.id === ex);
       emit(run, 'chat.message', { actor: 'Coordinator', text: `Finding ${f.id} (${String(f.severity).toLowerCase()}, ${f.status}): ${f.title}. ${f.detail} Source: step ${f.step_id || 's2'} (synthetic).`,

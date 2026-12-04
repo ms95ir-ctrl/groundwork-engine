@@ -48,7 +48,7 @@ def test_tools_in_prompt_are_exactly_the_catalog_tools(dept):
 @pytest.mark.parametrize("dept", DEPTS)
 def test_rule_sentence_present_and_prompt_under_word_cap(dept):
     d = dp.load_departments()[dept]
-    assert dp.RULE == "Code calculates, you draft, a person signs off; never produce a figure or date."
+    assert dp.RULE == "Code calculates every figure and date. You introduce the work and hand it to the tool; the named person signs off later, outside your message. Never write, draft or claim a sign-off, approval or result, and never state a figure or date."
     assert dp.RULE in d.system_prompt
     assert 100 <= d.words <= WORD_CAP, d.words
 
@@ -66,3 +66,17 @@ def test_loader_rejects_a_file_whose_id_differs_from_its_name():
         dp.parse_department("# X\n\nDepartment id: `planner`\n\ntext", stem="buyer")
     with pytest.raises(ValueError):
         dp.parse_department("no title here")
+
+
+FORBIDDEN_SIGNOFF_CUES = ("sign-off:", "signoff:", "i confirm", "i approve", "approved by", "you draft")
+
+
+@pytest.mark.parametrize("dept", DEPTS)
+def test_prompt_never_invites_a_drafted_signoff(dept):
+    """Live A3 handovers (engine a388690) ended with invented sign-off text; the prompt must not invite it."""
+    text = (dp.DEPT_DIR / f"{dept}.md").read_text().lower()
+    for cue in FORBIDDEN_SIGNOFF_CUES:
+        assert cue not in text, (dept, cue)
+    assert "never write, draft or claim a sign-off, approval or result" in text
+    assert "never state a figure or date" in text
+    assert "repeat every figure and date" not in text

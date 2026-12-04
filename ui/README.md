@@ -75,8 +75,8 @@ Selectors: `request-box`, `request-input`, `request-submit`, `route-pick`, `rout
 
 | Shot | 1440 | 390 |
 |---|---|---|
-| Request box and the Coordinator's pick | ![](docs/shots/mock-request-box-1440.png) | ![](docs/shots/mock-request-box-390.png) |
-| Crew handover | ![](docs/shots/mock-crew-handover-1440.png) | ![](docs/shots/mock-crew-handover-390.png) |
+| Request box and the Coordinator's pick | ![](docs/shots/real-request-box-1440.png) | ![](docs/shots/real-request-box-390.png) |
+| Crew handover | ![](docs/shots/real-crew-handover-1440.png) | ![](docs/shots/real-crew-handover-390.png) |
 | Unverified badge, re-run, explain | ![](docs/shots/mock-unverified-chat-1440.png) | ![](docs/shots/mock-unverified-chat-390.png) |
 
 Regenerate against the fake: `npm run build; MOCK_STEP_MS=500 npm run mock & PORT=4173 API=http://127.0.0.1:8787 npm run serve &` then `LABEL=mock node scripts/shots-crew.mjs`.
@@ -88,3 +88,6 @@ Text from the engine, catalog and specs is never edited at the source; `ui/src/c
 - Chat (docs/api/chat.md, QS 9f74b47): `chat.message` answers with `refs`, `intent`, `verified`, `unsupported_figures`, `retried`, `fallback`. `verified === false` shows the unverified badge on the answer. A re-run is the same run: `finding.updated {status:'Superseded'}` dims and strikes the old findings, `run.rerun {from_step, recomputed, withdrawn_signoffs, ...}` resets the recomputed steps to pending and clears withdrawn sign-offs. 404/400/409 `detail` texts appear inline under the chat box; re-run buttons are disabled while the run is running.
 - C1 (Change-claims 2d3f438): `agent.message` and `step.finished` carry `verified`, `unsupported_figures`, `retried` on agent steps only; `GET /api/runs/:id` steps carry them flat and hydrate the badge (`?run_id=<id>` reopens a run). Nothing is shown when the fields are missing. `verified:false` -> amber `unverified` badge linked to the High `figure_check` finding of that step. `retried:true` and passed -> no badge, a quiet `passed on retry` note linked to the Info finding.
 - Smoke: `node scripts/smoke-chat.mjs` (real API on :4173) explains a finding and re-runs from `get-data` on monthly-valuation-check at 1440 and 390, and checks the inline 404. Shots: `docs/shots/real-chat-explain-*.png`, `real-chat-rerun-*.png`.
+
+## Request box and handover on the real API
+`POST /api/route` and `agent.handover` are real (Platform, merged at 4f1ce1e). The request box shows the pick and reason; Confirm sends `POST /api/runs {tool_id, input, route_id}` (checked: `route_id` reaches the API). A request that matches nothing (`tool_id: null`) shows the reason and the picker, with no Confirm. After a re-run the run stops at the next sign-off with status `waiting` (no `run.finished`); exactly one `run.finished` follows the sign-off. Real-API shots: `docs/shots/real-request-box-*`, `real-crew-handover-*`, `real-chat-rerun-flow-*`. `node scripts/shots-crew.mjs` (LABEL=real) runs the whole flow and checks these points.

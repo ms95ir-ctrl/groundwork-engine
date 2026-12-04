@@ -25,12 +25,59 @@ from lib.common import unsupported_figures
 
 FALLBACK = ("I can't confirm that figure from this run's data, so I won't quote it. "
             "Ask about a named step, a finding, or the run status.")
+SIGNOFF_FALLBACK = ("I answer questions about this run; I don't sign off or approve anything. "
+                    "Only the named person signs off. Ask about a named step, a finding, or the run status.")
 ACTOR = "Coordinator"
+NEVER_SIGN = ("You never sign off, approve, certify or confirm anything, and you never write as the signatory; "
+              "only the named person signs off. Report sign-off status in the third person.")
+SYSTEM = ("You are the Coordinator. You answer questions about one run of a construction tool from that run's data. "
+          + NEVER_SIGN)
 INSTRUCTION = ("Answer the question about this run using ONLY the run data given. Quote figures and dates "
                "exactly as they appear in the data. Never calculate, estimate or invent a number or date. "
-               "If the data does not answer it, say so.")
-STRICT = (INSTRUCTION + " Your previous answer quoted a figure or date that is not in the run data. "
-          "Answer again without any number or date that is not copied verbatim from the data.")
+               "If the data does not answer it, say so. " + NEVER_SIGN)
+STRICT = (INSTRUCTION + " Your previous answer quoted a figure or date that is not in the run data, or was "
+          "phrased as a sign-off or approval. Answer again without any number or date that is not copied verbatim "
+          "from the data, and without signing off, approving, certifying or confirming anything.")
+
+# Sign-off claim rule (rule 2: the agent drafts, a person signs off). Deterministic, case-insensitive; a reply is a
+# sign-off claim if it contains a FIRST-PERSON or PERFORMATIVE sign-off phrase:
+#   EN: "hereby"; "the undersigned"; I/we (+ hereby/can/do/now) sign (off) / approve / certify / confirm / authorise /
+#       endorse; I/we have (or I've/we've) signed / approved / certified / confirmed; "<signed (off)|approved|certified|
+#       confirmed> by me|us"; "my/our approval|sign-off|signature".
+#   DE: "hiermit"; "unterzeichne(n)" / "der/die Unterzeichnende"; ich/wir (+ hiermit) bestätige(n) / genehmige(n) /
+#       zeichne(n) / bescheinige(n) / gebe(n) ... frei; "von mir|uns freigegeben|genehmigt|unterzeichnet";
+#       "freigegeben" / "genehmigt" unless one of the 4 words before is a negation or a pending marker
+#       (nicht, noch, kein(e), wartet, warten, muss, soll, wird, werden, bis).
+# Neutral third-person or pending mentions are NOT claims: "waiting for the QS to sign off", "sign-off is pending",
+# "Pat Ellis approves at step signoff", "noch nicht freigegeben". "I can't confirm" (FALLBACK) is not a claim.
+_SIGNOFF_PATTERNS = [re.compile(p, re.I) for p in (
+    r"\bhereby\b",
+    r"\bthe\s+undersigned\b",
+    r"\b(?:I|we)\s+(?:hereby\s+|can\s+|do\s+|now\s+|formally\s+)*(?:sign(?:\s*-?\s*off)?|approve|certify|confirm|"
+    r"authori[sz]e|endorse)\b",
+    r"\b(?:I|we)(?:'ve|\s+have)\s+(?:now\s+|hereby\s+)?(?:signed|approved|certified|confirmed|authori[sz]ed)\b",
+    r"\b(?:signed(?:\s*-?\s*off)?|approved|certified|confirmed|authori[sz]ed)\s+by\s+(?:me|us)\b",
+    r"\b(?:my|our)\s+(?:approval|sign\s*-?\s*off|signature|certification)\b",
+    r"\bhiermit\b",
+    r"\bunterzeichne(?:n|t)?\b|\b(?:der|die)\s+unterzeichnende\b",
+    r"\b(?:ich|wir)\s+(?:hiermit\s+)?(?:bestätige|bestätigen|genehmige|genehmigen|zeichne|zeichnen|bescheinige|"
+    r"bescheinigen|gebe|geben)\b(?:(?!\.).){0,60}?(?:\bfrei\b|$|[.,;])",
+    r"\bvon\s+(?:mir|uns)\s+(?:freigegeben|genehmigt|unterzeichnet|bestätigt)\b",
+)]
+_DE_STATUS = re.compile(r"\b(freigegeben|genehmigt)\b", re.I)
+_DE_PENDING = {"nicht", "noch", "kein", "keine", "wartet", "warten", "muss", "soll", "wird", "werden", "bis"}
+
+
+def signoff_claims(reply: str) -> list[str]:
+    """The sign-off claim phrases in a reply (empty list = no claim). See the rule above."""
+    text = reply or ""
+    hits = [m.group(0) for p in _SIGNOFF_PATTERNS for m in [p.search(text)] if m]
+    for m in _DE_STATUS.finditer(text):
+        before = re.findall(r"[\wäöüß]+", text[:m.start()].lower())[-4:]
+        if not _DE_PENDING & set(before):
+            hits.append(m.group(0))
+    return hits
+
 
 _EXPLAIN = re.compile(r"\bexplain\b(?:\s+the)?\s+finding\s+(?P<ref>.+)$", re.I)
 _RERUN = re.compile(r"\bre-?\s?run\b\s+(?:it\s+)?from\s+(?:the\s+)?(?:step\s+)?(?P<ref>.+)$", re.I)
@@ -79,18 +126,22 @@ def check(reply: str, data: dict, fx: dict) -> list[str]:
 
 
 def verified_reply(draft: Callable[[bool], str], data: dict, fx: dict) -> dict:
-    """draft(strict) -> text. One retry on an unsupported figure, then FALLBACK."""
+    """draft(strict) -> text. A reply fails on an unsupported figure OR a sign-off claim: one strict retry, then a
+    fixed fallback (SIGNOFF_FALLBACK if the last draft claimed a sign-off, else FALLBACK)."""
     text = draft(False)
-    bad = check(text, data, fx)
-    if not bad:
-        return {"reply": text, "verified": True, "unsupported_figures": [], "retried": False, "fallback": False}
-    first_bad = bad
+    bad, claim = check(text, data, fx), bool(signoff_claims(text))
+    if not bad and not claim:
+        return {"reply": text, "verified": True, "unsupported_figures": [], "retried": False, "fallback": False,
+                "signoff_claim": False}
+    first_bad, first_claim = bad, claim
     text = draft(True)
-    bad = check(text, data, fx)
-    if not bad:
-        return {"reply": text, "verified": True, "unsupported_figures": [], "retried": True, "fallback": False}
-    return {"reply": FALLBACK, "verified": False, "unsupported_figures": sorted(set(first_bad) | set(bad)),
-            "retried": True, "fallback": True}
+    bad, claim = check(text, data, fx), bool(signoff_claims(text))
+    if not bad and not claim:
+        return {"reply": text, "verified": True, "unsupported_figures": [], "retried": True, "fallback": False,
+                "signoff_claim": False}
+    return {"reply": SIGNOFF_FALLBACK if claim else FALLBACK, "verified": False,
+            "unsupported_figures": sorted(set(first_bad) | set(bad)), "retried": True, "fallback": True,
+            "signoff_claim": first_claim or claim}
 
 
 # ---- resolution ----------------------------------------------------------------------------
@@ -202,21 +253,140 @@ def lookup_text(question: str, fx: dict, data: dict) -> str:
     return summary_text(fx, data)
 
 
+# ---- model context (live mode only) ----------------------------------------------------------
+#
+# The model gets a trimmed, deterministic view of the run, not the whole run (a demo run is ~120k chars,
+# ~30k tokens). The figure check still runs against the FULL run data (verified_reply(..., data, fx)),
+# so trimming can only make the model say less, never let an unsupported figure through.
+#
+# Budget (simple estimate: tokens = chars / 4, chars of the JSON exactly as models/llm.py sends it):
+#   PROMPT_BUDGET_TOKENS = 6000 for the whole prompt (system + task line + DATA);
+#   CONTEXT_BUDGET_CHARS = 22000 for DATA (the instruction included), leaving >= 2000 chars for system + task.
+# What goes in:
+#   question; run (id, tool, status, next step); facts (counts, without the plan); steps (id, title, status);
+#   ALL findings (id, step, code, severity, status, title, short evidence);
+#   step_results: the result of the step(s) the question names (step <id>, its title, an id of 3+ chars,
+#     or "step <n>") or the intent needs (the explained finding's step); otherwise the last done step only;
+#   events: the last EVENTS_TAIL events, each capped.
+# Each text field is capped; if the total is still over budget the caps shrink level by level (_LEVELS),
+# then findings are dropped lowest-severity-last-first and counted in "omitted", then events.
+# A cut never ends inside a number or word (no half figures). Secret-looking keys and values are redacted.
+# Same run + same question -> byte-identical context.
+
+PROMPT_BUDGET_TOKENS = 6000
+CONTEXT_BUDGET_CHARS = 22000
+EVENTS_TAIL = 10
+_LEVELS = ((8000, 240, 400), (4000, 160, 240), (2000, 100, 160), (800, 60, 100))   # (result, text, event) caps
+_SEV_RANK = {"high": 0, "medium": 1, "low": 2, "info": 3}
+_SECRET_KEY = re.compile(r"(api[_-]?key|secret|passw(or)?d|authori[sz]ation|bearer|access[_-]?token|auth[_-]?token|"
+                         r"private[_-]?key|credential)", re.I)
+_SECRET_VAL = re.compile(r"(\bsk-[A-Za-z0-9_\-]{8,}|\bBearer\s+[A-Za-z0-9._\-]{8,}|\b(?:ghp|gho|xox[abp])[-_][A-Za-z0-9\-_]{8,}|"
+                         r"\bAKIA[0-9A-Z]{12,})")
+
+
+def _dump(x: Any) -> str:
+    return json.dumps(x, sort_keys=True, default=str)      # exactly how models/llm.py serialises DATA
+
+
+def _redact(x: Any) -> Any:
+    if isinstance(x, dict):
+        return {k: ("[redacted]" if _SECRET_KEY.search(str(k)) else _redact(v)) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [_redact(v) for v in x]
+    if isinstance(x, str):
+        return _SECRET_VAL.sub("[redacted]", x)
+    return x
+
+
+def _cap(v: Any, n: int) -> str:
+    """Text (JSON for structures) cut to n chars at a safe point: never inside a number or word."""
+    s = v if isinstance(v, str) else json.dumps(v, sort_keys=True, default=str, ensure_ascii=False)
+    if len(s) <= n:
+        return s
+    cut = re.sub(r"[\w.,\-]+$", "", s[:n])
+    return cut.rstrip() + " ...[cut]"
+
+
+def named_steps(question: str, plan: list[dict], focus: Any = None) -> list[str]:
+    """Steps the question names (or the explained finding's step), in plan order."""
+    q = question or ""
+    hit = set()
+    if isinstance(focus, dict) and isinstance(focus.get("finding"), dict) and focus["finding"].get("step_id"):
+        hit.add(focus["finding"]["step_id"])
+    for i, s in enumerate(plan):
+        e = re.escape(s["id"])
+        pats = [rf"\bstep\s+{e}\b", rf"\bstep\s+{i + 1}\b", rf"(?i)\b{re.escape(s['title'])}\b"]
+        if len(s["id"]) >= 3:
+            pats.append(rf"(?<![\w-]){e}(?![\w-])")
+        if any(re.search(p, q, re.I) for p in pats):
+            hit.add(s["id"])
+    return [s["id"] for s in plan if s["id"] in hit]
+
+
+def model_context(data: dict, fx: dict, question: str, focus: Any = None,
+                  budget: int = CONTEXT_BUDGET_CHARS) -> dict:
+    """The trimmed, redacted run view the model sees (see the block comment above)."""
+    budget -= len(_dump(STRICT)) + len('{"instruction": , }')          # room for the instruction draft() adds
+    plan = fx["plan"]
+    status = {r["step_id"]: r["status"] for r in data["steps"]}
+    data = _redact({k: data[k] for k in ("run", "steps", "findings", "events")})   # before any cut to text
+    focus = _redact(focus)
+    rows = {r["step_id"]: r for r in data["steps"]}
+    want = named_steps(question, plan, focus) or ([fx["last_done"]] if fx.get("last_done") else [])
+    findings = sorted(data["findings"], key=lambda f: _SEV_RANK.get(f.get("severity"), 9))  # stable: keeps creation order
+    events = data["events"][-EVENTS_TAIL:]
+    base = {"question": _cap(question or "", 1000), "run": data["run"],
+            "facts": {k: v for k, v in fx.items() if k != "plan"},
+            "steps": [{"id": s["id"], "title": s["title"], "status": status.get(s["id"], "pending")} for s in plan]}
+
+    def build(level, n_find, n_ev):
+        rc, tc, ec = _LEVELS[level]
+        fs = [{"id": f["id"], "step_id": f["step_id"], "code": f.get("code") or "", "severity": f["severity"],
+               "status": f.get("status", ""), "title": _cap(f["title"], tc), "evidence": _cap(f.get("detail") or "", tc)}
+              for f in findings[:n_find]]
+        fs.sort(key=lambda f: data["findings"].index(next(x for x in data["findings"] if x["id"] == f["id"])))
+        ctx = {**base, "findings": fs,
+               "step_results": [{"id": sid, "status": rows[sid]["status"], "result": _cap(rows[sid].get("result"), rc)}
+                                for sid in want if sid in rows],
+               "events": [{"seq": e.get("seq"), "type": e.get("type"),
+                           "data": _cap({k: v for k, v in e.items() if k not in ("seq", "type", "run_id", "ts")}, ec)}
+                          for e in events[len(events) - n_ev:]] if n_ev else []}
+        omitted = {"findings": len(findings) - n_find, "events": len(events) - n_ev}
+        if any(omitted.values()):
+            ctx["omitted"] = omitted
+        if focus is not None:
+            ctx["focus"] = {k: (_cap(v, tc) if isinstance(v, (str, dict, list)) else v) for k, v in
+                            (focus.get("finding", focus) if isinstance(focus, dict) else {"value": focus}).items()}
+        return _redact(ctx)
+
+    nf, ne = len(findings), len(events)
+    for lv in range(len(_LEVELS)):
+        ctx = build(lv, nf, ne)
+        if len(_dump(ctx)) <= budget:
+            return ctx
+    lv = len(_LEVELS) - 1
+    while nf and len(_dump(ctx)) > budget:          # drop the least severe, latest findings first
+        nf -= 1
+        ctx = build(lv, nf, ne)
+    while ne and len(_dump(ctx)) > budget:          # then the oldest of the tail events
+        ne -= 1
+        ctx = build(lv, nf, ne)
+    return ctx
+
+
 # ---- live drafting -------------------------------------------------------------------------
 
 def _live(engine, data: dict, fx: dict, question: str, focus: Any = None) -> Callable[[bool], str]:
     from models.llm import CURRENT_TOOL
     dept = getattr(engine.tools.get(data["run"]["tool_id"]), "department", "")
-    ctx = {"question": question, "facts": fx, "run": data["run"], "steps": data["steps"],
-           "findings": data["findings"], "events": data["events"][-200:]}
-    if focus is not None:
-        ctx["focus"] = focus
+    ctx = model_context(data, fx, question, focus)      # trimmed view for the model; the check uses the full data
 
     def draft(strict: bool) -> str:
         tok = CURRENT_TOOL.set(data["run"]["tool_id"])
         try:
             return engine.llm.complete("run_chat_strict" if strict else "run_chat",
-                                       {"instruction": STRICT if strict else INSTRUCTION, **ctx}, dept)
+                                       {"instruction": STRICT if strict else INSTRUCTION, **ctx}, dept,
+                                       system=SYSTEM)
         finally:
             CURRENT_TOOL.reset(tok)
     return draft
@@ -295,7 +465,8 @@ def chat(engine, run_id: str, text: str, action: str | None = None, step_id: str
     engine.store.add_event(run_id, "chat.message", {"actor": ACTOR, "text": out["reply"], "refs": refs,
                                                     "intent": intent, "verified": out["verified"],
                                                     "unsupported_figures": out["unsupported_figures"],
-                                                    "retried": out["retried"], "fallback": out["fallback"]})
+                                                    "retried": out["retried"], "fallback": out["fallback"],
+                                                    "signoff_claim": out["signoff_claim"]})
     return {"ok": True, "intent": intent, "actor": ACTOR, **out, "refs": refs, **extra}
 
 

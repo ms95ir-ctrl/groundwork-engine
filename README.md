@@ -68,7 +68,7 @@ sh scripts/demo_smoke.sh           # starts demo.sh on a free port, checks /api/
 
 `scripts/morning_raw.py` prints one raw status report (recent engine commits, the pytest tail, the demo's first lines, open pull requests via `gh`, the status table if `scripts/status_table.py` exists, and the cost-log total). It reports a failing command as a failure; for instance `gh` not being logged in is shown as an error, not as zero pull requests.
 
-`scripts/status_report.py` prints the data for the STATUS report (brief 4 Dec, section 4) from files only: a per-tool table (live run, figure check, cost from `docs/evidence/live-runs.jsonl` and `docs/evidence/live/<tool-id>.md`), the USD total, and which evidence paths exist. It makes no model calls and exits 0 even when evidence is missing; `--out FILE` and `--date` are optional.
+`scripts/status_report.py` prints the data for the STATUS report (brief 4 Dec, section 4) from files only: a per-tool table (live run, figure check for run 1 and the latest run, cost; from `docs/evidence/live-runs.jsonl`, `docs/evidence/live/<tool-id>[.<tag>].md` and `figure-verdicts.md`), the USD total, and which evidence paths exist. It makes no model calls and exits 0 even when evidence is missing; `--out FILE` and `--date` are optional.
 
 ## 4. Architecture
 
@@ -128,7 +128,7 @@ Specs without a catalog YAML: none.
 
 ## 6. Screenshots
 
-`docs/shots/` holds `overview.png` (all 18 catalogued tools served) and, for three starred tools, a waiting sign-off and a finished run with findings: `minutes-action-tracker.png`, `minutes-action-tracker-finished.png`, `monthly-valuation-check.png`, `monthly-valuation-check-finished.png`, `daily-site-report.png` and `daily-site-report-finished.png`. Studio's screenshots (real API, mock mode, synthetic data) are in `ui/docs/shots/`: `real-1-picker-1440.png`, `real-1-picker-390.png`, `real-2-signoff-waiting-1440.png`, `real-2-signoff-waiting-390.png`, `real-3-finished-findings-1440.png`, `real-3-finished-findings-390.png`, `real-4-errors-tab-1440.png`, `real-4-errors-tab-390.png` (picker, sign-off waiting, finished with findings, Errors tab; 1440 and 390 px wide). They were taken when only `demo.totals` was served.
+`docs/shots/` holds `overview.png` (all 18 catalogued tools served; each labelled model run from the committed live evidence) and, for three starred tools (`monthly-valuation-check`, `daily-site-report`, `minutes-action-tracker`), a Coordinator route-confirm, a waiting sign-off with the crew handover in the graph and a Coordinator chat answer, and a finished run with findings: `monthly-valuation-check-route.png`, `monthly-valuation-check.png`, `monthly-valuation-check-finished.png`, `daily-site-report-route.png`, `daily-site-report.png`, `daily-site-report-finished.png`, `minutes-action-tracker-route.png`, `minutes-action-tracker.png` and `minutes-action-tracker-finished.png`.
 
 ## 7. Known limits
 

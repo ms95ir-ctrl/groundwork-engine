@@ -25,17 +25,25 @@ def discover(tools_dir: Path = TOOLS_DIR) -> dict[str, type[Tool]]:
 
 
 def prompt_loader_for(tool_dir: Path):
-    """Reads '## <prompt_name>' sections from prompts.md next to tool.py."""
+    """Reads '## <prompt_name>' sections from prompts.md next to tool.py. The file's preamble (text above the first
+    '## ', without the '# ' title line) holds rules for every prompt, so it is prepended to each section."""
     def load(name: str):
         p = tool_dir / "prompts.md"
         if not p.exists():
             return None
-        out, on = [], False
+        pre, out, on, seen = [], [], False, False
         for line in p.read_text().splitlines():
             if line.startswith("## "):
+                seen = True
                 on = line[3:].strip() == name
                 continue
             if on:
                 out.append(line)
-        return "\n".join(out).strip() or None
+            elif not seen and not line.startswith("# "):
+                pre.append(line)
+        body = "\n".join(out).strip()
+        if not body:
+            return None
+        head = "\n".join(pre).strip()
+        return f"{head}\n\n{body}" if head else body
     return load

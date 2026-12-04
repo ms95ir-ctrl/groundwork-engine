@@ -12,7 +12,8 @@ Follows the Peon `SKILL.md` convention (frontmatter plus short sections; https:/
 ## `docs/changelog/`: one file per calendar day
 
 - Path: `docs/changelog/YYYY-MM-DD.md`, Europe/Berlin date. Append-only: add lines at the end as `HH:MM <seat>: <what>` (Europe/Berlin time). Never rewrite an earlier line; log a correction as a new line.
-- If today's file does not exist, create it. `scripts/check_changelog.py` and `tests/test_changelog_today.py` fail, naming the expected path, when it is missing. That failure is intended.
+- If today's file does not exist, create it. `tests/test_changelog_format.py` checks the format of every dated file (header, `HH:MM <seat>:` lines, times in order, no duplicates). `scripts/check_changelog.py` also warns when today's file is missing during 4-6 Dec (exit 1 with `GW_CHANGELOG_STRICT=1`).
+- Platform runs `python scripts/check_changelog.py --fix` before every merge (`--dry-run` prints the diff). It rewrites `- ...`, `- [seat] ...`, `- HH:MM seat: ...` and untimed `- seat: ...` lines into `HH:MM <seat>: ...`, never drops a line, reports duplicates (removes them only with `--dedupe`) and lists any line it cannot resolve. A missing time is the Europe/Berlin author time of the commit that added the line. The seat comes from the line, else the commit's `seat/<seat>/engine` branch, else its subject prefix (`KNOWN_SEATS` / `SUBJECT_SEAT` in the script); the shared git author is never used.
 - Status reports for the owner are separate files (`docs/changelog/<date>-STATUS.md`, brief 4 Dec section 4).
 - Blocked: write one changelog line and take the next task.
 
@@ -37,7 +38,7 @@ Follows the Peon `SKILL.md` convention (frontmatter plus short sections; https:/
 ## Name scan
 
 - Synthetic data and fictional names only. Scan anything copied into the repo before you commit it.
-- There is no scan script in the repo. The patterns file lives outside it, at `/workspace/groundwork/private/redact-patterns.txt` (`docs/plans/engine.md`); never copy it in. Scan the tree with `git grep -I -i -f /workspace/groundwork/private/redact-patterns.txt` (or `rg -i -f` on the same file for untracked output).
+- Run `sh scripts/name_scan.sh <patterns file>` (or set `GW_NAME_PATTERNS`). It runs `git grep -I -i -f` over the tree, prints hits, and exits 1 on a hit, 0 when clean. Given no file, it prints `no pattern file given, skipped` and exits 0. The patterns file lives outside the repo, at `/workspace/groundwork/private/redact-patterns.txt` (`docs/plans/engine.md`); never copy it or any pattern in. For untracked output, use `rg -i -f` on the same file.
 - On a hit, replace the name with a fictional one and log its location (file and line, never the name) in the changelog.
 
 ## The figure rule

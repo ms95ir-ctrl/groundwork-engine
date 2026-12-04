@@ -10,6 +10,7 @@
 - unsupported_figures: none
 - figure_check_detail (study): verified=true unsupported_figures=[] retried=false
 - figure_check_detail (draft): verified=true unsupported_figures=[] retried=false
+- real hit (draft-level, counted): [120]. The model summed 110 + 10 itself; that step's data held only 110 and 10. The engine verdict above says none because code computes the same weekly plant total 120 in an earlier step and the engine counts earlier results as sources. Fixed in run 2 (`site-gate.labour-and-plant-records.run2.md`, no total written).
 
 Synthetic data only. A model drafted this wording; every figure and date comes from code. Not a legal or contractual statement.
 

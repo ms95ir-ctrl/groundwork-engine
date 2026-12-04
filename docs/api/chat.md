@@ -83,3 +83,24 @@ are composed in code. Mock mode is deterministic (same question, same run state,
 - ASSUMPTION: re-run marks the recomputed steps' old findings `Superseded` (not deleted: deleting would break the `fN` numbering, which counts rows) and withdraws an unanswered sign-off of a recomputed step; earlier answered sign-offs are kept.
 - ASSUMPTION: re-run is allowed from any step the run has reached (index ≤ the run's current step), from runs that are waiting, done, ended, failed or rejected; not while queued/running.
 - ASSUMPTION: the default response body stays `{"ok": true}` (an existing test pins it); `detail: true` opts in to the full answer. The UI reads the answer from SSE.
+
+## Model context (live mode)
+
+Live answers send the model a trimmed, deterministic view of the run (`engine/chat.py: model_context`), not the whole run:
+run status; facts (counts); steps (id, title, status); all findings (id, step, code, severity, status, title, short
+evidence); the result of the step(s) the question names (`step <id>`, its title, an id of 3+ characters, `step <n>`) or
+the explained finding's step, otherwise the last done step only; the last 10 events. Fields are capped, cuts never split
+a number, secret-looking keys and values are redacted. Budget: 6,000 tokens for the whole prompt by a chars/4 estimate
+(DATA at most 22,000 chars); if the caps are not enough, the lowest-severity findings, then the oldest events are left
+out and counted in `omitted`. The figure check still runs against the run's FULL data. Mock answers do not use it.
+Before/after on the biggest demo run (qs-office.quantity-reconciliation): 121,523 -> 15,719 prompt chars (~30.4k -> ~3.9k tokens).
+
+## Sign-off claims (rule 2)
+
+The Coordinator never signs off, approves, certifies or confirms anything; only the named person signs off. The live
+system prompt and the instruction say so, and every reply (live and mock) is checked by `engine/chat.py:
+signoff_claims` for first-person or performative sign-off phrases (EN: hereby, the undersigned, I/we approve|certify|
+confirm|sign off, I have signed, approved by me, my approval; DE: hiermit, unterzeichne, ich bestätige|genehmige|gebe
+... frei, von mir freigegeben, freigegeben/genehmigt unless negated or pending). Neutral mentions ("waiting for the QS
+to sign off", "sign-off is pending", "noch nicht freigegeben") pass. A claim counts like an unsupported figure: one
+strict retry, then the fixed `SIGNOFF_FALLBACK`. Additive reply and chat.message field: `signoff_claim` (bool).

@@ -386,3 +386,46 @@ def test_served_app_style_llm_sends_the_running_tools_prompt(tmp_path):
     assert out == mock_text(name, {"a": 1})                      # mock output unchanged (byte-identical)
     assert not seen[0].startswith("Task: ") and "DATA:" in seen[0]   # the section text reached the call
     assert seen[1].startswith(f"Task: {name}.") and seen[2].startswith(f"Task: {name}.")
+
+
+def test_mock_step_lines_say_mock_and_no_total_counts_them(tmp_path, monkeypatch):
+    """Mock agent-step calls are logged with mode "mock" (usd 0); spend totals and /api/cost count live lines only,
+    even if a mock line carried a usd value."""
+    from fastapi.testclient import TestClient
+    from api.app import create_app
+    from engine.runner import Engine
+    from engine.store import Store
+    monkeypatch.delenv("GW_LIVE", raising=False)
+    log = tmp_path / "c.jsonl"
+    llm = Llm(cost_log=log, evidence_log=None)
+    eng = Engine(Store(tmp_path / "e.db"), llm)
+    rid = eng.start("planner.programme-quality-check")
+    eng.execute(rid)
+    lines = [json.loads(l) for l in log.read_text().splitlines()]
+    assert lines and all(l["mode"] == "mock" and l["model"] == "mock" and l["usd"] == 0.0 for l in lines)
+    assert {l["tool_id"] for l in lines} == {"planner.programme-quality-check"}
+    llm._log(prompt="odd", department="x", model="mock", mode="mock", usd=0.5)    # a mock line with a usd value
+    llm._log(prompt="odd", department="x", model="mock", mode="mock", cost_usd=0.25)
+    llm._log(prompt="real", department="x", model="m", mode="live", usd=0.01)
+    assert llm.total_cost() == 0.01 and llm.spent_tonight() == 0.01 and llm.spent_total() == 0.01
+    c = TestClient(create_app(eng, sync=True)).get("/api/cost").json()
+    assert c["total_usd"] == 0.01 and c["tonight_usd"] == 0.01
+
+
+def test_closed_stderr_does_not_turn_a_billed_live_call_into_an_error(tmp_path, monkeypatch):
+    """A3 department runs on 4 Dec: the calls were made and billed, then printing the cost line to a dropped pipe
+    raised BrokenPipeError, so the handover fell back and the model text was lost."""
+    import sys as _sys
+
+    class Broken:
+        def write(self, *_):
+            raise BrokenPipeError()
+
+        def flush(self):
+            raise BrokenPipeError()
+    llm = Llm(mode="live", cost_log=tmp_path / "c.jsonl", evidence_log=None,
+              completion=lambda **k: fake_resp(k.get("mock_response") or "model text"), cost_fn=lambda r: 0.0001)
+    monkeypatch.setattr(_sys, "stderr", Broken())
+    assert llm.complete("p", {"a": 1}, "demo") == "model text"
+    line = json.loads((tmp_path / "c.jsonl").read_text().splitlines()[-1])
+    assert line["mode"] == "live" and line["usd"] == 0.0001

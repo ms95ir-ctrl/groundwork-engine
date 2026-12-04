@@ -27,6 +27,9 @@ CREATE TABLE IF NOT EXISTS events(run_id TEXT, seq INTEGER, type TEXT, data TEXT
   PRIMARY KEY(run_id, seq));
 CREATE TABLE IF NOT EXISTS routes(id TEXT PRIMARY KEY, text TEXT, tool_id TEXT, department TEXT,
   reason TEXT, source TEXT, run_id TEXT, created REAL);
+CREATE TABLE IF NOT EXISTS handover_notes(run_id TEXT, seq INTEGER, src TEXT, dst TEXT, fallback INTEGER,
+  rejected TEXT, reason TEXT, retried INTEGER DEFAULT 0, retry_rejected TEXT, retry_reason TEXT,
+  PRIMARY KEY(run_id, seq));
 CREATE TABLE IF NOT EXISTS step_checks(run_id TEXT, step_id TEXT, verified INTEGER, unsupported TEXT, retried INTEGER,
   PRIMARY KEY(run_id, step_id));
 CREATE TABLE IF NOT EXISTS schema_version(version INTEGER NOT NULL);
@@ -51,6 +54,8 @@ class Store:
             if "findings" in self._tables():  # optional machine code on a finding; idempotent, older files gain the column
                 self._add_column("findings", "code", "TEXT")
                 self._db.commit()
+            self._handover_notes_columns()
+            self._db.commit()
 
     def schema_version(self) -> int:
         row = self._db.execute("SELECT MAX(version) FROM schema_version").fetchone()
@@ -203,6 +208,27 @@ class Store:
     def route_for_run(self, run_id):
         r = self._all("SELECT * FROM routes WHERE run_id=?", (run_id,))
         return r[0] if r else None
+
+    # A3 handover notes: kept beside the agent.handover event (same seq), never in its {from,to,text} payload
+    def _handover_notes_columns(self):
+        # files made earlier on 4 Dec have the first four note columns only; additive, idempotent
+        for name, decl in (("retried", "INTEGER DEFAULT 0"), ("retry_rejected", "TEXT"), ("retry_reason", "TEXT")):
+            self._add_column("handover_notes", name, decl)
+
+    def save_handover_note(self, run_id, seq, src, dst, fallback, rejected=None, reason=None, *, retried=False,
+                           retry_rejected=None, retry_reason=None):
+        with self._lock:
+            self._x("INSERT OR REPLACE INTO handover_notes(run_id, seq, src, dst, fallback, rejected, reason, retried, "
+                    "retry_rejected, retry_reason) VALUES(?,?,?,?,?,?,?,?,?,?)",
+                    (run_id, seq, src, dst, 1 if fallback else 0, rejected, reason, 1 if retried else 0,
+                     retry_rejected, retry_reason))
+
+    def handover_notes(self, run_id):
+        rows = self._all("SELECT * FROM handover_notes WHERE run_id=? ORDER BY seq", (run_id,))
+        for r in rows:
+            r["fallback"] = bool(r["fallback"])
+            r["retried"] = bool(r["retried"])
+        return rows
 
     def list_runs(self):
         return self._all("SELECT id, tool_id, status, created FROM runs ORDER BY created DESC")

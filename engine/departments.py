@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DEPT_DIR = ROOT / "config" / "departments"
-RULE = "Code calculates, you draft, a person signs off; never produce a figure or date."
+RULE = "Code calculates every figure and date. You introduce the work and hand it to the tool; the named person signs off later, outside your message. Never write, draft or claim a sign-off, approval or result, and never state a figure or date."
 _TITLE = re.compile(r"^# (.+)$", re.M)
 _ID_LINE = re.compile(r"^Department id: `([a-z0-9-]+)`\s*$", re.M)
 

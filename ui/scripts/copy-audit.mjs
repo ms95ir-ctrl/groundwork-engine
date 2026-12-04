@@ -18,6 +18,8 @@ for (const id of TOOLS) {
   const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
   await p.goto(`${U}/?tool=${id}`);
   await grab(p, `${id} picker`);
+  await p.fill('[data-testid=request-input]', process.env.REQUEST || 'Check this month\u2019s valuation against the measured quantities'); await p.click('[data-testid=request-submit]'); await p.waitForTimeout(1200);
+  await grab(p, `${id} route pick`);
   await p.click('[data-testid=run-start]');
   await p.locator('[data-testid=handover-item]').first().waitFor({ timeout: 4000 }).catch(() => {});
   await grab(p, `${id} running`);

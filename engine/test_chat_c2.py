@@ -103,25 +103,55 @@ def test_chat_c2_reformatted_figures_from_this_run_are_accepted(run):
 
 
 def test_chat_c2_documented_false_positives_fall_back_safely(run):
-    """Re-formats unsupported_figures does NOT normalise (safe direction: refused, never silently accepted):
-    a dropped trailing zero and a sign flip. German formats: see the strict xfail below."""
-    for reply, token in (("Recommended 55,265.3.", "55265.3"), ("Difference -4,627.45.", "-4627.45")):
+    """A sign flip is a different value and is refused (safe direction: refused, never silently accepted).
+    (Until the C&C review of d23ac3a a dropped trailing zero was a documented false positive here; figures are now
+    compared by numeric value, so 55,265.3 == 55,265.30 is accepted: see the next test.)"""
+    for reply, token in (("Difference -4,627.45.", "-4627.45"),):
         out, p = run.ask("amounts?", reply, reply)
         _caught(out, p, token)
 
 
-@pytest.mark.xfail(strict=True, reason="GAP in lib/common.py unsupported_figures (C1 territory, not changed here): the "
-                   "check is context-free, so an invented figure that happens to equal any other number in the run data "
-                   "passes. Here 'retention 4%' is invented (the run has retention_rate 0.05), but 4 occurs as "
-                   "application_no, so the reply is accepted. Expected: caught.")
+def test_chat_c2_dropped_trailing_zero_is_the_same_value(run):
+    out, p = run.ask("amounts?", "Recommended 55,265.3.")
+    _passed(out, p)
+
+
+# Was a strict xfail (context-free matching: 4 = application_no passed as 4%); fixed by figure kinds in lib/common.py.
 def test_chat_c2_invented_small_number_that_occurs_elsewhere_in_the_run_is_caught(run):
     out, p = run.ask("what is the retention rate?", "Retention is 4% of gross.", "Retention is 4% of gross.")
     _caught(out, p, "4")
 
 
-@pytest.mark.xfail(strict=True, reason="KNOWN GAP (lib/common.py figures_in has no German formats; C1 territory, not "
-                   "changed here): this run's own figures written the German way, 59.892,75 and 31.10.2026, are read as "
-                   "tokens '59.892' / '75' and '31.10' and refused (safe false positive). Expected: accepted.")
+# Was a strict xfail (no German formats); fixed by the separator and date rules in lib/common.py.
 def test_chat_c2_german_formatted_figures_from_this_run_are_accepted(run):
     out, p = run.ask("amounts?", "Gefordert 59.892,75 EUR zum 31.10.2026.")
     _passed(out, p)
+
+
+def test_chat_c2_invented_long_date_in_the_first_draft_is_caught(run):
+    out, p = run.ask("when is the valuation?", "Valued on 15 November 2026.", "Valued on 2026-11-15.")
+    _caught(out, p, "2026-11-15")
+
+
+def test_chat_c2_numbered_list_in_a_reply_is_not_flagged(run):
+    out, p = run.ask("what changed?", "1. Claimed 59,892.75.\n2. Recommended 55,265.30.\n(3) Difference 4,627.45.")
+    _passed(out, p)
+
+
+def test_chat_c2_rate_field_supports_its_percentage_and_nothing_else(run):
+    out, p = run.ask("retention?", "Retention is 5% of gross.")              # retention_rate 0.05 -> 5%
+    _passed(out, p)
+    out, p = run.ask("retention?", "Retention is 0.05% of gross.", "Retention is 0.05% of gross.")
+    _caught(out, p, "0.05")
+
+
+def test_chat_c2_money_needs_money_not_a_count(run):
+    out, p = run.ask("how much?", "The difference is EUR 4.", "The difference is EUR 4.")   # 4 = application_no
+    _caught(out, p, "4")
+    out, p = run.ask("which application?", "This is application 4.")              # a plain count stays fine
+    _passed(out, p)
+
+
+def test_chat_c2_a_date_needs_a_date_not_a_number(run):
+    out, p = run.ask("when?", "Valued on 4.10.2026.", "Valued on 4.10.2026.")      # 4 and 10 occur, the date does not
+    _caught(out, p, "2026-10-04")

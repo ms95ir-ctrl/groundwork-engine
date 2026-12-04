@@ -138,3 +138,8 @@ Total: 8 calls, 7575 tokens, USD 0.00151740.
 - 3 routing requests: 2 matched (programme-quality-check, quote-levelling), 1 no-match (`tool_id: null`). The first was confirmed with `route_id` and run to the end; its two run-start handovers (A3) were also live, in the same phase.
 - The cost log is shared: a second worker's B1 calls (phase `B1`) ran at the same minutes and are excluded here; only `phase == "A1"` lines count.
 - Routing calls are logged with `tool_id: "coordinator"` (no tool is chosen yet); handover and step calls carry the run's tool id.
+
+## Code version note (added 4 Dec, 23:30 CET)
+
+Recorded at engine 225a757.
+Checked with `git diff 225a757 2b316f1 -- <file>`: `engine/runner.py`, `engine/departments.py` and `config/departments/` are unchanged. `engine/coordinator.py` changed in 5c9f715, 1e9e514 and f75d7aa, all in the A3 department handover: new task text, no coordinator message in its data, route reason added, the repeat and digit guards, and handover_notes. `route()`, the canned pick, `COORDINATOR_SYSTEM` and the coordinator handover task are byte-identical. `models/llm.py` changed only in f75d7aa (totals count live lines only) and 2b316f1 (closed stderr ignored), neither of which changes what is sent to the model. For this A1 transcript: the routing calls would be the same today; the two run-start handovers in it came from the v1 department handover, which has since changed (see a3-handover-v3.md).

@@ -90,8 +90,11 @@ class Llm:
                   f"(spent so far USD {self.spent_total():.4f})", file=sys.stderr)
 
     def _report(self, mode: str) -> None:
-        print(f"[llm] {mode} call done; running total tonight USD {self.spent_tonight():.4f}; "
-              f"total spent USD {self.spent_total():.4f} of {self.cap_usd:.2f}", file=sys.stderr)
+        try:  # a closed stderr (e.g. a dropped pipe) must never turn a finished, billed call into an error
+            print(f"[llm] {mode} call done; running total tonight USD {self.spent_tonight():.4f}; "
+                  f"total spent USD {self.spent_total():.4f} of {self.cap_usd:.2f}", file=sys.stderr)
+        except (OSError, ValueError):
+            pass
 
     # ---- cost log -------------------------------------------------------
     def _entries(self) -> list[dict]:
@@ -101,7 +104,8 @@ class Llm:
 
     def spent_tonight(self) -> float:
         n = night_id(self._now())
-        return round(sum(e.get("usd", e.get("cost_usd", 0.0)) for e in self._entries() if e.get("night") == n), 6)
+        return round(sum(self._usd(e) for e in self._entries()
+                         if e.get("night") == n and e.get("mode") == "live"), 6)  # mock lines never count
 
     @staticmethod
     def _read_jsonl(path: Path | None) -> list[dict]:
@@ -170,7 +174,8 @@ class Llm:
                          if e.get("mode") == "live" and (e.get("phase") or "") == name), 6)
 
     def total_cost(self) -> float:
-        return round(sum(e.get("usd", e.get("cost_usd", 0.0)) for e in self._entries()), 6)
+        """Live usd in this cost log (mock lines, which are written with mode "mock", never count)."""
+        return round(sum(self._usd(e) for e in self._entries() if e.get("mode") == "live"), 6)
 
     def _log(self, **e) -> None:
         self.cost_log.parent.mkdir(parents=True, exist_ok=True)

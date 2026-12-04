@@ -106,3 +106,8 @@ Total: 5 calls, 2846 tokens, USD 0.00071760.
 - One run of planner.programme-quality-check picked by hand (`tool_id`, no route), so the coordinator handover has no route reason to pass on.
 - Quality caveat, not a rule break: the department handover repeats the coordinator's sentence after its own; worth tightening the handover prompt (ask for one new sentence) before the demo.
 - The cost log is shared with a second worker's B1 calls at the same minutes; only `phase == "A3"` lines count here.
+
+## Code version note (added 4 Dec, 23:30 CET)
+
+Recorded at engine 225a757 (v1).
+Checked with `git diff 225a757 2b316f1 -- <file>`: `engine/runner.py`, `engine/departments.py` and `config/departments/` are unchanged. `engine/coordinator.py` changed in 5c9f715, 1e9e514 and f75d7aa, all in the A3 department handover: new task text, no coordinator message in its data, route reason added, the repeat and digit guards, and handover_notes. `route()`, the canned pick, `COORDINATOR_SYSTEM` and the coordinator handover task are byte-identical. `models/llm.py` changed only in f75d7aa (totals count live lines only) and 2b316f1 (closed stderr ignored), neither of which changes what is sent to the model. So this v1 department message (which repeated the coordinator word for word, because the coordinator message was in its data) is NOT what the current code does.

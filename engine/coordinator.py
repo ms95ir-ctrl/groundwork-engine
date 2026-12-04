@@ -44,14 +44,36 @@ ROUTE_TASK = (
     'or dates>"}.')
 
 HANDOVER_TASK = ("Write one or two plain sentences handing this request to the {to}. Say what it should "
-                 "do and who signs off. No numbers or dates.")
+                 "do and who signs off. No numbers or dates. Nothing has run yet: do not sign off, confirm, approve "
+                 "or report a result, and name no other tool.")
 
 # department -> first step: the coordinator has already handed over; this message must add to it, not repeat it
 DEPT_HANDOVER_TASK = ("The coordinator has already handed this request to your department; do not repeat or "
                       "paraphrase that message, and do not restate the request. Write one or two plain sentences, "
                       "addressed to the tool's first step, that say: which tool runs and which step starts, what "
                       "that step will check (from the tool's purpose and the step title), and who signs off. "
-                      "No numbers or dates.")
+                      "No numbers or dates. No step has run yet: nothing has been read, checked, found or decided. "
+                      "Do not write a sign-off, a confirmation, an approval or a result, and no draft for anyone to "
+                      "sign; the person named signs off later, after the steps. Name only this tool. At most two "
+                      "sentences.")
+RETRY_TASK = ("Your previous draft was rejected: {reason}. Write it again, fixing that. At most two sentences, "
+              "no sign-off or result, no numbers or dates, and name only the tool {tool_id}.")
+MAX_SENTENCES = 2
+# a handover claims a sign-off, approval, confirmation or a result (nothing has run yet). Saying that a named person
+# WILL sign off later ("the Planner signs off", "to be signed off by ...") is allowed and not matched here.
+CLAIM_PATTERNS = [
+    r"\bI,? (?:hereby )?(?:confirm|certify|approve|acknowledge|declare|attest)\b",
+    r"\bI,? the undersigned\b", r"\bthe undersigned\b", r"\bhereby\b",
+    r"\bsign[- ]?off\s*(?::|confirmation\b|draft\b|statement\b)", r"\bdraft for (?:the )?\w*\s*sign[- ]?off\b",
+    r"\bdraft for sign\b", r"\bplease (?:review and )?sign\b", r"\bsign (?:off )?(?:below|here)\b",
+    r"\bby signing\b", r"\bsignature\s*:", r"\bsigned,", r"\bsigned off\b(?! by)",
+    r"\b(?:has|have|is|are|was|were|been) (?:been )?(?:approved|confirmed|verified|validated|accepted|certified)\b",
+    r"\bapproved\b", r"\bfree (?:of|from)\b",
+    r"\bno (?:issues?|problems?|errors?|defects?|findings?|concerns?|gaps?)\b",
+    r"\b(?:all|every) checks? (?:passed|pass)\b", r"\b(?:passed|failed) (?:all|every|the)\b",
+    r"\b(?:has|have) been (?:accurately )?(?:gathered|checked|reviewed|completed|collected|matched)\b",
+    r"\bI (?:have )?(?:conducted|reviewed|checked|completed)\b",
+]
 REPEAT_OVERLAP = 0.6  # share of the coordinator's content words a department message may reuse before it counts as a repeat
 
 
@@ -239,27 +261,106 @@ def _content_words(text: str) -> set[str]:
     return {w for w in re.findall(r"[a-z]+", (text or "").lower()) if len(w) > 3}
 
 
-def repeats(text: str, earlier: str) -> bool:
-    """True if text repeats the earlier message: contains it, or reuses most of its content words."""
+def repeats(text: str, earlier: str, shared: str = "") -> bool:
+    """True if text repeats the earlier message: contains it, or reuses most of its content words.
+    Words in `shared` (the tool's name, catalog description and purpose, its department and signer) are left out
+    of the overlap test: both messages may name them without that counting as a repeat."""
     a, b = " ".join(text.lower().split()), " ".join(earlier.lower().split())
     if b and b.rstrip(".") in a:
         return True
-    eb = _content_words(earlier)
+    eb = _content_words(earlier) - _content_words(shared)
     return bool(eb) and len(eb & _content_words(text)) / len(eb) >= REPEAT_OVERLAP
 
 
-def _live_text(engine, prompt_name, data, dept, system, canned, tool_id) -> str:
+def _live_draft(engine, prompt_name, data, dept, system, tool_id) -> tuple[str | None, str | None]:
+    """(draft, problem): the model's text, or None with why there is none."""
     tok = CURRENT_TOOL.set(tool_id)  # the handover is part of this tool's run
     try:
         raw = engine.llm.complete(prompt_name, data, dept, system=system)
-    except Exception:  # noqa: BLE001
-        return canned
+    except Exception as e:  # noqa: BLE001
+        return None, f"model error: {type(e).__name__}"
     finally:
         CURRENT_TOOL.reset(tok)
     if not raw or _is_mock_text(raw):
-        return canned
-    text = " ".join(str(raw).split())
-    return text if _figure_safe(text, data) else canned
+        return None, "no live text (mock fallback)"
+    return " ".join(str(raw).split()), None
+
+
+def sentences(text: str) -> list[str]:
+    """Sentences of a handover text: split after . ! ? (or a line break / list marker), empty pieces dropped."""
+    parts = re.split(r"(?<=[.!?])\s+|\n+|\s+-{3,}\s+|\s+(?=\*\*[^*]+\*\*:?)", (text or "").strip())
+    return [s for s in (x.strip() for x in parts) if re.search(r"[A-Za-z]", s)]
+
+
+def claims_result(text: str) -> str | None:
+    for pat in CLAIM_PATTERNS:
+        m = re.search(pat, text or "", flags=re.I)
+        if m:
+            return m.group(0)
+    return None
+
+
+def other_tool_named(text: str, tool_id: str) -> str | None:
+    """A catalogued tool other than the routed one, named by id, slug or name (case-insensitive)."""
+    low = (text or "").lower()
+    own = (catalog_entry(tool_id) or {}).get("name", "").lower()
+    for c in catalog():
+        if c["id"] == tool_id:
+            continue
+        slug = c["id"].split(".", 1)[1]
+        name = str(c.get("name", "")).strip().lower()
+        if c["id"].lower() in low:
+            return c["id"]
+        if "-" in slug and re.search(rf"(?<![\w-]){re.escape(slug)}(?![\w-])", low):
+            return slug
+        if name and " " in name and name not in own and re.search(rf"\b{re.escape(name)}\b", low):
+            return c.get("name")
+    return None
+
+
+def handover_problem(text: str, tool_id: str) -> str | None:
+    """Why a handover text is not allowed (None if it is): a claimed sign-off or result, too long, another tool."""
+    claim = claims_result(text)
+    if claim:
+        return f"claims a sign-off or result ({claim!r}); nothing has run yet"
+    n = len(sentences(text))
+    if n > MAX_SENTENCES:
+        return f"{n} sentences; at most {MAX_SENTENCES}"
+    other = other_tool_named(text, tool_id)
+    if other:
+        return f"names another tool ({other}); only {tool_id} runs"
+    return None
+
+
+def _live_text(engine, prompt_name, data, dept, system, canned, tool_id, check) -> tuple[str, dict | None]:
+    """(text, note). check(draft) -> reason or None. A rejected draft gets ONE retry with the reason, then canned.
+    note (None when the first draft passed) = {fallback, rejected, reason, retry_rejected, retry_reason, retried}."""
+    draft, problem = _live_draft(engine, prompt_name, data, dept, system, tool_id)
+    if draft is None:
+        return canned, {"fallback": True, "reason": problem}
+    why = check(draft)
+    if why is None:
+        return draft, None
+    note = {"fallback": True, "rejected": draft, "reason": why, "retried": True}
+    retry_system = f"{system}\n\n{RETRY_TASK.format(reason=why, tool_id=tool_id)}"
+    draft2, problem2 = _live_draft(engine, prompt_name, {**data, "rejected_draft_reason": why}, dept, retry_system,
+                                   tool_id)
+    if draft2 is None:
+        return canned, {**note, "retry_reason": problem2}
+    why2 = check(draft2)
+    if why2 is None:
+        return draft2, {**note, "fallback": False}
+    return canned, {**note, "retry_rejected": draft2, "retry_reason": why2}
+
+
+def _emit_handover(engine, run_id, src, dst, text, note=None) -> None:
+    """agent.handover keeps exactly {from, to, text} (the wire Studio reads); a rejected draft, its retry and the
+    fallback flag go to the store's handover_notes record under the same seq."""
+    ev = engine._ev(run_id, "agent.handover", **{"from": src, "to": dst, "text": text})
+    if note:
+        engine.store.save_handover_note(run_id, ev["seq"], src, dst, note.get("fallback", False), note.get("rejected"),
+                                        note.get("reason"), retried=note.get("retried", False),
+                                        retry_rejected=note.get("retry_rejected"), retry_reason=note.get("retry_reason"))
 
 
 def handover(engine, run_id: str, run: dict, tool_cls, steps) -> None:
@@ -275,20 +376,37 @@ def handover(engine, run_id: str, run: dict, tool_cls, steps) -> None:
         data = {"request": (route_row or {}).get("text") or "", "route_reason": (route_row or {}).get("reason") or "",
                 "tool": {k: entry.get(k, "") for k in ("id", "name", "purpose", "signoff_by")},
                 "department": dept_name(dept)}
-        c_text = _live_text(engine, "coordinator.handover", data, "coordinator",
-                            f"{COORDINATOR_SYSTEM}\n\n{HANDOVER_TASK.format(to=dept_name(dept) + ' department')}", c_text,
-                            run["tool_id"])
-    engine._ev(run_id, "agent.handover", **{"from": "coordinator", "to": dept_node, "text": c_text})
+        def c_check(s):
+            return "unsupported figure" if not _figure_safe(s, data) else handover_problem(s, run["tool_id"])
+        c_text, c_note = _live_text(engine, "coordinator.handover", data, "coordinator",
+                                    f"{COORDINATOR_SYSTEM}\n\n{HANDOVER_TASK.format(to=dept_name(dept) + ' department')}",
+                                    c_text, run["tool_id"], c_check)
+        _emit_handover(engine, run_id, "coordinator", dept_node, c_text, c_note)
+    else:
+        _emit_handover(engine, run_id, "coordinator", dept_node, c_text)
     engine._node(run_id, "coordinator", "done")
     d_text = _canned_department_text(run, tool_cls, steps, entry.get("purpose", ""))
     if engine.llm.mode == "live":
         prompt, _src = department_system_prompt(dept)
         # the coordinator's message is NOT sent (the model copied it in v1); the step list and purpose are
-        data = {"tool": {k: entry.get(k, "") for k in ("id", "name", "purpose", "signoff_by")},
+        data = {"route_reason": (route_row or {}).get("reason") or "",
+                "tool": {k: entry.get(k, "") for k in ("id", "name", "purpose", "signoff_by")},
                 "first_step": ({"id": steps[0].id, "kind": steps[0].kind, "title": steps[0].title} if steps else None),
                 "steps": [{"id": s.id, "kind": s.kind, "title": s.title} for s in steps]}
-        live = _live_text(engine, f"{dept}.handover", data, dept, f"{prompt}\n\n{DEPT_HANDOVER_TASK}", d_text,
-                          run["tool_id"])
-        # a repeat of the coordinator, or any digit at all (rule 2: no numbers or dates here), falls back to canned
-        d_text = d_text if (repeats(live, c_text) or re.search(r"\d", live)) else live
-    engine._ev(run_id, "agent.handover", **{"from": dept_node, "to": first, "text": d_text})
+        # both messages may name the tool, what it does, its department and who signs off
+        shared = " ".join([str(entry.get(k, "")) for k in ("name", "purpose", "summary", "line", "description",
+                                                            "signoff_by")] + [dept_name(dept), tool_cls.signoff_by])
+
+        def d_check(s):
+            if not _figure_safe(s, data):
+                return "unsupported figure"
+            if repeats(s, c_text, shared):
+                return "repeats the coordinator"
+            if re.search(r"\d", s):  # rule 2: no numbers or dates here at all
+                return "contains a digit"
+            return handover_problem(s, run["tool_id"])
+        d_text, d_note = _live_text(engine, f"{dept}.handover", data, dept, f"{prompt}\n\n{DEPT_HANDOVER_TASK}",
+                                    d_text, run["tool_id"], d_check)
+        _emit_handover(engine, run_id, dept_node, first, d_text, d_note)
+    else:
+        _emit_handover(engine, run_id, dept_node, first, d_text)

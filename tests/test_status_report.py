@@ -73,39 +73,8 @@ def test_mock_only_line_is_cross(tmp_path):
     assert fig == "no data"  # a verdict without a live run is not evidence
 
 
-def test_figure_clean_from_md_and_from_jsonl(tmp_path):
-    root = tree(tmp_path, lines=[live(T1), live(T2, unsupported_figures=[])],
-                md=[(T1, "Unsupported figures: none\n"), (T2, "x")])
-    rep = sr.build_report(root)
-    assert row(rep, T1)[1] == "✅" and row(rep, T2)[1] == "✅"
 
 
-def test_figure_guard_verdict_format(tmp_path):
-    ok = {"verified": True, "unsupported_figures": [], "retried": True}
-    bad = {"verified": False, "unsupported_figures": ["12", "2026-06-01"], "retried": True}
-    root = tree(tmp_path, lines=[live(T1, figure_checks=[ok, ok]), live(T2, figure_checks=[ok, bad])],
-                md=[(T1, "x"), (T2, "x")])
-    rep = sr.build_report(root)
-    assert row(rep, T1)[1] == "✅"
-    assert row(rep, T2)[1] == "❌ unsupported: 12, 2026-06-01"
-
-
-def test_unsupported_figures_present_is_cross_and_conflict_is_cross(tmp_path):
-    root = tree(tmp_path, lines=[live(T1), live(T2, unsupported_figures=[])],
-                md=[(T1, "unsupported_figures: [\"42\"]\n"), (T2, "Figure check: unverified\n")])
-    rep = sr.build_report(root)
-    assert row(rep, T1)[1] == "❌ unsupported: 42"
-    assert row(rep, T2)[1].startswith("❌")  # jsonl says clean, md says unverified: not clean
-
-
-def test_latest_live_line_decides_for_jsonl_verdict(tmp_path):
-    lines = [live(T1, ts="2026-12-05T09:00:00", unsupported_figures=[]),
-             live(T1, ts="2026-12-05T11:00:00", unsupported_figures=["7"])]
-    rep = sr.build_report(tree(tmp_path, lines=lines, md=[(T1, "x")]))
-    assert row(rep, T1)[1] == "❌ unsupported: 7"
-    lines.append(live(T1, ts="2026-12-05T12:00:00"))  # newest run records nothing: older verdict must not carry over
-    rep = sr.build_report(tree(tmp_path / "b", lines=lines, md=[(T1, "x")]))
-    assert row(rep, T1)[1] == "no data"
 
 
 def test_usd_sums_per_tool_and_total_without_dedupe_inside_one_file(tmp_path):
@@ -149,7 +118,10 @@ def test_evidence_check_exists_missing_counts(tmp_path):
     assert by["A3"]["state"] == "missing" and (by["A3"]["found"], by["A3"]["total"]) == (1, 2)
     assert by["D1"]["state"] == "exists"
     assert by["D3"]["state"] == "exists" and by["D3"]["found"] == 1   # alternatives: one is enough
-    assert by["E2"]["state"] == "exists" and by["E2"]["found"] == 1
+    assert by["E2"]["state"] == "missing" and by["E2"]["paths"] == ["SKILL.md"]   # root SKILL.md only (CEO ruling)
+    (root / ".cursor/skills/peon/SKILL.md").unlink()
+    (root / "SKILL.md").write_text("x")
+    assert {e["task"].split()[0]: e for e in sr.evidence_rows(root)}["E2"]["state"] == "exists"
     assert by["B1"]["state"] == "missing"
     rep = sr.build_report(root)
     assert "done" not in rep.lower().replace("no judgement of done", "").replace("not whether the work is done", "")
@@ -168,3 +140,137 @@ def test_real_repo_lists_exactly_18_tools():
     ids = re.findall(r"^\| `([a-z-]+\.[a-z-]+)` \|", rep, re.M)
     assert len(ids) == 18 and len(set(ids)) == 18
     assert ids == sr.tool_ids(REAL)
+
+
+# ---- figure verdicts from the md files (the ledger stays 6 fields and carries none) ----------------------------
+
+def md(hits="none", check="clean", figs="none", retried=False, verified=True, date="2026-12-04T23:00:00", tag="",
+       live_ok=True, details=True):
+    meta = {"tool_id": T1, "mode": "live", "date": date, "tag": tag, "live_ok": live_ok}
+    text = f"<!-- live-run: {json.dumps(meta)} -->\n# x\n"
+    text += f"- unsupported figures (lib.common.unsupported_figures, draft vs the data the model was given): {hits}\n"
+    text += f"- Figure check: {check}\n- unsupported_figures: {figs}\n"
+    if details:
+        text += (f"- figure_check_detail (study): verified={str(verified).lower()} unsupported_figures=[] "
+                 f"retried={str(retried).lower()}\n")
+    return text
+
+
+def put(root, name, text):
+    (root / "docs" / "evidence" / "live" / name).write_text(text)
+
+
+def test_md_only_clean_run1(tmp_path):
+    root = tree(tmp_path, lines=[live(T1)], md=[(T1, md())])
+    rep = sr.build_report(root)
+    assert row(rep, T1)[1] == "✅ run1"
+    assert "1 clean on their latest run" in rep and "0 with a run-1 figure hit" in rep
+
+
+def test_ledger_figure_fields_are_ignored(tmp_path):
+    root = tree(tmp_path, lines=[live(T1, unsupported_figures=[]), live(T1, figure_check="clean")], md=[(T1, "no verdict here")])
+    assert row(sr.build_report(root), T1)[1] == "no data"
+
+
+def test_run1_hit_then_clean_rerun_shows_both(tmp_path):
+    root = tree(tmp_path, lines=[live(T1)], md=[(T1, md(hits="2026, 22", figs="none", retried=True))])
+    put(root, f"{T1}.run2.md", md(date="2026-12-04T23:40:00", tag="run2"))
+    rep = sr.build_report(root)
+    assert row(rep, T1)[1] == "❌ run1 (2026, 22, retried) → ✅ run2"
+    assert "1 with a run-1 figure hit; 1 clean on their latest run" in rep
+
+
+def test_hit_both_runs_and_unverified_and_fallback(tmp_path):
+    root = tree(tmp_path, lines=[live(T1), live(T2)],
+                md=[(T1, md(check="unverified", figs="[6]", verified=False)), (T2, md(live_ok=False))])
+    put(root, f"{T1}.run2.md", md(figs="[9]", date="2026-12-04T23:40:00", tag="run2"))
+    rep = sr.build_report(root)
+    assert row(rep, T1)[1] == "❌ run1 (6, unverified) → ❌ run2 (9)"
+    assert row(rep, T2)[1] == "❌ run1 (fell back to mock)"
+    assert "0 clean on their latest run" in rep
+
+
+def test_three_runs_show_first_and_latest_by_meta_date(tmp_path):
+    root = tree(tmp_path, lines=[live(T1)], md=[(T1, md(hits="5"))])
+    put(root, f"{T1}.run3.md", md(date="2026-12-04T23:50:00", tag="run3"))
+    put(root, f"{T1}.run2.md", md(hits="7", date="2026-12-04T23:40:00", tag="run2"))
+    assert row(sr.build_report(root), T1)[1] == "❌ run1 (5) → ✅ run3"
+
+
+def test_no_verdict_and_partial_no_data(tmp_path):
+    root = tree(tmp_path, lines=[live(T1), live(T2)], md=[(T1, "plain draft, no verdict lines"), (T2, md(hits="3"))])
+    put(root, f"{T2}.run2.md", "plain draft, no verdict lines")
+    rep = sr.build_report(root)
+    assert row(rep, T1)[1] == "no data"
+    assert row(rep, T2)[1] == "❌ run1 (3) → no data run2"
+
+
+VERDICTS = """## Figure-check verdicts
+| Tool | Real hits | List-marker hits | Verdict | Action |
+| --- | --- | --- | --- | --- |
+| dept-a.tool-one | 6 | none | engine: clean | fix |
+| dept-b.tool-two | none | 4, 6 | engine: clean | none |
+
+## Run 2
+| Tool | Run 1 real hits | Run 1 engine verdict | Run 2 real hits | Run 2 engine verdict |
+| --- | --- | --- | --- | --- |
+| dept-a.tool-one | 6 (word to digit) | unverified | none ("six" kept) | clean |
+"""
+
+
+def test_figure_verdicts_table_counts_run1_hits_and_ignores_list_markers(tmp_path):
+    root = tree(tmp_path, lines=[live(T1), live(T2)], md=[(T1, md()), (T2, md())])  # the drafts' own lines say clean
+    put(root, "figure-verdicts.md", VERDICTS)
+    rep = sr.build_report(root)
+    assert row(rep, T1)[1] == "❌ run1 (6)"          # table real hit counts even though the md says clean
+    assert row(rep, T2)[1] == "✅ run1"              # list-marker hits 4, 6 are not figures
+
+
+def test_figure_verdicts_run2_column(tmp_path):
+    root = tree(tmp_path, lines=[live(T1)], md=[(T1, md(hits="6"))])
+    put(root, f"{T1}.run2.md", md(date="2026-12-04T23:40:00", tag="run2"))
+    put(root, "figure-verdicts.md", VERDICTS)
+    assert row(sr.build_report(root), T1)[1] == "❌ run1 (6) → ✅ run2"
+    assert sr.parse_verdicts_table(VERDICTS)["dept-a.tool-one"] == {1: ["6"], 2: []}
+
+
+def test_verdicts_table_alone_gives_run1_but_needs_live_evidence(tmp_path):
+    root = tree(tmp_path, lines=[], md=[])
+    put(root, "figure-verdicts.md", VERDICTS) if (root / "docs/evidence/live").exists() else None
+    (root / "docs/evidence/live").mkdir(parents=True, exist_ok=True)
+    put(root, "figure-verdicts.md", VERDICTS)
+    rep = sr.build_report(root)
+    assert row(rep, T2)[1] == "no data"                  # clean verdict, no live run: no evidence
+    assert row(rep, T1)[1] == "❌ run1 (6)"              # a hit is shown even without the live line
+
+
+def test_real_formats_from_live_all_parse(tmp_path):
+    real = ("<!-- live-run: {\"date\": \"2026-12-04T23:09:37\", \"live_ok\": true, \"mode\": \"live\"} -->\n"
+            "- unsupported figures (lib.common.unsupported_figures, draft vs the data the model was given): 6\n"
+            "- Figure check: unverified\n- unsupported_figures: [6]\n"
+            "- figure_check_detail (normalise): verified=false unsupported_figures=[\"6\"] retried=true\n")
+    v = sr.md_verdict(real)
+    assert v["hits"] == ["6", "unverified", "retried"]
+
+
+# ---- phase ---------------------------------------------------------------------------------------------------
+
+def test_phase_not_recorded_prints_one_line(tmp_path):
+    rep = sr.build_report(tree(tmp_path, lines=[live(T1)]))
+    assert "Phase is not recorded" in rep and "| Phase |" not in rep
+
+
+def test_phase_table_when_lines_carry_phase(tmp_path):
+    lines = [live(T1, 0.25, ts="a", phase="B1"), live(T2, 0.5, ts="b", phase="B1"), live(T1, 1.0, ts="c", phase="B2"),
+             live(T2, 2.0, ts="d")]
+    rep = sr.build_report(tree(tmp_path, lines=lines))
+    assert "| B1 | 2 | 0.750000 |" in rep and "| B2 | 1 | 1.000000 |" in rep and "| (no phase) | 1 | 2.000000 |" in rep
+    assert "Phase is not recorded" not in rep
+
+
+def test_phase_from_second_log_file(tmp_path):
+    root = tree(tmp_path, lines=[live(T1, 0.25, ts="a")])
+    log = tmp_path / "c.jsonl"
+    log.write_text(json.dumps(live(T1, 0.25, ts="a", phase="A1")) + "\n")
+    rep = sr.build_report(root, cost_log=log)
+    assert "| A1 | 1 | 0.250000 |" in rep and "over 1 live call(s)" in rep
