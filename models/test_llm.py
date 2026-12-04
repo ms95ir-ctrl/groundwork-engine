@@ -48,7 +48,7 @@ def test_cap_blocks_when_already_at_cap(tmp_path):
     llm0.complete("p", {}, "demo")
     live_calls = []
     llm = Llm(mode="live", cost_log=log, completion=lambda **k: (live_calls.append(1), fake_resp(k.get("mock_response", "LIVE")))[1],
-              cost_fn=lambda r: 1.0)
+              cost_fn=lambda r: 1.0, cap_usd=5.0)  # cap pinned: the default became USD 10 total (brief 4 Dec)
     assert llm.complete("p", {}, "demo").startswith("[mock draft")
     assert live_calls == [1]  # only the mock path went through litellm.completion, with a mock_response
 
@@ -68,7 +68,8 @@ def test_gw_live_required_even_with_key(tmp_path, monkeypatch):
 
 def test_cap_with_fake_cost_entry_refuses_live(tmp_path):
     log = tmp_path / "var" / "cost-log.jsonl"
-    llm = Llm(mode="live", cost_log=log, completion=lambda **k: (_ for _ in ()).throw(AssertionError("network!")) if "mock_response" not in k else fake_resp(k["mock_response"]))
+    llm = Llm(mode="live", cost_log=log, cap_usd=5.0,  # cap pinned: the default became USD 10 total (brief 4 Dec)
+              completion=lambda **k: (_ for _ in ()).throw(AssertionError("network!")) if "mock_response" not in k else fake_resp(k["mock_response"]))
     llm._log(prompt="fake", department="demo", model="x", mode="live", usd=5.0)  # fake entry, no network
     out = llm.complete("p", {"n": 1}, "demo")
     assert out.startswith("[mock draft") and llm.fell_back
@@ -190,6 +191,169 @@ def test_cap_reads_the_same_file_the_log_writes(tmp_path):
     log = tmp_path / "var" / "cost-log.jsonl"
     live = Llm(mode="live", cost_log=log, completion=lambda **k: fake_resp("LIVE"), cost_fn=lambda r: 5.0)
     live.complete("p", {}, "demo")
-    again = Llm(mode="live", cost_log=log, completion=lambda **k: fake_resp(k.get("mock_response", "LIVE")))
+    again = Llm(mode="live", cost_log=log, cap_usd=5.0,  # cap pinned: the default became USD 10 total (brief 4 Dec)
+                completion=lambda **k: fake_resp(k.get("mock_response", "LIVE")))
     assert again.spent_tonight() == 5.0
     assert again.complete("p", {}, "demo").startswith("[mock draft")
+
+
+# ---- total cap (owner brief 4 Dec: USD 10 for the whole run) -----------------------------
+
+def _live_line(ts, usd, tool="planner.programme-quality-check", tokens=100):
+    return {"tool_id": tool, "mode": "live", "model": "openrouter/openai/gpt-4o-mini",
+            "tokens": tokens, "usd": usd, "ts": ts}
+
+
+def _write_jsonl(path, rows):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("".join(json.dumps(r) + "\n" for r in rows))
+
+
+def _no_network(**k):
+    if "mock_response" not in k:
+        raise AssertionError("live provider must not be called")
+    return fake_resp(k["mock_response"])
+
+
+def test_default_cap_is_ten_usd_total_and_config_cannot_raise_it(tmp_path):
+    from models.llm import TOTAL_CAP_USD
+    assert TOTAL_CAP_USD == 10.0
+    assert Llm(mode="mock", cost_log=tmp_path / "c.jsonl").cap_usd == 10.0
+    cfg = tmp_path / "models.yaml"
+    cfg.write_text("default: openrouter/openai/gpt-4o-mini\ntotal_cap_usd: 50\n")
+    assert Llm(mode="mock", cost_log=tmp_path / "c.jsonl", config_path=cfg).cap_usd == 10.0
+    cfg.write_text("default: openrouter/openai/gpt-4o-mini\ntotal_cap_usd: 2.5\n")
+    assert Llm(mode="mock", cost_log=tmp_path / "c.jsonl", config_path=cfg).cap_usd == 2.5
+
+
+def test_fresh_process_with_prior_spend_at_cap_is_refused(tmp_path):
+    # prior spend from earlier days/processes, all in the local cost log; this process has made no call
+    log = tmp_path / "var" / "cost-log.jsonl"
+    _write_jsonl(log, [_live_line("2026-12-04T21:00:00", 6.0), _live_line("2026-12-05T09:00:00", 4.0)])
+    llm = Llm(mode="live", cost_log=log, evidence_log=None, completion=_no_network, cost_fn=lambda r: 0.01)
+    assert llm.spent_total() == 10.0
+    assert llm.complete("p", {"n": 1}, "planner").startswith("[mock draft") and llm.fell_back
+
+
+def test_fresh_clone_with_only_tracked_evidence_over_cap_is_refused(tmp_path):
+    # no local cost log at all (fresh clone): the tracked evidence alone must keep the cap
+    ev = tmp_path / "docs" / "evidence" / "live-runs.jsonl"
+    _write_jsonl(ev, [_live_line("2026-12-04T21:00:00", 7.5), _live_line("2026-12-05T10:00:00", 3.0)])
+    log = tmp_path / "var" / "cost-log.jsonl"
+    llm = Llm(mode="live", cost_log=log, evidence_log=ev, completion=_no_network, cost_fn=lambda r: 0.01)
+    assert not log.exists()
+    assert llm.spent_total() == 10.5
+    assert llm.complete("p", {}, "planner").startswith("[mock draft") and llm.fell_back
+
+
+def test_spend_spanning_nights_still_counts_total(tmp_path):
+    # the old cap reset each night; the total cap must not
+    log = tmp_path / "c.jsonl"
+    _write_jsonl(log, [dict(_live_line("2026-12-03T23:00:00", 5.0), night="2026-12-03"),
+                       dict(_live_line("2026-12-05T13:00:00", 5.0), night="2026-12-05")])
+    llm = Llm(mode="live", cost_log=log, evidence_log=None, completion=_no_network,
+              now=lambda: dt.datetime(2026, 12, 6, 14, 0))
+    assert llm.spent_tonight() == 0.0 and llm.spent_total() == 10.0
+    assert llm.complete("p", {}, "planner").startswith("[mock draft")
+
+
+def test_duplicates_across_evidence_and_cost_log_count_once(tmp_path):
+    a = _live_line("2026-12-04T21:56:13", 0.5, tokens=207)
+    b = _live_line("2026-12-04T21:56:15", 0.25, tokens=326)
+    c = _live_line("2026-12-05T10:00:00", 1.0, tokens=50)      # only in the tracked evidence (another checkout)
+    ev = tmp_path / "ev.jsonl"
+    log = tmp_path / "c.jsonl"
+    _write_jsonl(ev, [a, b, c])
+    # the local cost log has the full lines (more fields) for a and b, plus a mock line that never counts
+    full = lambda r: dict(r, prompt="x", department="planner", prompt_tokens=1, completion_tokens=2, night="2026-12-04")
+    _write_jsonl(log, [full(a), full(b), {"tool_id": a["tool_id"], "mode": "mock", "usd": 9.0,
+                                          "tokens": 30, "ts": "2026-12-04T22:00:00"}])
+    llm = Llm(mode="live", cost_log=log, evidence_log=ev, completion=_no_network)
+    assert llm.spent_total() == 1.75                             # a + b once, plus c; mock ignored
+    # the same file passed as both sources is not counted twice either
+    assert Llm(mode="live", cost_log=ev, evidence_log=ev, completion=_no_network).spent_total() == 1.75
+
+
+def test_distinct_calls_in_the_same_second_all_count(tmp_path):
+    log = tmp_path / "c.jsonl"
+    _write_jsonl(log, [_live_line("2026-12-05T10:00:00", 2.0, tokens=0)] * 3)  # three real calls, one second
+    assert Llm(mode="live", cost_log=log, evidence_log=None, completion=_no_network).spent_total() == 6.0
+
+
+def test_under_cap_with_prior_spend_still_calls_live_and_adds_to_total(tmp_path):
+    ev = tmp_path / "ev.jsonl"
+    _write_jsonl(ev, [_live_line("2026-12-04T21:00:00", 9.0)])
+    calls = []
+
+    def comp(**k):
+        if "mock_response" not in k:
+            calls.append(1)
+        return fake_resp(k.get("mock_response") or "LIVE")
+
+    llm = Llm(mode="live", cost_log=tmp_path / "c.jsonl", evidence_log=ev, completion=comp, cost_fn=lambda r: 1.5)
+    assert llm.complete("p", {}, "planner") == "LIVE"          # 9.0 < 10: allowed
+    assert llm.spent_total() == 10.5                           # overshoot limited to the call that crossed it
+    assert llm.complete("p", {}, "planner").startswith("[mock draft")
+    assert calls == [1]
+
+
+def test_repo_tracked_evidence_counts_by_default(tmp_path):
+    from models.llm import TRACKED_EVIDENCE
+    rows = [json.loads(l) for l in TRACKED_EVIDENCE.read_text().splitlines() if l.strip()]
+    want = round(sum(r["usd"] for r in rows if r["mode"] == "live"), 6)
+    assert want > 0
+    assert Llm(mode="mock", cost_log=tmp_path / "c.jsonl").spent_total() == want
+
+
+# ---- per-phase stop (GW_PHASE + GW_PHASE_CAP_USD) on top of the total ----------------------
+
+def test_phase_cap_stops_live_and_survives_a_fresh_process(tmp_path, monkeypatch):
+    monkeypatch.setenv("GW_PHASE", "B1")
+    monkeypatch.setenv("GW_PHASE_CAP_USD", "2")
+    log = tmp_path / "c.jsonl"
+    calls = []
+
+    def comp(**k):
+        if "mock_response" not in k:
+            calls.append(1)
+        return fake_resp(k.get("mock_response") or "LIVE")
+
+    a = Llm(mode="live", cost_log=log, evidence_log=None, completion=comp, cost_fn=lambda r: 0.75)
+    outs = [a.complete("p", {"i": i}, "planner") for i in range(4)]
+    assert outs[:3] == ["LIVE"] * 3 and outs[3].startswith("[mock draft")   # 0.75*3 = 2.25 >= 2
+    assert a.spent_phase() == 2.25
+    assert all(json.loads(l).get("phase") == "B1" for l in log.read_text().splitlines())
+    b = Llm(mode="live", cost_log=log, evidence_log=None, completion=comp, cost_fn=lambda r: 0.75)
+    assert b.complete("p", {}, "planner").startswith("[mock draft") and len(calls) == 3
+
+
+def test_phase_cap_counts_only_its_own_phase_and_total_cap_still_applies(tmp_path, monkeypatch):
+    log = tmp_path / "c.jsonl"
+    _write_jsonl(log, [dict(_live_line("2026-12-05T10:00:00", 1.9), phase="A1"),
+                       dict(_live_line("2026-12-05T10:00:01", 8.0))])
+    monkeypatch.setenv("GW_PHASE", "B1")
+    monkeypatch.setenv("GW_PHASE_CAP_USD", "2")
+    llm = Llm(mode="live", cost_log=log, evidence_log=None, completion=_no_network)
+    assert llm.spent_phase() == 0.0 and llm.spent_phase("A1") == 1.9
+    assert llm.spent_total() == 9.9
+    # phase B1 has room, but one more call is allowed only while the TOTAL is under USD 10
+    calls = []
+    ok = Llm(mode="live", cost_log=log, evidence_log=None, cost_fn=lambda r: 0.2,
+             completion=lambda **k: (calls.append(1) if "mock_response" not in k else None,
+                                     fake_resp(k.get("mock_response") or "LIVE"))[1])
+    assert ok.complete("p", {}, "planner") == "LIVE"          # 9.9 < 10
+    assert ok.complete("p", {}, "planner").startswith("[mock draft") and calls == [1]   # total 10.1
+
+
+def test_bad_phase_cap_refuses_live(tmp_path, monkeypatch):
+    monkeypatch.setenv("GW_PHASE_CAP_USD", "two dollars")
+    llm = Llm(mode="live", cost_log=tmp_path / "c.jsonl", evidence_log=None, completion=_no_network)
+    assert llm.complete("p", {}, "planner").startswith("[mock draft")
+
+
+def test_no_phase_env_means_no_phase_field(tmp_path, monkeypatch):
+    monkeypatch.delenv("GW_PHASE", raising=False)
+    monkeypatch.delenv("GW_PHASE_CAP_USD", raising=False)
+    llm = Llm(mode="mock", cost_log=tmp_path / "c.jsonl")
+    llm.complete("p", {}, "planner")
+    assert "phase" not in json.loads((tmp_path / "c.jsonl").read_text())

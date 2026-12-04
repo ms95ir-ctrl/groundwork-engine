@@ -1,10 +1,20 @@
-"""LiteLLM wrapper: mock mode (default, deterministic), cost log, hard per-night USD cap.
+"""LiteLLM wrapper: mock mode (default, deterministic), cost log, hard TOTAL USD cap (owner brief 4 Dec: USD 10 for the whole run).
 
 Mock mode still goes through litellm.completion(mock_response=...), so the whole call
 path is exercised with no key. Live mode is opt-in: only GW_LIVE=1 turns it on, even if a key exists.
 OPENROUTER_API_KEY is read from the environment at call time only and is passed straight to
 LiteLLM: it is never printed, logged or written. The cap is enforced
 before every live call; once reached, calls fall back to mock (demo mode) and say so.
+
+Spend for the cap (spent_total) = the sum of usd over mode=live lines in the tracked evidence file
+docs/evidence/live-runs.jsonl plus this Llm's cost log (var/cost-log.jsonl or GW_COST_LOG),
+with a line present in both files counted once (key ts, tool_id, tokens, usd), so a fresh process or a fresh
+clone cannot reset it.
+
+Per-phase stop (optional, on top of the total): GW_PHASE=<name> tags every cost-log line with that
+phase, and GW_PHASE_CAP_USD=<usd> refuses further live calls (mock fallback) once the live usd of
+lines tagged with that phase reaches the phase cap. The phase total is re-read from the cost log
+before every live call, so a script that starts one process per tool cannot reset it.
 """
 from __future__ import annotations
 
@@ -19,7 +29,9 @@ from typing import Any, Callable
 
 import yaml
 
-NIGHT_CAP_USD = 5.0
+TOTAL_CAP_USD = 10.0  # hard ceiling for the whole run (all tools, all days); config may only lower it
+NIGHT_CAP_USD = TOTAL_CAP_USD  # old name, kept for importers
+TRACKED_EVIDENCE = Path(__file__).resolve().parent.parent / "docs" / "evidence" / "live-runs.jsonl"
 DEFAULT_COST_LOG = Path(__file__).resolve().parent.parent / "var" / "cost-log.jsonl"  # <repo>/var, gitignored
 CONFIG = Path(__file__).resolve().parent.parent / "config" / "models.yaml"
 
@@ -49,10 +61,11 @@ def mock_text(prompt_name: str, data: Any) -> str:
 
 class Llm:
     def __init__(self, mode: str | None = None, cost_log: str | Path | None = None,
-                 cap_usd: float = NIGHT_CAP_USD, completion: Callable | None = None,
+                 cap_usd: float | None = None, completion: Callable | None = None,
                  cost_fn: Callable | None = None, config_path: Path = CONFIG,
                  now: Callable[[], dt.datetime] = dt.datetime.now,
-                 prompt_loader: Callable[[str], str | None] | None = None):
+                 prompt_loader: Callable[[str], str | None] | None = None,
+                 evidence_log: str | Path | None = TRACKED_EVIDENCE):
         self.mode = mode or ("live" if os.environ.get("GW_LIVE") == "1" else "mock")
         if os.environ.get("GW_MOCK") == "1":  # forced mock: refuses live calls even if a key and GW_LIVE are set
             self.mode = "mock"
@@ -60,20 +73,24 @@ class Llm:
             raise ValueError("mode must be mock or live")
         # one place for the log (the owner's live-run approval names var/cost-log.jsonl); GW_COST_LOG overrides
         self.cost_log = Path(cost_log or os.environ.get("GW_COST_LOG") or DEFAULT_COST_LOG)
-        self.cap_usd = cap_usd
+        self.evidence_log = Path(evidence_log) if evidence_log else None
         self._completion = completion
         self._cost_fn = cost_fn
         self._now = now
         self._lock = threading.Lock()
         self.prompt_loader = prompt_loader
         self.cfg = yaml.safe_load(Path(config_path).read_text()) if Path(config_path).exists() else {}
+        cfg_cap = self.cfg.get("total_cap_usd")
+        default_cap = min(float(cfg_cap), TOTAL_CAP_USD) if cfg_cap is not None else TOTAL_CAP_USD
+        self.cap_usd = float(cap_usd) if cap_usd is not None else default_cap
         self.fell_back = False
         if self.mode == "live":
-            print(f"[llm] LIVE mode; cost log: {self.cost_log}; night cap USD {self.cap_usd:.2f}", file=sys.stderr)
+            print(f"[llm] LIVE mode; cost log: {self.cost_log}; total cap USD {self.cap_usd:.2f} "
+                  f"(spent so far USD {self.spent_total():.4f})", file=sys.stderr)
 
     def _report(self, mode: str) -> None:
-        print(f"[llm] {mode} call done; running total tonight USD {self.spent_tonight():.4f} "
-              f"of {self.cap_usd:.2f}", file=sys.stderr)
+        print(f"[llm] {mode} call done; running total tonight USD {self.spent_tonight():.4f}; "
+              f"total spent USD {self.spent_total():.4f} of {self.cap_usd:.2f}", file=sys.stderr)
 
     # ---- cost log -------------------------------------------------------
     def _entries(self) -> list[dict]:
@@ -83,7 +100,73 @@ class Llm:
 
     def spent_tonight(self) -> float:
         n = night_id(self._now())
-        return round(sum(e.get("usd", e.get("cost_usd", 0.0)) for e in self._entries() if e["night"] == n), 6)
+        return round(sum(e.get("usd", e.get("cost_usd", 0.0)) for e in self._entries() if e.get("night") == n), 6)
+
+    @staticmethod
+    def _read_jsonl(path: Path | None) -> list[dict]:
+        if path is None or not path.is_file():
+            return []
+        out = []
+        for line in path.read_text().splitlines():
+            if not line.strip():
+                continue
+            try:
+                d = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(d, dict):
+                out.append(d)
+        return out
+
+    @staticmethod
+    def _usd(e: dict) -> float:
+        try:
+            return float(e.get("usd", e.get("cost_usd", 0.0)) or 0.0)
+        except (TypeError, ValueError):
+            return 0.0
+
+    def spent_total(self) -> float:
+        """Live spend that counts against the cap: tracked evidence + cost log, mode=live lines only.
+
+        The evidence file is a reduced copy of cost-log lines, so a call can appear in both. Lines are
+        keyed by (ts, tool_id, tokens, usd); for each key the larger of the two files' counts is used,
+        so a copied line counts once while distinct calls inside one append-only file all count.
+        """
+        from collections import Counter
+
+        def counts(path):
+            c = Counter()
+            for e in self._read_jsonl(path):
+                if e.get("mode") == "live":
+                    usd = self._usd(e)
+                    c[(e.get("ts"), e.get("tool_id"), e.get("tokens"), round(usd, 10))] += 1
+            return c
+
+        ev, log = counts(self.evidence_log), counts(self.cost_log)
+        if self.evidence_log is not None and self.cost_log.resolve() == self.evidence_log.resolve():
+            ev = Counter()
+        total = sum(k[3] * max(ev.get(k, 0), log.get(k, 0)) for k in set(ev) | set(log))
+        return round(total, 6)
+
+    @staticmethod
+    def phase() -> str:
+        return os.environ.get("GW_PHASE", "").strip()
+
+    @staticmethod
+    def phase_cap() -> float | None:
+        raw = os.environ.get("GW_PHASE_CAP_USD", "").strip()
+        if not raw:
+            return None
+        try:
+            return float(raw)
+        except ValueError:
+            return 0.0  # unparsable cap: refuse live rather than run uncapped
+
+    def spent_phase(self, phase: str | None = None) -> float:
+        """Live usd in the cost log for one phase (default: GW_PHASE; untagged lines are phase '')."""
+        name = self.phase() if phase is None else phase
+        return round(sum(self._usd(e) for e in self._read_jsonl(self.cost_log)
+                         if e.get("mode") == "live" and (e.get("phase") or "") == name), 6)
 
     def total_cost(self) -> float:
         return round(sum(e.get("usd", e.get("cost_usd", 0.0)) for e in self._entries()), 6)
@@ -92,6 +175,8 @@ class Llm:
         self.cost_log.parent.mkdir(parents=True, exist_ok=True)
         e.setdefault("tool_id", CURRENT_TOOL.get())
         e["night"] = night_id(self._now())
+        if self.phase():
+            e.setdefault("phase", self.phase())
         e["ts"] = self._now().isoformat(timespec="seconds")
         with self.cost_log.open("a") as f:
             f.write(json.dumps(e, sort_keys=True) + "\n")
@@ -133,10 +218,16 @@ class Llm:
                 out = self._mock(prompt_name, data, department)
                 self._report("mock")
                 return out
-            if self.spent_tonight() >= self.cap_usd:
+            if self.spent_total() >= self.cap_usd:  # total, re-read from disk before every live call
                 self.fell_back = True
                 out = self._mock(prompt_name, data, department)  # demo mode after the cap
                 self._report("mock (cap reached)")
+                return out
+            pcap = self.phase_cap()
+            if pcap is not None and self.spent_phase() >= pcap:
+                self.fell_back = True
+                out = self._mock(prompt_name, data, department)
+                self._report(f"mock (phase cap reached: {self.phase() or 'untagged'} USD {pcap:.2f})")
                 return out
             key = os.environ.get("OPENROUTER_API_KEY")  # read at call time; never printed or logged
             if not key and self._completion is None:

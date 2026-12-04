@@ -12,4 +12,4 @@ departments:
   contracts: openrouter/openai/gpt-4o-mini
   site-gate: openrouter/openai/gpt-4o-mini
   demo: openrouter/openai/gpt-4o-mini
-night_cap_usd: 5.0
+total_cap_usd: 10.0   # whole run, all tools, all days (owner brief 4 Dec); models/llm.py never goes above USD 10

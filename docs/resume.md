@@ -32,6 +32,7 @@ or when the client disconnects.
 |---|---|
 | `GW_LIVE=1` | Only way to turn live (OpenRouter) mode on. Default: mock. |
 | `GW_MOCK=1` | Forces mock, refuses live calls even if a key and `GW_LIVE` are set. |
+| `GW_PHASE` / `GW_PHASE_CAP_USD` | Optional per-phase live stop on top of the USD 10 total: lines are tagged with the phase; live calls fall back to mock once that phase's live usd reaches the cap. |
 | `GW_DEMO_TOOLS=1` | Include the dummy tool `demo.totals` in `GET /api/tools` (and therefore the picker). Default: hidden; the list is the 18 catalogued tools. `POST /api/runs` and `Engine.start` can still run it without the flag. |
 | `OPENROUTER_API_KEY` | Read from the environment at call time only; never logged or written. |
 | `GW_MOCK_STEP_MS` | Pause after each agent step in mock mode. Served app default 1500; Engine default 0; `0` for tests/smoke. |

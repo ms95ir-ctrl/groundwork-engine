@@ -103,7 +103,10 @@ def create_app(engine: Engine | None = None, sync: bool = False) -> FastAPI:
     @app.get("/api/cost")
     def cost():
         return {"mode": engine.llm.mode, "total_usd": engine.llm.total_cost(),
-                "tonight_usd": engine.llm.spent_tonight(), "cap_usd": engine.llm.cap_usd}
+                "tonight_usd": engine.llm.spent_tonight(), "cap_usd": engine.llm.cap_usd,
+                "spent_total_usd": engine.llm.spent_total(), "cap_scope": "total",
+                "phase": engine.llm.phase() or None, "phase_cap_usd": engine.llm.phase_cap(),
+                "phase_usd": engine.llm.spent_phase() if engine.llm.phase() else None}
 
     @app.post("/api/runs", status_code=201)
     def start(body: StartBody):

@@ -240,3 +240,15 @@ def test_sse_replays_only_events_after_last_event_id(tmp_path):
     cut = full[3]["seq"]
     rest = parse_sse(c.get(f"/api/runs/{rid}/events", headers={"Last-Event-ID": str(cut)}).text)
     assert [e["seq"] for e in rest] == [e["seq"] for e in full if e["seq"] > cut]
+
+
+def test_cost_reports_total_cap_and_phase(tmp_path, monkeypatch):
+    monkeypatch.delenv("GW_PHASE", raising=False)
+    monkeypatch.delenv("GW_PHASE_CAP_USD", raising=False)
+    d = mk(tmp_path).get("/api/cost").json()
+    assert d["cap_usd"] == 10.0 and d["cap_scope"] == "total"
+    assert d["spent_total_usd"] >= 0.0 and d["phase"] is None and d["phase_cap_usd"] is None
+    monkeypatch.setenv("GW_PHASE", "B1")
+    monkeypatch.setenv("GW_PHASE_CAP_USD", "2")
+    d = mk(tmp_path).get("/api/cost").json()
+    assert d["phase"] == "B1" and d["phase_cap_usd"] == 2.0 and d["phase_usd"] == 0.0

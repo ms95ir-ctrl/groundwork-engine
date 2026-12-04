@@ -31,7 +31,7 @@ def main():
             print(f"  finding [{f['severity']}] {f['title']}: {f['detail']}")
         print("  events:", " > ".join(e["type"] for e in eng.store.events(rid)))
         print(f"cost log: {llm.cost_log}")
-        print(f"cost log total: USD {llm.total_cost():.2f} (cap USD {llm.cap_usd:.2f}/night)")
+        print(f"cost log total: USD {llm.total_cost():.2f} (cap USD {llm.cap_usd:.2f} total)")
         assert run["status"] == "done" and (llm.mode == "live" or llm.total_cost() == 0.0)
         print("DEMO OK")
     finally:
