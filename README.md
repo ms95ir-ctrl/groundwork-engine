@@ -128,7 +128,7 @@ Specs without a catalog YAML: none.
 
 ## 6. Screenshots
 
-`docs/shots/` holds `overview.png` (all 18 catalogued tools served; each labelled model run from the committed live evidence) and, for three starred tools (`monthly-valuation-check`, `daily-site-report`, `minutes-action-tracker`), a Coordinator route-confirm, a waiting sign-off with the crew handover in the graph and a Coordinator chat answer, and a finished run with findings: `monthly-valuation-check-route.png`, `monthly-valuation-check.png`, `monthly-valuation-check-finished.png`, `daily-site-report-route.png`, `daily-site-report.png`, `daily-site-report-finished.png`, `minutes-action-tracker-route.png`, `minutes-action-tracker.png` and `minutes-action-tracker-finished.png`.
+`docs/shots/` holds `overview.png` (all 18 catalogued tools served; each labelled model run from the committed live evidence) and, for three starred tools (`monthly-valuation-check`, `daily-site-report`, `minutes-action-tracker`), a Coordinator route-confirm, a waiting sign-off with the crew handover in the graph and a Coordinator chat answer, and a finished run with findings: `monthly-valuation-check-route.png`, `monthly-valuation-check.png`, `monthly-valuation-check-finished.png`, `daily-site-report-route.png`, `daily-site-report.png`, `daily-site-report-finished.png`, `minutes-action-tracker-route.png`, `minutes-action-tracker.png` and `minutes-action-tracker-finished.png`. `change-register-unverified.png` is the recorded B1 unverified case of `contracts.change-register` (figure 6, High `figure_check` finding), replayed through the real engine from the recorded drafts with no model call (`ui/fixtures/replay_unverified.py` on port 8010; open `/?run_id=`).
 
 ## 7. Known limits
 

@@ -1,4 +1,4 @@
-import { role } from './copy.js';
+import { role, nodeLabel } from './copy.js';
 const SEV = { high: 'High', medium: 'Medium', med: 'Medium', low: 'Low', info: 'Info' };
 const normFinding = (f) => ({ status: 'Open', detail: '', ...f, severity: SEV[String(f.severity).toLowerCase()] || 'Info' });
 export const initial = { run: null, tool: null, status: 'idle', steps: [], stepStatus: {}, nodes: {}, feed: [], findings: [], signoff: null, signoffDone: null, chat: [], handovers: [], stepFlags: {} };
@@ -20,6 +20,7 @@ const line = (e) => ({
 
 export function reduce(s, e) {
   if (e.type === 'reset') return initial;
+  if (e.type === 'agent.handover') e = { ...e, from: nodeLabel(e.from, s.steps), to: nodeLabel(e.to, s.steps) };
   const next = { ...s };
   const L = line(e);
   if (L && e.type !== 'node.status') next.feed = [...s.feed, { seq: e.seq, ts: e.ts, type: e.type, cat: cat(e), actor: e.actor || (cat(e) === 'Code' ? 'Code' : ''), text: L, step_id: e.step_id, handover: e.type === 'agent.handover' }];

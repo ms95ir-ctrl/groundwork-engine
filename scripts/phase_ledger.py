@@ -49,6 +49,18 @@ def is_b(phase: str | None) -> bool:
     return str(phase or "").upper().startswith("B")
 
 
+# Lines logged before the 4 Dec brief existed carry no GW_PHASE. The only such live lines are the single owner-approved
+# live run of planner.programme-quality-check on 4 Dec 21:56 Berlin (3 calls, USD 0.00049815; engine 009bddb, recorded in
+# docs/changelog/2026-12-04-MORNING.md and tracked in 31daa89). They are named here, by ledger key, so the map says what
+# they are instead of "untagged". The phase does not start with B, so they never count as B coverage.
+PRE_BRIEF = "pre-brief (4 Dec one live run, 009bddb)"
+PRE_BRIEF_KEYS = {
+    ("2026-12-04T21:56:13", "planner.programme-quality-check", 207, 7.155e-05),
+    ("2026-12-04T21:56:15", "planner.programme-quality-check", 326, 0.0001173),
+    ("2026-12-04T21:56:20", "planner.programme-quality-check", 1213, 0.0003093),
+}
+
+
 def build(root: Path, logs: list[Path]) -> list[dict]:
     known = load_phases(root) or {}
     from_logs = {}
@@ -59,7 +71,10 @@ def build(root: Path, logs: list[Path]) -> list[dict]:
     out = []
     for e in _jsonl(root / LEDGER):
         k = key(e)
-        ph = known.get(k) if known.get(k) not in (None, "unknown") else from_logs.get(k, "unknown")
+        old = known.get(k)
+        ph = old if old not in (None, "unknown", "untagged") else from_logs.get(k, old or "unknown")
+        if k in PRE_BRIEF_KEYS and ph in ("untagged", "unknown"):
+            ph = PRE_BRIEF
         out.append({"ts": e.get("ts"), "tool_id": e.get("tool_id"), "tokens": e.get("tokens"), "usd": e.get("usd"),
                     "phase": ph})
     return out

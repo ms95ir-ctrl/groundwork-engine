@@ -1,6 +1,6 @@
 # Groundwork engine: war-room UI
 
-React + Vite + Tailwind dark console. Self-hosted IBM Plex fonts (npm `@fontsource`, bundled; nothing fetched at runtime). All data shown is synthetic. The engine is not live.
+React + Vite + Tailwind dark console. Self-hosted IBM Plex fonts (npm `@fontsource`, bundled; nothing fetched at runtime). All data shown is synthetic. Not deployed.
 
 ## Run (no key, no Platform needed)
 ```
@@ -66,23 +66,25 @@ Regenerate: `node scripts/shots-signoff.mjs` (real API served on :4173).
 ## Crew (4 Dec brief: A1, A2, A3, C1)
 Shapes below are Platform's confirmed contract (A1, A3, C1); A2 chat refs are a stand-in until the QS seat's shape is known. The fake server implements all of them; the real API did not serve `/api/route` when this was written (405).
 - **A1 request box:** `POST /api/route {text}` -> `{route_id, tool_id|null, department, reason}`. `tool_id` null means no Confirm: the reason is shown and the picker takes over. Confirm sends `POST /api/runs {tool_id, input, route_id}`. Picking by hand still works.
-- **A3 handover:** SSE `agent.handover {from, to, text}`, shown in the graph ("Crew handover") and as marked rows in the feed's Agent tab. Node ids are `coordinator`, `department:<id>`, `step:<id>`.
+- **A3 handover:** SSE `agent.handover {from, to, text}`, pinned at the top of the graph panel (`crew-handover`, outside the feed's scroll) and as marked rows in the feed's Agent tab and its own Crew tab (`feed-tab-Crew`). Ids are shown as names (Coordinator, department, step title). Node ids are `coordinator`, `department:<id>`, `step:<id>`.
 - **A2 chat:** re-run and explain send `POST /api/runs/:id/chat {text, action:'rerun'|'explain', step_id|finding_id}` (text is `Re-run from step <id>` / `Explain finding <id>`, so a text-only backend still works). Answers are `chat.message {actor, text, refs?: [{type:'step'|'finding', id, label}|string]}`; refs render as chips, finding refs jump to the finding. Because the API closes the stream at `run.finished`, the UI reopens it with `?after=<last seq>` when a chat message is sent after the run ended.
 - **C1 unverified:** step events with `verified:false` and `unsupported_figures:[]` show an amber text badge `unverified` (no icon) on the graph step and on that step's agent message, listing the figures and linking the High finding of the same step.
 - Status labels: catalog `live|engine|calc|spec` are shown as model run / ready / calc only / spec only. `starred` comes from the API alone.
 
-Selectors: `request-box`, `request-input`, `request-submit`, `route-pick`, `route-reason`, `route-confirm`, `route-change`, `handover`, `handover-item`, `feed-handover`, `unverified-badge` (+ `data-step`), `unverified-finding-link`, `rerun-<step_id>`, `explain-<finding_id>`, `finding-<id>` (+ `data-severity`), `chat-message`, `chat-refs`, `signoff-shows`.
+Selectors: `request-box`, `request-input`, `request-submit`, `route-pick`, `route-reason`, `route-confirm`, `route-change`, `crew-handover`, `handover-item`, `feed-tab-Crew`, `chat-input`, `chat-send`, `feed-handover`, `unverified-badge` (+ `data-step`), `unverified-finding-link`, `rerun-<step_id>`, `explain-<finding_id>`, `finding-<id>` (+ `data-severity`), `chat-message`, `chat-refs`, `signoff-shows`.
 
 | Shot | 1440 | 390 |
 |---|---|---|
 | Request box and the Coordinator's pick | ![](docs/shots/real-request-box-1440.png) | ![](docs/shots/real-request-box-390.png) |
 | Crew handover | ![](docs/shots/real-crew-handover-1440.png) | ![](docs/shots/real-crew-handover-390.png) |
-| Unverified badge, re-run, explain | ![](docs/shots/mock-unverified-chat-1440.png) | ![](docs/shots/mock-unverified-chat-390.png) |
+| Unverified badge, re-run, explain (fake server) | ![](docs/shots/mock-unverified-chat-1440.png) | ![](docs/shots/mock-unverified-chat-390.png) |
+| Unverified on the real API (change-register replay, see below) | ![](docs/shots/real-unverified-1440.png) | ![](docs/shots/real-unverified-390.png) |
+| Its linked High finding | | ![](docs/shots/real-unverified-390-finding.png) |
 
 Regenerate against the fake: `npm run build; MOCK_STEP_MS=500 npm run mock & PORT=4173 API=http://127.0.0.1:8787 npm run serve &` then `LABEL=mock node scripts/shots-crew.mjs`.
 
 ## Copy rules (display only)
-Text from the engine, catalog and specs is never edited at the source; `ui/src/copy.js` rewrites it for display. Signers show the role only (`Quantity surveyor`); fictional names from `(demo: X)` go into a tooltip labelled `synthetic: X`. Banned words in visitor copy are rewritten (demo/mock -> synthetic, verified -> checked, scripted -> canned, processing -> working, certified -> approved, live -> model-run; `not live` is kept; tick glyphs removed; `unverified` is the only allowed form). Values sent back to the API (choices, ids) never pass through it. `node scripts/copy-audit.mjs` renders runs and greps every text, title, aria-label and placeholder for banned words.
+Text from the engine, catalog and specs is never edited at the source; `ui/src/copy.js` rewrites it for display. Signers show the role only (`Quantity surveyor`); fictional names from `(demo: X)` go into a tooltip labelled `synthetic: X`. Banned words in visitor copy are rewritten (demo/mock -> synthetic, verified -> checked, scripted -> canned, processing -> working, certified -> approved, live -> model-run; tick glyphs removed; `unverified` is the only allowed form). Values sent back to the API (choices, ids) never pass through it. `node scripts/copy-audit.mjs` renders runs and greps every text, title, aria-label and placeholder for banned words.
 
 ## A2 chat and C1 figure check on the real API
 - Chat (docs/api/chat.md, QS 9f74b47): `chat.message` answers with `refs`, `intent`, `verified`, `unsupported_figures`, `retried`, `fallback`. `verified === false` shows the unverified badge on the answer. A re-run is the same run: `finding.updated {status:'Superseded'}` dims and strikes the old findings, `run.rerun {from_step, recomputed, withdrawn_signoffs, ...}` resets the recomputed steps to pending and clears withdrawn sign-offs. 404/400/409 `detail` texts appear inline under the chat box; re-run buttons are disabled while the run is running.
@@ -91,3 +93,7 @@ Text from the engine, catalog and specs is never edited at the source; `ui/src/c
 
 ## Request box and handover on the real API
 `POST /api/route` and `agent.handover` are real (Platform, merged at 4f1ce1e). The request box shows the pick and reason; Confirm sends `POST /api/runs {tool_id, input, route_id}` (checked: `route_id` reaches the API). A request that matches nothing (`tool_id: null`) shows the reason and the picker, with no Confirm. After a re-run the run stops at the next sign-off with status `waiting` (no `run.finished`); exactly one `run.finished` follows the sign-off. Real-API shots: `docs/shots/real-request-box-*`, `real-crew-handover-*`, `real-chat-rerun-flow-*`. `node scripts/shots-crew.mjs` (LABEL=real) runs the whole flow and checks these points.
+
+## Real unverified case (contracts.change-register)
+The only recorded unverified result is B1 live run `90fc275869dd` (`docs/evidence/live/contracts.change-register.md`): the model wrote the number word six as `6` in the normalise draft, the one retry kept it, so the step stayed unverified. Its run data is not stored anywhere, so `fixtures/replay_unverified.py` replays the recorded drafts (gather, normalise, normalise retry, study, produce) through the real engine and API: only the model is swapped for the recording (no key, no network, no cost); the runner, `figure_guard`, findings, SSE and `GET /api/runs/:id` are the real ones. Result matches the record: normalise `verified:false`, `unsupported_figures:["6"]`, `retried:true`, two High `figure_check` findings; every other step clean.
+Run: `uv run python ui/fixtures/replay_unverified.py --port 8010` (from the repo root), `PORT=4173 API=http://127.0.0.1:8010 node scripts/serve.mjs`, then `node scripts/shots-unverified.mjs`. It checks the badge on the graph step and the feed, that the link focuses the High finding, and that `?run_id=<id>` reopens the run with the badge.

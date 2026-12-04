@@ -29,9 +29,9 @@ export default function Chat({ state: s, ask, error }) {
       </ul>
       <form onSubmit={submit} className="p-2 border-t border-line flex gap-2">
         <label htmlFor="chat-in" className="sr-only">Message</label>
-        <input id="chat-in" value={text} onChange={(e) => setText(e.target.value)} disabled={!s.run} placeholder="Message the Coordinator"
+        <input id="chat-in" data-testid="chat-input" value={text} onChange={(e) => setText(e.target.value)} disabled={!s.run} placeholder="Message the Coordinator"
           className="flex-1 min-w-0 bg-bg border border-line rounded px-2 py-1 text-sm disabled:opacity-40" />
-        <button className="btn" disabled={!s.run || !text.trim()}>Send</button>
+        <button data-testid="chat-send" className="btn" disabled={!s.run || !text.trim()}>Send</button>
       </form>
       {(error || err) && <p role="alert" data-testid="chat-error" className="px-3 pb-2 text-xs text-bad">{error || err}</p>}
     </section>

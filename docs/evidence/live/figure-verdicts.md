@@ -53,3 +53,36 @@ Exact sums (Decimal over the ledger's usd values; figures with fewer digits are 
 - Ledger total at engine bb7ab13: USD 0.0253779 (86 lines).
 - B1: USD 0.01002795 (62 lines). B2: USD 0.00305745 (17 lines). B1 + B2: USD 0.0130854.
 - Ledger total at this commit: USD 0.0322083 (131 lines): untagged 0.00049815, A1 0.0015174, A2 0.01290375, A3 0.0042036, B1 0.01002795, B2 0.00305745.
+
+### Run 2 (`<tool-id>.run2.md`, prompt fix of B2) — review by the Procurement seat
+
+Own recompute: `lib.common.unsupported_figures` of every run2 model draft against the tool's data (rebuilt from a mock run), plus a scan for month-name dates, number words, sums and bracketed placeholders. The run2 files also record `Figure check: clean` and draft-level `none`.
+
+| Tool | Run2 real hits | Run2 wording issue | Action |
+| --- | --- | --- | --- |
+| contracts.change-register | none ("six" kept as a word, desk_date "not given") | none | done |
+| contracts.notice-deadline-tracking | none (desk_date copied 2026-03-20 where given, else "not given") | none | sign-off rule added to draft_notice (preventive); no re-run needed |
+| planner.three-week-look-ahead | none (ISO dates) | study calls MEICA on 2026-05-04 and 2026-05-13 "the same week" (they are not); draft_note says "no activities outside the cut, except for A011" | study: crew clash only when DATA puts both in one week; sign-off rule on draft_note; run3 |
+| qs-office.budget-against-forecast | none (cutoff 2026-10-31 as given) | "EAC with both risks calculated at" (code calculated it; wording only, minor) | none; no re-run needed |
+| site-gate.labour-and-plant-records | none (120 gone) | still calls figures "the sum of idle and delay hours" and "a combination of 110 ... and an additional 10" | labour_flags: no sum/combination wording; run3 |
+| site-gate.weekly-progress-report | none (ISO dates) | weekly_study drafted an e-mail ending "Best regards, [Your Name] / Daily Site Reporting Agent" | sign-off rule (no bracketed placeholders; signer role from data or no sign-off) on both sections; run3 |
+
+### Runs 3 and 4 (`<tool-id>.run3.md`, `.run4.md`): the two tools still under prompt work — Procurement seat review
+
+Own check against the tool's data (rebuilt from a mock run and the tool's calc). Data facts: weekly_loading MEICA W2 = 2 crew-days, capacity 4, flag ok; OVER only Concrete W1 and W2 at 5 against 4; flags.need_by_past = Formwork, ready-mix (2026-04-23) only; weekly report delay_h = 10 and 2027-06-16 = 4 hours are given figures.
+
+| Tool | Run | Real hits | Wording issues |
+| --- | --- | --- | --- |
+| planner.three-week-look-ahead | run3 | none by the figure check, but MEICA W2 written as 6 crew-days (days added across activities; 6 is A007's own duration, so the check could not catch it) | study: MEICA dates called "the same week" (2026-05-04, 2026-05-13 are W1 and W2); draft_note lists four not-yet-due materials under "check these are on site"; ends "Sign-off as the Site Manager." |
+| planner.three-week-look-ahead | run4 | none (MEICA W2 2/4 ok; OVER only Concrete W1, W2 at 5; no week claim; no sums; master-programme line present) | ends with a bare "Site Manager" line; study item 3 muddles Precast roof units ("not classified as a missing material ... noted as 'not given'") |
+| site-gate.weekly-progress-report | run3 | none | questions list ends with a stray "no name" line (rule wording leaked) |
+| site-gate.weekly-progress-report | run4 | none (10 h and the 4 h on 2027-06-16 are given) | both sections end with "Role: not given" |
+
+History: run2 [Your Name] placeholder (weekly), same-week claim and sum wording -> run3 rule "no placeholder, role or no sign-off" leaked as "no name" / "Sign-off as" -> run4 conditional rule leaked "Role: not given" / "Site Manager" -> now (for run5) one positive ENDING sentence with no mention of roles or names, "not given" scoped to values a prompt asks for, and the study's material instruction limited to cases DATA supports. Run5 pending for both tools.
+
+### Run 5 (`<tool-id>.run5.md`) — Procurement seat review
+
+| Tool | Run5 real hits | Run5 wording issues | Action |
+| --- | --- | --- | --- |
+| planner.three-week-look-ahead | none (MEICA W2 2/4 ok; OVER only Concrete W1, W2 at 5; materials to check = Formwork, ready-mix 2026-04-23 only; master-programme line; nothing after it) | study still lists A007 and A009 with their materials (Precast roof units) under a "make-ready issues" heading, though neither is a listed case | study now writes four fixed lines ("No crew:", "No material:", "Started before the data date:", "Crew on two activities:", each "or none") plus the disclaimer, no heading; passes per Platform, no re-run required |
+| site-gate.weekly-progress-report | none | weekly_study opens "Project Manager," and ends "Thank you for your assistance."; claims "It appears that there are plan items with no work reported" — unsupported: its DATA is only {"daily_rows": 5, "plan_lines": 3, "unsigned": []}, and the calc shows all three plan items with work (Rebar soffit 60.4 of 60.0 m2, Pipe jacking 49.2 of 50.0 m, Concrete 80.0 of 80.0 m3) and unplanned = [] | OPENING rule and extended ENDING (no thank-you or closing sentence) in all four ENDING sections; weekly_study asks one question per unsigned date or writes "Unsigned days: none", no status preamble; run6 pending |

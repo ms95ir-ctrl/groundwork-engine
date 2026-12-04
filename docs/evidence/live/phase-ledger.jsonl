@@ -1,6 +1,6 @@
-{"ts": "2026-12-04T21:56:13", "tool_id": "planner.programme-quality-check", "tokens": 207, "usd": 7.155e-05, "phase": "untagged"}
-{"ts": "2026-12-04T21:56:15", "tool_id": "planner.programme-quality-check", "tokens": 326, "usd": 0.0001173, "phase": "untagged"}
-{"ts": "2026-12-04T21:56:20", "tool_id": "planner.programme-quality-check", "tokens": 1213, "usd": 0.0003093, "phase": "untagged"}
+{"ts": "2026-12-04T21:56:13", "tool_id": "planner.programme-quality-check", "tokens": 207, "usd": 7.155e-05, "phase": "pre-brief (4 Dec one live run, 009bddb)"}
+{"ts": "2026-12-04T21:56:15", "tool_id": "planner.programme-quality-check", "tokens": 326, "usd": 0.0001173, "phase": "pre-brief (4 Dec one live run, 009bddb)"}
+{"ts": "2026-12-04T21:56:20", "tool_id": "planner.programme-quality-check", "tokens": 1213, "usd": 0.0003093, "phase": "pre-brief (4 Dec one live run, 009bddb)"}
 {"ts": "2026-12-04T23:09:15", "tool_id": "coordinator", "tokens": 1532, "usd": 0.00024375, "phase": "A1"}
 {"ts": "2026-12-04T23:09:16", "tool_id": "coordinator", "tokens": 1537, "usd": 0.00024765, "phase": "A1"}
 {"ts": "2026-12-04T23:09:17", "tool_id": "coordinator", "tokens": 1514, "usd": 0.00023745, "phase": "A1"}
@@ -129,3 +129,46 @@
 {"ts": "2026-12-04T23:30:36", "tool_id": "planner.programme-quality-check", "tokens": 2274, "usd": 0.00042615, "phase": "A2"}
 {"ts": "2026-12-04T23:30:38", "tool_id": "planner.programme-quality-check", "tokens": 2202, "usd": 0.0003084, "phase": "A2"}
 {"ts": "2026-12-04T23:30:39", "tool_id": "planner.programme-quality-check", "tokens": 2195, "usd": 0.00037785, "phase": "A2"}
+{"ts": "2026-12-04T23:38:54", "tool_id": "planner.programme-quality-check", "tokens": 271, "usd": 5.685e-05, "phase": "A3"}
+{"ts": "2026-12-04T23:38:55", "tool_id": "planner.programme-quality-check", "tokens": 341, "usd": 6.96e-05, "phase": "A3"}
+{"ts": "2026-12-04T23:38:56", "tool_id": "planner.programme-quality-check", "tokens": 787, "usd": 0.0001329, "phase": "A3"}
+{"ts": "2026-12-04T23:38:57", "tool_id": "buyer.po-invoice-matching", "tokens": 285, "usd": 6.03e-05, "phase": "A3"}
+{"ts": "2026-12-04T23:38:58", "tool_id": "buyer.po-invoice-matching", "tokens": 767, "usd": 0.0001335, "phase": "A3"}
+{"ts": "2026-12-04T23:38:59", "tool_id": "contracts.change-register", "tokens": 288, "usd": 6.66e-05, "phase": "A3"}
+{"ts": "2026-12-04T23:39:00", "tool_id": "contracts.change-register", "tokens": 699, "usd": 0.00012195, "phase": "A3"}
+{"ts": "2026-12-04T23:39:01", "tool_id": "meeting-room.decision-trail", "tokens": 268, "usd": 5.775e-05, "phase": "A3"}
+{"ts": "2026-12-04T23:39:02", "tool_id": "meeting-room.decision-trail", "tokens": 721, "usd": 0.0001248, "phase": "A3"}
+{"ts": "2026-12-04T23:39:03", "tool_id": "meeting-room.decision-trail", "tokens": 812, "usd": 0.00013935, "phase": "A3"}
+{"ts": "2026-12-04T23:39:05", "tool_id": "qs-office.budget-against-forecast", "tokens": 321, "usd": 7.065e-05, "phase": "A3"}
+{"ts": "2026-12-04T23:39:06", "tool_id": "qs-office.budget-against-forecast", "tokens": 780, "usd": 0.00013545, "phase": "A3"}
+{"ts": "2026-12-04T23:39:07", "tool_id": "site-gate.daily-site-report", "tokens": 285, "usd": 6.165e-05, "phase": "A3"}
+{"ts": "2026-12-04T23:39:08", "tool_id": "site-gate.daily-site-report", "tokens": 784, "usd": 0.00013245, "phase": "A3"}
+{"ts": "2026-12-04T23:41:07", "tool_id": "planner.programme-quality-check", "tokens": 2419, "usd": 0.0004713, "phase": "A2"}
+{"ts": "2026-12-04T23:41:09", "tool_id": "planner.programme-quality-check", "tokens": 2219, "usd": 0.00027675, "phase": "A2"}
+{"ts": "2026-12-04T23:41:10", "tool_id": "planner.programme-quality-check", "tokens": 2223, "usd": 0.000276, "phase": "A2"}
+{"ts": "2026-12-05T00:01:08", "tool_id": "site-gate.weekly-progress-report", "tokens": 315, "usd": 7.02e-05, "phase": "B2"}
+{"ts": "2026-12-05T00:01:12", "tool_id": "site-gate.weekly-progress-report", "tokens": 1349, "usd": 0.00033735, "phase": "B2"}
+{"ts": "2026-12-05T00:01:17", "tool_id": "site-gate.labour-and-plant-records", "tokens": 216, "usd": 3.6e-05, "phase": "B2"}
+{"ts": "2026-12-05T00:01:21", "tool_id": "site-gate.labour-and-plant-records", "tokens": 751, "usd": 0.00023865, "phase": "B2"}
+{"ts": "2026-12-05T00:01:28", "tool_id": "planner.three-week-look-ahead", "tokens": 651, "usd": 0.00015975, "phase": "B2"}
+{"ts": "2026-12-05T00:01:32", "tool_id": "planner.three-week-look-ahead", "tokens": 2632, "usd": 0.0005496, "phase": "B2"}
+{"ts": "2026-12-05T00:13:40", "tool_id": "planner.three-week-look-ahead", "tokens": 719, "usd": 0.00018705, "phase": "B2"}
+{"ts": "2026-12-05T00:13:44", "tool_id": "planner.three-week-look-ahead", "tokens": 2685, "usd": 0.0005319, "phase": "B2"}
+{"ts": "2026-12-05T00:13:50", "tool_id": "site-gate.weekly-progress-report", "tokens": 326, "usd": 7.095e-05, "phase": "B2"}
+{"ts": "2026-12-05T00:13:53", "tool_id": "site-gate.weekly-progress-report", "tokens": 1282, "usd": 0.0002913, "phase": "B2"}
+{"ts": "2026-12-05T00:22:03", "tool_id": "coordinator", "tokens": 1533, "usd": 0.00024435, "phase": "A3"}
+{"ts": "2026-12-05T00:22:04", "tool_id": "coordinator", "tokens": 1539, "usd": 0.00024885, "phase": "A3"}
+{"ts": "2026-12-05T00:22:05", "tool_id": "planner.programme-quality-check", "tokens": 307, "usd": 6.315e-05, "phase": "A3"}
+{"ts": "2026-12-05T00:22:06", "tool_id": "planner.programme-quality-check", "tokens": 810, "usd": 0.0001395, "phase": "A3"}
+{"ts": "2026-12-05T00:22:07", "tool_id": "planner.programme-quality-check", "tokens": 912, "usd": 0.0001557, "phase": "A3"}
+{"ts": "2026-12-05T00:22:09", "tool_id": "planner.programme-quality-check", "tokens": 340, "usd": 8.025e-05, "phase": "A3"}
+{"ts": "2026-12-05T00:22:11", "tool_id": "planner.programme-quality-check", "tokens": 436, "usd": 0.0001167, "phase": "A3"}
+{"ts": "2026-12-05T00:22:16", "tool_id": "planner.programme-quality-check", "tokens": 1567, "usd": 0.00043035, "phase": "A3"}
+{"ts": "2026-12-05T00:28:09", "tool_id": "planner.three-week-look-ahead", "tokens": 768, "usd": 0.00018315, "phase": "B2"}
+{"ts": "2026-12-05T00:28:13", "tool_id": "planner.three-week-look-ahead", "tokens": 2754, "usd": 0.0005706, "phase": "B2"}
+{"ts": "2026-12-05T00:28:19", "tool_id": "site-gate.weekly-progress-report", "tokens": 349, "usd": 9.195e-05, "phase": "B2"}
+{"ts": "2026-12-05T00:28:22", "tool_id": "site-gate.weekly-progress-report", "tokens": 1229, "usd": 0.0002667, "phase": "B2"}
+{"ts": "2026-12-05T00:37:23", "tool_id": "site-gate.weekly-progress-report", "tokens": 363, "usd": 5.625e-05, "phase": "B2"}
+{"ts": "2026-12-05T00:37:27", "tool_id": "site-gate.weekly-progress-report", "tokens": 1363, "usd": 0.0003354, "phase": "B2"}
+{"ts": "2026-12-05T00:37:33", "tool_id": "planner.three-week-look-ahead", "tokens": 800, "usd": 0.0001632, "phase": "B2"}
+{"ts": "2026-12-05T00:37:37", "tool_id": "planner.three-week-look-ahead", "tokens": 2709, "usd": 0.0005319, "phase": "B2"}

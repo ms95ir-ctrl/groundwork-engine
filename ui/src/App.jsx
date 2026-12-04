@@ -101,7 +101,7 @@ export default function App() {
         </div>
       </main>
       <footer className="px-4 py-2 text-xs text-mute border-t border-line">
-        Synthetic data only. The engine is not live. Engine architecture based on Peon by Salto7.
+        Synthetic data only. Not deployed. Engine architecture based on Peon by Salto7.
       </footer>
     </div>
   );

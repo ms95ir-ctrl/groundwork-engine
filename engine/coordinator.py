@@ -74,6 +74,15 @@ CLAIM_PATTERNS = [
     r"\b(?:has|have) been (?:accurately )?(?:gathered|checked|reviewed|completed|collected|matched)\b",
     r"\bI (?:have )?(?:conducted|reviewed|checked|completed)\b",
 ]
+# a handover puts the sign-off on this (first) step or now; sign-off only happens at the end of the run
+# (C&C review of d3582c5: planner-v2 "The Planner signs off on this step", meeting-room-v2 "The Director will sign
+# off on this step"). Naming who signs off at the end of the run is allowed and not matched here.
+SIGNOFF_TIMING_PATTERNS = [
+    r"\bsign(?:s|ed|ing)?[- ]?off\b[^.;!?]{0,30}?\b(?:on|for|at|in|after|with|during) (?:this|the first|the current|that|each|every) step\b",
+    r"\bsign(?:s|ed|ing)?[- ]?off (?:now|right now|immediately|straight away|at once|here and now)\b",
+    r"\b(?:now|immediately) sign(?:s|ed)?[- ]?off\b",
+    r"\bsign[- ]?off (?:is|happens|takes place|comes|is due) (?:now|here|first|immediately|on this step|at this step)\b",
+]
 REPEAT_OVERLAP = 0.6  # share of the coordinator's content words a department message may reuse before it counts as a repeat
 
 
@@ -300,6 +309,15 @@ def claims_result(text: str) -> str | None:
     return None
 
 
+def signoff_timing(text: str) -> str | None:
+    """The phrase that puts the sign-off on this step or now (None if none); sign-off is at the end of the run."""
+    for pat in SIGNOFF_TIMING_PATTERNS:
+        m = re.search(pat, text or "", flags=re.I)
+        if m:
+            return m.group(0)
+    return None
+
+
 def other_tool_named(text: str, tool_id: str) -> str | None:
     """A catalogued tool other than the routed one, named by id, slug or name (case-insensitive)."""
     low = (text or "").lower()
@@ -323,6 +341,9 @@ def handover_problem(text: str, tool_id: str) -> str | None:
     claim = claims_result(text)
     if claim:
         return f"claims a sign-off or result ({claim!r}); nothing has run yet"
+    timing = signoff_timing(text)
+    if timing:
+        return f"puts the sign-off on this step or now ({timing!r}); sign-off happens at the end of the run"
     n = len(sentences(text))
     if n > MAX_SENTENCES:
         return f"{n} sentences; at most {MAX_SENTENCES}"

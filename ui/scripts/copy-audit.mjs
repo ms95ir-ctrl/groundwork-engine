@@ -10,7 +10,6 @@ const grab = async (p, where) => {
   const strings = await p.evaluate(() => [document.body.textContent, ...[...document.querySelectorAll('[title],[aria-label],[placeholder]')].map((e) => e.getAttribute('title') || e.getAttribute('aria-label') || e.getAttribute('placeholder'))]);
   for (const s of strings) for (const m of s.matchAll(BAD)) {
     const ctx = s.slice(Math.max(0, m.index - 30), m.index + m[0].length + 30).replace(/\s+/g, ' ');
-    if (/not live/i.test(ctx) && m[0].toLowerCase() === 'live') continue;
     hits.set(`${where}: ${ctx}`, 1);
   }
 };

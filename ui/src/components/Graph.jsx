@@ -29,6 +29,19 @@ export default function Graph({ state: s, tool, ask }) {
   return (
     <section className="panel" aria-labelledby="graph-h" data-testid="graph">
       <h2 id="graph-h" className="panel-h">Run graph <span>Coordinator → department → steps</span></h2>
+      {s.handovers.length > 0 && (
+        <div className="px-3 py-2 border-b border-line" data-testid="crew-handover" aria-label="Crew handover">
+          <h3 className="text-[11px] font-mono text-mute mb-1">CREW HANDOVER</h3>
+          <ol className="space-y-1 text-[13px]">
+            {s.handovers.map((h) => (
+              <li key={h.seq} data-testid="handover-item" className="border-l-2 border-info pl-2">
+                <span className="font-mono text-xs"><b className="font-semibold">{h.from}</b> → <b className="font-semibold">{h.to}</b></span>
+                <span className="block text-mute break-words">{text(h.text)}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
       {s.run === null && !tool?.steps ? (
         <p className="p-4 text-sm text-mute">No run yet. Pick a tool on the left and press Run.</p>
       ) : (
@@ -44,19 +57,6 @@ export default function Graph({ state: s, tool, ask }) {
                     {st.kind !== 'human' && <button data-testid={`rerun-${st.id}`} className="text-[11px] font-mono text-info underline underline-offset-2 disabled:opacity-40 disabled:no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-info"
                       disabled={!canRerun} title={canRerun ? 'Ask the Coordinator to re-run from this step' : 'Not while the run is running'} onClick={() => rerun(st)}>re-run from here</button>}
                   </div>)} /></li>
-            ))}
-          </ol>
-        </div>
-      )}
-      {s.handovers.length > 0 && (
-        <div className="px-3 pb-3" data-testid="handover">
-          <h3 className="text-[11px] font-mono text-mute mb-1">CREW HANDOVER</h3>
-          <ol className="space-y-1 text-sm">
-            {s.handovers.map((h) => (
-              <li key={h.seq} data-testid="handover-item" className="border-l-2 border-info pl-2">
-                <span className="font-mono text-xs"><b className="font-semibold">{h.from}</b> → <b className="font-semibold">{h.to}</b></span>
-                <span className="block text-mute break-words">{text(h.text)}</span>
-              </li>
             ))}
           </ol>
         </div>

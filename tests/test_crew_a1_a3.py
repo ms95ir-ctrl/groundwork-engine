@@ -518,3 +518,61 @@ def test_handover_notes_retry_columns_added_to_a_file_from_earlier_tonight(tmp_p
     assert (n["rejected"], n["retried"], n["retry_rejected"]) == ("old", False, None)
     s.save_handover_note("r", 5, "department:x", "step:a", True, "d1", "r1", retried=True, retry_rejected="d2", retry_reason="r2")
     assert s.handover_notes("r")[1]["retry_rejected"] == "d2"
+
+
+# ---- A3 guard: sign-off timing (C&C follow-up on d3582c5) ---------------------------------------
+# Exact department sentences recorded live on 4 Dec 2026 (a3-handover-planner-v2.md:15, a3-handover-meeting-room-v2.md:15)
+WRONG_TIMING = {
+    "planner.programme-quality-check": 'planner.programme-quality-check will run, starting with the step "Get data (agent)" to check for submitted programme details. The Planner signs off on this step.',
+    "meeting-room.decision-trail": "Running the meeting-room.decision-trail tool, the first step will check what was agreed, when, and what is still missing from the file. The Director will sign off on this step.",
+}
+
+
+@pytest.mark.parametrize("tool_id", sorted(WRONG_TIMING))
+def test_recorded_signoff_on_this_step_is_rejected(tool_id):
+    why = coordinator.handover_problem(WRONG_TIMING[tool_id], tool_id)
+    assert why and why.startswith("puts the sign-off on this step or now"), why
+
+
+@pytest.mark.parametrize("text", [
+    "The Planner signs off on this step.", "The Director will sign off on this step.",
+    "Get data starts; the Planner signs off now.", "The Site manager will now sign off.",
+    "Sign-off happens now, before the checks.", "The Commercial manager signs off at this step.",
+    "The Planner will sign off after the first step.",
+])
+def test_signoff_on_this_step_or_now_is_rejected(text):
+    assert coordinator.handover_problem(text, "planner.programme-quality-check").startswith(
+        "puts the sign-off on this step or now")
+
+
+@pytest.mark.parametrize("text", [
+    "Programme quality check starts with Get data; the Planner signs off at the end of the run.",
+    "Get data checks the submitted programme; the Planner signs off once all the steps have run.",
+    "The first step checks the programme for open ends, and the Planner signs off at the end.",
+    "Over to Planner: this is to be signed off by the Planner after the last step.",
+])
+def test_naming_who_signs_off_at_the_end_still_passes(text):
+    assert coordinator.handover_problem(text, "planner.programme-quality-check") is None
+
+
+@pytest.mark.parametrize("second,expect_canned", [
+    ("The Planner will sign off on this step.", True),
+    ("Programme quality check starts with Get data; the Planner signs off at the end of the run.", False),
+])
+def test_wrong_timing_retries_once_then_falls_back_to_canned(monkeypatch, second, expect_canned):
+    tool = "planner.programme-quality-check"
+    drafts = iter([WRONG_TIMING[tool], second])
+    seen = []
+
+    def fake_draft(engine, prompt_name, data, dept, system, tool_id):
+        seen.append(data.get("rejected_draft_reason"))
+        return next(drafts), None
+
+    monkeypatch.setattr(coordinator, "_live_draft", fake_draft)
+    text, note = coordinator._live_text(None, "planner.handover", {}, "planner", "sys", "CANNED", tool,
+                                        lambda s: coordinator.handover_problem(s, tool))
+    assert len(seen) == 2 and seen[1].startswith("puts the sign-off on this step or now")  # exactly one retry
+    assert note["reason"].startswith("puts the sign-off on this step or now") and note["retried"] is True
+    assert (text == "CANNED") is expect_canned and note["fallback"] is expect_canned
+    if not expect_canned:
+        assert text == second

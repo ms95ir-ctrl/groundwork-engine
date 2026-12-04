@@ -27,7 +27,16 @@ export function scrub(s) {
   for (const [re, to] of RULES) t = t.replace(re, to);
   return t;
 }
-// "not live" is an allowed disclosure; keep it.
-const keepNotLive = (s) => scrub(String(s).replace(/\bnot live\b/gi, '\u0000'))
-  .replace(/\u0000/g, 'not live');
-export const text = (s) => (typeof s === 'string' ? keepNotLive(s) : s);
+export const text = (s) => (typeof s === 'string' ? scrub(s) : s);
+
+// Handover endpoints arrive as node ids (`coordinator`, `department:<id>`, `step:<id>`); show readable names.
+import { DEPARTMENTS } from './departments.js';
+const nice = (id) => id.replace(/[-_]+/g, ' ').replace(/^./, (c) => c.toUpperCase());
+const key = (z) => String(z).replace(/[-_\s]+/g, '_');
+export function nodeLabel(raw, steps = []) {
+  const v = String(raw ?? '');
+  if (v === 'coordinator') return 'Coordinator';
+  if (v.startsWith('department:')) { const id = v.slice(11); const d = DEPARTMENTS.find((x) => key(x.id) === key(id)); return d ? d.name : nice(id); }
+  if (v.startsWith('step:')) { const id = v.slice(5); const st = steps.find((x) => x.id === id) || steps.find((x) => key(x.id) === key(id)); return st ? st.title : nice(id); }
+  return v;
+}
