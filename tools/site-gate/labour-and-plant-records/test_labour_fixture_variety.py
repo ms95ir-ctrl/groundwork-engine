@@ -104,3 +104,33 @@ def test_mixed_units_minutes_normalised_to_hours():
     assert mtbm["operating"] == calc.hours_from("420", "min") * 5
     assert mtbm["idle"] == calc.hours_from("60", "min") * 5
     calc.render_register(reg, flags=flags)
+
+
+def test_night_shift_crossing_midnight_is_split_across_dates():
+    """Miners 22:00–06:00 on Monday are 2 h on Monday and 6 h on Tuesday, from calc.split_shift."""
+    parts = calc.split_shift("2027-08-16", "22:00", "06:00")
+    assert parts == [("2027-08-16", D(2)), ("2027-08-17", D(6))]
+    assert sum((h for _, h in parts), D(0)) == D(8)
+    labour, plant, qty, reg, flags = _reg("2027-W33")
+    # expand the source rows the same way compute_register does, then total with hours_from
+    expanded, splits = calc.expand_labour_rows(labour)
+    week_h, by_trade = _labour_hours(expanded)
+    op, idle = _plant_hours(plant)
+    assert len(splits) == 1
+    assert splits[0]["parts"] == parts
+    assert reg["register_id"] == "LPR-2027-W33"
+    assert reg["period"] == ("2027-08-16", "2027-08-20")
+    assert reg["week_hours"] == week_h
+    miners = next(t for t in reg["by_trade"] if t["trade"] == "Miners")
+    # 6 people x 2 h Mon + 6 x 6 h Tue + 6 x 8 h Wed–Fri
+    mon, tue = parts[0][1], parts[1][1]
+    expected_miners = D(6) * mon + D(6) * tue + D(6) * D(8) * 3
+    assert miners["hours"] == expected_miners == by_trade[("Miners", "Al-Nahr Civil LLC", "Pipe jacking Drive 4")]
+    assert miners["people_by_date"]["2027-08-16"] == 6
+    assert miners["people_by_date"]["2027-08-17"] == 6
+    assert "2027-08-16" in reg["days"] and "2027-08-17" in reg["days"]
+    steel = next(t for t in reg["by_trade"] if t["trade"] == "Steel fixers")
+    assert steel["hours"] == D(8) * D(8) * 5
+    assert (reg["plant_operating"], reg["plant_idle"]) == (op, idle)
+    assert "shift_crosses_midnight" in [f["code"] for f in flags]
+    calc.render_register(reg, flags=flags)

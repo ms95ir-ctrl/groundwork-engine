@@ -90,3 +90,35 @@ def test_behind_plan_and_photos_with_gaps():
     assert w["photo_issues"] == ["PHOTO-1499"]
     assert "photo_not_on_daily" in codes
     assert w["totals"]["labour_h"] == _sum_signed(daily, "labour_h")
+
+
+def test_amended_daily_signed_after_the_week_closed():
+    """Wednesday has two signed versions; the later one was signed after Friday close."""
+    plan, daily, photos, w, flags = _week("2027-W32")
+    assert w["period"] == ("2027-08-09", "2027-08-13")
+    assert w["report_id"] == "WPR-2027-W32"
+    chosen, amended = calc.latest_signed_dailies(daily)
+    assert [r["date"] for r in chosen] == w["totals"]["days"] == [
+        "2027-08-09", "2027-08-10", "2027-08-11", "2027-08-12", "2027-08-13"]
+    assert len(amended) == 1 and amended[0]["date"] == "2027-08-11"
+    assert len(amended[0]["versions"]) == 2
+    used = amended[0]["used"]
+    assert used is chosen[2] and calc._signed_at(used) == "2027-08-16 09:20"
+    # totals use the later Wednesday only; the 2027-08-11 17:20 row is not added
+    assert w["totals"]["labour_h"] == sum(int(r["labour_h"]) for r in chosen)
+    assert w["totals"]["people_days"] == sum(int(r["people"]) for r in chosen)
+    assert w["totals"]["plant_operating_h"] == sum(int(r["plant_op_h"]) for r in chosen)
+    assert w["totals"]["delay_h"] == sum(int(r["delay_h"]) for r in chosen) == 0
+    rebar = sum(D(r["rebar_m2"]) for r in chosen)
+    jack = sum(D(r["jacking_m"]) for r in chosen)
+    conc = sum(D(r["concrete_m3"]) for r in chosen)
+    got = {p["activity"]: p["actual"] for p in w["progress"]}
+    assert got == {"Rebar soffit": rebar, "Pipe jacking": jack, "Concrete": conc}
+    # the discarded first Wednesday would have changed the sums if it had been added
+    all_signed = [r for r in daily if r["signed"].lower() == "yes"]
+    assert sum(int(r["labour_h"]) for r in all_signed) != w["totals"]["labour_h"]
+    codes = [f["code"] for f in flags]
+    assert "daily_amended" in codes
+    assert "signed_after_week_closed" in codes
+    assert "day_missing_or_unsigned" not in codes
+    assert w["photo_issues"] == []

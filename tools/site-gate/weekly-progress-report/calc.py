@@ -36,12 +36,53 @@ def rows(text: str) -> list[dict]:
     return list(csv.DictReader(io.StringIO(text.strip())))
 
 
+def _signed_at(row: dict) -> str:
+    return (row.get("signed_at") or row.get("signed_date") or "").strip()
+
+
+def latest_signed_dailies(daily_rows) -> tuple[list[dict], list[dict]]:
+    """One signed row per date: the latest signed_at, or the last row in file if none.
+
+    Earlier signed versions are not added into the week totals. Returned as
+    (chosen_rows, amended) where amended lists dates that had more than one signed row.
+    """
+    signed = [r for r in daily_rows if r["signed"].lower() == "yes"]
+    by_date: dict[str, list] = {}
+    order: list[str] = []
+    for r in signed:
+        if r["date"] not in by_date:
+            order.append(r["date"])
+            by_date[r["date"]] = []
+        by_date[r["date"]].append(r)
+    chosen, amended = [], []
+    for d in order:
+        grp = by_date[d]
+        if any(_signed_at(r) for r in grp):
+            pick = max(grp, key=lambda r: _signed_at(r))
+        else:
+            pick = grp[-1]
+        chosen.append(pick)
+        if len(grp) > 1:
+            amended.append({"date": d, "versions": grp, "used": pick})
+    return chosen, amended
+
+
+def _signed_date(row: dict):
+    raw = _signed_at(row)
+    if not raw:
+        return None
+    try:
+        return date.fromisoformat(raw[:10])
+    except ValueError:
+        return None
+
+
 def pct(actual: D, plan: D) -> D:
     return (actual / plan * 100).quantize(D("0.1"), rounding=ROUND_HALF_UP)
 
 
 def compute_week(plan_rows, daily_rows, photo_rows, extra_quantities=None, stated_totals=None) -> dict:
-    signed = [r for r in daily_rows if r["signed"].lower() == "yes"]
+    signed, amended_days = latest_signed_dailies(daily_rows)
     unsigned = [r["date"] for r in daily_rows if r["signed"].lower() != "yes"]
     # missing working days Mon-Fri inside the plan window
     start, end = plan_rows[0]["period_start"], plan_rows[0]["period_end"]
@@ -117,11 +158,14 @@ def compute_week(plan_rows, daily_rows, photo_rows, extra_quantities=None, state
     # every photo must be named on a signed daily of the window
     signed_ids = {"DSR-" + d for d in have}
     photo_issues = [p["photo_id"] for p in photos if p["named_in"] not in signed_ids]
-    return {"period": (start, end), "report_id": "WPR-" + _isoweek(start), "progress": progress, "totals": t,
+    out = {"period": (start, end), "report_id": "WPR-" + _isoweek(start), "progress": progress, "totals": t,
             "delays": delays, "photos": photos, "photo_issues": photo_issues,
             "unsigned_days": unsigned, "missing_days": missing,
             "unit_mismatches": mismatches, "unplanned": unplanned,
             "daily_rows": signed, "stated_totals": stated_totals}
+    if amended_days:
+        out["amended_days"] = amended_days  # omitted when empty so the demo transcript stays unchanged
+    return out
 
 
 def _isoweek(iso: str) -> str:
@@ -163,6 +207,24 @@ def check_week(w: dict) -> list[dict]:
                             "Official VOB/B and FIDIC books were not bought or opened."})
     for pid in w["photo_issues"]:
         f.append({"severity": "medium", "code": "photo_not_on_daily", "title": f"{pid} not named on a signed daily", "detail": ""})
+    period_end = date.fromisoformat(w["period"][1])
+    for a in w.get("amended_days") or []:
+        used = a["used"]
+        f.append({
+            "severity": "high",
+            "code": "daily_amended",
+            "title": f"{a['date']}: {len(a['versions'])} signed versions of the same daily",
+            "detail": "The later signed version is used in the totals; earlier versions are not added. "
+                      "A person should confirm the amendment.",
+        })
+        used_day = _signed_date(used)
+        if used_day is not None and used_day > period_end:
+            f.append({
+                "severity": "medium",
+                "code": "signed_after_week_closed",
+                "title": f"{a['date']}: later version signed after the week closed",
+                "detail": f"Signed at {_signed_at(used)}; week ended {w['period'][1]}. The later version is still the one in the totals.",
+            })
     diffs = _stated_total_mismatches(w)
     if diffs:
         f.append({"severity": "high", "code": "arithmetic_mismatch",

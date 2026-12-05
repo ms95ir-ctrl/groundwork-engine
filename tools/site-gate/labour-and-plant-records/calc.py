@@ -5,7 +5,7 @@ import csv
 import io
 from collections import OrderedDict
 from decimal import Decimal as D, ROUND_HALF_UP
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -31,11 +31,53 @@ def hours_from(raw, unit: str | None = None) -> D:
     return v
 
 
+def _minutes_past_midnight(raw: str) -> int:
+    hh, mm = raw.strip().split(":")
+    return int(hh) * 60 + int(mm)
+
+
+def split_shift(date_str: str, start: str, end: str) -> list[tuple[str, D]]:
+    """Hours on each calendar date for a shift. An end clock at or before the start crosses midnight."""
+    a, b = _minutes_past_midnight(start), _minutes_past_midnight(end)
+    if b > a:
+        return [(date_str, (D(b) - D(a)) / D(60))]
+    first = (D(24 * 60) - D(a)) / D(60)
+    second = D(b) / D(60)
+    nxt = (date.fromisoformat(date_str) + timedelta(days=1)).isoformat()
+    return [(date_str, first), (nxt, second)]
+
+
+def expand_labour_rows(labour) -> tuple[list[dict], list[dict]]:
+    """Split a row with start/end that crosses midnight into one row per calendar date.
+
+    Hours for each part come from split_shift (code), not from a guessed hours_each on one date.
+    Rows without both start and end are left unchanged.
+    """
+    out, splits = [], []
+    for r in labour:
+        start = (r.get("start") or r.get("shift_start") or "").strip()
+        end = (r.get("end") or r.get("shift_end") or "").strip()
+        if not (start and end):
+            out.append(r)
+            continue
+        parts = split_shift(r["date"], start, end)
+        if len(parts) > 1:
+            splits.append({"source": r, "parts": parts})
+        for d, h in parts:
+            nr = dict(r)
+            nr["date"] = d
+            nr["hours_each"] = str(h)
+            nr["hours_unit"] = "h"
+            out.append(nr)
+    return out, splits
+
+
 def r2(x: D) -> D:
     return x.quantize(D("0.01"), rounding=ROUND_HALF_UP)
 
 
 def compute_register(labour, plant, quantities, delay_hours: int | None = None, delay_by_day: dict | None = None) -> dict:
+    labour, midnight_shifts = expand_labour_rows(labour)
     missing = []
     unknown_trades, unknown_plants = [], []
     labour_by_key = {}
@@ -97,7 +139,7 @@ def compute_register(labour, plant, quantities, delay_hours: int | None = None, 
         qty = D(qrow["actual_qty"])
         rates.append({"activity": qrow["activity"], "hours": hrs, "qty": qty, "unit": qrow["unit"],
                       "rate": r2(hrs / qty) if hrs is not None and qty else None})
-    return {"by_trade": list(by_trade.values()), "by_activity": dict(by_activity), "by_party_day": by_party_day,
+    out = {"by_trade": list(by_trade.values()), "by_activity": dict(by_activity), "by_party_day": by_party_day,
             "days": days, "people_by_day": people_day, "people_days": pdays, "day_hours": day_hours,
             "party_hours": party_hours, "week_hours": week_hours,
             "avg_headcount": (D(pdays) / len(days)).quantize(D("0.1"), rounding=ROUND_HALF_UP),
@@ -110,6 +152,9 @@ def compute_register(labour, plant, quantities, delay_hours: int | None = None, 
             "unknown_trades": unknown_trades, "unknown_plants": unknown_plants, "labour_by_key": labour_by_key,
             "register_id": "LPR-" + _isoweek(days[0]) if days else "LPR-unknown",
             "period": (days[0], days[-1]) if days else ("", "")}
+    if midnight_shifts:
+        out["midnight_shifts"] = midnight_shifts  # omitted when empty so the demo transcript stays unchanged
+    return out
 
 
 
@@ -175,6 +220,17 @@ def check_register(reg: dict, weekly_totals: dict | None = None, hours_sheet=Non
                   "detail": "Not dropped."})
     if hours_sheet:
         f.extend(compare_hours_sheet(reg, hours_sheet))
+    for s in reg.get("midnight_shifts") or []:
+        src = s["source"]
+        parts = s["parts"]
+        shown = ", ".join(f"{d} {h} h" for d, h in parts)
+        f.append({
+            "severity": "info",
+            "code": "shift_crosses_midnight",
+            "title": f"{src['date']} {src['trade']}: shift crosses midnight",
+            "detail": f"{src.get('start') or src.get('shift_start')}–{src.get('end') or src.get('shift_end')} "
+                      f"is split as {shown}. Hours are booked on each calendar date; they are not all kept on the start date.",
+        })
     return f
 
 

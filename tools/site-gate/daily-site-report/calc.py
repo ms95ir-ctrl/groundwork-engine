@@ -7,7 +7,7 @@ from __future__ import annotations
 import csv
 import io
 import json
-from collections import OrderedDict
+from collections import OrderedDict, defaultdict
 from datetime import date, timedelta
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
@@ -255,7 +255,39 @@ def check_day(day: dict) -> list[dict]:
     for r in day["plant"]:
         check_val(r["operating_h"], r["source"], f"{r['plant']} operating")
         check_val(r["idle_h"], r["source"], f"{r['plant']} idle")
+    f.extend(conflicting_headcounts(day))
     return f
+
+
+def conflicting_headcounts(day: dict) -> list[dict]:
+    """Two or more notes give different people or hours for the same party and trade.
+
+    Both stated figures stay in the labour list; neither is chosen or dropped.
+    """
+    groups: dict[tuple, list] = defaultdict(list)
+    for party, p in (day.get("parties") or {}).items():
+        for r in p.get("labour") or []:
+            groups[(party, r["trade"])].append(r)
+    flags = []
+    for (party, trade), rows in groups.items():
+        by_src = {}
+        for r in rows:
+            by_src.setdefault(r["source"], set()).add((int(r["people"]), r["hours_each"]))
+        if len(by_src) < 2:
+            continue
+        figures = {fig for figs in by_src.values() for fig in figs}
+        if len(figures) <= 1:
+            continue
+        shown = ", ".join(
+            f"{src} {people} people x {hours} h" for src, figs in by_src.items() for people, hours in sorted(figs, key=str)
+        )
+        flags.append({
+            "severity": "high",
+            "code": "conflicting_headcount",
+            "title": f"{party} {trade}: conflicting headcounts in the notes",
+            "detail": f"{shown}. Both figures are kept and neither is chosen. A person must resolve them.",
+        })
+    return flags
 
 
 
