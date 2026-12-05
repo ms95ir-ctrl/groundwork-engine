@@ -26,7 +26,7 @@ export default function RequestBox({ tools, running, onConfirm, onChange }) {
           <textarea id="req-in" data-testid="request-input" rows={1} value={text} onChange={(e) => setText(e.target.value)} disabled={running}
             placeholder="e.g. Check this month's valuation against measured quantities"
             onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); e.currentTarget.form?.requestSubmit(); } }}
-            className="col-start-1 row-start-1 w-full resize-none overflow-hidden bg-bg border border-line rounded px-2 py-1.5 text-base sm:text-sm leading-snug disabled:opacity-40" />
+            className="col-start-1 row-start-1 w-full resize-none overflow-hidden bg-sheet border border-line rounded px-2 py-1.5 text-base sm:text-sm leading-snug disabled:opacity-40" />
           {/* Invisible sizer: same padding/font/border as the field, so wrapped text is never clipped. */}
           <div aria-hidden className="col-start-1 row-start-1 invisible whitespace-pre-wrap break-words overflow-hidden px-2 py-1.5 text-base sm:text-sm leading-snug border border-transparent rounded pointer-events-none">
             {(text || "e.g. Check this month's valuation against measured quantities") + "\n"}
@@ -34,21 +34,21 @@ export default function RequestBox({ tools, running, onConfirm, onChange }) {
         </div>
         <button data-testid="request-submit" className="btn" disabled={busy || running || !text.trim()}>{busy ? 'Routing' : 'Route request'}</button>
       </form>
-      {err && <p role="alert" className="px-3 pb-2 text-sm text-bad">{err}</p>}
+      {err && <p role="alert" className="px-3 pb-2 text-sm text-sev-high">{err}</p>}
       {route && (
         <div className="px-3 pb-3 text-sm" aria-live="polite">
           {tool ? (
             <>
-              <p data-testid="route-pick"><span className="text-mute text-xs font-mono">COORDINATOR PICKS </span><b>{dept}</b> → <b>{t(tool.name)}</b></p>
-              <p data-testid="route-reason" className="text-mute mt-0.5">{t(route.reason)}</p>
+              <p data-testid="route-pick"><span className="text-ink-2 text-xs font-mono">Coordinator picks: </span><b>{dept}</b> → <b>{t(tool.name)}</b></p>
+              <p data-testid="route-reason" className="text-ink-2 mt-0.5">{t(route.reason)}</p>
               <div className="flex gap-2 mt-2">
-                <button data-testid="route-confirm" className="btn bg-ok/20 border-ok/50" disabled={running} onClick={() => { onConfirm(tool, route.route_id); setRoute(null); }}>Confirm and start</button>
+                <button data-testid="route-confirm" className="btn border-ink" disabled={running} onClick={() => { onConfirm(tool, route.route_id); setRoute(null); }}>Confirm and start</button>
                 <button data-testid="route-change" className="btn" onClick={() => { setRoute(null); onChange(); }}>Change</button>
               </div>
             </>
           ) : (
             <>
-              <p data-testid="route-reason" className="text-mute">{t(route.reason) || 'No tool matched this request.'}</p>
+              <p data-testid="route-reason" className="text-ink-2">{t(route.reason) || 'No tool matched this request.'}</p>
               <p data-testid="route-pick" className="mt-1">{route.tool_id ? 'That tool is not available here.' : 'No pick. Choose a tool from the picker instead.'}</p>
               <button data-testid="route-change" className="btn mt-2" onClick={() => { setRoute(null); onChange(); }}>Open the picker</button>
             </>

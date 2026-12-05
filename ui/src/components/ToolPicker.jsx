@@ -19,14 +19,14 @@ export default function ToolPicker({ tools, selected, onSelect, onRun, running }
       <div className="p-2 space-y-3 max-h-[60vh] lg:max-h-none overflow-auto">
         {depts.map(([id, name, list]) => (
           <div key={id}>
-            <h3 className="text-xs font-mono text-mute px-1 mb-1">{name.toUpperCase()}</h3>
+            <h3 className="text-xs font-mono text-ink-2 px-1 mb-1">{name}</h3>
             <ul className="space-y-1">
               {list.map((t) => (
                 <li key={t.id}>
                   <button data-testid={`tool-${t.id}`} data-starred={t.starred ? 'true' : 'false'} data-available={t.unavailable ? 'false' : 'true'} disabled={t.unavailable} onClick={() => onSelect(t.id)} aria-pressed={t.id === selected}
-                    className={`w-full text-left px-2 py-1.5 rounded border text-sm flex items-center justify-between gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-info ${t.id === selected ? 'border-info bg-info/10' : 'border-line hover:bg-line/60'} disabled:opacity-40 disabled:hover:bg-transparent`}>
-                    <span className="min-w-0"><span className="block">{t.starred && <span aria-label="first tool to run end to end" className="text-run">★ </span>}{text(t.name)}</span><span className="block text-xs text-mute" title={synthNames(t.signoff_by) || undefined}>{t.unavailable ? 'not served by the engine yet' : `signs off: ${role(t.signoff_by)}`}</span></span>
-                    <span className="text-xs font-mono text-mute uppercase shrink-0">{STATUS_LABEL[t.status] || text(t.status)}</span>
+                    className={`w-full text-left px-2 py-1.5 rounded border text-sm flex items-center justify-between gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus ${t.id === selected ? 'border-ink bg-paper' : 'border-line hover:bg-paper'} disabled:opacity-40 disabled:hover:bg-transparent`}>
+                    <span className="min-w-0"><span className="block">{t.starred && <span aria-label="first tool to run end to end" className="text-ink-2">★ </span>}{text(t.name)}</span><span className="block text-xs text-ink-2" title={synthNames(t.signoff_by) || undefined}>{t.unavailable ? 'not served by the engine yet' : `signs off: ${role(t.signoff_by)}`}</span></span>
+                    <span className="text-xs text-ink-2 shrink-0">{STATUS_LABEL[t.status] || text(t.status)}</span>
                   </button>
                 </li>
               ))}
@@ -35,7 +35,7 @@ export default function ToolPicker({ tools, selected, onSelect, onRun, running }
         ))}
       </div>
       <div className="p-2 border-t border-line">
-        <button data-testid="run-start" className="btn w-full bg-ok/20 border-ok/50 disabled:opacity-40" disabled={!sel || running} onClick={() => onRun(sel)}>
+        <button data-testid="run-start" className="btn w-full border-ink disabled:opacity-40" disabled={!sel || running} onClick={() => onRun(sel)}>
           {running ? 'Run in progress' : sel ? `Run: ${sel.name}` : 'Pick a tool to run'}
         </button>
       </div>

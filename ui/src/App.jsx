@@ -10,7 +10,7 @@ import Chat from './components/Chat.jsx';
 import RequestBox from './components/RequestBox.jsx';
 import MockBadge from './components/MockBadge.jsx';
 
-const STATUS_COLOUR = { idle: 'text-mute', running: 'text-run', waiting: 'text-info', finished: 'text-ok', failed: 'text-bad' };
+const STATUS_COLOUR = { idle: 'text-ink-2', running: 'text-ink', waiting: 'text-ink font-semibold', finished: 'text-done', failed: 'text-sev-high' };
 
 export default function App() {
   const [tools, setTools] = useState([]);
@@ -79,16 +79,16 @@ export default function App() {
   return (
     <div className="min-h-screen flex flex-col">
       <header className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3 border-b border-line">
-        <h1 className="font-mono font-semibold tracking-wide">GROUNDWORK <span className="text-mute">/ war room</span></h1>
-        <span className="text-xs text-mute">Code calculates. The agent drafts. A person signs off.</span>
+        <h1 className="font-mono font-semibold tracking-wide">GROUNDWORK <span className="text-ink-2">/ war room</span></h1>
+        <span className="text-xs text-ink-2">Code calculates. The agent drafts. A person signs off.</span>
         <span className="ml-auto text-xs font-mono flex items-center gap-2">
-          <span className="border border-line rounded px-2 py-0.5 text-run">synthetic data</span>
+          <span className="border border-line rounded px-2 py-0.5 text-ink-2">synthetic data</span>
           <span className={STATUS_COLOUR[s.status]} role="status" data-testid="run-status" data-status={s.status}>run: {s.status}</span>
           {s.runLlm && <MockBadge reason={s.runLlm.reason} />}
-          {conn && <span className="text-mute">stream: {conn}</span>}
+          {conn && <span className="text-ink-2">stream: {conn}</span>}
         </span>
       </header>
-      {err && <div role="alert" className="px-4 py-2 text-sm bg-bad/10 text-bad border-b border-bad/40">{err}</div>}
+      {err && <div role="alert" className="px-4 py-2 text-sm bg-sheet text-sev-high border-b border-sev-high">{err}</div>}
       <div className="px-3 pt-3">
         <RequestBox tools={tools} running={s.status === 'running' || s.status === 'waiting'}
           onConfirm={(t, rid) => { setSel(t.id); start(t, rid); }}
@@ -106,7 +106,7 @@ export default function App() {
           <Chat ask={ask} state={s} error={chatErr} />
         </div>
       </main>
-      <footer className="px-4 py-2 text-xs text-mute border-t border-line">
+      <footer className="px-4 py-2 text-xs text-ink-2 border-t border-line">
         Synthetic data only. Not deployed. Engine architecture based on Peon by Salto7.
       </footer>
     </div>

@@ -13,7 +13,7 @@ const scalar = (v) => (v === null || v === undefined || v === '' ? '–' : typeo
 
 function Value({ v, depth }) {
   if (Array.isArray(v)) {
-    if (v.length === 0) return <span className="text-mute">–</span>;
+    if (v.length === 0) return <span className="text-ink-2">–</span>;
     return (
       <ul className="space-y-0.5">
         {v.map((x, i) => (
@@ -24,7 +24,7 @@ function Value({ v, depth }) {
   }
   if (isObj(v)) {
     const entries = Object.entries(v);
-    if (entries.length === 0) return <span className="text-mute">–</span>;
+    if (entries.length === 0) return <span className="text-ink-2">–</span>;
     return <Dict entries={entries} depth={depth + 1} />;
   }
   return <span className="break-words whitespace-pre-wrap">{t(scalar(v))}</span>;
@@ -36,16 +36,16 @@ const isBlock = (v) => isObj(v) || (Array.isArray(v) && v.some((x) => x !== null
 
 function Dict({ entries, depth = 0 }) {
   return (
-    <dl className={`grid grid-cols-[minmax(5rem,9rem)_minmax(0,1fr)] gap-x-2 gap-y-1 text-[13px] ${depth ? 'mt-0.5' : ''}`}>
+    <dl className={`grid grid-cols-[minmax(5rem,9rem)_minmax(0,1fr)] gap-x-2 gap-y-1 text-sm ${depth ? 'mt-0.5' : ''}`}>
       {entries.map(([k, v]) => (
         isBlock(v) ? (
           <React.Fragment key={k}>
-            <dt className="col-span-2 text-mute text-xs mt-1 break-words">{t(label(k))}</dt>
+            <dt className="col-span-2 text-ink-2 text-xs mt-1 break-words">{t(label(k))}</dt>
             <dd className="col-span-2 min-w-0 border-l border-line pl-2"><Value v={v} depth={depth} /></dd>
           </React.Fragment>
         ) : (
           <React.Fragment key={k}>
-            <dt className="text-mute text-xs pt-px break-words">{t(label(k))}</dt>
+            <dt className="text-ink-2 text-xs pt-px break-words">{t(label(k))}</dt>
             <dd className="min-w-0"><Value v={v} depth={depth} /></dd>
           </React.Fragment>
         )
@@ -73,26 +73,26 @@ export default function SignOff({ state: s }) {
     setBusy(false);
   };
   return (
-    <section className={`panel ${so ? 'border-info' : ''}`} aria-labelledby="so-h" data-testid="signoff-panel" data-state={so ? 'waiting' : 'idle'}>
-      <h2 id="so-h" className="panel-h">Sign-off {so && <span className="text-info pulse">waiting</span>}</h2>
+    <section className={`panel ${so ? 'border-ink' : ''}`} aria-labelledby="so-h" data-testid="signoff-panel" data-state={so ? 'waiting' : 'idle'}>
+      <h2 id="so-h" className="panel-h">Sign-off {so && <span className="text-ink pulse">waiting</span>}</h2>
       <div className="p-3 text-sm">
         {so ? (
           <>
             <p className="font-semibold" title={synthNames(so.by) || undefined}>{role(so.by)}</p>
-            <p className="text-mute mb-2">{t(so.question)}</p>
-            <p className="text-xs font-mono text-mute mb-1">WHAT THE {role(so.by).toUpperCase()} SEES</p>
+            <p className="text-ink-2 mb-2">{t(so.question)}</p>
+            <p className="text-xs font-mono text-ink-2 mb-1">What the {role(so.by)} sees</p>
             <Shows shows={so.shows} />
-            <label className="block text-xs font-mono text-mute mb-1" htmlFor="so-note">Note (optional)</label>
-            <input id="so-note" data-testid="signoff-note" value={note} onChange={(e) => setNote(e.target.value)} className="w-full bg-bg border border-line rounded px-2 py-1 mb-3" />
+            <label className="block text-xs font-mono text-ink-2 mb-1" htmlFor="so-note">Note (optional)</label>
+            <input id="so-note" data-testid="signoff-note" value={note} onChange={(e) => setNote(e.target.value)} className="w-full bg-sheet border border-line rounded px-2 py-1 mb-3" />
             <div className="flex flex-wrap gap-2">
               {so.options.map((o) => <button key={o} data-testid="signoff-option" data-option={o} className="btn" disabled={busy} onClick={() => act(o)}>{t(o)}</button>)}
             </div>
-            {err && <p role="alert" className="text-bad mt-2">{err}</p>}
+            {err && <p role="alert" className="text-sev-high mt-2">{err}</p>}
           </>
         ) : s.signoffDone ? (
-          <p>{role(s.signoffDone.by)} chose <b>{t(s.signoffDone.choice)}</b>.{s.signoffDone.note && <span className="text-mute"> Note: {t(s.signoffDone.note)}</span>}</p>
+          <p>{role(s.signoffDone.by)} chose <b>{t(s.signoffDone.choice)}</b>.{s.signoffDone.note && <span className="text-ink-2"> Note: {t(s.signoffDone.note)}</span>}</p>
         ) : (
-          <p className="text-mute">When a spec's sign-off point is reached, the run stops here and waits for the named person.</p>
+          <p className="text-ink-2">When a spec's sign-off point is reached, the run stops here and waits for the named person.</p>
         )}
       </div>
     </section>

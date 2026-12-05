@@ -15,9 +15,9 @@ export default function MockBadge({ stepId, reason }) {
   const label = `Synthetic text, not a model. ${why}.`;
   return (
     <span data-testid="mock-badge" data-step={stepId ?? ''} data-reason={reason} aria-label={label}
-      className="inline-flex flex-col rounded border border-sky-400/70 bg-sky-400/10 px-2 py-1 text-xs font-mono text-sky-200 align-middle max-w-full">
+      className="inline-flex flex-col rounded border border-line bg-paper px-2 py-1 text-xs font-mono text-ink align-middle max-w-full">
       <b className="font-semibold">Synthetic text, not a model</b>
-      <span className="font-sans text-sky-100/90">{why}</span>
+      <span className="font-sans text-ink-2">{why}</span>
     </span>
   );
 }

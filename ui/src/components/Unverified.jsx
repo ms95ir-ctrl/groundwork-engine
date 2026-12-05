@@ -18,7 +18,7 @@ export default function Unverified({ stepId, flag, findings = [] }) {
     const info = findings.find((x) => forStep(x) && x.code === 'figure_check' && x.severity === 'Info')
       || findings.find((x) => forStep(x) && /passed the figure check on retry/i.test(x.title || ''));
     return (
-      <span data-testid="retry-passed-note" data-step={stepId} className="text-xs font-mono text-mute">
+      <span data-testid="retry-passed-note" data-step={stepId} className="text-xs font-mono text-ink-2">
         passed on retry{info && <> <a href={`#finding-${info.id}`} onClick={jumpTo(info.id)} data-testid="retry-finding-link" className="underline underline-offset-2">finding {info.id}</a></>}
       </span>
     );
@@ -29,16 +29,16 @@ export default function Unverified({ stepId, flag, findings = [] }) {
   const why = list.length ? `Figures not found in the run data: ${list.join(', ')}` : 'Some figures could not be matched to the run data';
   return (
     <span data-testid="unverified-badge" data-step={stepId} title={why}
-      className="inline-flex flex-col rounded border border-amber-400/70 bg-amber-400/10 px-2 py-1 text-xs font-mono text-amber-300 align-middle max-w-full">
+      className="inline-flex flex-col rounded border border-sev-med bg-sheet px-2 py-1 text-xs font-mono text-sev-med align-middle max-w-full">
       <span className="flex flex-wrap items-baseline gap-x-1.5">
         <b className="font-semibold">unverified</b>
         <span className="sr-only">. {why}.</span>
-        {list.length > 0 && <span aria-hidden className="text-amber-200/90 break-words min-w-0">figure {list.join(', ')}</span>}
+        {list.length > 0 && <span aria-hidden className="text-sev-med break-words min-w-0">figure {list.join(', ')}</span>}
       </span>
       {(flag.retried || f) && (
-        <span className="flex flex-wrap items-center gap-x-2 text-amber-200/80">
+        <span className="flex flex-wrap items-center gap-x-2 text-sev-med">
           {flag.retried && <span data-testid="retried-note" className="font-sans">retried once</span>}
-          {f && <a href={`#finding-${f.id}`} onClick={jumpTo(f.id)} data-testid="unverified-finding-link" className="underline underline-offset-2 text-amber-300 hover:text-amber-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300">finding {f.id}</a>}
+          {f && <a href={`#finding-${f.id}`} onClick={jumpTo(f.id)} data-testid="unverified-finding-link" className="underline underline-offset-2 text-sev-med  focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus">finding {f.id}</a>}
         </span>
       )}
     </span>

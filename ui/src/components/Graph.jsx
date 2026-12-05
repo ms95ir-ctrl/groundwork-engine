@@ -4,19 +4,19 @@ import MockBadge from './MockBadge.jsx';
 import { text, nodeLabel } from '../copy.js';
 import { llmReason } from '../state.js';
 
-const DOT = { idle: 'bg-line', running: 'bg-run pulse', done: 'bg-ok', waiting: 'bg-info pulse', failed: 'bg-bad' };
-const KIND = { code: 'CODE', agent: 'AGENT', human: 'PERSON' };
+const DOT = { idle: 'bg-line', running: 'bg-ink-2 pulse', done: 'bg-done', waiting: 'bg-ink-2 pulse', failed: 'bg-sev-high' };
+const KIND = { code: 'Code', agent: 'Agent', human: 'Person' };
 
 function Node({ title, sub, status = 'idle', kind, extra, id }) {
   return (
-    <div data-testid={id ? `node-${id}` : undefined} className={`border rounded px-3 py-2 min-w-0 ${status === 'running' ? 'border-run' : status === 'failed' ? 'border-bad' : status === 'waiting' ? 'border-info' : 'border-line'}`}
+    <div data-testid={id ? `node-${id}` : undefined} className={`border rounded px-3 py-2 min-w-0 ${status === 'running' ? 'border-ink' : status === 'failed' ? 'border-sev-high' : status === 'waiting' ? 'border-ink' : 'border-line'}`}
       data-status={status}>
       <div className="flex items-center gap-2">
         <span className={`inline-block w-2.5 h-2.5 rounded-full shrink-0 ${DOT[status] || DOT.idle}`} aria-hidden />
         <span className="text-sm break-words min-w-0">{title}</span>
-        {kind && <span className="ml-auto text-xs font-mono text-mute">{KIND[kind]}</span>}
+        {kind && <span className="ml-auto text-xs font-mono text-ink-2">{KIND[kind]}</span>}
       </div>
-      <div className="text-xs font-mono text-mute pl-[18px]">{sub || status}</div>
+      <div className="text-xs font-mono text-ink-2 pl-[18px]">{sub || status}</div>
       {extra}
     </div>
   );
@@ -33,19 +33,19 @@ export default function Graph({ state: s, tool, ask }) {
       <h2 id="graph-h" className="panel-h">Run graph <span>Coordinator → department → steps</span></h2>
       {s.handovers.length > 0 && (
         <div className="px-3 py-2 border-b border-line" data-testid="crew-handover" aria-label="Crew handover">
-          <h3 className="text-xs font-mono text-mute mb-1">CREW HANDOVER</h3>
-          <ol className="space-y-1 text-[13px]">
+          <h3 className="text-xs font-mono text-ink-2 mb-1">Crew handover</h3>
+          <ol className="space-y-1 text-sm">
             {s.handovers.map((h) => (
-              <li key={h.seq} data-testid="handover-item" className="border-l-2 border-info pl-2">
+              <li key={h.seq} data-testid="handover-item" className="border-l-2 border-ink pl-2">
                 <span className="font-mono text-xs"><b className="font-semibold">{h.from}</b> → <b className="font-semibold">{h.to}</b></span>
-                <span className="block text-mute break-words">{text(h.text)}</span>
+                <span className="block text-ink-2 break-words">{text(h.text)}</span>
               </li>
             ))}
           </ol>
         </div>
       )}
       {s.run === null && !tool?.steps ? (
-        <p className="p-4 text-sm text-mute">No run yet. Pick a tool on the left and press Run.</p>
+        <p className="p-4 text-sm text-ink-2">No run yet. Pick a tool on the left and press Run.</p>
       ) : (
         <div className="p-3 grid gap-3 md:grid-cols-[10rem_10rem_minmax(0,1fr)] items-start">
           <Node title="Coordinator" status={s.nodes.coordinator} />
@@ -57,14 +57,14 @@ export default function Graph({ state: s, tool, ask }) {
                   <div className="pl-[18px] mt-1 flex flex-wrap items-center gap-1.5">
                     <MockBadge stepId={st.id} reason={llmReason(s, st.id)} />
                     <Unverified stepId={st.id} flag={s.stepFlags[st.id]} findings={s.findings} />
-                    {st.kind !== 'human' && <button data-testid={`rerun-${st.id}`} className="text-xs font-mono text-info underline underline-offset-2 disabled:opacity-40 disabled:no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-info"
+                    {st.kind !== 'human' && <button data-testid={`rerun-${st.id}`} className="text-xs font-mono text-ink underline underline-offset-2 disabled:opacity-40 disabled:no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus"
                       disabled={!canRerun} title={canRerun ? 'Ask the Coordinator to re-run from this step' : 'Not while the run is running'} onClick={() => rerun(st)}>re-run from here</button>}
                   </div>)} /></li>
             ))}
           </ol>
         </div>
       )}
-      {err && <p role="alert" className="px-3 pb-2 text-xs text-bad">{err}</p>}
+      {err && <p role="alert" className="px-3 pb-2 text-xs text-sev-high">{err}</p>}
     </section>
   );
 }
