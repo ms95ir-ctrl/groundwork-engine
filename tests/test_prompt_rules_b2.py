@@ -145,3 +145,12 @@ def test_look_ahead_study_copies_started_before_and_does_not_compare_dates():
     assert "whose early start is" not in study
     assert "before DATA.data_date" not in study
 
+def test_look_ahead_draft_note_labels_critical_as_a_subset():
+    """Run8: '5 activities in the window, with 4 being critical: A005, A007, A009, A010' reads as if those are all five.
+    DATA.counts has in_window, critical and critical_ids (code-computed); the ids must be labelled as the critical subset."""
+    note = prompt_loader_for(ROOT / "planner/three-week-look-ahead")("draft_note")
+    assert "DATA.counts.in_window" in note and "DATA.counts.critical" in note and "DATA.counts.critical_ids" in note
+    assert "Critical (copy ids as given):" in note
+    assert "do not list those ids as if they were all the window activities" in note.replace("\n", " ")
+    assert "Mention: how many activities are in the window and which are critical" not in note
+

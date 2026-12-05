@@ -1,0 +1,57 @@
+{
+ "as_of": "2027-01-11",
+ "long_lead_days": 84,
+ "packages": [
+  {
+   "package_id": "PKG-T-02",
+   "name": "Steel stairs",
+   "activity": "Stair install",
+   "need_by": "2027-04-01",
+   "design_days": 7,
+   "submittal_days": 7,
+   "fabrication_days": 21,
+   "delivery_days": 7,
+   "float_days": 0,
+   "leads_confirmed": "yes"
+  },
+  {
+   "package_id": "PKG-T-01",
+   "name": "Handrails",
+   "activity": "Rail install",
+   "need_by": "2027-04-01",
+   "design_days": 7,
+   "submittal_days": 7,
+   "fabrication_days": 21,
+   "delivery_days": 7,
+   "float_days": 0,
+   "leads_confirmed": "yes",
+   "stated_order_by": "2027-02-25"
+  },
+  {
+   "package_id": "PKG-H-01",
+   "name": "Switchgear",
+   "activity": "Switchgear install",
+   "need_by": "2027-05-03",
+   "design_days": 10,
+   "submittal_days": 10,
+   "fabrication_days": 30,
+   "delivery_days": 7,
+   "float_days": 5,
+   "leads_confirmed": "yes",
+   "stated_order_by": "2027-03-01"
+  },
+  {
+   "package_id": "PKG-U-01",
+   "name": "Fire doors",
+   "activity": "Door install",
+   "need_by": "2027-06-01",
+   "design_days": 7,
+   "submittal_days": 7,
+   "fabrication_days": 28,
+   "delivery_days": 7,
+   "float_days": 0,
+   "leads_confirmed": "no",
+   "lead_times_assumed": false
+  }
+ ]
+}

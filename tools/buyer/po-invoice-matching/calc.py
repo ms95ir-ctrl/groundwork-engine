@@ -3,6 +3,9 @@
 Match rule (spec 03):
 1. Invoices are read in date order, then invoice number. A second document with the same supplier and
    invoice number is a duplicate: flag duplicate-invoice, payable 0.00, claimed quantities unchanged.
+   Whatever the date. A row identical (line, qty, rate) to an earlier row of the same supplier, number and date
+   is an identical repeat: it is split into its own duplicate document, held at 0.00, never added to the first.
+   Rows of one document use up the received and ordered room in order (no row can claim the same goods twice).
 2. payable_qty = min(invoice_qty, max(0, received - prior_claimed), max(0, po_qty - prior_claimed));
    matched_at_po_rates = payable_qty x PO rate.
 3. Flag price if |invoice rate - PO rate| > tolerance (EUR 0.01).
@@ -53,12 +56,19 @@ def match(data: dict) -> dict:
     held_price: dict[str, str] = {}   # line -> invoice held for a price flag on that line
     missing: dict[str, bool] = {k: False for k in lines}
 
-    # group invoice documents: (supplier, number, date) in date order then number; same supplier+number again = duplicate
+    # group invoice documents: (supplier, number, date) in date order then number; same supplier+number again = duplicate.
+    # A row identical (line, qty, rate) to an earlier row of the same document is an identical repeat: it goes into a
+    # second document with the same key, which the loop below flags as a duplicate (never merged into the first).
     docs: dict[tuple, dict] = {}
     for r in data["invoices"]:
         key = (r.get("supplier", po["supplier"]), r["invoice"], r["date"])
-        docs.setdefault(key, {"supplier": key[0], "invoice": key[1], "date": key[2], "rows": []})["rows"].append(r)
-    ordered = sorted(docs.values(), key=lambda d: (d["date"], d["invoice"]))
+        base = docs.setdefault(key, {"supplier": key[0], "invoice": key[1], "date": key[2], "rows": []})
+        sig = (r["line"], D(r["qty"]), D(r["rate"]))
+        if any((x["line"], D(x["qty"]), D(x["rate"])) == sig for x in base["rows"]):
+            key = key + ("repeat",)
+            base = docs.setdefault(key, {"supplier": key[0], "invoice": key[1], "date": key[2], "rows": []})
+        base["rows"].append(r)
+    ordered = sorted(docs.values(), key=lambda d: (d["date"], d["invoice"]))  # stable: a repeat stays after its original
 
     seen: set[tuple] = set()
     results = []
@@ -71,6 +81,7 @@ def match(data: dict) -> dict:
         out_lines = []
         if dup:
             flags.add("duplicate-invoice")
+        room_claimed = dict(claimed)  # claims by earlier rows of this same document also use up the room
         for r in doc["rows"]:
             ln = r["line"]
             iq, ir = D(r["qty"]), D(r["rate"])
@@ -82,8 +93,8 @@ def match(data: dict) -> dict:
                 issues.append(f"{doc['invoice']}: line {ln} is not on {po['po']}")
                 flags.add("quantity")
                 continue
-            rem_recv = max(ZERO, received[ln] - claimed[ln])
-            rem_po = max(ZERO, po_qty[ln] - claimed[ln])
+            rem_recv = max(ZERO, received[ln] - room_claimed[ln])
+            rem_po = max(ZERO, po_qty[ln] - room_claimed[ln])
             payable_qty = min(iq, rem_recv, rem_po)
             line_matched = (payable_qty * po_rate[ln]).quantize(CENT, ROUND_HALF_UP)
             lf: list[str] = []
@@ -95,10 +106,11 @@ def match(data: dict) -> dict:
                 lf.append("missing-delivery")
             out_lines.append({"line": ln, "description": lines[ln]["description"], "unit": lines[ln]["unit"],
                               "inv_qty": iq, "inv_rate": ir, "inv_amount": amount, "received": received[ln],
-                              "prior_claimed": claimed[ln], "payable_qty": payable_qty, "matched": line_matched,
+                              "prior_claimed": room_claimed[ln], "payable_qty": payable_qty, "matched": line_matched,
                               "po_rate": po_rate[ln], "flags": lf,
                               "price_variance": (ir - po_rate[ln]).quantize(CENT) if "price" in lf else None})
             matched += line_matched
+            room_claimed[ln] += iq
             flags.update(lf)
         if not dup:
             for l in out_lines:
@@ -149,7 +161,13 @@ def match(data: dict) -> dict:
 def _action(inv: dict) -> str:
     fl = inv["flags"]
     if not fl:
-        return "approve payment of the invoice total (three-way match)."
+        if inv["recommend"] == inv["billed"]:
+            return "approve payment of the invoice total (three-way match)."
+        # within tolerance but off the PO rate: the recommendation is the matched amount, not the billed total
+        diff = inv["billed"] - inv["recommend"]
+        side = "above" if diff > 0 else "below"
+        return (f"approve payment of {money(inv['recommend'])} at PO rates. The billed total {money(inv['billed'])} is "
+                f"{money(abs(diff))} {side} that (price within tolerance); the recommendation is the PO-rate amount.")
     if "duplicate-invoice" in fl:
         return "hold — duplicate invoice number for this supplier. Claimed quantities are unchanged."
     if "price" in fl:
@@ -157,8 +175,18 @@ def _action(inv: dict) -> str:
         return (f"hold — price flag on {bad}. Accounts may release {money(inv['matched'])} at PO rates, "
                 "or reject the line, after checking the invoice.")
     if "missing-delivery" in fl:
-        names = " and ".join(l["description"].lower() for l in inv["lines"] if "missing-delivery" in l["flags"])
-        return f"hold — no delivery note for {names}. Pay nothing until a receipt is posted and the row is re-run."
+        short = [l for l in inv["lines"] if "missing-delivery" in l["flags"]]
+        if inv["recommend"] > 0:
+            # partial delivery: the delivered quantity is paid, the rest is held (every figure is a code value)
+            parts = [f"{l['line']}: pay {q(l['payable_qty'])} of {q(l['inv_qty'])} {l['unit']}, hold {q(l['inv_qty'] - l['payable_qty'])}"
+                     for l in inv["lines"] if l["payable_qty"] < l["inv_qty"]]
+            return (f"pay {money(inv['recommend'])} for the quantity received and hold the rest ({'; '.join(parts)}). "
+                    "Release the held quantity only after a receipt is posted and the row is re-run.")
+        none = [l["description"].lower() for l in short if l["received"] == 0]
+        reasons = [f"no delivery note for {' and '.join(none)}"] if none else []
+        reasons += [f"{l['description'].lower()}: delivered quantity is already claimed ({q(l['received'])} received, "
+                    f"{q(l['prior_claimed'])} claimed)" for l in short if l["received"] != 0]
+        return f"hold — {' and '.join(reasons)}. Pay nothing until a receipt is posted and the row is re-run."
     full = [l["line"] for l in inv["lines"] if "quantity" in l["flags"] and l["received"] > 0
             and l["prior_claimed"] >= l["received"]]
     msg = f"hold residual / pay matched quantity at PO rates only (here {money(inv['matched'])})."

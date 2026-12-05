@@ -133,3 +133,11 @@ Audit of the four study lines (all currently model-derived; no code list is in t
 - No material: model-derived (empty material field). Same, later in missing_assignments.
 - Started before the data date: model-derived (compares early_start to data_date). Forbidden. Later code has need_by_past / check_on_site (es < dd AND a material is set) and a finding "work already started", shown at sign-off; that list is not identical (it drops a start-before activity with no material).
 - Crew on two activities: model-derived (groups by crew). Code later has crew_loading.activities / breakdown, after study.
+
+### Run 8 (`planner.three-week-look-ahead.run8.md`) — Procurement seat review
+
+From Platform's side, B2 is closed. weekly-progress was already done at run7; only the look-ahead was re-run.
+
+| Tool | Run8 real hits | Run8 wording | Action |
+| --- | --- | --- | --- |
+| planner.three-week-look-ahead | none (Figure check: clean; study copies A005 as started before 2026-05-01; crew-on-two lists Concrete and MEICA with dates; draft_note: MEICA W2 2/4 ok not listed as OVER, OVER only Concrete W1 and W2 at 5, no materials list, no outside-the-cut claim, master-programme line present) | Non-blocking nit: "There are 5 activities in the window, with 4 being critical: A005, A007, A009, and A010" lists only the four critical ids after the count of five, so it can read as if those are all five (the fifth is A008, not critical). DATA already includes the code-computed list: counts.in_window, counts.critical, counts.critical_ids, and a critical flag on each activity. | draft_note prompt now copies those count fields and labels the ids as "Critical (copy ids as given): ...". Optional run9. |

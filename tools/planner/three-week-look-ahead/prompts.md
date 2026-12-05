@@ -26,7 +26,7 @@ FIGURE RULES (apply to everything you write): copy every figure and date exactly
 
 ## draft_note
 Draft the make-ready note for the site manager from DATA (activities, crew_loading, weekly_loading, flags, counts,
-window). Mention: how many activities are in the window and which are critical; every OVER crew week with its
+window). Copy DATA.counts.in_window as the number of activities in the window and DATA.counts.critical as how many are critical. Then write a clearly labelled critical subset, for example "Critical (copy ids as given): " followed by DATA.counts.critical_ids exactly as given; do not list those ids as if they were all the window activities. every OVER crew week with its
 crew-days and the assumed capacity (say it is an assumption). DATA also carries materials, need-by dates,
 flags.need_by_past and outside_window: code shows those beside the note, so do not restate, list or mention
 materials, need-by dates, which materials to check on site, or activities outside the cut. Crew loading: group by the week labels in DATA (W1, W2, W3) and quote only those labels; never judge "same week" from dates. Copy crew-days, capacity and the flag per week and crew exactly as given in weekly_loading; never add days across activities or weeks; never decide yourself whether a week is over or under capacity: call a crew week OVER only when its flag in DATA is OVER, and do not call any other week over. End with: "This look-ahead does not change the master programme." Use only figures and dates in DATA; write each date as in DATA (YYYY-MM-DD), not as "May 1, 2026"; copy crew-days and counts as given.

@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import csv
 import io
+import math
 import re
 from datetime import date, timedelta
 from decimal import ROUND_HALF_UP, Decimal
@@ -240,9 +241,85 @@ def check_inputs(acts, progs: dict, data_dates: dict) -> dict:
             "hours_vs_days_note": "Durations are read as working days; no hours-per-day conversion was needed."}
 
 
+# ---- findings rules F: extra review rules, computed here, thresholds are inputs with these defaults -------------
+DEFAULT_RULE_THRESHOLDS = {
+    "thr_finish_move_wd": 5,    # forecast finish moved later by this many working days or more since last month
+    "thr_dur_growth_wd": 1,     # duration grew by MORE than this many working days
+    "thr_late_start_wd": 0,     # baseline start is this many working days before the data date or earlier
+    "thr_missed_pct": 5,        # share of activities due to finish by the data date that are not complete (limit, %)
+}
+RULES_NOTE = ("Findings rules F: review conventions computed in code from the three files; thresholds are inputs with defaults. "
+              "Missed tasks follow the usual schedule-review idea (baseline finish before the data date, not complete), "
+              "a researched summary of public secondary sources (Deltek Acumen help, SOMA and Humphreys guides); the paid "
+              "DCMA manual was not bought. None of these limits is a contract rule.")
+
+
+def _wd(n) -> str:
+    return f"{n} working {'day' if n == 1 else 'days'}"
+
+
+def _rule(rid, title, value, unit, limit, fail, text, ids, severity):
+    return {"id": rid, "rule": "monthly." + rid, "title": title, "value": value, "unit": unit, "limit": limit,
+            "status": "fail" if fail else "pass", "text": text, "ids": ids, "severity": severity}
+
+
+def rule_checks(acts, p3, p4, f2, f3, f4, dates, TH) -> list[dict]:
+    dd4 = idx(d(dates["rev04_data_date"]))
+    out = []
+    # 1. forecast finish moved later since last month, by at least the threshold
+    moved = f4["finish_idx"] - f3["finish_idx"]
+    out.append(_rule("finish_movement", "Forecast finish movement", moved, "wd", TH["thr_finish_move_wd"],
+                     moved >= TH["thr_finish_move_wd"],
+                     f"The forecast finish of {f4['key_id']} moved {moved} working days "
+                     f"({(at(f4['finish_idx']) - at(f3['finish_idx'])).days} calendar days) since last month, from {f3['finish']} to "
+                     f"{f4['finish']}; flagged at {_wd(TH['thr_finish_move_wd'])} or more.", [f4["key_id"]], "high"))
+    # 2. duration grew: in progress now (worked days to the data date + remaining) or completed since last month (actual days)
+    grew = []
+    for a in acts:
+        if a["milestone"]:
+            continue
+        q, q3 = p4.get(a["id"]), p3.get(a["id"])
+        if not q or not q["as"]:
+            continue
+        if q["status"] == "ip":
+            implied = dd4 - idx(d(q["as"])) + 1 + q["rem"]
+        elif q["status"] == "cp" and q["af"] and not (q3 and q3["status"] == "cp"):
+            implied = idx(d(q["af"])) - idx(d(q["as"])) + 1
+        else:
+            continue
+        if implied - a["dur"] > TH["thr_dur_growth_wd"]:
+            grew.append((a["id"], a["dur"], implied))
+    out.append(_rule("duration_grew", "Duration grew", len(grew), "", TH["thr_dur_growth_wd"], bool(grew),
+                     f"{len(grew)} {'activity' if len(grew) == 1 else 'activities'} grew by more than {_wd(TH['thr_dur_growth_wd'])} "
+                     "against the planned duration (worked days to the data date plus remaining for in-progress work, actual days for "
+                     "work completed since last month): " + ("; ".join(f"{i} {o} to {n} wd (+{n - o})" for i, o, n in grew) if grew else "none") + ".",
+                     [i for i, _, _ in grew], "medium"))
+    # 3. should have started by the data date (baseline start), no actual start in this month's progress file
+    late = []
+    for a in acts:
+        if a["milestone"]:
+            continue
+        q = p4.get(a["id"])
+        if (not q or q["status"] == "ns" or not q["as"]) and f2["R"][a["id"]]["es"] <= dd4 - TH["thr_late_start_wd"]:
+            late.append((a["id"], at(f2["R"][a["id"]]["es"]).isoformat()))
+    out.append(_rule("not_started_late", "Missing actual start", len(late), "", 0, bool(late),
+                     f"{len(late)} {'activity' if len(late) == 1 else 'activities'} should have started by the data date "
+                     f"{dates['rev04_data_date']} on the baseline but {'has' if len(late) == 1 else 'have'} no actual start: "
+                     + ("; ".join(f"{i} (baseline start {s})" for i, s in late) if late else "none") + ".", [i for i, _ in late], "medium"))
+    # 4. missed tasks: baseline finish on or before the data date, not complete
+    due = [a for a in acts if not a["milestone"] and f2["R"][a["id"]]["ef"] <= dd4]
+    missed = [a for a in due if (p4.get(a["id"]) or {"status": "ns"})["status"] != "cp"]
+    share = math.floor(1000 * len(missed) / len(due) + 0.5) / 10 if due else 0
+    out.append(_rule("missed_tasks", "Missed tasks", share, "%", TH["thr_missed_pct"], share > TH["thr_missed_pct"],
+                     f"{len(missed)} of {len(due)} activities due to finish by the data date on the baseline are not complete "
+                     f"({share:g}%); limit {TH['thr_missed_pct']}%. " + ("; ".join(f"{a['id']} (baseline finish {at(f2['R'][a['id']]['ef']).isoformat()})" for a in missed) if missed else "none") + ".",
+                     [a["id"] for a in missed], "medium"))
+    return out
+
+
 # ---- comparison ----------------------------------------------------------------------------------------------
 def compare(activities_csv: str, rev03_csv: str, rev04_csv: str, dates: dict, threshold: int = 0,
-            logic_mode: str = "retained") -> dict:
+            logic_mode: str = "retained", thresholds: dict | None = None) -> dict:
     acts = parse_activities(activities_csv)
     key = next(a for a in acts if a["constraint"] == "FNLT")
     key_date = dates.get("key_date") or key["constraint_date"]
@@ -296,6 +373,10 @@ def compare(activities_csv: str, rev03_csv: str, rev04_csv: str, dates: dict, th
            "only_in_one_file": [], "newly_critical": newly, "dropped_critical": dropped, "activities": rows,
            "slip_by_wbs": wbs_rows, "driving_path": path_rows, "largest_on_path": biggest,
            "earned_schedule": {"rev03": es3, "rev04": es4}, "disclaimer": DISCLAIMER}
+    TH = dict(DEFAULT_RULE_THRESHOLDS, **(thresholds or {}))
+    res["rule_checks"] = rule_checks(acts, p3, p4, f2, f3, f4, dates, TH)
+    res["rule_thresholds"] = TH
+    res["rules_note"] = RULES_NOTE
     big_wbs = max(wbs_rows, key=lambda w: w["slipped"])  # first in file order on a tie
     res["largest_on_path"]["remaining_wd_now"] = p4.get(biggest["id"], {}).get("rem", by[biggest["id"]]["dur"])
     res["main_wbs_for_new_slip"] = big_wbs["wbs"]

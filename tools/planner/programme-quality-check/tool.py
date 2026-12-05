@@ -100,6 +100,9 @@ class ProgrammeQualityCheck(Tool):
             for c in res["extra_checks"]:
                 if c["status"] == "fail":
                     ctx.finding(Finding("medium", "Additional check failed: " + c["title"], c["text"] + " (not counted in the headline)"))
+            for c in res["rule_checks"]:
+                if c["status"] == "fail":
+                    ctx.finding(Finding(c["severity"], "Rule failed: " + c["title"], c["text"] + " (rule " + c["rule"] + "; not counted in the headline)"))
             return res
 
         def check(ctx):
@@ -123,6 +126,7 @@ class ProgrammeQualityCheck(Tool):
                     "margin_calendar_days": res["margin_calendar_days"], "longest_path": res["longest_path"],
                     "rows": [{k: c[k] for k in ("id", "title", "value", "unit", "limit", "status")} for c in res["checks"]],
                     "extra_checks": res["extra_checks"], "extra_note": res["extra_note"], "extra_not_run": res["extra_not_run"],
+                    "rule_checks": res["rule_checks"], "rules_note": res["rules_note"],
                     "fail_lists": {c["id"]: c["ids"] for c in res["checks"] if c["status"] == "fail"},
                     "draft_comment_list": res["draft_comments"], "draft_comment_text": draft,
                     "thresholds": res["thresholds"], "threshold_note": res["threshold_note"],
@@ -131,7 +135,7 @@ class ProgrammeQualityCheck(Tool):
         def display(ctx):
             p, res = ctx.results["output"], ctx.results["calculate"]
             return {"order": ["metrics", "evidence", "draft_comments", "decision"],
-                    "metrics": p["rows"], "additional_checks": p["extra_checks"],
+                    "metrics": p["rows"], "additional_checks": p["extra_checks"], "findings_rules": p["rule_checks"],
                     "evidence": [{"check": c["id"], "ids": c["ids"], "text": c["text"]}
                                  for c in res["checks"] if c["status"] == "fail"],
                     "draft_comments": p["draft_comment_list"], "decision_box": ["Return", "Accept with comments", "Accept"],
@@ -150,6 +154,7 @@ class ProgrammeQualityCheck(Tool):
                        "critical_path_test_why": cpt["text"] if cpt else "not run",
                        "draft_comment_list": res["draft_comments"], "draft_comment_text": p["draft_comment_text"],
                        "additional_checks_separate_from_the_10": res["extra_checks"], "additional_checks_note": res["extra_note"],
+                       "findings_rules_separate_from_the_10": res["rule_checks"], "findings_rules_note": res["rules_note"],
                        "editable": "You can edit, drop or add to the draft comments.",
                        "options_meaning": {"Return": "return the signed comment list to the planner for a re-submission (a new run)",
                                            "Accept with comments": "accept, with the comments attached",

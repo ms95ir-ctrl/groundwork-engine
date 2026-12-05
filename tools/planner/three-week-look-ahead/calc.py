@@ -224,3 +224,39 @@ def compare_with_input(recomputed, stated):
             if s.get(f) is not None and by[s["id"]][f] != s[f]:
                 diffs.append({"id": s["id"], "field": f, "input": s[f], "recomputed": by[s["id"]][f]})
     return diffs
+
+
+# ---- findings rules F: computed here from the recomputed rows and the relationships --------------------------
+DEFAULT_RULE_THRESHOLDS = {"thr_start_soon_days": 14}   # an activity starting within this many calendar days (the committed first two weeks) of the data date
+RULES_NOTE = ("Findings rules F: make-ready conventions computed in code from the recomputed network; the limit is an input with a "
+              "default. A researched summary of public secondary sources (look-ahead practice, Deltek Acumen help); the paid DCMA "
+              "manual was not bought. Not a contract rule.")
+
+
+def start_soon_rule(window_rows, all_rows, relationships, data_date, TH):
+    """lookahead.start_soon_unstarted_predecessor: a window activity that starts within thr days of the data date
+    while a finish-to-start predecessor has not started (that work must start and finish first). Severity medium."""
+    dd = _d(data_date)
+    byid = {r["id"]: r for r in all_rows}
+    limit = TH["thr_start_soon_days"]
+    hits = []
+    for r in window_rows:
+        if r["status"] != "not_started" or _d(r["early_start"]) > dd + timedelta(days=limit):
+            continue
+        for rel in relationships:
+            p = byid.get(rel["from"])
+            if rel["to"] == r["id"] and rel["type"] == "FS" and p and p["status"] == "not_started" and not p["milestone"]:
+                hits.append({"id": r["id"], "early_start": r["early_start"], "predecessor": p["id"],
+                             "predecessor_remaining_wd": p["remaining_wd"]})
+    ids = sorted({h["id"] for h in hits})
+    text = (f"{len(ids)} {'activity starts' if len(ids) == 1 else 'activities start'} within {limit} calendar days of the data date "
+            f"{data_date} while a finish-to-start predecessor has not started: "
+            + ("; ".join(f"{h['id']} starts {h['early_start']} after {h['predecessor']} ({h['predecessor_remaining_wd']} wd to do)" for h in hits) if hits else "none") + ".")
+    return {"id": "start_soon_unstarted_predecessor", "rule": "lookahead.start_soon_unstarted_predecessor",
+            "title": "Starts soon, predecessor not started", "value": len(ids), "unit": "", "limit": limit,
+            "status": "fail" if hits else "pass", "text": text, "ids": ids, "hits": hits, "severity": "medium"}
+
+
+def rule_checks(window_rows, all_rows, relationships, data_date, thresholds=None):
+    TH = dict(DEFAULT_RULE_THRESHOLDS, **(thresholds or {}))
+    return {"checks": [start_soon_rule(window_rows, all_rows, relationships, data_date, TH)], "thresholds": TH, "note": RULES_NOTE}

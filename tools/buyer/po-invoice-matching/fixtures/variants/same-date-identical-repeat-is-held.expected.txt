@@ -1,0 +1,14 @@
+Three-way match report — PO-2212 Daemmstoff Test GmbH
+Tolerance: unit price must match the PO within EUR 0.01. Payable quantity is the minimum of invoiced, remaining received and remaining ordered. Matched amounts are at PO rates.
+
+RE-700  2027-01-20  billed 7,000.00  matched 7,000.00  recommend pay 7,000.00  flags: none
+  L1  inv 500 m2 x 14.00 = 7,000.00  received 500  prior claimed 0  payable 500  matched 7,000.00
+  Action: approve payment of the invoice total (three-way match).
+
+RE-700  2027-01-20  billed 7,000.00  matched 0.00  recommend pay 0.00  flags: duplicate-invoice
+  Action: hold — duplicate invoice number for this supplier. Claimed quantities are unchanged.
+
+PO residual after this pack
+  L1  ordered 500  received 500  claimed 500
+  L2  ordered 50   received 50   claimed 0
+Total recommended payable: 7,000.00

@@ -1,0 +1,16 @@
+Levelling sheet — flat roof package (missing rows, footing error, comma amounts) (synthetic)
+Gap-fill rule: shortfall at the quoter's own rate; excluded/silent at the lowest included amount from the other quotes; buyer allowance only if nobody included the item. Alternatives: none in this pack.
+
+Quoter        Original    RF-01 plug   RF-03 plug   Adjusted
+Aldersgate    34,500.00        0.00     3,100.00   37,600.00
+Brightline    35,000.00    1,520.00         0.00   36,520.00
+Cobalt        38,100.00        0.00     3,100.00   41,200.00
+
+Plug reasons
+- Aldersgate RF-03: silent; lowest included = Brightline 3,100.00
+- Brightline RF-01: quantity shortfall 40 m2 x quoted rate 38.00 = 1,520.00
+- Cobalt RF-03: excluded; lowest included = Brightline 3,100.00
+
+Ranking by adjusted total: 1 Brightline 36,520.00; 2 Aldersgate 37,600.00; 3 Cobalt 41,200.00
+On the cover prices, Aldersgate is 500.00 below Brightline. After levelling, Brightline is 1,080.00 below Aldersgate.
+Recommendation (not an award): take Brightline forward, subject to the buyer's usual checks on programme, qualifications and capacity.

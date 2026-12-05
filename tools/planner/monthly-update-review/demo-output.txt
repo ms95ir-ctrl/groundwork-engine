@@ -82,6 +82,70 @@ SIGN-OFF 1 ASKED: Planner: sign off, send back or annotate the narrative? Signin
       "wbs": "1.3 MEICA"
      }
     ]
+  shows.review_rules: [
+     {
+      "id": "finish_movement",
+      "ids": [
+       "MS12"
+      ],
+      "limit": 5,
+      "rule": "monthly.finish_movement",
+      "severity": "high",
+      "status": "fail",
+      "text": "The forecast finish of MS12 moved 5 working days (7 calendar days) since last month, from 2026-06-01 to 2026-06-08; flagged at 5 working days or more.",
+      "title": "Forecast finish movement",
+      "unit": "wd",
+      "value": 5
+     },
+     {
+      "id": "duration_grew",
+      "ids": [
+       "A003",
+       "A004",
+       "A005"
+      ],
+      "limit": 1,
+      "rule": "monthly.duration_grew",
+      "severity": "medium",
+      "status": "fail",
+      "text": "3 activities grew by more than 1 working day against the planned duration (worked days to the data date plus remaining for in-progress work, actual days for work completed since last month): A003 10 to 17 wd (+7); A004 6 to 8 wd (+2); A005 12 to 14 wd (+2).",
+      "title": "Duration grew",
+      "unit": "",
+      "value": 3
+     },
+     {
+      "id": "not_started_late",
+      "ids": [
+       "A007",
+       "A008",
+       "A009"
+      ],
+      "limit": 0,
+      "rule": "monthly.not_started_late",
+      "severity": "medium",
+      "status": "fail",
+      "text": "3 activities should have started by the data date 2026-05-01 on the baseline but have no actual start: A007 (baseline start 2026-04-28); A008 (baseline start 2026-04-22); A009 (baseline start 2026-04-28).",
+      "title": "Missing actual start",
+      "unit": "",
+      "value": 3
+     },
+     {
+      "id": "missed_tasks",
+      "ids": [
+       "A005",
+       "A008"
+      ],
+      "limit": 5,
+      "rule": "monthly.missed_tasks",
+      "severity": "medium",
+      "status": "fail",
+      "text": "2 of 8 activities due to finish by the data date on the baseline are not complete (25%); limit 5%. A005 (baseline finish 2026-04-27); A008 (baseline finish 2026-04-27).",
+      "title": "Missed tasks",
+      "unit": "%",
+      "value": 25.0
+     }
+    ]
+  shows.review_rules_note: Findings rules F: review conventions computed in code from the three files; thresholds are inputs with defaults. Missed tasks follow the usual schedule-review idea (baseline finish before the data date, not complete), a researched summary of public secondary sources (Deltek Acumen help, SOMA and Humphreys guides); the paid DCMA manual was not bought. None of these limits is a contract rule.
   shows.spi_t: {
      "label": "SPI(t) and SV(t) are time-performance measures against the baseline. They are not a CPM finish forecast and not a finish date.",
      "sv_t_wd": -9.5,
@@ -460,6 +524,76 @@ Answered 'Acknowledge' -> options were ['Acknowledge']
    "cal": 7,
    "wd": 5
   },
+  "rule_checks": [
+   {
+    "id": "finish_movement",
+    "ids": [
+     "MS12"
+    ],
+    "limit": 5,
+    "rule": "monthly.finish_movement",
+    "severity": "high",
+    "status": "fail",
+    "text": "The forecast finish of MS12 moved 5 working days (7 calendar days) since last month, from 2026-06-01 to 2026-06-08; flagged at 5 working days or more.",
+    "title": "Forecast finish movement",
+    "unit": "wd",
+    "value": 5
+   },
+   {
+    "id": "duration_grew",
+    "ids": [
+     "A003",
+     "A004",
+     "A005"
+    ],
+    "limit": 1,
+    "rule": "monthly.duration_grew",
+    "severity": "medium",
+    "status": "fail",
+    "text": "3 activities grew by more than 1 working day against the planned duration (worked days to the data date plus remaining for in-progress work, actual days for work completed since last month): A003 10 to 17 wd (+7); A004 6 to 8 wd (+2); A005 12 to 14 wd (+2).",
+    "title": "Duration grew",
+    "unit": "",
+    "value": 3
+   },
+   {
+    "id": "not_started_late",
+    "ids": [
+     "A007",
+     "A008",
+     "A009"
+    ],
+    "limit": 0,
+    "rule": "monthly.not_started_late",
+    "severity": "medium",
+    "status": "fail",
+    "text": "3 activities should have started by the data date 2026-05-01 on the baseline but have no actual start: A007 (baseline start 2026-04-28); A008 (baseline start 2026-04-22); A009 (baseline start 2026-04-28).",
+    "title": "Missing actual start",
+    "unit": "",
+    "value": 3
+   },
+   {
+    "id": "missed_tasks",
+    "ids": [
+     "A005",
+     "A008"
+    ],
+    "limit": 5,
+    "rule": "monthly.missed_tasks",
+    "severity": "medium",
+    "status": "fail",
+    "text": "2 of 8 activities due to finish by the data date on the baseline are not complete (25%); limit 5%. A005 (baseline finish 2026-04-27); A008 (baseline finish 2026-04-27).",
+    "title": "Missed tasks",
+    "unit": "%",
+    "value": 25.0
+   }
+  ],
+  "rule_thresholds": {
+   "thr_dur_growth_wd": 1,
+   "thr_finish_move_wd": 5,
+   "thr_late_start_wd": 0,
+   "thr_missed_pct": 5
+  },
+  "rules_note": "Findings rules F: review conventions computed in code from the three files; thresholds are inputs with defaults. Missed tasks follow the usual schedule-review idea (baseline finish before the data date, not complete), a researched summary of public secondary sources (Deltek Acumen help, SOMA and Humphreys guides); the paid DCMA manual was not bought. None of these limits is a contract rule.",
   "slip_by_wbs": [
    {
     "activities": 6,
@@ -853,6 +987,76 @@ Answered 'Acknowledge' -> options were ['Acknowledge']
     "cal": 7,
     "wd": 5
    },
+   "rule_checks": [
+    {
+     "id": "finish_movement",
+     "ids": [
+      "MS12"
+     ],
+     "limit": 5,
+     "rule": "monthly.finish_movement",
+     "severity": "high",
+     "status": "fail",
+     "text": "The forecast finish of MS12 moved 5 working days (7 calendar days) since last month, from 2026-06-01 to 2026-06-08; flagged at 5 working days or more.",
+     "title": "Forecast finish movement",
+     "unit": "wd",
+     "value": 5
+    },
+    {
+     "id": "duration_grew",
+     "ids": [
+      "A003",
+      "A004",
+      "A005"
+     ],
+     "limit": 1,
+     "rule": "monthly.duration_grew",
+     "severity": "medium",
+     "status": "fail",
+     "text": "3 activities grew by more than 1 working day against the planned duration (worked days to the data date plus remaining for in-progress work, actual days for work completed since last month): A003 10 to 17 wd (+7); A004 6 to 8 wd (+2); A005 12 to 14 wd (+2).",
+     "title": "Duration grew",
+     "unit": "",
+     "value": 3
+    },
+    {
+     "id": "not_started_late",
+     "ids": [
+      "A007",
+      "A008",
+      "A009"
+     ],
+     "limit": 0,
+     "rule": "monthly.not_started_late",
+     "severity": "medium",
+     "status": "fail",
+     "text": "3 activities should have started by the data date 2026-05-01 on the baseline but have no actual start: A007 (baseline start 2026-04-28); A008 (baseline start 2026-04-22); A009 (baseline start 2026-04-28).",
+     "title": "Missing actual start",
+     "unit": "",
+     "value": 3
+    },
+    {
+     "id": "missed_tasks",
+     "ids": [
+      "A005",
+      "A008"
+     ],
+     "limit": 5,
+     "rule": "monthly.missed_tasks",
+     "severity": "medium",
+     "status": "fail",
+     "text": "2 of 8 activities due to finish by the data date on the baseline are not complete (25%); limit 5%. A005 (baseline finish 2026-04-27); A008 (baseline finish 2026-04-27).",
+     "title": "Missed tasks",
+     "unit": "%",
+     "value": 25.0
+    }
+   ],
+   "rule_thresholds": {
+    "thr_dur_growth_wd": 1,
+    "thr_finish_move_wd": 5,
+    "thr_late_start_wd": 0,
+    "thr_missed_pct": 5
+   },
+   "rules_note": "Findings rules F: review conventions computed in code from the three files; thresholds are inputs with defaults. Missed tasks follow the usual schedule-review idea (baseline finish before the data date, not complete), a researched summary of public secondary sources (Deltek Acumen help, SOMA and Humphreys guides); the paid DCMA manual was not bought. None of these limits is a contract rule.",
    "slip_by_wbs": [
     {
      "activities": 6,
@@ -894,6 +1098,10 @@ findings:
   [high] Forecast finish is 10 calendar days after the key date: MS12 forecast 2026-06-08 against key date 2026-05-29 (recalculated, example dates).
   [medium] Finish moved 7 calendar days / 5 working days since last month: 2026-06-01 to 2026-06-08.
   [info] Driving path: A005 → A007 → A010 → A011 → MS12
+  [high] Rule failed: Forecast finish movement: The forecast finish of MS12 moved 5 working days (7 calendar days) since last month, from 2026-06-01 to 2026-06-08; flagged at 5 working days or more. (rule monthly.finish_movement)
+  [medium] Rule failed: Duration grew: 3 activities grew by more than 1 working day against the planned duration (worked days to the data date plus remaining for in-progress work, actual days for work completed since last month): A003 10 to 17 wd (+7); A004 6 to 8 wd (+2); A005 12 to 14 wd (+2). (rule monthly.duration_grew)
+  [medium] Rule failed: Missing actual start: 3 activities should have started by the data date 2026-05-01 on the baseline but have no actual start: A007 (baseline start 2026-04-28); A008 (baseline start 2026-04-22); A009 (baseline start 2026-04-28). (rule monthly.not_started_late)
+  [medium] Rule failed: Missed tasks: 2 of 8 activities due to finish by the data date on the baseline are not complete (25%); limit 5%. A005 (baseline finish 2026-04-27); A008 (baseline finish 2026-04-27). (rule monthly.missed_tasks)
   [medium] SPI(t) 0.79: Earned time against the baseline. Not a finish forecast.
   [info] Calendar-reading note: Calendar-reading note: the comparison uses the lab Monday–Friday calendar with no public holidays. No project calendar was read from a file; hours-versus-days, exceptions and multiple calendars are not applied.
 cost log total: USD 0.00

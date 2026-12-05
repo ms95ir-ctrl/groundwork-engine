@@ -61,6 +61,12 @@ class PoInvoiceMatching(Tool):
             for r in p["invoices"]:
                 dates.setdefault(r["invoice"], set()).add(r["date"])
             seen_twice = [k for k, v in dates.items() if len(v) > 1]
+            rows_seen: set[tuple] = set()
+            for r in p["invoices"]:  # an identical repeated row on one invoice number and date is a repeat too
+                sig = (r["invoice"], r["date"], r["line"], str(r["qty"]), str(r["rate"]))
+                if sig in rows_seen and r["invoice"] not in seen_twice:
+                    seen_twice.append(r["invoice"])
+                rows_seen.add(sig)
             return ctx.llm("po-invoice-matching.study", {
                 "po_lines_with_no_delivery_note": sorted(po_lines - delivered),
                 "invoice_numbers_seen_more_than_once": sorted(seen_twice)})

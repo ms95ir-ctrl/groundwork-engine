@@ -96,6 +96,7 @@ class ThreeWeekLookAhead(Tool):
             L = calc.build_lookahead(rows, dd, weeks, cap, key)
             L["cpm"] = {"source": "lib/cpm.py recompute of the network", "differences_from_input": diffs,
                         "input_activities_compared": len([a for a in acts if not a.get("milestone")])}
+            L["rule_checks"] = calc.rule_checks(L["activities"], rows, net["relationships"], dd, (ctx.input or {}).get("thresholds"))
             return L
 
         def check(ctx):
@@ -118,6 +119,9 @@ class ThreeWeekLookAhead(Tool):
             for f in L["flags"]["need_by_past"]:
                 ctx.finding(Finding("medium", f"{f['id']}: material need-by {f['need_by']} is before the data date",
                                     f"{f['material']}: check it is on site (work already started)."))
+            for c in L["rule_checks"]["checks"]:
+                if c["status"] == "fail":
+                    ctx.finding(Finding(c["severity"], "Rule failed: " + c["title"], c["text"] + " (rule " + c["rule"] + ")"))
             for i in L["flags"]["no_crew"]:
                 ctx.finding(Finding("medium", f"{i}: no crew assigned", ""))
             ctx.finding(Finding("info", f"{L['counts']['critical']} of {L['counts']['in_window']} window activities are critical",
@@ -143,6 +147,7 @@ class ThreeWeekLookAhead(Tool):
                     "draft_note": ctx.results["draft_note"],
                     "disclaimer": L["disclaimer"], "capacity_note": L["capacity_note"], "cpm": L["cpm"],
                     "check_on_site": L["flags"]["need_by_past"], "outside_the_cut": L["outside_window"],
+                    "review_rules": L["rule_checks"]["checks"], "review_rules_note": L["rule_checks"]["note"],
                     "editable_copy": "adjustments stay on the look-ahead; the master programme is not changed"}
 
         def site_manager_signs(ctx):
@@ -154,7 +159,8 @@ class ThreeWeekLookAhead(Tool):
                                   "draft_note": p["draft_note"], "disclaimer": p["disclaimer"],
                                   "capacity_note": p["capacity_note"],
                                   "cpm_differences_from_input": p["cpm"]["differences_from_input"],
-                                  "check_on_site": p["check_on_site"], "outside_the_cut": p["outside_the_cut"]},
+                                  "check_on_site": p["check_on_site"], "outside_the_cut": p["outside_the_cut"],
+                                  "review_rules": p["review_rules"], "review_rules_note": p["review_rules_note"]},
                            options=[SIGN, SEND_BACK])
 
         return [Step("get_data", "Get data", "code", get_data),

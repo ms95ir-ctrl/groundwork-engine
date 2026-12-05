@@ -306,6 +306,22 @@ SIGN-OFF 2 ASKED: Adjust and sign the look-ahead as the working list for the nex
   shows.outside_the_cut: [
      "A011"
     ]
+  shows.review_rules: [
+     {
+      "hits": [],
+      "id": "start_soon_unstarted_predecessor",
+      "ids": [],
+      "limit": 14,
+      "rule": "lookahead.start_soon_unstarted_predecessor",
+      "severity": "medium",
+      "status": "pass",
+      "text": "0 activities start within 14 calendar days of the data date 2026-05-01 while a finish-to-start predecessor has not started: none.",
+      "title": "Starts soon, predecessor not started",
+      "unit": "",
+      "value": 0
+     }
+    ]
+  shows.review_rules_note: Findings rules F: make-ready conventions computed in code from the recomputed network; the limit is an input with a default. A researched summary of public secondary sources (look-ahead practice, Deltek Acumen help); the paid DCMA manual was not bought. Not a contract rule.
 Answered 'Sign look-ahead as working list' -> options were ['Sign look-ahead as working list', 'Send back to planner']
 
 === RESULTS ===
@@ -569,6 +585,27 @@ Answered 'Sign look-ahead as working list' -> options were ['Sign look-ahead as 
   "outside_window": [
    "A011"
   ],
+  "rule_checks": {
+   "checks": [
+    {
+     "hits": [],
+     "id": "start_soon_unstarted_predecessor",
+     "ids": [],
+     "limit": 14,
+     "rule": "lookahead.start_soon_unstarted_predecessor",
+     "severity": "medium",
+     "status": "pass",
+     "text": "0 activities start within 14 calendar days of the data date 2026-05-01 while a finish-to-start predecessor has not started: none.",
+     "title": "Starts soon, predecessor not started",
+     "unit": "",
+     "value": 0
+    }
+   ],
+   "note": "Findings rules F: make-ready conventions computed in code from the recomputed network; the limit is an input with a default. A researched summary of public secondary sources (look-ahead practice, Deltek Acumen help); the paid DCMA manual was not bought. Not a contract rule.",
+   "thresholds": {
+    "thr_start_soon_days": 14
+   }
+  },
   "weekly_loading": [
    {
     "capacity": 4,
@@ -933,6 +970,22 @@ Answered 'Sign look-ahead as working list' -> options were ['Sign look-ahead as 
   "outside_the_cut": [
    "A011"
   ],
+  "review_rules": [
+   {
+    "hits": [],
+    "id": "start_soon_unstarted_predecessor",
+    "ids": [],
+    "limit": 14,
+    "rule": "lookahead.start_soon_unstarted_predecessor",
+    "severity": "medium",
+    "status": "pass",
+    "text": "0 activities start within 14 calendar days of the data date 2026-05-01 while a finish-to-start predecessor has not started: none.",
+    "title": "Starts soon, predecessor not started",
+    "unit": "",
+    "value": 0
+   }
+  ],
+  "review_rules_note": "Findings rules F: make-ready conventions computed in code from the recomputed network; the limit is an input with a default. A researched summary of public secondary sources (look-ahead practice, Deltek Acumen help); the paid DCMA manual was not bought. Not a contract rule.",
   "weekly_loading": [
    {
     "capacity": 4,

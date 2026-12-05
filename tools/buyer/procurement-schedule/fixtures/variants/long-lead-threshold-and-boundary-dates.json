@@ -1,0 +1,66 @@
+{
+ "as_of": "2027-01-11",
+ "long_lead_days": 84,
+ "packages": [
+  {
+   "package_id": "PKG-A-84",
+   "name": "Chain of exactly 84 days",
+   "activity": "Test A",
+   "need_by": "2027-06-30",
+   "design_days": 10,
+   "submittal_days": 10,
+   "fabrication_days": 40,
+   "delivery_days": 14,
+   "float_days": 10,
+   "leads_confirmed": "yes"
+  },
+  {
+   "package_id": "PKG-B-83",
+   "name": "Chain of 83 days",
+   "activity": "Test B",
+   "need_by": "2027-06-30",
+   "design_days": 10,
+   "submittal_days": 10,
+   "fabrication_days": 40,
+   "delivery_days": 14,
+   "float_days": 9,
+   "leads_confirmed": "yes"
+  },
+  {
+   "package_id": "PKG-C-LEAP",
+   "name": "Leap-day crossing",
+   "activity": "Test C",
+   "need_by": "2028-03-01",
+   "design_days": 0,
+   "submittal_days": 7,
+   "fabrication_days": 14,
+   "delivery_days": 7,
+   "float_days": 0,
+   "leads_confirmed": "yes"
+  },
+  {
+   "package_id": "PKG-D-TODAY",
+   "name": "Order-by and design release on the as-of date",
+   "activity": "Test D",
+   "need_by": "2027-01-26",
+   "design_days": 0,
+   "submittal_days": 5,
+   "fabrication_days": 5,
+   "delivery_days": 5,
+   "float_days": 0,
+   "leads_confirmed": "yes"
+  },
+  {
+   "package_id": "PKG-E-ONE",
+   "name": "Order-by one day before the as-of date",
+   "activity": "Test E",
+   "need_by": "2027-01-25",
+   "design_days": 0,
+   "submittal_days": 5,
+   "fabrication_days": 5,
+   "delivery_days": 5,
+   "float_days": 0,
+   "leads_confirmed": "yes"
+  }
+ ]
+}

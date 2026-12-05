@@ -1,0 +1,19 @@
+Three-way match report — PO-2214 Daemmstoff Test GmbH
+Tolerance: unit price must match the PO within EUR 0.01. Payable quantity is the minimum of invoiced, remaining received and remaining ordered. Matched amounts are at PO rates.
+
+RE-901  2027-01-18  billed 2,800.00  matched 2,800.00  recommend pay 2,800.00  flags: none
+  L1  inv 200 m2 x 14.00 = 2,800.00  received 300  prior claimed 0  payable 200  matched 2,800.00
+  Action: approve payment of the invoice total (three-way match).
+
+RE-902  2027-01-25  billed 2,100.00  matched 1,400.00  recommend pay 1,400.00  flags: quantity, missing-delivery
+  L1  inv 150 m2 x 14.00 = 2,100.00  received 300  prior claimed 200  payable 100  matched 1,400.00
+  Action: pay 1,400.00 for the quantity received and hold the rest (L1: pay 100 of 150 m2, hold 50). Release the held quantity only after a receipt is posted and the row is re-run.
+
+RE-903  2027-01-30  billed 1,400.00  matched 0.00  recommend pay 0.00  flags: quantity, missing-delivery
+  L1  inv 100 m2 x 14.00 = 1,400.00  received 300  prior claimed 350  payable 0  matched 0.00
+  Action: hold — insulation boards: delivered quantity is already claimed (300 received, 350 claimed). Pay nothing until a receipt is posted and the row is re-run.
+
+PO residual after this pack
+  L1  ordered 500  received 300  claimed 450  (held: missing delivery)
+  L2  ordered 50   received 0    claimed 0
+Total recommended payable: 4,200.00

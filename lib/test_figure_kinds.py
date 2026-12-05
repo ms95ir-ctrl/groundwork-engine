@@ -175,3 +175,35 @@ def test_number_after_a_counter_word_in_text_is_a_count():
 def test_ratio_does_not_support_a_percentage():
     assert unsupported_figures("Half: 50%.", {"ratio": 0.5}) == {"50"}
     assert unsupported_figures("Ratio 0.5.", {"ratio": 0.5}) == set()
+
+
+# ---- C&C follow-ups, round 2 ------------------------------------------------------------------
+
+def test_programme_durations_and_float_never_support_money():
+    for key in ("duration", "float", "lag", "total_float", "free_float", "activity_duration"):
+        assert unsupported_figures("Cost EUR 12.", {key: 12}) == {"12"}, key
+        assert unsupported_figures("It takes 12.", {key: 12}) == set(), key
+
+
+def test_number_with_a_unit_word_in_text_is_a_quantity():
+    assert unsupported_figures("Pay EUR 12.", "a delay of 12 days") == {"12"}
+    assert unsupported_figures("Pay EUR 340.", "excavated 340 m3") == {"340"}
+    assert unsupported_figures("A delay of 12.", "a delay of 12 days") == set()
+    assert unsupported_figures("Excavated 340.", "excavated 340 m3") == set()
+    for src in ("12 working days", "12 weeks", "12 hrs", "12 m²", "12 kg", "12 t", "12 tonnes", "12 mm"):
+        assert unsupported_figures("Pay EUR 12.", src) == {"12"}, src
+    assert unsupported_figures("Pay EUR 12.", "budget EUR 12 m") == set()            # currency before: money, not metres
+    assert unsupported_figures("Valued 2026-10-31.", "valued 31 October 2026 after 12 days") == set()   # dates unaffected
+    assert unsupported_figures("Pay EUR 12.", "12 items") == set()                     # 'items' is not a unit word (documented)
+
+
+def test_rate_fraction_supports_the_percent_only():
+    assert unsupported_figures("Retention 5%.", {"retention_rate": 0.05}) == set()
+    assert unsupported_figures("Retention 5.", {"retention_rate": 0.05}) == {"5"}       # strict: a bare 5 is not 5%
+    assert unsupported_figures("Retention 0.05.", {"retention_rate": 0.05}) == set()
+
+
+def test_section_number_in_a_draft_is_flagged_when_not_in_the_data():
+    """Documented: draft-side counter words are not exempt; 'Section 3' is a figure like any other."""
+    assert unsupported_figures("Section 3 total EUR 3,000.", {"total": 3000}) == {"3"}
+    assert unsupported_figures("Section 3 total EUR 3,000.", {"total": 3000, "section_no": 3}) == set()

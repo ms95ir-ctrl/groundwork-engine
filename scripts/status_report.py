@@ -319,7 +319,7 @@ EVIDENCE = [  # (task, [paths]) ; see the docstring for which are assumed
     ("D1 Fresh clone", ["docs/evidence/fresh-clone.md"]),
     ("D2 README uv/node line", ["README.md"]),
     ("D3 Retaken screenshots", ["docs/shots/", "ui/docs/shots/"]),
-    ("E1 Changelogs 4-6 Dec", ["docs/changelog/2026-12-04.md", "docs/changelog/2026-12-05.md", "docs/changelog/2026-12-06.md"]),
+    ("E1 Changelogs 4-6 Dec", ["docs/changelog/2026-12-04.md", "docs/changelog/2026-12-05.md"]),  # 6 Dec file: created by the first seat that day, never ahead (owner 5 Dec)
     ("E2 Peon SKILL.md", ["SKILL.md"]),
 ]
 

@@ -67,6 +67,20 @@ def test_today_inside_window_missing_warns_or_fails_strict(tmp_path, capsys):
     assert cc.main(["--root", str(root), "--today", "2026-12-05"], env={"GW_CHANGELOG_STRICT": "1"}) == 1
 
 
+def test_future_day_file_is_not_required(tmp_path, capsys):
+    # on 4 Dec only 04 exists: neither 05 nor 06 is expected, even in strict mode
+    root = _mk(tmp_path, "2026-12-04.md", HDR.format(d="2026-12-04"))
+    assert cc.today_check(root, dt.date(2026, 12, 4))[0]
+    assert cc.main(["--root", str(root), "--today", "2026-12-04"], env={"GW_CHANGELOG_STRICT": "1"}) == 0
+    # on 5 Dec with 04 and 05 present, 06 is not required (strict)
+    _mk(tmp_path, "2026-12-05.md", HDR.format(d="2026-12-05"))
+    assert cc.main(["--root", str(root), "--today", "2026-12-05"], env={"GW_CHANGELOG_STRICT": "1"}) == 0
+    assert "2026-12-06" not in capsys.readouterr().out
+    # once it is 6 Dec, the missing 06 file warns again (and fails strict)
+    assert not cc.today_check(root, dt.date(2026, 12, 6))[0]
+    assert cc.main(["--root", str(root), "--today", "2026-12-06"], env={"GW_CHANGELOG_STRICT": "1"}) == 1
+
+
 def test_today_inside_window_present_passes(tmp_path):
     root = _mk(tmp_path, "2026-12-06.md", HDR.format(d="2026-12-06"))
     assert cc.today_check(root, dt.date(2026, 12, 6))[0]

@@ -30,6 +30,10 @@ DISCLAIMER = ("The scheduling code is our own working-day calculation and is not
 DEFAULT_THRESHOLDS = {
     "thr_logic": 5, "thr_leads": 0, "thr_lags": 5, "thr_fs": 90, "thr_hard": 5,
     "thr_float": 44, "thr_dur": 44, "thr_lag_long": 44, "cpt_days": 10,
+    # findings rules F (extra findings, outside the N-of-10 headline); parameters, not contract rules
+    "thr_merge_preds": 3,    # an activity with this many predecessors or more is a merge hotspot
+    "thr_sf": 0,             # start-to-finish links allowed
+    "thr_redundant": 0,      # redundant links allowed
 }
 CSTR_CODES = {"MSO": "MS", "FNLT": "FB", "SNET": "SA", "FNET": "FA", "MFO": "MF", "SNLT": "SB"}
 HARD = {"MSO", "MFO", "FNLT", "SNLT"}
@@ -207,6 +211,84 @@ def cpli(res, data_date: str, plan_start: str, key_date, limit: float = 0.95) ->
             "status": "pass" if v >= limit else "fail", "text": text, "ids": [res["path"][-1]]}
 
 
+RULES_NOTE = ("Findings rules F, reported separately from the spec's 10 (not in the 'N of 10 checks failed' headline). "
+              "Merge hotspots, start-to-finish links and redundant links are common schedule-review practice, a researched "
+              "summary of public secondary sources (Deltek Acumen help, SOMA and Humphreys guides); they are not part of the "
+              "DCMA 14-point list as we read it, the paid DCMA manual was not bought, and no limit here is a contract rule.")
+
+
+def _rule(rid, title, value, unit, limit, fail, text, ids, severity):
+    return {"id": rid, "rule": "qc." + rid, "title": title, "value": value, "unit": unit, "limit": limit,
+            "status": "fail" if fail else "pass", "text": text, "ids": ids, "severity": severity}
+
+
+def merge_hotspots(acts, rels, limit: int) -> dict:
+    """Incomplete activities with at least `limit` distinct predecessor activities."""
+    inc = {a["id"] for a in acts if a.get("status") != "cp"}
+    preds: dict[str, set] = {}
+    for r in rels:
+        preds.setdefault(r["to"], set()).add(r["from"])
+    hot = sorted(((i, len(p)) for i, p in preds.items() if i in inc and len(p) >= limit), key=lambda x: (-x[1], x[0]))
+    text = (f"{len(hot)} {'activity has' if len(hot) == 1 else 'activities have'} {limit} or more predecessors (merge hotspots): "
+            + ("; ".join(f"{i} ({n})" for i, n in hot) if hot else "none") + ". A merge point is a place where a late "
+            "predecessor can delay the activity; review its logic.")
+    return _rule("merge_hotspot", "Merge hotspots", len(hot), "", 0, bool(hot), text, [i for i, _ in hot], "low")
+
+
+def sf_links(rels, limit: int) -> dict:
+    """Start-to-finish relationships (the successor finishes when the predecessor starts)."""
+    sf = [r for r in rels if r["type"] == "SF"]
+    text = (f"{len(sf)} start-to-finish {'relationship' if len(sf) == 1 else 'relationships'}; limit {limit}. "
+            + ("; ".join(_lag_txt(r) for r in sf) if sf else "none") + ".")
+    return _rule("sf_links", "Start-to-finish links", len(sf), "", limit, len(sf) > limit, text,
+                 [f"{r['from']}→{r['to']}" for r in sf], "medium")
+
+
+def redundant_links(acts, rels, limit: int) -> dict:
+    """A finish-to-start link p->s is redundant when s is already driven after p through another chain of finish-to-start
+    links (each with a lag of 0 or more) whose lags add up to at least this link's lag. Parallel duplicate links are
+    not examined."""
+    fs = [r for r in rels if r["type"] == "FS" and r["lag"] >= 0]
+    out: dict[str, list] = {}
+    for r in fs:
+        out.setdefault(r["from"], []).append(r)
+    def longest_to(node, target, seen):
+        """Largest total lag over FS chains node -> target (at least one link); None if there is no chain."""
+        res = None
+        for r in out.get(node, []):
+            if r["to"] in seen:
+                continue
+            if r["to"] == target:
+                cand = r["lag"]
+            else:
+                sub = longest_to(r["to"], target, seen | {node})
+                cand = None if sub is None else r["lag"] + sub
+            if cand is not None and (res is None or cand > res):
+                res = cand
+        return res
+
+    red = []
+    for e in fs:
+        alt = None
+        for r in out.get(e["from"], []):
+            if r is e or r["to"] == e["to"]:     # not the link itself, not a parallel link: need an intermediate activity
+                continue
+            sub = longest_to(r["to"], e["to"], {e["from"]})
+            if sub is not None and (alt is None or r["lag"] + sub > alt):
+                alt = r["lag"] + sub
+        if alt is not None and alt >= e["lag"]:
+            red.append(e)
+    text = (f"{len(red)} redundant {'link' if len(red) == 1 else 'links'}; limit {limit}. "
+            + ("; ".join(_lag_txt(r) for r in red) if red else "none") + ". A redundant link adds clutter without changing the dates.")
+    return _rule("redundant_links", "Redundant links", len(red), "", limit, len(red) > limit, text,
+                 [f"{r['from']}→{r['to']}" for r in red], "low")
+
+
+def rule_checks(acts, rels, TH) -> list[dict]:
+    return [merge_hotspots(acts, rels, TH["thr_merge_preds"]), sf_links(rels, TH["thr_sf"]),
+            redundant_links(acts, rels, TH["thr_redundant"])]
+
+
 def quality_check(acts, rels, thresholds=None, plan_start=PLAN_START, key_date=KEY_DATE, model=None, data_date=None) -> dict:
     TH = dict(DEFAULT_THRESHOLDS, **(thresholds or {}))
     res = schedule(acts, rels, plan_start, model=model)
@@ -315,6 +397,7 @@ def quality_check(acts, rels, thresholds=None, plan_start=PLAN_START, key_date=K
     fin = res["fin"]
     dd_iso = data_date or plan_start
     extras = [invalid_dates(acts, dd_iso), cpli(res, dd_iso, plan_start, key_date)]
+    rules_f = rule_checks(acts, rels, TH)
     return {
         "recomputed_finish": fin.isoformat(),
         "key_date": key_date,
@@ -334,6 +417,9 @@ def quality_check(acts, rels, thresholds=None, plan_start=PLAN_START, key_date=K
         "extra_failed": sum(1 for c in extras if c["status"] == "fail"),
         "extra_note": EXTRA_NOTE,
         "extra_not_run": NOT_RUN,
+        "rule_checks": rules_f,
+        "rule_failed": sum(1 for c in rules_f if c["status"] == "fail"),
+        "rules_note": RULES_NOTE,
         "thresholds": TH,
         "threshold_note": "DCMA-14-style defaults: a researched summary of secondary sources (Deltek, NASA deck, "
                           "Bentley), accessed 2026-11-10. The paid DCMA manual was not bought. Review conventions, "

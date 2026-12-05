@@ -16,6 +16,7 @@ inputs:
   - {id: rev03_progress_csv, kind: csv, desc: "Last month's progress: id, status (cp/ip/ns), pct, actual_start, actual_finish, remaining_wd"}
   - {id: rev04_progress_csv, kind: csv, desc: "This month's progress, same columns"}
   - {id: dates, kind: json, desc: "plan_start, key_date, data dates of both updates"}
+  - {id: thresholds, kind: json, desc: "Optional overrides of the review-rule limits: thr_finish_move_wd (default 5), thr_dur_growth_wd (1), thr_late_start_wd (0), thr_missed_pct (5)"}
   - {id: logic_mode, kind: option, desc: "retained | override | ask (default ask: the planner is asked only when out-of-sequence progress is found; otherwise retained is applied and the step is skipped)"}
 outputs:
   - {id: finish_table, kind: table, desc: "Forecast finish, slip (calendar and working days), margin to key date, per file"}
@@ -82,3 +83,8 @@ findings_rules:
   - {severity: info, when: "calendar is the lab Monday–Friday calendar, not read from a file", title: "Calendar-reading note"}
   - {severity: high, when: "the draft short explanation uses a figure not in the code result", title: "Draft short explanation used figures not in the code result"}
   - {severity: high, when: "an activity's actual dates sit after the data date, or a progress id is missing", title: "Input check"}
+  # Findings rules F (computed in code; limits are the thresholds input; researched summary, paid DCMA manual not bought)
+  - {id: monthly.finish_movement,   severity: high,   when: "the forecast finish moved later by thr_finish_move_wd (default 5) working days or more since last month", title: "Rule failed: Forecast finish movement"}
+  - {id: monthly.duration_grew,     severity: medium, when: "an activity's duration grew by more than thr_dur_growth_wd (default 1) working days against the plan (in-progress: worked days plus remaining; completed since last month: actual days)", title: "Rule failed: Duration grew"}
+  - {id: monthly.not_started_late,  severity: medium, when: "an activity's baseline start is thr_late_start_wd (default 0) working days or more before the data date and it has no actual start", title: "Rule failed: Missing actual start"}
+  - {id: monthly.missed_tasks,      severity: medium, when: "more than thr_missed_pct (default 5) percent of activities with a baseline finish on or before the data date are not complete", title: "Rule failed: Missed tasks"}

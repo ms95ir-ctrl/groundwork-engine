@@ -29,7 +29,10 @@ class ChangeRegister(Tool):
 
     def normalise(self, ctx: RunContext):
         C.with_demo_defaults(ctx, "change-register")  # a resumed run rebuilds ctx.input from the stored input only
-        out = C.json_from(C.ask(ctx, "change-register", "normalise", {"source_texts": ctx.input["source_texts"], "rates_csv": ctx.input["rates_csv"]}))
+        out = C.json_from(C.ask(ctx, "change-register", "normalise", {"source_texts": ctx.input["source_texts"], "rates_csv": ctx.input["rates_csv"],
+                                                                   # the prompt asks the model to copy these three into its output, so they must be in its data
+                                                                   "desk_date": ctx.input["desk_date"], "timezone": ctx.input["timezone"],
+                                                                   "example_dates": ctx.input.get("example_dates", True)}))
         rates = calc.load_rates(ctx.input["rates_csv"])
         for c in out["candidates"]:
             c.setdefault("clause_label", "")

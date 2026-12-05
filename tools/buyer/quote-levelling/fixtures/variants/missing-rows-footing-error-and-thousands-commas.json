@@ -1,0 +1,96 @@
+{
+ "package": "flat roof package (missing rows, footing error, comma amounts)",
+ "currency": "EUR",
+ "scope": [
+  {
+   "item": "RF-01",
+   "description": "Flat roof membrane",
+   "qty": "800",
+   "unit": "m2",
+   "short": "membrane"
+  },
+  {
+   "item": "RF-02",
+   "description": "Roof edge protection",
+   "qty": "1",
+   "unit": "ls",
+   "short": "edge protection"
+  },
+  {
+   "item": "RF-03",
+   "description": "Rooflight upstands",
+   "qty": "1",
+   "unit": "ls",
+   "short": "upstands"
+  }
+ ],
+ "allowances": {
+  "RF-03": "3300.00"
+ },
+ "quotes": [
+  {
+   "quoter": "Aldersgate",
+   "item": "RF-01",
+   "status": "included",
+   "qty": "800",
+   "rate": "40.00",
+   "amount": "32,000.00"
+  },
+  {
+   "quoter": "Aldersgate",
+   "item": "RF-02",
+   "status": "included",
+   "qty": "1",
+   "rate": "2500.00",
+   "amount": "2500.00"
+  },
+  {
+   "quoter": "Brightline",
+   "item": "RF-01",
+   "status": "included",
+   "qty": "760",
+   "rate": "38.00",
+   "amount": "29,000.00"
+  },
+  {
+   "quoter": "Brightline",
+   "item": "RF-02",
+   "status": "included",
+   "qty": "1",
+   "rate": "2900.00",
+   "amount": "2900.00"
+  },
+  {
+   "quoter": "Brightline",
+   "item": "RF-03",
+   "status": "included",
+   "qty": "1",
+   "rate": "3100.00",
+   "amount": "3100.00"
+  },
+  {
+   "quoter": "Cobalt",
+   "item": "RF-01",
+   "status": "included",
+   "qty": "900",
+   "rate": "39.00",
+   "amount": "35100.00"
+  },
+  {
+   "quoter": "Cobalt",
+   "item": "RF-02",
+   "status": "included",
+   "qty": "1",
+   "rate": "3000.00",
+   "amount": "3000.00"
+  },
+  {
+   "quoter": "Cobalt",
+   "item": "RF-03",
+   "status": "excluded",
+   "qty": null,
+   "rate": null,
+   "amount": "0.00"
+  }
+ ]
+}

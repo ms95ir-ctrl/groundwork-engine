@@ -34,7 +34,10 @@ class NoticeDeadlineTracking(Tool):
 
     def normalise(self, ctx: RunContext):
         C.with_demo_defaults(ctx, "notice-deadline-tracking")  # a resumed run rebuilds ctx.input from the stored input only
-        out = C.json_from(C.ask(ctx, "notice-deadline-tracking", "normalise", {"events_csv": ctx.input["events_csv"], "source_texts": ctx.input["source_texts"]}))
+        out = C.json_from(C.ask(ctx, "notice-deadline-tracking", "normalise", {"events_csv": ctx.input["events_csv"], "source_texts": ctx.input["source_texts"],
+                                                                         # the prompt asks the model to copy these three into its output, so they must be in its data
+                                                                         "desk_date": ctx.input["desk_date"], "timezone": ctx.input["timezone"],
+                                                                         "example_dates": ctx.input.get("example_dates", True)}))
         for e in out["events"]:
             d = C.parse_iso(e.get("awareness_date"))
             e["awareness_date_valid"] = d is not None

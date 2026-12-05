@@ -22,7 +22,10 @@ SIGN-OFF 1 ASKED: Reviewer: confirm the threshold set before the calculation? op
      "thr_lag_long": 44,
      "thr_lags": 5,
      "thr_leads": 0,
-     "thr_logic": 5
+     "thr_logic": 5,
+     "thr_merge_preds": 3,
+     "thr_redundant": 0,
+     "thr_sf": 0
     }
   shows.project_override: null
   shows.source: DCMA-14-style defaults: a researched summary of secondary sources (Deltek, NASA deck, Bentley; accessed 2026-11-10). The paid DCMA manual was not bought. Not contract rules.
@@ -239,6 +242,47 @@ SIGN-OFF 2 ASKED: Reviewer: what is returned to the planner? You decide; the age
      }
     ]
   shows.additional_checks_note: Additional checks, reported separately from the spec's 10 (they are not in the 'N of 10 checks failed' headline). Invalid dates (limit 0) and CPLI (at least 0.95) follow the DCMA-style convention: a researched summary of public secondary sources (DCMA-EA PAM 200.1 pamphlet text, SOMA and Humphreys guides, Deltek help). The paid DCMA manual was not bought. Not contract rules.
+  shows.findings_rules_separate_from_the_10: [
+     {
+      "id": "merge_hotspot",
+      "ids": [
+       "A010"
+      ],
+      "limit": 0,
+      "rule": "qc.merge_hotspot",
+      "severity": "low",
+      "status": "fail",
+      "text": "1 activity has 3 or more predecessors (merge hotspots): A010 (3). A merge point is a place where a late predecessor can delay the activity; review its logic.",
+      "title": "Merge hotspots",
+      "unit": "",
+      "value": 1
+     },
+     {
+      "id": "sf_links",
+      "ids": [],
+      "limit": 0,
+      "rule": "qc.sf_links",
+      "severity": "medium",
+      "status": "pass",
+      "text": "0 start-to-finish relationships; limit 0. none.",
+      "title": "Start-to-finish links",
+      "unit": "",
+      "value": 0
+     },
+     {
+      "id": "redundant_links",
+      "ids": [],
+      "limit": 0,
+      "rule": "qc.redundant_links",
+      "severity": "low",
+      "status": "pass",
+      "text": "0 redundant links; limit 0. none. A redundant link adds clutter without changing the dates.",
+      "title": "Redundant links",
+      "unit": "",
+      "value": 0
+     }
+    ]
+  shows.findings_rules_note: Findings rules F, reported separately from the spec's 10 (not in the 'N of 10 checks failed' headline). Merge hotspots, start-to-finish links and redundant links are common schedule-review practice, a researched summary of public secondary sources (Deltek Acumen help, SOMA and Humphreys guides); they are not part of the DCMA 14-point list as we read it, the paid DCMA manual was not bought, and no limit here is a contract rule.
   shows.editable: You can edit, drop or add to the draft comments.
   shows.options_meaning: {
      "Accept": "accept as submitted",
@@ -567,6 +611,48 @@ Answered 'Return' -> options were ['Return', 'Accept with comments', 'Accept']
   "open_finish": "MS12",
   "open_start": "A001",
   "recomputed_finish": "2026-07-29",
+  "rule_checks": [
+   {
+    "id": "merge_hotspot",
+    "ids": [
+     "A010"
+    ],
+    "limit": 0,
+    "rule": "qc.merge_hotspot",
+    "severity": "low",
+    "status": "fail",
+    "text": "1 activity has 3 or more predecessors (merge hotspots): A010 (3). A merge point is a place where a late predecessor can delay the activity; review its logic.",
+    "title": "Merge hotspots",
+    "unit": "",
+    "value": 1
+   },
+   {
+    "id": "sf_links",
+    "ids": [],
+    "limit": 0,
+    "rule": "qc.sf_links",
+    "severity": "medium",
+    "status": "pass",
+    "text": "0 start-to-finish relationships; limit 0. none.",
+    "title": "Start-to-finish links",
+    "unit": "",
+    "value": 0
+   },
+   {
+    "id": "redundant_links",
+    "ids": [],
+    "limit": 0,
+    "rule": "qc.redundant_links",
+    "severity": "low",
+    "status": "pass",
+    "text": "0 redundant links; limit 0. none. A redundant link adds clutter without changing the dates.",
+    "title": "Redundant links",
+    "unit": "",
+    "value": 0
+   }
+  ],
+  "rule_failed": 1,
+  "rules_note": "Findings rules F, reported separately from the spec's 10 (not in the 'N of 10 checks failed' headline). Merge hotspots, start-to-finish links and redundant links are common schedule-review practice, a researched summary of public secondary sources (Deltek Acumen help, SOMA and Humphreys guides); they are not part of the DCMA 14-point list as we read it, the paid DCMA manual was not bought, and no limit here is a contract rule.",
   "tested": 10,
   "threshold_note": "DCMA-14-style defaults: a researched summary of secondary sources (Deltek, NASA deck, Bentley), accessed 2026-11-10. The paid DCMA manual was not bought. Review conventions, not contract rules.",
   "thresholds": {
@@ -578,7 +664,10 @@ Answered 'Return' -> options were ['Return', 'Accept with comments', 'Accept']
    "thr_lag_long": 44,
    "thr_lags": 5,
    "thr_leads": 0,
-   "thr_logic": 5
+   "thr_logic": 5,
+   "thr_merge_preds": 3,
+   "thr_redundant": 0,
+   "thr_sf": 0
   }
  },
  "check": "[mock draft: programme-quality-check.check] Based on the supplied data only: {\"failed_checks\": [{\"check\": \"logic_missing\", \"ids\": [\"A014\", \"A015\"], \"limit\": 5, \"text\": \"2 of 15 incomplete activities (13.3%) miss a predecessor (1) or a successor (2); limit 5%. Natural open start A001 and natural open finish MS12 are excluded.\", \"title\": \"Missing logic\", \"unit\": \"%\", \"value\": 13.3}, {\"check\": \"open_ends\", \"ids\": [\"A014\", \"A015\"], \"limit\": 0, \"text\": \"2 activities have no successor although they are not the project finish: A014, A015.\", \"title\": \"Open ends (not the project finish)\", \"unit\": \"\", \"value\": 2}, {\"check\": \"leads\", \"ids\": [\"A005→A007\"], \"limit\": 0, \"text\": \"1 relationship has a lead (negative lag); limit 0. A005 SS-2 A007.\", \"title\": \"Leads (negative lags)\", \"unit\": \"\", \"value\": 1}, {\"check\": \"lags\", \"ids\": [\"A004→A006\"], \"limit\": 5, \"text\": \"1 of 17 relationships (5.9%) have a lag, 0 of them longer than 44 working days; limit 5%. A004 FS+30 A006.\", \"title\": \"Lags\", \"unit\": \"%\", \"value\": 5.9}, {\"check\": \"hard_constraints\", \"ids\": [\"A010\", \"MS12\"], \"limit\": 5, \"text\": \"2 hard constraints (1 looks contractual: MS12; 1 does not: A010 MS 2026-07-13). Non-contractual hard constraints are 6.7% of incomplete activities; limit 5%.\", \"title\": \"Hard constraints (non-contractual share)\", \"unit\": \"%\", \"value\": 6.7}, {\"check\": \"high_float\", \"ids\": [\"A013\", \"A014\", \"A015\"], \"limit\": 5, \"text\": \"3 of 15 incomplete activities (20%) have total float above 44 working days; limit 5%. A013 TF=54; A014 TF=104; A015 TF=88.\", \"title\": \"High total float\", \"unit\": \"%\", \"value\": 20.0}, {\"check\": \"negative_float\", \"ids\": [\"A001\", \"A002\", \"A003\", \"A004\", \"A005\", \"A006\", \"A008\", \"A009\", \"A010\", \"A011\", \"MS12\"], \"limit\": 0, \"text\": \"11 incomplete activities have negative total float: A001 TF=-42; A002 TF=-42; A003 TF=-42; A004 TF=-42; A005 TF=-42; A006 TF=-20; A008 TF=-19; A009 TF=-42; A010 TF=-43; A011 TF=-43; MS12 TF=-43.\", \"title\": \"Negative total float\", \"unit\": \"\", \"value\": 11}, {\"check\": \"high_duration\", \"ids\": [\"A005\"], \"limit\": 5, \"text\": \"1 activity (6.7%) has a duration above 44 working days; limit 5%. A005 60 wd.\", \"title\": \"High duration\", \"unit\": \"%\", \"value\": 6.7}, {\"check\": \"critical_path_test\", \"ids\": [\"A001\"], \"limit\": 10, \"text\": \"Adding 10 working days to A001 moved the project finish from 2026-07-29 to 2026-07-29 (0 working days; the path does not carry the delay through). The Must-Start-On on A010 pins the remaining dates, so a delay upstream of that constraint does not move the finish — which is the point of the test.\", \"title\": \"Critical path test\", \"unit\": \"wd\", \"value\": 0}], \"headline\": \"9 of 10 checks failed. Recommend: return.\"}",
@@ -780,6 +869,46 @@ Answered 'Return' -> options were ['Return', 'Accept with comments', 'Accept']
      "A001"
     ],
     "text": "Adding 10 working days to A001 moved the project finish from 2026-07-29 to 2026-07-29 (0 working days; the path does not carry the delay through). The Must-Start-On on A010 pins the remaining dates, so a delay upstream of that constraint does not move the finish — which is the point of the test."
+   }
+  ],
+  "findings_rules": [
+   {
+    "id": "merge_hotspot",
+    "ids": [
+     "A010"
+    ],
+    "limit": 0,
+    "rule": "qc.merge_hotspot",
+    "severity": "low",
+    "status": "fail",
+    "text": "1 activity has 3 or more predecessors (merge hotspots): A010 (3). A merge point is a place where a late predecessor can delay the activity; review its logic.",
+    "title": "Merge hotspots",
+    "unit": "",
+    "value": 1
+   },
+   {
+    "id": "sf_links",
+    "ids": [],
+    "limit": 0,
+    "rule": "qc.sf_links",
+    "severity": "medium",
+    "status": "pass",
+    "text": "0 start-to-finish relationships; limit 0. none.",
+    "title": "Start-to-finish links",
+    "unit": "",
+    "value": 0
+   },
+   {
+    "id": "redundant_links",
+    "ids": [],
+    "limit": 0,
+    "rule": "qc.redundant_links",
+    "severity": "low",
+    "status": "pass",
+    "text": "0 redundant links; limit 0. none. A redundant link adds clutter without changing the dates.",
+    "title": "Redundant links",
+    "unit": "",
+    "value": 0
    }
   ],
   "metrics": [
@@ -1160,6 +1289,47 @@ Answered 'Return' -> options were ['Return', 'Accept with comments', 'Accept']
     "value": 0
    }
   ],
+  "rule_checks": [
+   {
+    "id": "merge_hotspot",
+    "ids": [
+     "A010"
+    ],
+    "limit": 0,
+    "rule": "qc.merge_hotspot",
+    "severity": "low",
+    "status": "fail",
+    "text": "1 activity has 3 or more predecessors (merge hotspots): A010 (3). A merge point is a place where a late predecessor can delay the activity; review its logic.",
+    "title": "Merge hotspots",
+    "unit": "",
+    "value": 1
+   },
+   {
+    "id": "sf_links",
+    "ids": [],
+    "limit": 0,
+    "rule": "qc.sf_links",
+    "severity": "medium",
+    "status": "pass",
+    "text": "0 start-to-finish relationships; limit 0. none.",
+    "title": "Start-to-finish links",
+    "unit": "",
+    "value": 0
+   },
+   {
+    "id": "redundant_links",
+    "ids": [],
+    "limit": 0,
+    "rule": "qc.redundant_links",
+    "severity": "low",
+    "status": "pass",
+    "text": "0 redundant links; limit 0. none. A redundant link adds clutter without changing the dates.",
+    "title": "Redundant links",
+    "unit": "",
+    "value": 0
+   }
+  ],
+  "rules_note": "Findings rules F, reported separately from the spec's 10 (not in the 'N of 10 checks failed' headline). Merge hotspots, start-to-finish links and redundant links are common schedule-review practice, a researched summary of public secondary sources (Deltek Acumen help, SOMA and Humphreys guides); they are not part of the DCMA 14-point list as we read it, the paid DCMA manual was not bought, and no limit here is a contract rule.",
   "threshold_note": "DCMA-14-style defaults: a researched summary of secondary sources (Deltek, NASA deck, Bentley), accessed 2026-11-10. The paid DCMA manual was not bought. Review conventions, not contract rules.",
   "thresholds": {
    "cpt_days": 10,
@@ -1170,7 +1340,10 @@ Answered 'Return' -> options were ['Return', 'Accept with comments', 'Accept']
    "thr_lag_long": 44,
    "thr_lags": 5,
    "thr_leads": 0,
-   "thr_logic": 5
+   "thr_logic": 5,
+   "thr_merge_preds": 3,
+   "thr_redundant": 0,
+   "thr_sf": 0
   },
   "title": "Programme quality pack"
  },
@@ -1206,5 +1379,6 @@ findings:
   [medium] High duration failed: 1 activity (6.7%) has a duration above 44 working days; limit 5%. A005 60 wd.
   [high] Critical path test failed: Adding 10 working days to A001 moved the project finish from 2026-07-29 to 2026-07-29 (0 working days; the path does not carry the delay through). The Must-Start-On on A010 pins the remaining dates, so a delay upstream of that constraint does not move the finish — which is the point of the test.
   [medium] Additional check failed: Critical path length index: Critical path length 108 working days from 2026-03-02 to 2026-07-29; total float between the forecast finish and the key date 2026-05-29 is -43 working days; CPLI = (108 - 43) / 108 = 0.60; at least 0.95 expected. (not counted in the headline)
+  [low] Rule failed: Merge hotspots: 1 activity has 3 or more predecessors (merge hotspots): A010 (3). A merge point is a place where a late predecessor can delay the activity; review its logic. (rule qc.merge_hotspot; not counted in the headline)
 cost log total: USD 0.00
 DEMO OK

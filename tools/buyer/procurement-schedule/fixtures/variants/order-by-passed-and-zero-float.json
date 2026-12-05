@@ -1,0 +1,42 @@
+{
+ "as_of": "2027-01-11",
+ "long_lead_days": 84,
+ "packages": [
+  {
+   "package_id": "PKG-GL-01",
+   "name": "Glazing units",
+   "activity": "Glazing to level 2",
+   "need_by": "2027-03-01",
+   "design_days": 14,
+   "submittal_days": 14,
+   "fabrication_days": 35,
+   "delivery_days": 10,
+   "float_days": 0,
+   "leads_confirmed": "yes"
+  },
+  {
+   "package_id": "PKG-LF-01",
+   "name": "Passenger lift",
+   "activity": "Lift installation start",
+   "need_by": "2027-02-15",
+   "design_days": 21,
+   "submittal_days": 28,
+   "fabrication_days": 84,
+   "delivery_days": 14,
+   "float_days": 0,
+   "leads_confirmed": "yes"
+  },
+  {
+   "package_id": "PKG-RB-01",
+   "name": "Reinforcement bars",
+   "activity": "Slab pour level 1",
+   "need_by": "2027-04-12",
+   "design_days": 0,
+   "submittal_days": 3,
+   "fabrication_days": 10,
+   "delivery_days": 2,
+   "float_days": 4,
+   "leads_confirmed": "yes"
+  }
+ ]
+}

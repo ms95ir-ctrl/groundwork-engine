@@ -12,6 +12,7 @@ inputs:
   - data_date: YYYY-MM-DD (demo 2026-05-01)
   - lookahead_weeks: default 3 (6 is a parameter, not a second workflow)
   - capacity_crew_days_per_week: optional (demo 4, an assumption)
+  - thresholds: optional JSON, thr_start_soon_days (default 14), the limit of the start-soon rule
 outputs:
   - activity list in early-start order; crew loading by window and by week; material need-by list; flags; draft make-ready note; editable copy
   - constraint check: each finish-no-later-than / must-finish constraint (MS12 FNLT 2026-05-29 in the demo) with the stated date beside the computed early start/finish, total float, slip in calendar days and in working days (code), contractual flag, severity
@@ -43,6 +44,7 @@ findings:
   - {severity: medium, rule: "material need-by before the data date (work already started: check on site)"}
   - {severity: medium, rule: "activity without crew or material"}
   - {severity: info,   rule: "count of critical activities in the window"}
+  - {id: lookahead.start_soon_unstarted_predecessor, severity: medium, rule: "a window activity starts within thr_start_soon_days (default 14) calendar days of the data date while a finish-to-start predecessor has not started (computed in code; researched summary, paid DCMA manual not bought)"}
 demo:
   data_date: 2026-05-01
   window: 2026-05-01 to 2026-05-22

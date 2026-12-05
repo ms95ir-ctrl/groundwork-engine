@@ -111,7 +111,8 @@ class MonthlyUpdateReview(Tool):
     def calculate(self, ctx: RunContext):
         i = defaults(ctx)
         mode = self.resolved_logic_mode(ctx)
-        res = calc.compare(i["activities_csv"], i["rev03_progress_csv"], i["rev04_progress_csv"], i["dates"], int(i["float_threshold"]), mode)
+        res = calc.compare(i["activities_csv"], i["rev03_progress_csv"], i["rev04_progress_csv"], i["dates"], int(i["float_threshold"]), mode,
+                           i.get("thresholds"))
         f = res["files"]["rev04"]
         if f["margin_to_key_date_cal"] < 0:
             ctx.finding(Finding("high", f"Forecast finish is {-f['margin_to_key_date_cal']} calendar days after the key date",
@@ -122,6 +123,9 @@ class MonthlyUpdateReview(Tool):
         for tag, ids in (("Newly critical", res["newly_critical"]), ("Dropped off the critical set while incomplete", res["dropped_critical"])):
             if ids:
                 ctx.finding(Finding("medium", tag, ", ".join(ids)))
+        for c in res["rule_checks"]:
+            if c["status"] == "fail":
+                ctx.finding(Finding(c["severity"], "Rule failed: " + c["title"], c["text"] + " (rule " + c["rule"] + ")"))
         e = res["earned_schedule"]["rev04"]
         if e["spi_t"] < 0.9:
             ctx.finding(Finding("medium", f"SPI(t) {e['spi_t']:.2f}", "Earned time against the baseline. Not a finish forecast."))
@@ -166,6 +170,7 @@ class MonthlyUpdateReview(Tool):
                               "slip": {"vs_last_month": res["rev04_vs_rev03"], "vs_baseline_cal": f["rev04"]["slip_vs_baseline_cal"], "vs_baseline_wd": f["rev04"]["slip_vs_baseline_wd"]},
                               "margin_to_key_date_cal": f["rev04"]["margin_to_key_date_cal"], "key_date": res["key_date"],
                               "driving_path_with_slip": res["driving_path"], "wbs_rollup": res["slip_by_wbs"],
+                              "review_rules": res["rule_checks"], "review_rules_note": res["rules_note"],
                               "spi_t": {"value": res["earned_schedule"]["rev04"]["spi_t"], "sv_t_wd": res["earned_schedule"]["rev04"]["sv_t_wd"],
                                         "label": calc.SPI_NOTE},
                               "draft_narrative": ctx.results["narrative"]["text"], "pack": p["pack"], "input_checks": ctx.results["check"],

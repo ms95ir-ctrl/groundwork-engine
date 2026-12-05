@@ -36,7 +36,8 @@ def tool_with(draft_fn, *more):
 
 
 def draft(c):
-    return c.llm("draft", {"days": c.results["calc"]["days"]})
+    # the step hands the figures it may quote to the model explicitly (5 Dec rule: only the step's own data counts)
+    return c.llm("draft", {"days": c.results["calc"]["days"], "date": c.results["calc"]["date"]})
 
 
 def steps(e, rid):
@@ -96,9 +97,18 @@ def test_unverified_draft_is_not_a_source_for_a_later_step(tmp_path):
     assert s["later"]["verified"] is False and s["later"]["unsupported_figures"] == ["88"]
 
 
-def test_verified_draft_is_a_source_for_a_later_step(tmp_path):
-    later = Step("later", "Later", "agent", lambda c: c.llm("later", {}))
-    e, _ = engine(tmp_path, tool_with(draft, later), lambda n, s: "Extension is 10 days." if n == "draft" else "Repeat: 10 days.")
+def test_verified_earlier_draft_is_not_a_source_unless_passed_in_the_data(tmp_path):
+    # Was test_verified_draft_is_a_source_for_a_later_step: it pinned the rule removed on 5 Dec (review ccca3a5/edeb2e2
+    # item 1): an earlier step's draft no longer counts as a source. It counts only if the next step is given it.
+    ans = lambda n, s: "Extension is 10 days." if n == "draft" else "Repeat: 10 days."
+    later_bare = Step("later", "Later", "agent", lambda c: c.llm("later", {}))
+    e, _ = engine(tmp_path, tool_with(draft, later_bare), ans)
+    rid = e.start("x.fg"); e.execute(rid)
+    s = steps(e, rid)
+    assert s["draft"]["verified"] is True
+    assert s["later"]["verified"] is False and s["later"]["unsupported_figures"] == ["10"]
+    later_fed = Step("later", "Later", "agent", lambda c: c.llm("later", {"draft": c.results["draft"]}))
+    e, _ = engine(tmp_path / "fed", tool_with(draft, later_fed), ans)
     rid = e.start("x.fg"); e.execute(rid)
     assert steps(e, rid)["later"]["verified"] is True
 
@@ -143,3 +153,61 @@ def test_old_database_without_finding_code_column_is_upgraded(tmp_path):
     from engine.contract import Finding
     st.add_finding("r", "s", Finding("high", "t", "d", "figure_check"))
     assert st.findings("r")[1]["code"] == "figure_check"
+
+
+# ---- 5 Dec: the allowed sources are ONLY the data given to the step (review ccca3a5 / edeb2e2, item 1) ----
+
+def _plant_tool(step_data):
+    class T(Tool):
+        id = "x.plant"; department = "x"; signoff_by = "X"
+        def steps(self):
+            return [Step("calc", "Calc", "code", lambda c: {"operating_h": 110, "idle_h": 10, "plant_total_h": 120}),
+                    Step("flags", "Flags", "agent", lambda c: c.llm("flags", step_data(c)))]
+    return T
+
+
+def test_model_sum_equal_to_an_earlier_code_figure_is_flagged(tmp_path):
+    """Regression (site-gate.labour-and-plant-records verdict): the step's data is {110, 10}; the model writes the
+    sum 120, which only an EARLIER step result contains. It must be flagged as a High figure_check finding."""
+    e, calls = engine(tmp_path, _plant_tool(lambda c: {"operating_h": 110, "idle_h": 10}),
+                      lambda n, s: "Plant ran 110 hours and idled 10 hours, 120 hours in total.")
+    rid = e.start("x.plant"); e.execute(rid)
+    d = e.detail(rid)
+    s = steps(e, rid)["flags"]
+    assert s["verified"] is False and s["unsupported_figures"] == ["120"] and s["retried"] is True
+    assert calls == [("flags", False), ("flags", True)]  # the one retry, nothing more
+    high = [f for f in d["findings"] if f["severity"] == "high"]
+    assert high and all(f["code"] == "figure_check" and f["step_id"] == "flags" for f in high)
+    assert "120" in high[0]["detail"]
+
+
+def test_the_same_figure_passed_into_the_step_data_is_accepted(tmp_path):
+    e, _ = engine(tmp_path, _plant_tool(lambda c: {"operating_h": 110, "idle_h": 10, "plant_total_h": c.results["calc"]["plant_total_h"]}),
+                  lambda n, s: "Plant ran 110 hours and idled 10 hours, 120 hours in total.")
+    rid = e.start("x.plant"); e.execute(rid)
+    s = steps(e, rid)["flags"]
+    assert s["verified"] is True and s["unsupported_figures"] == [] and s["retried"] is False
+
+
+def test_run_input_is_not_a_source_unless_passed_in(tmp_path):
+    tool = _plant_tool(lambda c: {"operating_h": 110, "idle_h": 10})
+    e, _ = engine(tmp_path, tool, lambda n, s: "Plant ran 110 hours; the desk date is 2026-03-20.")
+    rid = e.start("x.plant", {"desk_date": "2026-03-20"}); e.execute(rid)
+    s = steps(e, rid)["flags"]
+    assert s["verified"] is False and s["unsupported_figures"] == ["2026-03-20"]
+    tool = _plant_tool(lambda c: {"operating_h": 110, "idle_h": 10, "desk_date": c.input["desk_date"]})
+    e, _ = engine(tmp_path / "fed", tool, lambda n, s: "Plant ran 110 hours; the desk date is 2026-03-20.")
+    rid = e.start("x.plant", {"desk_date": "2026-03-20"}); e.execute(rid)
+    assert steps(e, rid)["flags"]["verified"] is True
+
+
+def test_agent_step_without_an_llm_call_has_no_given_data(tmp_path):
+    class T(Tool):
+        id = "x.nollm"; department = "x"; signoff_by = "X"
+        def steps(self):
+            return [Step("calc", "Calc", "code", lambda c: {"days": 10}),
+                    Step("note", "Note", "agent", lambda c: f"{c.results['calc']['days']} days")]
+    e, _ = engine(tmp_path, T, lambda n, s: "unused")
+    rid = e.start("x.nollm"); e.execute(rid)
+    s = steps(e, rid)["note"]
+    assert s["verified"] is False and s["unsupported_figures"] == ["10"]

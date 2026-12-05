@@ -26,7 +26,9 @@ A header-only file is valid.
 
 Today's file (the sprint window, owner brief 4 Dec): inside 2026-12-04..2026-12-06 the
 Europe/Berlin date's file should exist; outside it, at least one dated file must exist.
-A miss is a warning (exit 0) unless GW_CHANGELOG_STRICT=1 (exit 1). Pytest never depends on
+Only today's file is ever expected: a file for a future day is never required, and none is
+created ahead of time (owner request 5 Dec 05:15: the first seat working on a day creates that
+day's file). A miss is a warning (exit 0) unless GW_CHANGELOG_STRICT=1 (exit 1). Pytest never depends on
 the wall clock: tests inject the date.
 """
 from __future__ import annotations
@@ -135,6 +137,7 @@ def format_problems(root: Path = ROOT) -> list[str]:
 
 
 def today_check(root: Path = ROOT, today: dt.date | None = None) -> tuple[bool, str]:
+    """Only `today`'s file is required (inside the window); a future day's file is never expected."""
     today = today or today_berlin()
     if WINDOW[0] <= today <= WINDOW[1]:
         p = changelog_dir(root) / f"{today.isoformat()}.md"
@@ -165,7 +168,7 @@ SUBJECT_SEAT = {"platform": "Platform", "integration": "Platform", "ui": "Studio
                 "programme": "programme", "a3": "programme", "departments": "programme", "info-search": "info-search",
                 "store": "quantities-cost", "chat": "quantities-cost", "quantities-cost": "quantities-cost",
                 "change-claims": "change-claims", "procurement": "procurement", "site-reporting": "site-reporting"}
-CONVENTION_LINE = "Convention: one file per calendar day in Europe/Berlin time (`docs/changelog/YYYY-MM-DD.md`; next `2026-12-05.md`, then `2026-12-06.md`). Append-only: every seat adds lines at the end as `HH:MM <seat>: <what>` in Europe/Berlin time and never rewrites earlier lines (log a correction as a new line). The first seat working on a new day creates that day's file. `tests/test_changelog_format.py` checks every dated file's format (date filename, this header, `HH:MM <seat>:` lines, times in order, no duplicates); `scripts/check_changelog.py` also warns when today's file is missing during 4-6 Dec (exit 1 with `GW_CHANGELOG_STRICT=1`). Morning and freeze status reports go in separate `<date>-STATUS.md` files (brief 4 Dec, section 4)."
+CONVENTION_LINE = "Convention: one file per calendar day in Europe/Berlin time (`docs/changelog/YYYY-MM-DD.md`; the file is created on the day, never ahead of time). Append-only: every seat adds lines at the end as `HH:MM <seat>: <what>` in Europe/Berlin time and never rewrites earlier lines (log a correction as a new line). The first seat working on a new day creates that day's file; no file is required for a future day. `tests/test_changelog_format.py` checks every dated file's format (date filename, this header, `HH:MM <seat>:` lines, times in order, no duplicates); `scripts/check_changelog.py` also warns when today's file (only today's) is missing during 4-6 Dec (exit 1 with `GW_CHANGELOG_STRICT=1`). Morning and freeze status reports go in separate `<date>-STATUS.md` files (brief 4 Dec, section 4)."
 SEAT_TOKEN = r"[A-Za-z][A-Za-z0-9 ._(),/-]*?"
 P_TIMED_BRACKET = re.compile(r"^(?:- )?((?:[01]\d|2[0-3]):[0-5]\d) \[(" + SEAT_TOKEN + r")\]:? (.*)$")
 P_TIMED_DASH = re.compile(r"^- ((?:[01]\d|2[0-3]):[0-5]\d) (" + SEAT_TOKEN + r"): (.*)$")

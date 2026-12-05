@@ -223,7 +223,15 @@ _NUM_STR = re.compile(r"-?\d+(?:[.,]\d+)*")
 _COUNT_PARTS = {"no", "nr", "num", "number", "id", "count", "index", "idx", "seq", "page", "line", "rank", "version",
                 "rows", "lines", "items", "pages", "steps", "findings", "events", "runs", "files"}
 _QTY_PARTS = {"qty", "quantity", "days", "hours", "weeks", "year", "years", "month", "months", "minutes",
-              "activities", "relationships"}
+              "activities", "relationships", "duration", "float", "lag"}   # float/lag: programme float (total_float, free_float)
+# Text quantities: a number directly followed by a unit word is a COUNT (a quantity, never money), unless a currency
+# sign or code stands right before it ("EUR 12 m" stays money). Unit words (whole words, case-insensitive):
+#   time:  day(s), working/calendar day(s), week(s), month(s), year(s), hour(s), hr(s), minute(s), min(s)
+#   size:  m, m2, m², m3, m³, km, mm, cm, t, tonne(s), ton(s), kg, l, litre(s), liter(s)
+# Not units on purpose: 'h' and 'mo' (too short and ambiguous); month NAMES are dates ('31 October 2026'), not units.
+_UNIT_TEXT = re.compile(
+    r"(?<![\w.\-/])(\d+(?:[.,]\d+)*)\s*(?:(?:working|calendar)\s+days?|days?|weeks?|months?|years?|hours?|hrs?|"
+    r"minutes?|mins?|m2|m²|m3|m³|km|mm|cm|m|tonnes?|tons?|t|kg|litres?|liters?|l)(?![\w²³])", re.I)
 _UNIT_LAST = {"m", "m2", "m3", "t", "kg"}
 _COUNTER_WORDS = ("application", "step", "page", "item", "line", "row", "clause", "section", "figure", "table",
                   "appendix", "sheet", "drawing", "revision", "rev", "version", "issue", "phase", "stage", "no", "nr",
@@ -279,6 +287,11 @@ def _text_figures(text: str) -> set[tuple[str, str]]:
         if not any(a <= m.start(1) < b for a, b in spans):
             out.update(_key_kinds("counter_no", m.group(1)))
             spans.append((m.start(1), m.end(1)))
+    for m in _UNIT_TEXT.finditer(text):                              # '12 days', '340 m3'
+        if any(a <= m.start(1) < b for a, b in spans) or _CUR_BEFORE.search(text[max(0, m.start(1) - 5):m.start(1)]):
+            continue
+        out.update(_key_kinds("text_qty", m.group(1)))
+        spans.append((m.start(1), m.end(1)))
     rest = text
     for a, b in sorted(spans, reverse=True):
         rest = rest[:a] + " " * (b - a) + rest[b:]
@@ -336,7 +349,8 @@ def _supported(kind: str, value: str, idx: dict[str, set]) -> bool:
     """FIGURE RULES (compared by numeric value, not by the written string):
     a DATE needs a source DATE; a PERCENT needs a source PERCENT (a bare 4 is not 4%);
     MONEY is supported by source MONEY or a source NUMBER of equal value, never by a COUNT (application_no);
-    a plain NUMBER is supported by the same value of any kind except a date."""
+    a plain NUMBER is supported by a source NUMBER, COUNT or MONEY of equal value, never by a PERCENT alone
+    (retention_rate 0.05 supports 5% but not a bare 5; percent fields also give COUNT, so pct 50 supports 50)."""
     if kind == DATE:
         return value in idx.get(DATE, ())
     n = _num(value)
@@ -345,7 +359,7 @@ def _supported(kind: str, value: str, idx: dict[str, set]) -> bool:
         return key in idx.get(PERCENT, ())
     if kind == MONEY:
         return key in idx.get(MONEY, ()) or key in idx.get(NUMBER, ())
-    return any(key in idx.get(k, ()) for k in (NUMBER, COUNT, MONEY, PERCENT))
+    return any(key in idx.get(k, ()) for k in (NUMBER, COUNT, MONEY))   # strict: a percent supports only a percent
 
 
 def unsupported_figures(draft: str, *sources) -> set[str]:

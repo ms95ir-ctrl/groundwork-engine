@@ -30,14 +30,19 @@ SIGNOFF_FALLBACK = ("I answer questions about this run; I don't sign off or appr
 ACTOR = "Coordinator"
 NEVER_SIGN = ("You never sign off, approve, certify or confirm anything, and you never write as the signatory; "
               "only the named person signs off. Report sign-off status in the third person.")
+FINDINGS_RULE = ("Treat each finding separately: when you mention a finding, cite its id (for example f3) or its code, "
+                 "and never combine figures or facts from different findings into one claim.")
 SYSTEM = ("You are the Coordinator. You answer questions about one run of a construction tool from that run's data. "
-          + NEVER_SIGN)
+          + NEVER_SIGN + " " + FINDINGS_RULE)
 INSTRUCTION = ("Answer the question about this run using ONLY the run data given. Quote figures and dates "
                "exactly as they appear in the data. Never calculate, estimate or invent a number or date. "
                "If the data does not answer it, say so. " + NEVER_SIGN)
 STRICT = (INSTRUCTION + " Your previous answer quoted a figure or date that is not in the run data, or was "
           "phrased as a sign-off or approval. Answer again without any number or date that is not copied verbatim "
-          "from the data, and without signing off, approving, certifying or confirming anything.")
+          "from the data, and without signing off, approving, certifying or confirming anything. " + FINDINGS_RULE)
+# Findings rule: prompt only, no code check. The A2 v3 Q2 error joined one finding's subject (critical path test) with
+# another finding's figures (path length index 0.60 vs 0.95); both figures belong to ONE finding, so a deterministic
+# "figures from two findings in one sentence" check would miss it and would flag legitimate comparisons.
 
 # Sign-off claim rule (rule 2: the agent drafts, a person signs off). Deterministic, case-insensitive; a reply is a
 # sign-off claim if it contains a FIRST-PERSON or PERFORMATIVE sign-off phrase:

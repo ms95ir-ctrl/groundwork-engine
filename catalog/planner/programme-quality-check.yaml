@@ -34,6 +34,10 @@ findings_rules:
   - {severity: high,   when: critical_path_test fails, or negative float against the key date}
   - {severity: medium, when: any other check fails}
   - {severity: info,   when: the headline (N of 10 checks failed)}
+  # Findings rules F (outside the N-of-10 headline; thresholds are inputs with defaults; researched summary, paid DCMA manual not bought)
+  - {id: qc.merge_hotspot,    severity: low,    when: "an incomplete activity has thr_merge_preds (default 3) or more distinct predecessor activities", title: "Rule failed: Merge hotspots"}
+  - {id: qc.sf_links,         severity: medium, when: "start-to-finish (SF) links exceed thr_sf (default 0)", title: "Rule failed: Start-to-finish links"}
+  - {id: qc.redundant_links,  severity: low,    when: "a finish-to-start link is implied by a longer finish-to-start chain through another activity (more than thr_redundant, default 0)", title: "Rule failed: Redundant links"}
 not_doing: [accepting or rejecting the programme, treating thresholds as contract requirements, claiming equivalence with P6 or Acumen, repairing logic, delay analysis, importing GPL xerparser]
 assumptions:
   - "ASSUMPTION: the spec's demo (CSV) is the truth: 9 of 10 checks fail, finish 2026-07-29, margin -61 calendar days. The earlier site room's '4 of 10' was a different replay and is not used."
@@ -56,3 +60,4 @@ assumptions:
   - "ASSUMPTION: additional checks built (reported separately, not in the N-of-10 headline): invalid dates (actual dates after the data date, actual finish before start, forecast dates stored before the data date on incomplete activities; limit 0) and critical path length index CPLI = (CPL + TF) / CPL, at least 0.95. The demo exercises both: invalid dates passes with 0, CPLI fails at 0.60 (CPL 108 working days, float -43). These limits are a researched summary of public secondary sources (DCMA-EA PAM 200.1 pamphlet, SOMA and Humphreys guides); the paid DCMA manual was not bought; they are not contract rules."
   - "ASSUMPTION: resources check NOT built: the demo data has no resource assignments, so it cannot be exercised or tested honestly. Listed as not run in the pack."
   - "ASSUMPTION: missed tasks and baseline execution index (BEI) NOT built: they need baseline finish dates and progress against a status date; the demo has no baseline and no actuals. Listed as not run in the pack."
+  - "ASSUMPTION: findings rules F (QC): merge hotspots (3 or more distinct predecessors on an incomplete activity), start-to-finish links, and redundant links (a FS link whose lag is already carried by a FS chain through at least one other activity; parallel duplicates are not examined). They sit in rule_checks beside the 10 and the additional checks, never in the N-of-10 headline. Severities low or medium so the existing finding counts do not change. Thresholds thr_merge_preds, thr_sf, thr_redundant are in the thresholds input with these defaults. Researched summary of public secondary sources, not the paid DCMA manual; not contract rules. Demo: merge hotspot fails (A010, 3 predecessors); SF and redundant pass with 0."

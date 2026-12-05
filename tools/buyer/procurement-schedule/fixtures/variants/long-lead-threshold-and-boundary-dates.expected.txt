@@ -1,0 +1,62 @@
+Procurement schedule — as of 2027-01-11 (Europe/Berlin)
+Rule: latest_on_site = need_by - float; latest_dispatch = latest_on_site - delivery;
+latest_fab_start = latest_dispatch - fabrication; order_by = latest_fab_start - submittal;
+design_release_by = order_by - design. Calendar days. No holiday calendar.
+Identity: design_release_by + all five legs = need_by, checked for every row.
+
+PKG-E-ONE  Order-by one day before the as-of date
+  Activity / need-by: Test E / 2027-01-25
+  Legs (days): design 0, submittal 5, fabrication 5, delivery 5, float 0  (chain 15)
+  Lead times: confirmed
+  design_release_by: 2027-01-10   OVERDUE (1 calendar days before as-of)
+  order_by:          2027-01-10   OVERDUE (1 calendar days before as-of)
+  latest_fab_start:  2027-01-15
+  latest_dispatch:   2027-01-20
+  latest_on_site:    2027-01-25
+  Action for the lead: recovery required; re-compute if float, route or need-by changes.
+
+PKG-D-TODAY  Order-by and design release on the as-of date
+  Activity / need-by: Test D / 2027-01-26
+  Legs (days): design 0, submittal 5, fabrication 5, delivery 5, float 0  (chain 15)
+  Lead times: confirmed
+  design_release_by: 2027-01-11
+  order_by:          2027-01-11   (0 calendar days from as-of)
+  latest_fab_start:  2027-01-16
+  latest_dispatch:   2027-01-21
+  latest_on_site:    2027-01-26
+  Action for the lead: confirm the design release in January; order by 11 January 2027.
+
+PKG-A-84  Chain of exactly 84 days
+  Activity / need-by: Test A / 2027-06-30
+  Legs (days): design 10, submittal 10, fabrication 40, delivery 14, float 10  (chain 84, long-lead)
+  Lead times: confirmed
+  design_release_by: 2027-04-07
+  order_by:          2027-04-17   (96 calendar days from as-of)
+  latest_fab_start:  2027-04-27
+  latest_dispatch:   2027-06-06
+  latest_on_site:    2027-06-20
+  Action for the lead: confirm the design release in April; order by 17 April 2027.
+
+PKG-B-83  Chain of 83 days
+  Activity / need-by: Test B / 2027-06-30
+  Legs (days): design 10, submittal 10, fabrication 40, delivery 14, float 9  (chain 83)
+  Lead times: confirmed
+  design_release_by: 2027-04-08
+  order_by:          2027-04-18   (97 calendar days from as-of)
+  latest_fab_start:  2027-04-28
+  latest_dispatch:   2027-06-07
+  latest_on_site:    2027-06-21
+  Action for the lead: confirm the design release in April; order by 18 April 2027.
+
+PKG-C-LEAP  Leap-day crossing
+  Activity / need-by: Test C / 2028-03-01
+  Legs (days): design 0, submittal 7, fabrication 14, delivery 7, float 0  (chain 28)
+  Lead times: confirmed
+  design_release_by: 2028-02-02
+  order_by:          2028-02-02   (387 calendar days from as-of)
+  latest_fab_start:  2028-02-09
+  latest_dispatch:   2028-02-23
+  latest_on_site:    2028-03-01
+  Action for the lead: confirm the design release in February; order by 2 February 2028.
+
+Look-ahead order: PKG-E-ONE (overdue), then PKG-D-TODAY (order-by 2027-01-11), then PKG-A-84 (order-by 2027-04-17), then PKG-B-83 (order-by 2027-04-18), then PKG-C-LEAP (order-by 2028-02-02).

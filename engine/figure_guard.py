@@ -4,11 +4,12 @@
 (resume() carries on through execute(), so one call covers both). It compares the figures and dates in the
 draft with what the step was given and returns the output to keep. Nothing else in the engine changes shape.
 
-Allowed figures (the step's inputs, never the model's own words):
-  - the data the step passed to ctx.llm (ctx.llm_inputs; the retry's added instruction is not counted)
-  - the results of earlier steps: code results, and agent drafts that were verified (a draft marked unverified never
-    becomes a source, so an invented figure cannot launder itself into a later step)
-  - the run input (desk dates, uploaded rows and texts)
+Allowed figures (5 Dec, review ccca3a5/edeb2e2 item 1): ONLY the data the step itself handed to ctx.llm
+(ctx.llm_inputs; the retry's added instruction is not counted). Earlier step results, earlier drafts and ctx.input are
+NOT sources: model arithmetic that happens to equal some earlier code figure (110 + 10 = 120 while 120 is in an earlier
+result) must be flagged. A tool whose draft legitimately quotes an earlier figure or a run-input field passes that
+figure into this step's ctx.llm data explicitly. A step that makes no ctx.llm call has no given data, so every figure
+in a plain-string draft of it is unsupported.
 
 A plain-string draft is checked whole. A structured draft (dict/list) mixes code-written parts (rows a step loaded,
 rendered packs, disclaimers) with model text, so for it only figures the model itself wrote count (see _bad).
@@ -45,14 +46,13 @@ def _with_instruction(data: Any) -> Any:
 
 
 def _sources(ctx, given: list) -> list:
-    # every earlier result except the drafts of agent steps that failed the check (ctx.checks[id].verified is False)
-    earlier = [v for k, v in ctx.results.items()
-               if v is not None and (ctx.checks.get(k) or {}).get("verified", True)]
-    return [*given, *earlier, ctx.input]
+    """The ONLY allowed sources: the data this step handed to ctx.llm. Earlier step results, earlier drafts and
+    ctx.input do not count unless the tool passed that figure into this step's data."""
+    return list(given)
 
 
 def _bad(ctx, output: Any, given: list, model_text: list) -> list[str]:
-    """Figures in the draft that are not in the step's data.
+    """Figures in the draft that are not in the data given to the step (`given`, see _sources).
 
     A draft that is a plain string is checked whole. A structured draft (dict/list) is also made of code-written
     parts (rows a step loaded, rendered packs, disclaimers), so there only the figures the MODEL wrote count: those
