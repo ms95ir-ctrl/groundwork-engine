@@ -314,7 +314,13 @@ def _open_tab(page, name: str) -> None:
     """UI refresh: Activity and Chat sit in tabs under the columns; open one if the tab bar exists."""
     loc = page.locator(f'[data-testid="tab-{name}"]')
     if loc.count():
+        _to_top(loc)
         loc.click()
+
+
+def _to_top(loc) -> None:
+    """On a phone a waiting sign-off is a sticky bottom sheet; scroll the target to the top so the sheet does not cover it."""
+    loc.first.evaluate("e => e.scrollIntoView({block: 'start'})")
 
 
 def _ask_chat(page, PWTimeout) -> None:
@@ -326,6 +332,7 @@ def _ask_chat(page, PWTimeout) -> None:
     tid = loc.get_attribute("data-testid") or ""
     fid = tid[len("finding-"):] if tid.startswith("finding-") else ""
     msg = f"explain finding {fid}" if fid else "What should I look at first?"
+    _to_top(page.locator(SEL["chat_input"]))
     page.fill(SEL["chat_input"], msg)
     page.click(SEL["chat_send"])
     page.wait_for_function(
@@ -340,6 +347,7 @@ def _click_feed_tab(page, sel_key, PWTimeout) -> bool:
     loc = page.locator(SEL[sel_key])
     if not loc.count():
         return False
+    _to_top(loc)
     loc.click()
     page.wait_for_function(
         """(sel) => { const b = document.querySelector(sel); return b && b.getAttribute('aria-selected') === 'true'; }""",
@@ -379,6 +387,7 @@ def _shoot_findings_with_explain(page, shots: dict, result: dict, PWTimeout) -> 
         return
     btn = page.locator('[data-testid^="explain-"]').first
     btn.wait_for(timeout=10_000)
+    _to_top(btn)
     btn.click()
     page.wait_for_function(
         """() => [...document.querySelectorAll('[data-testid="chat-message"]')]
@@ -455,6 +464,7 @@ def _crew_run(page, base: str, tool: str, shots: dict, result: dict, PWTimeout) 
     _shoot_feed_tabs(page, shots, result, PWTimeout)
     # Crew tab shows the handover in the feed; findings and sign-off stay in their own panels.
     if page.locator(SEL["feed_tab_crew"]).count():
+        _to_top(page.locator(SEL["feed_tab_crew"]))
         page.click(SEL["feed_tab_crew"])
         page.wait_for_selector(SEL["feed_handover"], timeout=10_000)
     if not page.locator(SEL["signoff_ready"]).count():

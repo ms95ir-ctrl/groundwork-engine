@@ -95,7 +95,7 @@ export default function App() {
   const signoff = <SignOff key="signoff" state={s} />;
   const findings = <Findings key="findings" ask={ask} state={s} />;
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className={`min-h-screen flex flex-col ${s.signoff ? 'max-sm:pb-[72vh]' : ''}`}>
       <header data-testid="title-block" aria-label="Title block" className="mx-3 mt-3 border border-ink bg-sheet flex flex-wrap text-xs uppercase tracking-wide">
         <Cell className="grow sm:grow-0 font-semibold text-ink text-sm tracking-widest"><h1>GROUNDWORK</h1></Cell>
         {/* Phone: project, tool and run share the second line; from 640 px up they are cells of one row. */}
@@ -113,7 +113,7 @@ export default function App() {
           onConfirm={(t, rid) => { setSel(t.id); start(t, rid); }}
           onChange={() => { const b = document.querySelector('[data-testid=tool-picker] button:not([disabled])'); if (b) { b.scrollIntoView({ block: 'center' }); b.focus(); } }} />
       </div>
-      <main className={`flex-1 grid ${s.signoff ? 'max-sm:pb-[72vh]' : ''}`.trim() + '  grid-cols-[minmax(0,1fr)] gap-3 p-3 lg:grid-cols-[240px_minmax(0,1fr)_360px] items-start'}>
+      <main className="flex-1 grid grid-cols-[minmax(0,1fr)] gap-3 p-3 lg:grid-cols-[240px_minmax(0,1fr)_360px] items-start">
         <ToolPicker tools={tools} selected={sel} onSelect={setSel} onRun={start} running={busy} mode={mode} />
         <div className="min-w-0 grid gap-3 p-3 border border-line rounded" style={GRID} data-testid="run-column">
           {s.runLlm && <div><MockBadge reason={s.runLlm.reason} /></div>}
