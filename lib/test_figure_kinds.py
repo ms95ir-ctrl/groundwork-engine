@@ -253,3 +253,33 @@ def test_short_month_names_english_and_german():
 
 def test_plural_units_tons_and_litres():
     assert unsupported_figures("Pay EUR 12.", "12 tons") == {"12"} and unsupported_figures("Pay EUR 12.", "12 litres") == {"12"} and unsupported_figures("It is 12.", "12 tons and 12 litres") == set()
+
+
+# ---- C&C follow-ups after cfe3b0d --------------------------------------------------------------
+
+def test_space_thousands_without_currency_never_support_money():
+    """Space-grouped thousands with no currency, or with a counter/unit word next to the group
+    (pcs, items, Stk, count, nos), are a count or quantity and never support money.
+    '12 000 EUR' still supports EUR 12,000."""
+    for src in ("items 12 000", "12 000 items", "12 000 pcs", "the count is 12 000"):
+        assert unsupported_figures("Pay EUR 12,000.", src) == {"12000"}, src
+    assert unsupported_figures("Pay EUR 12,000.", "12 000 EUR") == set()
+
+
+def test_long_month_date_accepts_optional_day_dot():
+    """A line starting '1. October 2026' is a date; the optional day-dot is not a list marker."""
+    assert typed_figures("1. October 2026", skip_list_markers=True) == [(D, "2026-10-01")]
+    assert typed_figures("1. October 2026") == [(D, "2026-10-01")]
+    assert unsupported_figures("1. October 2026", {"valuation_date": "2026-10-01"}) == set()
+
+
+def test_spaced_capital_M_stays_unscaled_and_bn_billion_are_not_multipliers():
+    """'EUR 2.5 M' (currency before, space, capital M) stays 2.5, same as 'EUR 12 m'.
+    bn and billion are not multipliers: 'EUR 2.5 bn' and 'EUR 2.5 billion' stay 2.5."""
+    assert typed_figures("EUR 2.5 M") == [(M, "2.5")]
+    assert unsupported_figures("Pay EUR 2.5.", "budget EUR 2.5 M") == set()
+    assert unsupported_figures("Pay EUR 2,500,000.", "budget EUR 2.5 M") == {"2500000"}
+    for src in ("EUR 2.5 bn", "EUR 2.5 billion"):
+        assert typed_figures(src) == [(M, "2.5")], src
+        assert unsupported_figures("Pay EUR 2.5.", src) == set(), src
+        assert unsupported_figures("Pay EUR 2,500,000.", src) == {"2500000"}, src

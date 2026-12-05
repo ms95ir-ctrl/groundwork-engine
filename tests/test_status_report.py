@@ -377,3 +377,64 @@ def test_real_repo_phase_table_from_map_sums_to_total():
     assert abs(usd - total) < 1.5e-6  # 6 dp per phase can be 1 ulp off the rounded total
     assert any(name.strip() == "B1" for name, _, _ in rows)
     assert any(name.strip() == "B2" for name, _, _ in rows)
+
+
+# ---- figure-guard sources: behavioural probe (not docstring words) -------------------------------------------
+
+def test_figure_guard_sources_open_when_behaviour_is_monkeypatched(monkeypatch, tmp_path):
+    """Old behaviour (monkeypatched): 120 only in an earlier result / ctx.input is accepted as sourced."""
+    def old_sources(ctx, given):
+        return [*list(given), ctx.input]
+    monkeypatch.setattr(sr, "_load_sources_fn", lambda root: old_sources)
+    open_, path = sr.figure_guard_sources_open(tmp_path)
+    assert open_ is True and path == "behaviour"
+    root = tree(tmp_path / "status")
+    text = sr.build_status(root, "2026-12-05")
+    assert "Figure guard sources" in text.split("## Done and verified", 1)[0]
+    assert "still includes earlier step results and `ctx.input`" in text.split("## Not done", 1)[1]
+    assert "behavioural probe" in text
+
+
+def test_figure_guard_sources_closed_on_current_tree():
+    """Current engine (given-only _sources): closed, even though the docstring still names ctx.input."""
+    open_, path = sr.figure_guard_sources_open(REAL)
+    assert open_ is False and path == "behaviour"
+    text = sr.build_status(REAL, "2026-12-05")
+    decisions = text.split("## Done and verified", 1)[0]
+    done = text.split("## Done and verified", 1)[1].split("## Not done", 1)[0]
+    not_done = text.split("## Not done", 1)[1].split("## Per tool", 1)[0]
+    assert "Figure guard sources" not in decisions
+    assert "C1 figure-guard sources" not in not_done
+    assert "checks drafts only against the step's `given`" in done
+    assert "behavioural probe" in done
+    assert "C1:" in done or "C1 (" in done or "`engine/figure_guard.py`" in done
+
+
+def test_figure_guard_sources_ignores_docstring_mentions_of_ctx_input(tmp_path):
+    """The closed form's docstring still says 'ctx.input' and 'earlier' (they no longer count). Must not flip open."""
+    root = tree(tmp_path)
+    (root / "engine").mkdir()
+    (root / "engine" / "figure_guard.py").write_text(
+        "def _sources(ctx, given: list) -> list:\n"
+        "    \"\"\"The ONLY allowed sources: the data this step handed to ctx.llm. Earlier step results, earlier drafts and\\n"
+        "    ctx.input do not count unless the tool passed that figure into this step's data.\"\"\"\n"
+        "    return list(given)\n"
+    )
+    open_, path = sr.figure_guard_sources_open(root)
+    assert open_ is False and path == "behaviour"
+    text = sr.build_status(root, "2026-12-05")
+    assert "Figure guard sources" not in text.split("## Done and verified", 1)[0]
+    assert "checks drafts only against the step's `given`" in text
+
+
+def test_figure_guard_sources_falls_back_to_test_presence_when_import_fails(tmp_path):
+    root = tree(tmp_path)
+    (root / "engine").mkdir()
+    (root / "engine" / "figure_guard.py").write_text("this is not valid python {")
+    (root / "tests").mkdir(exist_ok=True)
+    (root / "tests" / "test_step_figure_wiring.py").write_text("# wiring tests for given-only figure guard\n")
+    open_, path = sr.figure_guard_sources_open(root)
+    assert open_ is False and path == "test-presence"
+    text = sr.build_status(root, "2026-12-05")
+    assert "checks drafts only against the step's `given`" in text.split("## Done and verified", 1)[1]
+    assert "regression test" in text

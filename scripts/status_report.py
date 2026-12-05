@@ -412,24 +412,117 @@ def changelog_06_state(root: Path) -> dict:
     return {"exists": True, "log_lines": n, "path": "docs/changelog/2026-12-06.md"}
 
 
-def figure_guard_sources_open(root: Path) -> bool | None:
-    """True when `_sources` still treats earlier results and/or ctx.input as sources (Claude item 1).
-
-    None if engine/figure_guard.py is missing or has no `_sources`. False when the body uses only `given`.
-    """
+def _load_sources_fn(root: Path):
+    """Load `_sources` from root/engine/figure_guard.py, or None if it cannot be imported."""
+    import importlib.util
     p = root / "engine" / "figure_guard.py"
     if not p.is_file():
         return None
-    text = p.read_text(encoding="utf-8", errors="replace")
-    m = re.search(r"def _sources\b[^\n]*:\n(.*?)(?=\ndef |\Z)", text, re.S)
-    if not m:
+    name = f"_gw_fg_probe_{abs(hash(str(p.resolve())))}"
+    root_s = str(root.resolve())
+    inserted = root_s not in sys.path
+    if inserted:
+        sys.path.insert(0, root_s)
+    try:
+        spec = importlib.util.spec_from_file_location(name, p)
+        if spec is None or spec.loader is None:
+            return None
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules[name] = mod
+        spec.loader.exec_module(mod)
+        fn = getattr(mod, "_sources", None)
+        return fn if callable(fn) else None
+    except Exception:
         return None
-    body = m.group(1)
-    if "ctx.input" in body or re.search(r"\bearlier\b", body):
+    finally:
+        sys.modules.pop(name, None)
+        if inserted:
+            try:
+                sys.path.remove(root_s)
+            except ValueError:
+                pass
+
+
+class _ProbeCtx:
+    """Synthetic context for the 110/10/120 probe: 120 lives only in an earlier result and ctx.input."""
+
+    def __init__(self):
+        self.results = {"calc": {"plant_total_h": 120}}
+        self.input = {"plant_total_h": 120}
+        self.checks = {}
+
+
+def _figure_is_sourced(fig: str, sources) -> bool | None:
+    """True when `fig` is treated as an allowed source."""
+    try:
+        from lib.common import unsupported_figures
+        return fig not in [str(x) for x in unsupported_figures(fig, *sources)]
+    except Exception:
+        try:
+            blob = json.dumps(sources, default=str)
+        except TypeError:
+            return None
+        return fig in blob
+
+
+def _probe_sources_behaviour(root: Path) -> bool | None:
+    """True (open) if a figure that appears only in an earlier result / ctx.input is accepted as sourced.
+
+    Mirrors CC's 110/10/120 regression (engine/test_figure_guard.py): given is {110, 10}; 120 is only
+    in ctx.results['calc'] and ctx.input. Closed when 120 is not accepted as a source.
+    """
+    fn = _load_sources_fn(root)
+    if fn is None:
+        return None
+    given = [{"operating_h": 110, "idle_h": 10}]
+    try:
+        sources = fn(_ProbeCtx(), given)
+    except Exception:
+        return None
+    return _figure_is_sourced("120", sources)
+
+
+def _regression_test_present(root: Path) -> bool:
+    """Fallback: CC's 110/10/120 regression test, or tests/test_step_figure_wiring.py, is in the tree."""
+    if (root / "tests" / "test_step_figure_wiring.py").is_file():
         return True
-    if re.search(r"return\s+(list\(\s*given\s*\)|given\s*\[:\]|\[\s*\*\s*given\s*\])", body):
-        return False
-    return None
+    for rel in ("engine/test_figure_guard.py", "tests/test_figure_guard.py"):
+        p = root / rel
+        if not p.is_file():
+            continue
+        text = p.read_text(encoding="utf-8", errors="replace")
+        if "test_model_sum_equal_to_an_earlier_code_figure_is_flagged" in text:
+            return True
+        if "120" in text and "110" in text and "unsupported_figures" in text:
+            return True
+    return False
+
+
+def figure_guard_sources_open(root: Path) -> tuple[bool | None, str]:
+    """Whether `_sources` still treats earlier results and/or ctx.input as sources (Claude item 1).
+
+    Prefers a behavioural probe of `_sources` (not docstring wording: the closed form still mentions
+    `ctx.input` and `earlier` to say they no longer count). Falls back to the presence of CC's
+    110/10/120 regression test (or tests/test_step_figure_wiring.py) only if the import fails.
+    Returns (open, path) where path is 'behaviour', 'test-presence', or 'unavailable'.
+    open is True (still open), False (closed), or None (could not tell).
+    """
+    probed = _probe_sources_behaviour(root)
+    if probed is not None:
+        return probed, "behaviour"
+    if _regression_test_present(root):
+        return False, "test-presence"
+    return None, "unavailable"
+
+
+def _detect_path_phrase(path: str) -> str:
+    if path == "behaviour":
+        return ("detected by behavioural probe of `_sources` "
+                "(110/10 given; 120 only in an earlier result and `ctx.input`)")
+    if path == "test-presence":
+        return ("detected by presence of the 110/10/120 regression test "
+                "(import of `_sources` failed)")
+    return f"detected by {path}"
 
 
 def collect_raw(root: Path) -> str:
@@ -485,7 +578,7 @@ def build_status(root: Path, date: str | None = None, cost_log: Path | None = No
     hit1 = sum(1 for r in rows if r["run1"] == "hit")
     clean_latest = sum(1 for r in rows if r["latest"] == "clean")
     ev = evidence_rows(root)
-    fg = figure_guard_sources_open(root)
+    fg, fg_path = figure_guard_sources_open(root)
     c06 = changelog_06_state(root)
 
     L = [f"# STATUS, {date} (Europe/Berlin)", "",
@@ -502,7 +595,8 @@ def build_status(root: Path, date: str | None = None, cost_log: Path | None = No
             "`engine/figure_guard.py` `_sources` still counts earlier step results and `ctx.input` as sources, so model "
             "arithmetic that matches an earlier code figure can pass clean (seen on `site-gate.labour-and-plant-records`). "
             "The requested fix is to check each draft only against that step's `given`. Assigned to Change-claims "
-            "(plus the 110/10/120 test, due 06:30 Berlin) for Platform to merge. This tree still has the open form."
+            "(plus the 110/10/120 test, due 06:30 Berlin) for Platform to merge. This tree still has the open form "
+            f"({_detect_path_phrase(fg_path)})."
         )
     if c06["exists"]:
         decisions.append(
@@ -527,7 +621,8 @@ def build_status(root: Path, date: str | None = None, cost_log: Path | None = No
         )
     if fg is False:
         done_lines.append(
-            "`engine/figure_guard.py` `_sources` checks drafts only against the step's `given` (Claude item 1 closed on this tree)."
+            "C1: `engine/figure_guard.py` `_sources` checks drafts only against the step's `given` "
+            f"(Claude item 1 closed on this tree; {_detect_path_phrase(fg_path)})."
         )
     done_lines.append(
         f"{live_n} of {len(rows)} catalog tools have live-run evidence; {clean_latest} are clean on their latest run; "
@@ -556,7 +651,7 @@ def build_status(root: Path, date: str | None = None, cost_log: Path | None = No
         not_done.append(
             "C1 figure-guard sources: `_sources` still includes earlier step results and `ctx.input`. "
             "The Change-claims fix is not on this tree. After it lands, mock-run all 18 tools and live re-run any whose "
-            "verdict flips (Platform)."
+            f"verdict flips (Platform). ({_detect_path_phrase(fg_path)})."
         )
     if c06["exists"]:
         not_done.append(

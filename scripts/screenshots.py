@@ -2,7 +2,8 @@
 """Headless screenshots of Studio's war room (README material). Mock mode only, synthetic data, no key.
 
     python scripts/screenshots.py --dry-run          # list the planned shots, start nothing
-    python scripts/screenshots.py                    # serve like `sh demo.sh`, save PNGs
+    python scripts/screenshots.py                    # serve like `sh demo.sh`, save PNGs at 1440
+    python scripts/screenshots.py --width 390        # 390 px mobile viewport; saves under docs/shots/390/
     python scripts/screenshots.py --ui-dist PATH     # unused for serving (api.app mounts ui/dist);
                                                      # still accepted so a missing ui/dist is reported
     python scripts/screenshots.py --base-url URL     # shoot an already-running demo instead
@@ -10,7 +11,7 @@
 Server: the same stack as `sh demo.sh` — uvicorn api.app:app (which mounts ui/dist), mock LLM,
 GW_MOCK=1, GW_MOCK_STEP_MS=0, no OPENROUTER_API_KEY / GW_LIVE, a fresh GROUNDWORK_DATA / temp DB
 (an old DB crashes minutes-action-tracker). Nothing in api/ or ui/ is edited. Binds 127.0.0.1
-on ${PORT:-a free port} and stops cleanly at the end. The extra shot docs/shots/change-register-unverified.png is taken against ui/fixtures/replay_unverified.py (default port 8010): recorded drafts through the real engine, no key, no model call.
+on ${PORT:-a free port} and stops cleanly at the end. The extra shot docs/shots/change-register-unverified.png is taken against ui/fixtures/replay_unverified.py (default port 8010): recorded drafts through the real engine, no key, no model call. --width 390 writes a mobile set under docs/shots/390/ (same crew shots plus every feed tab, chat, and findings with explain) and does not overwrite the desktop PNGs.
 
 UI build: the served tree is <repo>/ui/dist (same as demo.sh). Rebuild with scripts/build_ui.sh
 when that directory is missing. Selectors are the data-testid names Studio announced; they live
@@ -33,6 +34,19 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 WIDTH, HEIGHT = 1440, 900
+MOBILE_WIDTH, MOBILE_HEIGHT = 390, 844
+DEFAULT_OUT = ROOT / "docs" / "shots"
+# Extra 390 px panels (every feed tab, chat, findings+explain) are taken on this starred site-gate tool.
+MOBILE_EXTRA_TOOL = "site-gate.daily-site-report"
+# (SEL key, shot kind, filename slug) — tab labels match Studio's feed-tab-<label> testids.
+FEED_TABS = [
+    ("feed_tab_all", "feed-all", "feed-all"),
+    ("feed_tab_agent", "feed-agent", "feed-agent"),
+    ("feed_tab_crew", "feed-crew", "feed-crew"),
+    ("feed_tab_code", "feed-code", "feed-code"),
+    ("feed_tab_signoff", "feed-sign-off", "feed-sign-off"),
+    ("feed_tab_errors", "feed-errors", "feed-errors"),
+]
 SIGNOFF_TIMEOUT_MS = 90_000
 TERMINAL = {"finished", "failed", "done", "ended", "rejected"}
 # Crew flow (A1-A3) for at least three starred tools, including daily-site-report and monthly-valuation-check:
@@ -89,15 +103,44 @@ SEL = {
 NOT_SERVED: dict[str, str] = {}
 
 
-def planned_shots(out_dir: Path) -> list[dict]:
+def viewport_for(width: int) -> dict:
+    h = MOBILE_HEIGHT if width == MOBILE_WIDTH else HEIGHT
+    return {"width": width, "height": h}
+
+
+def planned_shots(out_dir: Path, width: int = WIDTH) -> list[dict]:
     """Overview, then per crew tool: route confirm, waiting sign-off with the crew visible, finished,
-    then the recorded unverified change-register case (replay fixture, no model call)."""
+    then the recorded unverified change-register case (replay fixture, no model call).
+
+    At width 390, also plan every feed tab plus chat and findings-with-explain for MOBILE_EXTRA_TOOL.
+    """
     shots = [{"name": "overview", "tool": None, "kind": "overview", "path": out_dir / "overview.png"}]
     for t in CREW_TOOLS:
         short = t.split(".", 1)[1]
         shots.append({"name": f"{short}-route", "tool": t, "kind": "route", "path": out_dir / f"{short}-route.png"})
         shots.append({"name": short, "tool": t, "kind": "signoff", "path": out_dir / f"{short}.png"})
         shots.append({"name": f"{short}-finished", "tool": t, "kind": "finished", "path": out_dir / f"{short}-finished.png"})
+    if width == MOBILE_WIDTH:
+        short = MOBILE_EXTRA_TOOL.split(".", 1)[1]
+        for _sel, kind, slug in FEED_TABS:
+            shots.append({
+                "name": f"{short}-{slug}",
+                "tool": MOBILE_EXTRA_TOOL,
+                "kind": kind,
+                "path": out_dir / f"{short}-{slug}.png",
+            })
+        shots.append({
+            "name": f"{short}-chat",
+            "tool": MOBILE_EXTRA_TOOL,
+            "kind": "chat",
+            "path": out_dir / f"{short}-chat.png",
+        })
+        shots.append({
+            "name": f"{short}-findings",
+            "tool": MOBILE_EXTRA_TOOL,
+            "kind": "findings",
+            "path": out_dir / f"{short}-findings.png",
+        })
     shots.append({
         "name": "change-register-unverified",
         "tool": "contracts.change-register",
@@ -159,6 +202,8 @@ class Server:
 def _dump_text(png_path: Path, page) -> None:
     """Write visible page text under /tmp for a name-scan (not a committed artifact)."""
     dest = Path("/tmp/gw-shot-text")
+    if "390" in png_path.parts:
+        dest = dest / "390"
     dest.mkdir(parents=True, exist_ok=True)
     txt = dest / (png_path.stem + ".txt")
     try:
@@ -273,6 +318,57 @@ def _ask_chat(page, PWTimeout) -> None:
     )
 
 
+def _click_feed_tab(page, sel_key, PWTimeout) -> bool:
+    loc = page.locator(SEL[sel_key])
+    if not loc.count():
+        return False
+    loc.click()
+    page.wait_for_function(
+        """(sel) => { const b = document.querySelector(sel); return b && b.getAttribute('aria-selected') === 'true'; }""",
+        arg=SEL[sel_key],
+        timeout=5_000,
+    )
+    return True
+
+
+def _shoot_feed_tabs(page, shots: dict, result: dict, PWTimeout) -> None:
+    """Click every feed tab that exists and shoot it, when those kinds are in the plan."""
+    for sel_key, kind, _slug in FEED_TABS:
+        shot = shots.get(kind)
+        if not shot:
+            continue
+        if not _click_feed_tab(page, sel_key, PWTimeout):
+            result.setdefault("notes", []).append(f"feed tab {kind} is not on the page; not shot")
+            continue
+        page.locator(SEL["feed"]).scroll_into_view_if_needed()
+        _shoot(page, shot["path"], result, shot["name"], PWTimeout)
+
+
+def _shoot_chat(page, shots: dict, result: dict, PWTimeout) -> None:
+    shot = shots.get("chat")
+    if not shot:
+        return
+    page.locator(SEL["chat"]).scroll_into_view_if_needed()
+    page.wait_for_selector(SEL["chat_message"], timeout=10_000)
+    _shoot(page, shot["path"], result, shot["name"], PWTimeout)
+
+
+def _shoot_findings_with_explain(page, shots: dict, result: dict, PWTimeout) -> None:
+    """Click the first finding's explain control, wait for the Coordinator reply, shoot findings."""
+    shot = shots.get("findings")
+    if not shot:
+        return
+    btn = page.locator('[data-testid^="explain-"]').first
+    btn.wait_for(timeout=10_000)
+    btn.click()
+    page.wait_for_function(
+        """() => [...document.querySelectorAll('[data-testid="chat-message"]')]
+                 .some((m) => !/^\\s*You:/.test(m.innerText))""",
+        timeout=20_000,
+    )
+    page.locator(SEL["findings"]).scroll_into_view_if_needed()
+    _shoot(page, shot["path"], result, shot["name"], PWTimeout)
+
 
 def launch_browser(playwright):
     """Use a system Chrome when Playwright's bundled browser is missing (this box)."""
@@ -330,16 +426,20 @@ def _crew_run(page, base: str, tool: str, shots: dict, result: dict, PWTimeout) 
     page.wait_for_selector(SEL["signoff_ready"], timeout=5_000)
     page.wait_for_selector(SEL["signoff_shows"], timeout=5_000)
     _assert_crew_handover(page, PWTimeout)
+    page.wait_for_selector(SEL["findings"], timeout=10_000)
+    # 390 px plan: shoot every feed tab that exists (including Crew) while the run is waiting.
+    _shoot_feed_tabs(page, shots, result, PWTimeout)
     # Crew tab shows the handover in the feed; findings and sign-off stay in their own panels.
     if page.locator(SEL["feed_tab_crew"]).count():
         page.click(SEL["feed_tab_crew"])
         page.wait_for_selector(SEL["feed_handover"], timeout=10_000)
-    page.wait_for_selector(SEL["findings"], timeout=10_000)
     if not page.locator(SEL["signoff_ready"]).count():
         raise PWTimeout("sign-off panel left the waiting state after opening the Crew tab")
     _ask_chat(page, PWTimeout)
+    _shoot_chat(page, shots, result, PWTimeout)
     page.locator(SEL["graph"]).scroll_into_view_if_needed()
     _shoot(page, shots["signoff"]["path"], result, shots["signoff"]["name"], PWTimeout)
+    _shoot_findings_with_explain(page, shots, result, PWTimeout)
     st = _finish_run(page)
     if st == "failed":
         raise PWTimeout(f"run ended failed after sign-off (run-status={st})")
@@ -465,12 +565,86 @@ def _start_change_register(base: str) -> str:
     return rid
 
 
+def _department_node_title(page) -> str:
+    loc = page.locator('[data-testid="node-department"]')
+    if not loc.count():
+        return ""
+    text = (loc.first.inner_text() or "").strip()
+    return text.splitlines()[0].strip() if text else ""
+
+
+def confirm_narrative_from_recording(base: str, run_id: str, drafts, llm, result: dict) -> None:
+    """Show that section 5 (narrative) came from the recording, not the mock fallback."""
+    names = [n for n, _ in drafts]
+    recorded = next((text for n, text in reversed(list(drafts)) if n == "narrative"), None)
+    calls = list(getattr(llm, "calls", []) or [])
+    lines = [
+        f"recorded_drafts() names: {names}",
+        f"narrative in recorded_drafts(): {'narrative' in names}",
+        f"ReplayLlm.calls: {calls}",
+        f"narrative in ReplayLlm.calls: {'narrative' in calls}",
+    ]
+    if recorded:
+        lines.append(f"recorded narrative starts: {recorded[:80]!r}")
+    else:
+        lines.append("recorded narrative: MISSING")
+    import json
+    import urllib.request
+    rendered = None
+    def _strings(obj):
+        if isinstance(obj, str):
+            yield obj
+        elif isinstance(obj, dict):
+            for v in obj.values():
+                yield from _strings(v)
+        elif isinstance(obj, list):
+            for v in obj:
+                yield from _strings(v)
+
+    with urllib.request.urlopen(base + f"/api/runs/{run_id}", timeout=30) as resp:
+        detail = json.load(resp)
+    # Compare parsed strings (json.dumps would escape the quotes in the recorded note).
+    found_in = None
+    for st in (detail.get("steps") or []):
+        if not isinstance(st, dict):
+            continue
+        for s in _strings(st.get("result")):
+            if recorded and s == recorded:
+                found_in = st.get("step_id") or st.get("id")
+                rendered = recorded
+                break
+        if rendered:
+            break
+    if rendered:
+        lines.append(
+            f"GET /api/runs/:id step {found_in!r} note/result equals the recorded narrative text"
+        )
+    else:
+        lines.append("GET /api/runs/:id has no string equal to the recorded narrative text")
+    result["narrative_evidence"] = {
+        "recorded_names": names,
+        "calls": calls,
+        "recorded_present": "narrative" in names,
+        "called": "narrative" in calls,
+        "text_matches_recording": bool(rendered),
+    }
+    result.setdefault("notes", []).extend(lines)
+    for line in lines:
+        print("GAP CHECK 2:", line)
+
+
 def _unverified(page, base: str, shot: dict, result: dict, PWTimeout) -> None:
     """Open /?run_id=<id> on the replay server, wait for the badge, focus the High finding, shoot."""
     rid = _start_change_register(base)
+    result["unverified_run_id"] = rid
     page.goto(f"{base}/?run_id={rid}")
     page.wait_for_selector(SEL["unverified_badge"], timeout=SIGNOFF_TIMEOUT_MS)
     page.wait_for_selector(SEL["signoff_ready"], timeout=SIGNOFF_TIMEOUT_MS)
+    page.wait_for_selector('[data-testid="node-department"]', timeout=15_000)
+    title = _department_node_title(page)
+    result["department_node"] = title
+    result.setdefault("notes", []).append(f"/?run_id= department node title: {title!r}")
+    print(f"GAP CHECK 1: /?run_id= department node title is {title!r} (want 'Contracts')")
     page.wait_for_selector(SEL["unverified_finding_link"], timeout=10_000)
     page.locator(SEL["unverified_finding_link"]).first.click()
     info = page.evaluate(
@@ -495,11 +669,11 @@ def _unverified(page, base: str, shot: dict, result: dict, PWTimeout) -> None:
     _shoot(page, shot["path"], result, shot["name"], PWTimeout)
 
 
-def take_shots(base: str, out_dir: Path) -> dict:
+def take_shots(base: str, out_dir: Path, width: int = WIDTH) -> dict:
     from playwright.sync_api import sync_playwright, TimeoutError as PWTimeout
     out_dir.mkdir(parents=True, exist_ok=True)
     result = {"ok": [], "failed": [], "skipped": []}
-    plan = planned_shots(out_dir)
+    plan = planned_shots(out_dir, width=width)
     by_tool: dict[str, dict] = {}
     unverified = None
     for s in plan:
@@ -510,7 +684,7 @@ def take_shots(base: str, out_dir: Path) -> dict:
             by_tool.setdefault(s["tool"], {})[s["kind"]] = s
     with sync_playwright() as p:
         browser = launch_browser(p)
-        ctx = browser.new_context(viewport={"width": WIDTH, "height": HEIGHT})
+        ctx = browser.new_context(viewport=viewport_for(width))
         page = ctx.new_page()
         try:
             _overview(page, base, plan[0], result, PWTimeout)
@@ -529,10 +703,10 @@ def take_shots(base: str, out_dir: Path) -> dict:
     return result
 
 
-def take_unverified_shot(out_dir: Path, result: dict) -> None:
+def take_unverified_shot(out_dir: Path, result: dict, width: int = WIDTH) -> None:
     from playwright.sync_api import sync_playwright, TimeoutError as PWTimeout
     shot = result.pop("_unverified", None) or next(
-        s for s in planned_shots(out_dir) if s["kind"] == "unverified"
+        s for s in planned_shots(out_dir, width=width) if s["kind"] == "unverified"
     )
     try:
         mod, drafts = assert_replay_is_offline()
@@ -544,10 +718,15 @@ def take_unverified_shot(out_dir: Path, result: dict) -> None:
     try:
         with sync_playwright() as p:
             browser = launch_browser(p)
-            ctx = browser.new_context(viewport={"width": WIDTH, "height": HEIGHT})
+            ctx = browser.new_context(viewport=viewport_for(width))
             page = ctx.new_page()
             try:
                 _unverified(page, f"http://127.0.0.1:{srv.port}", shot, result, PWTimeout)
+                rid = result.get("unverified_run_id")
+                if rid:
+                    confirm_narrative_from_recording(
+                        f"http://127.0.0.1:{srv.port}", rid, drafts, srv.llm, result
+                    )
                 srv.check_cost_log()
             except (PWTimeout, TimeoutError, RuntimeError) as e:
                 result["failed"].append(
@@ -565,27 +744,38 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--dry-run", action="store_true", help="list the planned shots and exit")
     ap.add_argument("--ui-dist", default=None)
-    ap.add_argument("--out", default=str(ROOT / "docs" / "shots"))
+    ap.add_argument("--out", default=None, help="output directory (default: docs/shots, or docs/shots/390 when --width 390)")
+    ap.add_argument(
+        "--width",
+        type=int,
+        default=WIDTH,
+        help="viewport width in px (use 390 for mobile shots under docs/shots/390/)",
+    )
     ap.add_argument(
         "--base-url",
         default=None,
         help="shoot an already-running demo (e.g. `sh demo.sh`) instead of starting an in-process server",
     )
     args = ap.parse_args(argv)
-    out_dir = Path(args.out)
-    shots = planned_shots(out_dir)
+    width = args.width
+    if args.out is not None:
+        out_dir = Path(args.out)
+    else:
+        out_dir = (DEFAULT_OUT / "390") if width == MOBILE_WIDTH else DEFAULT_OUT
+    shots = planned_shots(out_dir, width=width)
     dist = find_dist(args.ui_dist)
+    vp = viewport_for(width)
     if args.dry_run:
         print(f"UI build: {dist or 'NOT FOUND'}")
         print(f"base-url: {args.base_url or '(start in-process, same stack as demo.sh: api.app + ui/dist)'}")
-        print(f"viewport: {WIDTH} wide; wait target: {SEL['signoff_ready']}; crew flow: {SEL['request_input']} -> {SEL['route_confirm']}")
+        print(f"viewport: {vp['width']}x{vp['height']}; wait target: {SEL['signoff_ready']}; crew flow: {SEL['request_input']} -> {SEL['route_confirm']}")
         print(f"unverified: ui/fixtures/replay_unverified.py on port 8010 (recorded drafts, no model call); selectors {SEL['crew_handover']}, {SEL['chat_input']}, {SEL['chat_send']}")
         for s in shots:
             rel = s["path"].relative_to(ROOT) if s["path"].is_relative_to(ROOT) else s["path"]
             print(f"{rel}  <- {s['tool'] or 'console overview (idle, full page)'} [{s['kind']}]")
         return 0
     if args.base_url:
-        res = take_shots(args.base_url.rstrip("/"), out_dir)
+        res = take_shots(args.base_url.rstrip("/"), out_dir, width=width)
     else:
         if dist is None:
             print("No built UI found at ui/dist (rebuild with scripts/build_ui.sh).", file=sys.stderr)
@@ -593,10 +783,10 @@ def main(argv=None) -> int:
         srv = Server(free_port())
         srv.start()
         try:
-            res = take_shots(f"http://127.0.0.1:{srv.port}", out_dir)
+            res = take_shots(f"http://127.0.0.1:{srv.port}", out_dir, width=width)
         finally:
             srv.stop()
-    take_unverified_shot(out_dir, res)
+    take_unverified_shot(out_dir, res, width=width)
     print("saved:", ", ".join(res["ok"]) or "none")
     for tool, why in res.get("skipped") or []:
         print(f"SKIPPED {tool}: {why}")

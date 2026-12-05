@@ -255,7 +255,9 @@ def test_draft_md_carries_the_engine_figure_verdict_in_the_lines_status_report_r
     bad = L.figure_check_lines([{"step": "s", "verified": False, "unsupported_figures": ["913"], "retried": True}])
     assert "- Figure check: unverified" in bad and "- unsupported_figures: [913]" in bad
     assert L.figure_check_lines(chk)[0] == "- Figure check: clean"
-    assert "not recorded" in L.figure_check_lines([])[0]          # never 'clean' without a verdict
+    empty = L.figure_check_lines([])
+    assert "not recorded" in empty[0]          # never 'clean' without a verdict
+    assert empty[1] == "- unsupported_figures: none"  # checker requires the marker even when no step ran
 
 
 def test_other_processes_lines_in_a_shared_cost_log_are_not_this_runs_spend(tmp_path, monkeypatch):

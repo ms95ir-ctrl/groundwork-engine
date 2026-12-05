@@ -43,3 +43,42 @@ def test_selectors_use_testids_only():
 
     for key in ("crew_handover", "feed_tab_crew", "chat_input", "chat_send", "unverified_badge", "unverified_finding_link"):
         assert key in s.SEL
+
+
+def test_planned_shots_at_390_adds_feed_tabs_chat_and_findings(tmp_path):
+    assert len(s.planned_shots(tmp_path)) == 1 + 3 * len(s.CREW_TOOLS) + 1
+    assert all(x["kind"] not in {"feed-all", "chat", "findings"} for x in s.planned_shots(tmp_path))
+    shots = s.planned_shots(tmp_path, width=390)
+    kinds = [x["kind"] for x in shots]
+    for k in (
+        "overview", "route", "signoff", "finished", "unverified",
+        "feed-all", "feed-agent", "feed-crew", "feed-code", "feed-sign-off", "feed-errors",
+        "chat", "findings",
+    ):
+        assert k in kinds, k
+    extras = [x for x in shots if x["kind"] in {
+        "feed-all", "feed-agent", "feed-crew", "feed-code", "feed-sign-off", "feed-errors", "chat", "findings"
+    }]
+    assert extras and all(x["tool"] == "site-gate.daily-site-report" for x in extras)
+    assert all(x["path"].parent == tmp_path for x in extras)
+    assert len(shots) == 1 + 3 * len(s.CREW_TOOLS) + 6 + 2 + 1
+
+
+def test_dry_run_width_390_lists_mobile_shots_and_defaults_out_dir(capsys):
+    assert s.main(["--dry-run", "--width", "390"]) == 0
+    out = capsys.readouterr().out
+    assert "viewport: 390x844" in out
+    assert "docs/shots/390/overview.png" in out
+    assert "docs/shots/390/daily-site-report-feed-all.png" in out
+    assert "docs/shots/390/daily-site-report-feed-crew.png" in out
+    assert "docs/shots/390/daily-site-report-feed-sign-off.png" in out
+    assert "docs/shots/390/daily-site-report-chat.png" in out
+    assert "docs/shots/390/daily-site-report-findings.png" in out
+    assert "docs/shots/390/change-register-unverified.png" in out
+    assert "docs/shots/overview.png " not in out
+    assert out.count(".png") == 19
+
+
+def test_viewport_for_390_and_default():
+    assert s.viewport_for(1440) == {"width": 1440, "height": 900}
+    assert s.viewport_for(390) == {"width": 390, "height": 844}

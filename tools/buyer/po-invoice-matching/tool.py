@@ -58,15 +58,21 @@ class PoInvoiceMatching(Tool):
             p = pack(ctx)
             po_lines = {l["line"] for l in p["po"]["lines"]}
             delivered = {n["line"] for n in p.get("delivery_notes", [])}
-            dates: dict[str, set] = {}
+            norm = calc.norm   # the same comparison form as the duplicate test in calc.py
+            default = p["po"]["supplier"]
+            dates: dict[tuple, set] = {}
+            names: dict[tuple, str] = {}
             for r in p["invoices"]:
-                dates.setdefault(r["invoice"], set()).add(r["date"])
-            seen_twice = [k for k, v in dates.items() if len(v) > 1]
+                k = (norm(r.get("supplier") or default), norm(r["invoice"]))
+                names.setdefault(k, str(r["invoice"]).strip())
+                dates.setdefault(k, set()).add(r["date"])
+            seen_twice = [names[k] for k, v in dates.items() if len(v) > 1]
             rows_seen: set[tuple] = set()
             for r in p["invoices"]:  # an identical repeated row on one invoice number and date is a repeat too
-                sig = (r["invoice"], r["date"], r["line"], str(r["qty"]), str(r["rate"]))
-                if sig in rows_seen and r["invoice"] not in seen_twice:
-                    seen_twice.append(r["invoice"])
+                k = (norm(r.get("supplier") or default), norm(r["invoice"]))
+                sig = (k, r["date"], r["line"], str(r["qty"]), str(r["rate"]))
+                if sig in rows_seen and names[k] not in seen_twice:
+                    seen_twice.append(names[k])
                 rows_seen.add(sig)
             return ctx.llm("po-invoice-matching.study", {
                 "po_lines_with_no_delivery_note": sorted(po_lines - delivered),

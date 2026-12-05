@@ -242,7 +242,10 @@ def figure_check_lines(checks) -> list[str]:
     scripts/status_report.py reads: `Figure check: clean|unverified`, `unsupported_figures: [..]|none`, plus a detail
     line in the figure_guard shape per agent step. No verdict recorded (older engine) -> says so, never 'clean'."""
     if not checks:
-        return ["- Figure check: not recorded (no agent-step verdict in the run)"]
+        # the checker (check_live_evidence.py check 4) requires the unsupported_figures marker on every draft,
+        # including a run that failed before any agent-step verdict was recorded
+        return ["- Figure check: not recorded (no agent-step verdict in the run)",
+                "- unsupported_figures: none"]
     bad = sorted({f for c in checks for f in c["unsupported_figures"]})
     ok = all(c["verified"] for c in checks)
     out = [f"- Figure check: {'clean' if ok else 'unverified'}",

@@ -54,8 +54,14 @@ def check_pack(data: dict) -> None:
         raise ValueError("po-invoice-matching input is missing: " + "; ".join(missing))
 
 
+def norm(v) -> str:
+    """Comparison form of a supplier name or invoice number: spaces stripped and collapsed, case-insensitive.
+    The one helper behind both the duplicate test and the off-PO supplier test, so the two always agree."""
+    return " ".join(str(v if v is not None else "").split()).casefold()
+
+
 def _same_supplier(a, b) -> bool:
-    return " ".join(str(a).split()).casefold() == " ".join(str(b).split()).casefold()
+    return norm(a) == norm(b)
 
 
 def match(data: dict) -> dict:
@@ -77,25 +83,29 @@ def match(data: dict) -> dict:
     held_price: dict[str, str] = {}   # line -> invoice held for a price flag on that line
     missing: dict[str, bool] = {k: False for k in lines}
 
-    # group invoice documents: (supplier, number, date) in date order then number; same supplier+number again = duplicate.
-    # A row identical (line, qty, rate) to an earlier row of the same document is an identical repeat: it goes into a
-    # second document with the same key, which the loop below flags as a duplicate (never merged into the first).
+    # Group invoice rows into documents keyed by (supplier, number, date) in the norm() form: "RE-700", "re-700" and "RE-700 "
+    # are one number. Documents are read in date order, then number; the same supplier+number again (any date) is a duplicate.
+    # A row identical (line, qty, rate) to a row already in the document is a repeat: it goes to the next copy of that document
+    # (copy 1, copy 2, ...), so every extra copy is its own duplicate document with its own finding, never merged into another.
     docs: dict[tuple, dict] = {}
     for r in data["invoices"]:
-        key = (r.get("supplier", po["supplier"]), r["invoice"], r["date"])
-        base = docs.setdefault(key, {"supplier": key[0], "invoice": key[1], "date": key[2], "rows": []})
+        sup = r.get("supplier") or po["supplier"]
         sig = (r["line"], D(r["qty"]), D(r["rate"]))
-        if any((x["line"], D(x["qty"]), D(x["rate"])) == sig for x in base["rows"]):
-            key = key + ("repeat",)
-            base = docs.setdefault(key, {"supplier": key[0], "invoice": key[1], "date": key[2], "rows": []})
-        base["rows"].append(r)
-    ordered = sorted(docs.values(), key=lambda d: (d["date"], d["invoice"]))  # stable: a repeat stays after its original
+        copy = 0
+        while True:
+            key = (norm(sup), norm(r["invoice"]), r["date"], copy)
+            doc = docs.setdefault(key, {"supplier": sup, "invoice": r["invoice"], "date": r["date"], "rows": []})
+            if not any((x["line"], D(x["qty"]), D(x["rate"])) == sig for x in doc["rows"]):
+                break
+            copy += 1
+        doc["rows"].append(r)
+    ordered = sorted(docs.values(), key=lambda d: (d["date"], norm(d["invoice"])))  # stable: copies stay in copy order
 
     seen: set[tuple] = set()
     results = []
     for doc in ordered:
-        dup = (doc["supplier"], doc["invoice"]) in seen
-        seen.add((doc["supplier"], doc["invoice"]))
+        dup = (norm(doc["supplier"]), norm(doc["invoice"])) in seen
+        seen.add((norm(doc["supplier"]), norm(doc["invoice"])))
         billed = ZERO
         matched = ZERO
         flags: set[str] = set()

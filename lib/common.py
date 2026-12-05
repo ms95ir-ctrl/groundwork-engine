@@ -56,7 +56,9 @@ def parse_iso(s) -> date | None:
 
 
 _ISO = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b")
-_LONG = re.compile(r"\b(\d{1,2}) (%s) (\d{4})\b" % "|".join(MONTHS))
+# Long English month names, optional dot after the day (as _SHORT already allows):
+# '31 October 2026', '1. October 2026' -> 2026-10-31. Must run before list-marker strip.
+_LONG = re.compile(r"\b(\d{1,2})\.?\s+(%s)\s+(\d{4})\b" % "|".join(MONTHS))
 _DE_DATE = re.compile(r"(?<![\w.\-/])(\d{1,2})\.(\d{1,2})\.(\d{4})(?![\w\-]|\.\d)")
 # Short month names (EN Jan..Dec incl. Sept; DE Jan, Feb, Mär/Mrz, Apr, Mai, Jun, Jul, Aug, Sep, Okt, Nov, Dez),
 # optional dot after the day and after the month: '31 Oct 2026', '31. Okt. 2026' -> 2026-10-31. Longer first (Sept).
@@ -71,7 +73,9 @@ _SPACE_THOUSANDS = re.compile(r"(?<![\w.\-/])(-?)(\d{1,3}(?:" + _SPACE + r"\d{3}
 # Scaled money (k=1e3, m/Mio=1e6, Mrd=1e9) next to a currency. '2.5m' = 2,500,000; a bare 2.5 is not supported (strict).
 # Joined (no space): 'EUR 2.5m', '€1.2k', '2.5m EUR'. Spaced k/Mio/Mrd: 'EUR 2.5 Mio', '1.2 k EUR'.
 # Spaced 'm' scales only when the currency FOLLOWS ('2.5 m EUR'); 'EUR 12 m' (currency before, space, m) stays 12:
-# money, not metres, not millions (earlier unit rule). m3/mm/kg do not match (word boundary after m/k).
+# money, not metres, not millions (earlier unit rule). 'EUR 2.5 M' (currency before, space, capital M) stays 2.5,
+# same rule. bn and billion are not multipliers: 'EUR 2.5 bn' and 'EUR 2.5 billion' stay 2.5.
+# m3/mm/kg do not match (word boundary after m/k).
 _SCALE_JOINED = re.compile(
     r"(?:(" + _CUR_WORD + r")\s*)?(?<![\w.\-/])(-?)(\d+(?:[.,]\d+)*)(Mio|Mrd|[mMkK])\b(?:\s*(" + _CUR_WORD + r"))?",
     re.I)
@@ -86,6 +90,13 @@ _PCT_AFTER = re.compile(r"\s?(?:%|percent\b|per cent\b|Prozent\b)", re.I)
 _CENTS_AFTER = re.compile(r"\s?(?:cents?\b|ct\b)", re.I)
 _CUR_AFTER = re.compile(r"\s?(?:EUR\b|€|euros?\b|USD\b|GBP\b|£)", re.I)
 _CUR_BEFORE = re.compile(r"(?:EUR|€|USD|\$|GBP|£)\s?$", re.I)
+# A counter or unit word sitting next to a space-grouped number makes it a COUNT, never money.
+_COUNT_NEAR_AFTER = re.compile(
+    r"^\s*(?:pcs|items?|Stk|count|nos|days?|weeks?|months?|years?|hours?|hrs?|minutes?|mins?|"
+    r"m2|m²|m3|m³|km|mm|cm|m|tonnes?|tons?|t|kg|litres?|liters?|l|application|step|page|line|row|clause|section|figure|table|appendix|sheet|drawing|revision|rev|version|issue|phase|stage|no|nr|number)\b", re.I)
+_COUNT_NEAR_BEFORE = re.compile(
+    r"(?:pcs|items?|Stk|count|nos|application|step|page|item|line|row|clause|section|figure|table|"
+    r"appendix|sheet|drawing|revision|rev|version|issue|phase|stage|no|nr|number)\.?\s*$", re.I)
 
 _LIST_MARKER = re.compile(r"(?m)^([ \t]*)\(?\d+[.)](?=\s)")
 
@@ -179,9 +190,12 @@ def typed_figures(text: str, skip_list_markers: bool = False) -> list[tuple[str,
     'per cent' or 'Prozent'; MONEY when preceded by EUR/€/USD/$/GBP/£ or followed by EUR/€/euro(s)/USD/GBP/£, or when
     an integer is followed by 'cent(s)'/'ct' (then converted to euros: 5,989,275 cents -> 59892.75), or when joined
     to k/m/Mio/Mrd next to a currency (2.5m = 2,500,000; k=1e3, m/Mio=1e6, Mrd=1e9; a bare 2.5 is not that amount);
-    otherwise a NUMBER. 'EUR 12 m' (currency before, space, m) stays 12 (not metres, not millions). 340 m3 is a
-    quantity, not money. Separators: see _plain_value; '12 000' (space/thin/NBSP + 3 digits) and '12.000 EUR'
-    (dot + 3 digits next to a currency) are 12000.
+    otherwise a NUMBER. 'EUR 12 m' (currency before, space, m) stays 12 (not metres, not millions); 'EUR 2.5 M'
+    stays 2.5. bn and billion are not multipliers. 340 m3 is a quantity, not money. Separators: see _plain_value;
+    '12 000' (space/thin/NBSP + 3 digits) next to a currency is money 12000; without a currency, or with a
+    counter or unit word next to the group (pcs, items, Stk, count, nos, and the usual unit/counter words),
+    it is a COUNT or quantity (12000) that never supports money. '12.000 EUR' (dot + 3 digits next to a
+    currency) is money 12000.
     """
     out: list[tuple[int, str, str]] = []
 
@@ -236,7 +250,9 @@ def typed_figures(text: str, skip_list_markers: bool = False) -> list[tuple[str,
         raw = re.sub(_SPACE, "", m.group(2))
         v = (m.group(1) or "") + raw
         after, before = t[m.end():m.end() + 12], t[max(0, m.start() - 6):m.start()]
-        kind = MONEY if (_CUR_BEFORE.search(before) or _CUR_AFTER.match(after)) else NUMBER
+        moneyish = bool(_CUR_BEFORE.search(before) or _CUR_AFTER.match(after))
+        qtyish = bool(_COUNT_NEAR_AFTER.match(after) or _COUNT_NEAR_BEFORE.search(before))
+        kind = MONEY if moneyish and not qtyish else COUNT
         out.append((m.start(), kind, v))
         return blank(m)
 

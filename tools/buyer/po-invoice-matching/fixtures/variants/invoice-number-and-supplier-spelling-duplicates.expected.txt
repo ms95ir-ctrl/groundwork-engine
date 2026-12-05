@@ -1,0 +1,35 @@
+Three-way match report — PO-2216 Daemmstoff Test GmbH
+Tolerance: unit price must match the PO within EUR 0.01. Payable quantity is the minimum of invoiced, remaining received and remaining ordered. Matched amounts are at PO rates.
+
+RE-700  2027-01-20  billed 2,800.00  matched 2,800.00  recommend pay 2,800.00  flags: none
+  L1  inv 200 m2 x 14.00 = 2,800.00  received 500  prior claimed 0  payable 200  matched 2,800.00
+  Action: approve payment of the invoice total (three-way match).
+
+re-700  2027-01-22  billed 2,800.00  matched 0.00  recommend pay 0.00  flags: duplicate-invoice
+  Action: hold — duplicate invoice number for this supplier. Claimed quantities are unchanged.
+
+RE-700   2027-01-23  billed 2,800.00  matched 0.00  recommend pay 0.00  flags: duplicate-invoice
+  Action: hold — duplicate invoice number for this supplier. Claimed quantities are unchanged.
+
+RE 701  2027-01-24  billed 700.00  matched 700.00  recommend pay 700.00  flags: none
+  L1  inv 50 m2 x 14.00 = 700.00  received 500  prior claimed 200  payable 50  matched 700.00
+  Action: approve payment of the invoice total (three-way match).
+
+RE  701  2027-01-25  billed 700.00  matched 0.00  recommend pay 0.00  flags: duplicate-invoice
+  Action: hold — duplicate invoice number for this supplier. Claimed quantities are unchanged.
+
+RE-702  2027-01-26  billed 1,400.00  matched 1,400.00  recommend pay 1,400.00  flags: none
+  L1  inv 100 m2 x 14.00 = 1,400.00  received 500  prior claimed 250  payable 100  matched 1,400.00
+  Action: approve payment of the invoice total (three-way match).
+
+RE-702  2027-01-27  billed 1,400.00  matched 0.00  recommend pay 0.00  flags: duplicate-invoice
+  Action: hold — duplicate invoice number for this supplier. Claimed quantities are unchanged.
+
+RE-700  2027-01-28  billed 450.00  matched 450.00  recommend pay 0.00  flags: supplier
+  L2  inv 50 box x 9.00 = 450.00  received 50  prior claimed 0  payable 50  matched 450.00
+  Action: hold — the invoice is from Befestigung Test KG, but Daemmstoff Test GmbH is the supplier on the PO. Accounts check whether it belongs to this PO; 450.00 at PO rates is shown for information only and its quantities are not counted against the PO.
+
+PO residual after this pack
+  L1  ordered 500  received 500  claimed 350
+  L2  ordered 50   received 50   claimed 0
+Total recommended payable: 4,900.00

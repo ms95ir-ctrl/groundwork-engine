@@ -48,8 +48,8 @@ def inv(res, number, date=None):
     return next(i for i in res["invoices"] if i["invoice"] == number and (date is None or i["date"] == date))
 
 
-def test_there_are_seven_variant_packs():
-    assert len(NAMES) == 7
+def test_there_are_nine_variant_packs():
+    assert len(NAMES) == 9
 
 
 @pytest.mark.parametrize("name", NAMES)
@@ -313,3 +313,83 @@ def test_over_delivery_is_noted_even_when_nothing_is_invoiced_over():
     assert (l1["ordered"], l1["received"], l1["over_delivered"]) == (D("500"), D("520"), D("20"))
     assert "over-delivered by 20" in l1["notes"] and not any("over-claimed" in n for n in l1["notes"])
     assert next(r for r in res["residual"] if r["line"] == "L2")["over_delivered"] == D("0")
+
+
+def _by(res):
+    return [(i["invoice"], i["date"], i["flags"], i["recommend"]) for i in res["invoices"]]
+
+
+def test_norm_strips_collapses_and_ignores_case():
+    assert calc.norm("  RE-700 ") == calc.norm("re-700") == "re-700"
+    assert calc.norm("RE   701") == calc.norm("re 701") == "re 701"
+    assert calc.norm("RE-700") != calc.norm("RE 700")   # a hyphen is not a space: this is not a spelling variant
+    assert calc.norm(None) == ""
+
+
+@pytest.mark.parametrize("second", [
+    pytest.param(dict(invoice="re-700"), id="invoice-number-case"),
+    pytest.param(dict(invoice="RE-700 "), id="invoice-number-trailing-space"),
+    pytest.param(dict(invoice="  RE-700"), id="invoice-number-leading-space"),
+    pytest.param(dict(supplier="daemmstoff test GMBH"), id="supplier-case"),
+    pytest.param(dict(supplier=" Daemmstoff   Test GmbH "), id="supplier-spaces"),
+])
+def test_spelling_variants_of_the_same_invoice_are_duplicates_and_not_paid_twice(eng, second):
+    """Two partial invoices of 200 against 500 received used to be paid twice (5,600.00) when the spelling differed."""
+    data = pack("duplicate-invoice-and-same-number-other-supplier")
+    first = dict(data["invoices"][0], qty="200", amount="2800.00", date="2027-01-20")
+    data["invoices"] = [first, dict(first, date="2027-01-22", **second)]
+    res = calc.match(data)
+    a, b = res["invoices"]
+    assert (a["flags"], a["recommend"]) == ([], D("2800.00"))
+    assert (b["flags"], b["duplicate"], b["recommend"], b["matched"], b["lines"]) == (["duplicate-invoice"], True, D("0.00"), D("0.00"), [])
+    assert res["total_recommended"] == D("2800.00")   # not 5,600.00
+    assert [r["claimed"] for r in res["residual"]][0] == D("200")   # the duplicate does not use up room
+    rid = eng.start(TID, data)
+    assert eng.execute(rid)["status"] == "waiting"
+    titles = [(f["severity"], f["title"]) for f in eng.detail(rid)["findings"]]
+    assert ("high", f"{second.get('invoice', 'RE-700')} (2027-01-22): duplicate invoice") in titles
+    assert not [t for _, t in titles if "not the PO supplier" in t]   # spelling variants of the PO supplier are not off-PO
+
+
+def test_same_number_from_another_supplier_is_not_a_duplicate_but_is_off_po_and_not_paid():
+    data = pack("duplicate-invoice-and-same-number-other-supplier")
+    first = dict(data["invoices"][0], qty="200", amount="2800.00", date="2027-01-20")
+    data["invoices"] = [first, dict(first, date="2027-01-22", supplier="Befestigung Test KG")]
+    a, b = calc.match(data)["invoices"]
+    assert (b["duplicate"], b["flags"], b["recommend"]) == (False, ["supplier"], D("0.00"))
+    assert calc.match(data)["total_recommended"] == D("2800.00")
+
+
+def test_spelling_variant_pack_recorded_report_and_both_rules_agree(eng):
+    name = "invoice-number-and-supplier-spelling-duplicates"
+    res = calc.match(pack(name))
+    assert _by(res) == [
+        ("RE-700", "2027-01-20", [], D("2800.00")),
+        ("re-700", "2027-01-22", ["duplicate-invoice"], D("0.00")),
+        ("RE-700 ", "2027-01-23", ["duplicate-invoice"], D("0.00")),
+        ("RE 701", "2027-01-24", [], D("700.00")),
+        ("RE  701", "2027-01-25", ["duplicate-invoice"], D("0.00")),
+        ("RE-702", "2027-01-26", [], D("1400.00")),
+        ("RE-702", "2027-01-27", ["duplicate-invoice"], D("0.00")),
+        ("RE-700", "2027-01-28", ["supplier"], D("0.00"))]
+    assert res["total_recommended"] == D("4900.00")
+    _, report, f = run(eng, name)
+    assert [t for s, t in f if t.endswith("duplicate invoice")] == [
+        "re-700 (2027-01-22): duplicate invoice", "RE-700  (2027-01-23): duplicate invoice",
+        "RE  701 (2027-01-25): duplicate invoice", "RE-702 (2027-01-27): duplicate invoice"]
+    assert ("high", "RE-700 (2027-01-28): invoice supplier is not the PO supplier") in f
+
+
+def test_three_identical_copies_one_paid_two_held_each_with_its_own_finding(eng):
+    name = "three-identical-copies-one-paid-two-held"
+    res = calc.match(pack(name))
+    paid, dup1, dup2 = res["invoices"]
+    assert (paid["flags"], paid["billed"], paid["recommend"]) == ([], D("7000.00"), D("7000.00"))
+    for d in (dup1, dup2):
+        assert (d["flags"], d["duplicate"], d["billed"], d["recommend"], d["lines"]) == (["duplicate-invoice"], True, D("7000.00"), D("0.00"), [])
+    assert res["total_recommended"] == D("7000.00")
+    d, report, f = run(eng, name)
+    dups = [x for x in d["findings"] if x["title"].endswith("duplicate invoice")]
+    assert len(dups) == 2   # one finding per extra copy
+    assert all("billed 7,000.00 held at 0.00" in x["detail"] for x in dups)   # each shows one copy, not 14,000.00 / 21,000.00
+    assert report.count("flags: duplicate-invoice") == 2 and "Total recommended payable: 7,000.00" in report
