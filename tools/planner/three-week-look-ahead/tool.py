@@ -15,6 +15,40 @@ SIDE_OK, SIDE_BLANK = "Confirm assignments", "Proceed with blanks flagged"
 SIGN, SEND_BACK = "Sign look-ahead as working list", "Send back to planner"
 
 
+
+def _iso(value):
+    """ISO date string; date/datetime objects are converted so comparisons stay string-safe."""
+    if value is None or value == "":
+        return None
+    return value.isoformat() if hasattr(value, "isoformat") else str(value)
+
+
+def study_data(acts, data_date, weeks):
+    """Code lists for the study prompt: started_before, no_crew, no_material, crew_on_two.
+
+    Dates are compared as ISO strings. crew_on_two is any crew named on two or more selected
+    activities (with their ids and early starts as given); it does not test date overlap —
+    calc has no overlap check, and the study prompt asks only for crews named on two or more
+    activities with those ids and dates.
+    """
+    sel = [{k: a.get(k) for k in ("id", "name", "early_start", "crew", "material")}
+           for a in calc.select(acts, data_date, weeks)]
+    dd = _iso(data_date)
+    started_before = [{"id": a["id"], "name": a["name"], "early_start": _iso(a.get("early_start")),
+                       "material": a.get("material")}
+                      for a in sel if _iso(a.get("early_start")) and _iso(a.get("early_start")) < dd]
+    no_crew = [{"id": a["id"], "name": a["name"]} for a in sel if not a.get("crew")]
+    no_material = [{"id": a["id"], "name": a["name"]} for a in sel if not a.get("material")]
+    by_crew = {}
+    for a in sel:
+        if a.get("crew"):
+            by_crew.setdefault(a["crew"], []).append({"id": a["id"], "early_start": _iso(a.get("early_start"))})
+    crew_on_two = [{"crew": crew, "activities": rows} for crew, rows in by_crew.items() if len(rows) >= 2]
+    crew_on_two.sort(key=lambda x: x["crew"])
+    return {"data_date": dd, "activities": sel, "started_before": started_before,
+            "no_crew": no_crew, "no_material": no_material, "crew_on_two": crew_on_two}
+
+
 class ThreeWeekLookAhead(Tool):
     id = "planner.three-week-look-ahead"
     department = "planner"
@@ -52,9 +86,7 @@ class ThreeWeekLookAhead(Tool):
 
         def study(ctx):
             acts, dd, weeks, *_ = self._inp(ctx)
-            sel = [{k: a.get(k) for k in ("id", "name", "early_start", "crew", "material")}
-                   for a in calc.select(acts, dd, weeks)]
-            return ctx.llm("study", {"data_date": dd, "activities": sel})
+            return ctx.llm("study", study_data(acts, dd, weeks))
 
         def calculate(ctx):
             acts, dd, weeks, cap, key = self._inp(ctx)
@@ -90,6 +122,8 @@ class ThreeWeekLookAhead(Tool):
                 ctx.finding(Finding("medium", f"{i}: no crew assigned", ""))
             ctx.finding(Finding("info", f"{L['counts']['critical']} of {L['counts']['in_window']} window activities are critical",
                                 ", ".join(L["counts"]["critical_ids"])))
+            if L["outside_window"]:
+                ctx.finding(Finding("info", "Outside the cut", ", ".join(L["outside_window"])))
             return L["flags"]
 
         def draft_note(ctx):
@@ -108,6 +142,7 @@ class ThreeWeekLookAhead(Tool):
                     "weekly_loading": L["weekly_loading"], "materials": L["materials"],
                     "draft_note": ctx.results["draft_note"],
                     "disclaimer": L["disclaimer"], "capacity_note": L["capacity_note"], "cpm": L["cpm"],
+                    "check_on_site": L["flags"]["need_by_past"], "outside_the_cut": L["outside_window"],
                     "editable_copy": "adjustments stay on the look-ahead; the master programme is not changed"}
 
         def site_manager_signs(ctx):
@@ -118,7 +153,8 @@ class ThreeWeekLookAhead(Tool):
                                   "weekly_loading": p["weekly_loading"], "materials": p["materials"],
                                   "draft_note": p["draft_note"], "disclaimer": p["disclaimer"],
                                   "capacity_note": p["capacity_note"],
-                                  "cpm_differences_from_input": p["cpm"]["differences_from_input"]},
+                                  "cpm_differences_from_input": p["cpm"]["differences_from_input"],
+                                  "check_on_site": p["check_on_site"], "outside_the_cut": p["outside_the_cut"]},
                            options=[SIGN, SEND_BACK])
 
         return [Step("get_data", "Get data", "code", get_data),

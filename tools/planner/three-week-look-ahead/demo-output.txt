@@ -296,6 +296,16 @@ SIGN-OFF 2 ASKED: Adjust and sign the look-ahead as the working list for the nex
   shows.disclaimer: Dates are recalculated by our own scheduling code; the CPM is not verified against P6.
   shows.capacity_note: Weekly crew capacity is an assumption unless the user supplied it; an OVER flag is not a P6 resource limit.
   shows.cpm_differences_from_input: []
+  shows.check_on_site: [
+     {
+      "id": "A005",
+      "material": "Formwork, ready-mix",
+      "need_by": "2026-04-23"
+     }
+    ]
+  shows.outside_the_cut: [
+     "A011"
+    ]
 Answered 'Sign look-ahead as working list' -> options were ['Sign look-ahead as working list', 'Send back to planner']
 
 === RESULTS ===
@@ -823,6 +833,13 @@ Answered 'Sign look-ahead as working list' -> options were ['Sign look-ahead as 
    }
   ],
   "capacity_note": "Weekly crew capacity is an assumption unless the user supplied it; an OVER flag is not a P6 resource limit.",
+  "check_on_site": [
+   {
+    "id": "A005",
+    "material": "Formwork, ready-mix",
+    "need_by": "2026-04-23"
+   }
+  ],
   "constraints": [
    {
     "breached": true,
@@ -913,6 +930,9 @@ Answered 'Sign look-ahead as working list' -> options were ['Sign look-ahead as 
     ]
    }
   ],
+  "outside_the_cut": [
+   "A011"
+  ],
   "weekly_loading": [
    {
     "capacity": 4,
@@ -978,7 +998,7 @@ Answered 'Sign look-ahead as working list' -> options were ['Sign look-ahead as 
   "outcome": "continue",
   "payload": null
  },
- "study": "[mock draft: study] Based on the supplied data only: {\"activities\": [{\"crew\": \"Concrete\", \"early_start\": \"2026-04-23\", \"id\": \"A005\", \"material\": \"Formwork, ready-mix\", \"name\": \"Inlet chamber walls\"}, {\"crew\": \"MEICA\", \"early_start\": \"2026-05-04\", \"id\": \"A008\", \"material\": \"Outlet valves\", \"name\": \"Install outlet MEICA\"}, {\"crew\": \"MEICA\", \"early_start\": \"2026-05-13\", \"id\": \"A007\", \"material\": \"Inlet pumps, valves\", \"name\": \"Install inlet MEICA\"}, {\"crew\": \"Concrete\", \"early_start\": \"2026-05-13\", \"id\": \"A009\", \"material\": \"Precast roof units\", \"name\": \"Cast wet well roof\"}, {\"crew\": \"Electrical\", \"early_start\": \"2026-05-21\", \"id\": \"A010\", \"material\": \"ICA panels\", \"name\": \"Electrical and ICA\"}], \"data_date\": \"2026-05-01\"}"
+ "study": "[mock draft: study] Based on the supplied data only: {\"activities\": [{\"crew\": \"Concrete\", \"early_start\": \"2026-04-23\", \"id\": \"A005\", \"material\": \"Formwork, ready-mix\", \"name\": \"Inlet chamber walls\"}, {\"crew\": \"MEICA\", \"early_start\": \"2026-05-04\", \"id\": \"A008\", \"material\": \"Outlet valves\", \"name\": \"Install outlet MEICA\"}, {\"crew\": \"MEICA\", \"early_start\": \"2026-05-13\", \"id\": \"A007\", \"material\": \"Inlet pumps, valves\", \"name\": \"Install inlet MEICA\"}, {\"crew\": \"Concrete\", \"early_start\": \"2026-05-13\", \"id\": \"A009\", \"material\": \"Precast roof units\", \"name\": \"Cast wet well roof\"}, {\"crew\": \"Electrical\", \"early_start\": \"2026-05-21\", \"id\": \"A010\", \"material\": \"ICA panels\", \"name\": \"Electrical and ICA\"}], \"crew_on_two\": [{\"activities\": [{\"early_start\": \"2026-04-23\", \"id\": \"A005\"}, {\"early_start\": \"2026-05-13\", \"id\": \"A009\"}], \"crew\": \"Concrete\"}, {\"activities\": [{\"early_start\": \"2026-05-04\", \"id\": \"A008\"}, {\"early_start\": \"2026-05-13\", \"id\": \"A007\"}], \"crew\": \"MEICA\"}], \"data_date\": \"2026-05-01\", \"no_crew\": [], \"no_material\": [], \"started_before\": [{\"early_start\": \"2026-04-23\", \"id\": \"A005\", \"material\": \"Formwork, ready-mix\", \"name\": \"Inlet chamber walls\"}]}"
 }
 findings:
   [high] MS12 Sectional completion: computed finish 2026-06-08 is 10 calendar days (6 working days) after the FNLT constraint 2026-05-29: Stated constraint 2026-05-29 (FNLT); computed early finish 2026-06-08; total float -6 working days. Contractual: yes (constraint date equals the key date). Dates are recalculated by our own code, not verified against P6.
@@ -986,5 +1006,6 @@ findings:
   [medium] Concrete over capacity in W2: 5 crew-days against an assumed 4 (assumption, not a P6 limit).
   [medium] A005: material need-by 2026-04-23 is before the data date: Formwork, ready-mix: check it is on site (work already started).
   [info] 4 of 5 window activities are critical: A005, A007, A009, A010
+  [info] Outside the cut: A011
 cost log total: USD 0.00
 DEMO OK

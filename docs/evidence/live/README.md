@@ -15,13 +15,13 @@ One run per catalog tool through sign-off, drafts in `<tool-id>.md`, cost lines 
 | `meeting-room.minutes-action-tracker` | `openrouter/openai/gpt-4o-mini` | 0.000493 | none | `2fd067a4d711` 2026-12-04T23:10:40 | - |
 | `planner.monthly-update-review` | `openrouter/openai/gpt-4o-mini` | 0.000681 | none | `3d542d6a5123` 2026-12-04T23:10:48 | - |
 | `planner.programme-quality-check` | `openrouter/openai/gpt-4o-mini` | 0.000585 | none | `cdb22d45cc81` 2026-12-04T23:10:55 | - |
-| `planner.three-week-look-ahead` | `openrouter/openai/gpt-4o-mini` | 0.001170 | 2026, 22 | `1b253c17a241` 2026-12-04T23:11:04 | run2: $0.0006, unsupported none; run3: $0.0007, unsupported none; run4: $0.0007, unsupported none; run5: $0.0008, unsupported none; run6: $0.0007, unsupported none |
+| `planner.three-week-look-ahead` | `openrouter/openai/gpt-4o-mini` | 0.001170 | 2026, 22 | `1b253c17a241` 2026-12-04T23:11:04 | run2: $0.0006, unsupported none; run3: $0.0007, unsupported none; run4: $0.0007, unsupported none; run5: $0.0008, unsupported none; run6: $0.0007, unsupported none; run7: $0.0007, unsupported none; run8: $0.0006, unsupported none |
 | `qs-office.budget-against-forecast` | `openrouter/openai/gpt-4o-mini` | 0.000213 | 2026, 31 | `d4fc1a18da0a` 2026-12-04T23:11:15 | run2: $0.0002, unsupported none |
 | `qs-office.monthly-valuation-check` | `openrouter/openai/gpt-4o-mini` | 0.000328 | none | `0fb28a69b1f2` 2026-12-04T23:11:20 | - |
 | `qs-office.quantity-reconciliation` | `openrouter/openai/gpt-4o-mini` | 0.000144 | none | `6d0f933d8801` 2026-12-04T23:11:26 | - |
 | `site-gate.daily-site-report` | `openrouter/openai/gpt-4o-mini` | 0.000423 | none | `fb38efc978a5` 2026-12-04T23:11:29 | - |
 | `site-gate.labour-and-plant-records` | `openrouter/openai/gpt-4o-mini` | 0.000194 | 120 | `e6181dd53978` 2026-12-04T23:11:36 | run2: $0.0002, unsupported none; run3: $0.0003, unsupported none |
-| `site-gate.weekly-progress-report` | `openrouter/openai/gpt-4o-mini` | 0.000381 | 14, 17 | `ed1cd6e09684` 2026-12-04T23:11:40 | run2: $0.0004, unsupported none; run3: $0.0004, unsupported none; run4: $0.0004, unsupported none; run5: $0.0004, unsupported none; run6: $0.0004, unsupported none |
+| `site-gate.weekly-progress-report` | `openrouter/openai/gpt-4o-mini` | 0.000381 | 14, 17 | `ed1cd6e09684` 2026-12-04T23:11:40 | run2: $0.0004, unsupported none; run3: $0.0004, unsupported none; run4: $0.0004, unsupported none; run5: $0.0004, unsupported none; run6: $0.0004, unsupported none; run7: $0.0003, unsupported none |
 
 ## Figure-check verdicts for the 18 run-1 drafts (brief B2)
 
@@ -111,3 +111,25 @@ History: run2 [Your Name] placeholder (weekly), same-week claim and sum wording 
 | --- | --- | --- | --- |
 | planner.three-week-look-ahead | none (MEICA W2 2/4 ok; OVER only Concrete W1, W2 at 5; materials to check = Formwork, ready-mix 2026-04-23 only; master-programme line; nothing after it) | study still lists A007 and A009 with their materials (Precast roof units) under a "make-ready issues" heading, though neither is a listed case | study now writes four fixed lines ("No crew:", "No material:", "Started before the data date:", "Crew on two activities:", each "or none") plus the disclaimer, no heading; passes per Platform, no re-run required |
 | site-gate.weekly-progress-report | none | weekly_study opens "Project Manager," and ends "Thank you for your assistance."; claims "It appears that there are plan items with no work reported" — unsupported: its DATA is only {"daily_rows": 5, "plan_lines": 3, "unsigned": []}, and the calc shows all three plan items with work (Rebar soffit 60.4 of 60.0 m2, Pipe jacking 49.2 of 50.0 m, Concrete 80.0 of 80.0 m3) and unplanned = [] | OPENING rule and extended ENDING (no thank-you or closing sentence) in all four ENDING sections; weekly_study asks one question per unsigned date or writes "Unsigned days: none", no status preamble; run6 pending |
+
+### Run 6 (`<tool-id>.run6.md`) — Procurement seat review
+
+| Tool | Run6 real hits | Run6 wording issues | Action (prompt only; run7 pending) |
+| --- | --- | --- | --- |
+| planner.three-week-look-ahead | none by the figure check | study: writes "not given" for empty cases and puts quote marks around its lines. draft_note: lists all 5 materials as "needed on site" (only Formwork, ready-mix is in flags.need_by_past) and says "no activities that fall outside the cut" (outside_window = A011); regressed with an unchanged prompt because the model was asked to write both lists | study: unquoted labels, empty case ends with none, "not given" only for a null or empty quoted field. draft_note: the two lists removed from the model's job (code shows materials and the outside-the-cut list beside the note; part code does not render yet: see the proposal in the seat report) |
+| site-gate.weekly-progress-report | none (the 4 h on 2027-06-16 is that day's own figure in the data) | weekly_issues: "totaling 4 hours of delay" presents the day's figure as a sum | weekly_issues: quote a day's total hours as that day's total as given; no summing language |
+
+History, look-ahead draft_note: run4 and run5 passed with "list only materials in flags.need_by_past"; run6 listed all five because the model was still the author of the list. Code-rendered lists are the stable fix.
+
+### Run 7 (`<tool-id>.run7.md`) — Procurement seat review
+
+| Tool | Run7 real hits | Run7 wording issues | Action |
+| --- | --- | --- | --- |
+| planner.three-week-look-ahead | none by the figure check | study writes "Started before the data date: none", which is false: A005 (Inlet chamber walls) started 2026-04-23, before data date 2026-05-01 (run 6 listed it correctly). Also "Crew on two activities: MEICA: A008, A007" omits the dates the prompt asked for. draft_note is clean (no materials list, no outside-the-cut claim, master-programme line present). | Option (ii): study DATA has no started_before field (study runs before calculate and receives only {data_date, activities with id, name, early_start, crew, material}). Prompt now copies DATA.started_before and forbids date comparison. Programme must pass that list in tool.py study() (proposal in the seat report); the two land together. Run8 waits for that. |
+| site-gate.weekly-progress-report | none (passes per Platform; weekly_study is "Unsigned days: none"; weekly_issues no longer uses summing language for the 4 h on 2027-06-16) | none | done; no re-run |
+
+Audit of the four study lines (all currently model-derived; no code list is in the study DATA):
+- No crew: model-derived (empty crew field). Code later computes flags.no_crew and missing_assignments, after study.
+- No material: model-derived (empty material field). Same, later in missing_assignments.
+- Started before the data date: model-derived (compares early_start to data_date). Forbidden. Later code has need_by_past / check_on_site (es < dd AND a material is set) and a finding "work already started", shown at sign-off; that list is not identical (it drops a start-before activity with no material).
+- Crew on two activities: model-derived (groups by crew). Code later has crew_loading.activities / breakdown, after study.

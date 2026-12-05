@@ -1,4 +1,6 @@
+import json
 import pathlib
+import importlib.util
 import pytest
 from engine.registry import prompt_loader_for
 from engine.runner import Engine
@@ -78,3 +80,69 @@ def test_ms12_finding_is_raised_high_with_days(eng):
     produce = next(s for s in d["steps"] if s["step_id"] == "produce")["result"]
     assert produce["constraints"][0]["stated_constraint_date"] == "2026-05-29"
     assert produce["constraints"][0]["computed_early_finish"] == "2026-06-08"
+
+
+def test_produce_and_signoff_expose_outside_the_cut_and_check_on_site(eng):
+    """Demo: A011 is outside the three-week cut; A005's material need-by is before the data date."""
+    rid = full_run(eng)
+    d = eng.detail(rid)
+    produce = next(s for s in d["steps"] if s["step_id"] == "produce")["result"]
+    assert produce["outside_the_cut"] == ["A011"]
+    assert produce["check_on_site"] == [{"id": "A005", "material": "Formwork, ready-mix", "need_by": "2026-04-23"}]
+    so = d["signoffs"][-1]["shows"]
+    assert so["outside_the_cut"] == ["A011"]
+    assert so["check_on_site"] == produce["check_on_site"]
+    f = [x for x in d["findings"] if x["title"] == "Outside the cut"]
+    assert len(f) == 1 and f[0]["severity"] == "info" and f[0]["detail"] == "A011"
+
+
+_s = importlib.util.spec_from_file_location("pl_lookahead_tool_mod", pathlib.Path(__file__).parent / "tool.py")
+_tool_mod = importlib.util.module_from_spec(_s)
+_s.loader.exec_module(_tool_mod)
+
+
+def _demo_input():
+    return json.loads((pathlib.Path(__file__).parent / "fixtures" / "demo.json").read_text())
+
+
+def test_study_data_demo_started_before_is_a005():
+    demo = _demo_input()
+    data = _tool_mod.study_data(demo["activities"], demo["data_date"], demo["lookahead_weeks"])
+    assert data["data_date"] == "2026-05-01"
+    assert [a["id"] for a in data["activities"]] == ["A005", "A008", "A007", "A009", "A010"]
+    assert data["started_before"] == [
+        {"id": "A005", "name": "Inlet chamber walls", "early_start": "2026-04-23",
+         "material": "Formwork, ready-mix"}
+    ]
+    assert data["no_crew"] == []
+    assert data["no_material"] == []
+    assert data["crew_on_two"] == [
+        {"crew": "Concrete",
+         "activities": [{"id": "A005", "early_start": "2026-04-23"},
+                        {"id": "A009", "early_start": "2026-05-13"}]},
+        {"crew": "MEICA",
+         "activities": [{"id": "A008", "early_start": "2026-05-04"},
+                        {"id": "A007", "early_start": "2026-05-13"}]},
+    ]
+
+
+def test_study_data_flags_empty_crew_and_material():
+    demo = _demo_input()
+    acts = [dict(a) for a in demo["activities"]]
+    for a in acts:
+        if a["id"] == "A008":
+            a["crew"] = None
+        if a["id"] == "A010":
+            a["material"] = None
+    data = _tool_mod.study_data(acts, demo["data_date"], demo["lookahead_weeks"])
+    assert data["no_crew"] == [{"id": "A008", "name": "Install outlet MEICA"}]
+    assert data["no_material"] == [{"id": "A010", "name": "Electrical and ICA"}]
+    # MEICA now only on A007, so crew_on_two is Concrete only
+    assert [c["crew"] for c in data["crew_on_two"]] == ["Concrete"]
+
+
+def test_study_step_receives_the_code_lists(eng):
+    rid = full_run(eng)
+    study = next(s for s in eng.detail(rid)["steps"] if s["step_id"] == "study")["result"]
+    assert "A005" in study and "2026-04-23" in study and "Formwork, ready-mix" in study
+    assert "started_before" in study and "crew_on_two" in study

@@ -48,7 +48,7 @@ def test_tools_in_prompt_are_exactly_the_catalog_tools(dept):
 @pytest.mark.parametrize("dept", DEPTS)
 def test_rule_sentence_present_and_prompt_under_word_cap(dept):
     d = dp.load_departments()[dept]
-    assert dp.RULE == "Code calculates every figure and date. You introduce the work and hand it to the tool; the named person signs off later, outside your message. Never write, draft or claim a sign-off, approval or result, and never state a figure or date."
+    assert dp.RULE == "Code calculates every figure and date. You introduce the work and hand it to the tool; the named person signs off later, outside your message. Never write, draft or claim a sign-off, approval or result, and never state a figure or date. Never quote clause, section or item numbers that are not in the run data."
     assert dp.RULE in d.system_prompt
     assert 100 <= d.words <= WORD_CAP, d.words
 
@@ -80,3 +80,9 @@ def test_prompt_never_invites_a_drafted_signoff(dept):
     assert "never write, draft or claim a sign-off, approval or result" in text
     assert "never state a figure or date" in text
     assert "repeat every figure and date" not in text
+    assert "never quote clause, section or item numbers that are not in the run data" in text
+    assert "the sign-off happens at the end of the tool, at its sign-off step after the checks, not at the first step" in text
+    assert "on this step" not in text
+    assert re.search(r"section\s+\d", text) is None
+    assert re.search(r"clause\s+\d", text) is None
+    assert re.search(r"item\s+\d", text) is None

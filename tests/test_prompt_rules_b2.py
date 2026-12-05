@@ -77,7 +77,10 @@ def test_look_ahead_loading_and_week_rules():
     study = load("study")
     assert "do not\ncomment on how a material is classified" in study or "do not comment on how a material is classified" in study.replace("\n", " ")
     assert "same\nweek" not in study and "in the same week," not in study.split("DATA here has no week labels")[0]
-    assert "DATA.flags.need_by_past" in note
+    # run6: the materials-to-check list moved from the model (run4/5: 'only DATA.flags.need_by_past') to code, so the
+    # field is now named only inside the do-not-restate sentence (replaces the earlier 'DATA.flags.need_by_past' check)
+    assert "flags.need_by_past and outside_window: code shows those beside the note" in note.replace("\n", " ")
+    assert "only the materials listed in" not in note
 
 
 def test_weekly_study_asks_only_about_listed_items():
@@ -91,8 +94,54 @@ def test_weekly_study_asks_only_about_listed_items():
 
 
 def test_look_ahead_study_has_fixed_lines_only():
+    """Run6 replaced the quoted labels by unquoted ones (the model copied the quote marks) and 'or none' by an
+    explicit 'write none if there are none' (stricter: none is mandatory, 'not given' is forbidden for empty cases)."""
     study = prompt_loader_for(ROOT / "planner/three-week-look-ahead")("study")
-    for label in ('"No crew:"', '"No material:"', '"Started before the data date:"', '"Crew on two activities:"'):
+    for label in ("\nNo crew: ", "\nNo material: ", "\nStarted before the data date: ", "\nCrew on two activities: "):
         assert label in study
-    assert "or none" in study and "No heading and no other activity or material" in study
+    # run7: the started-before line now copies DATA.started_before (code decides membership); the other three
+    # lines keep "write none if there are none". Replaces the earlier count of 4 (equal coverage, one line stricter).
+    assert study.count("write none if there are none") + study.count("write none\nif there are none") == 3
+    assert "write none if DATA.started_before is empty" in study.replace("\n", " ")
+    assert "No heading and no other activity or material" in study
     assert "likely make-ready" not in study and "make-ready issues" not in study
+    assert 'No crew:"' not in study and '"No crew' not in study  # no quoted labels to copy
+
+
+def test_look_ahead_study_none_and_no_quotes_and_not_given_scope():
+    study = prompt_loader_for(ROOT / "planner/three-week-look-ahead")("study")
+    assert "no quote marks anywhere" in study
+    assert 'An empty case always ends with the word none, never with "not given"' in study
+    assert "only for a value that\nis null or empty in a field this prompt quotes" in study
+
+
+def test_look_ahead_draft_note_does_not_write_the_two_lists():
+    """Run6: the model listed all five materials as 'needed on site' and said no activity is outside the cut (A011 is).
+    Code shows both lists; the note must not restate them."""
+    note = prompt_loader_for(ROOT / "planner/three-week-look-ahead")("draft_note")
+    assert "code shows those beside the note" in note
+    assert "do not restate, list or mention" in note.replace("\n", " ")
+    assert "activities outside the cut" in note and "need-by dates" in note  # named only inside the prohibition
+    for old in ('as "check these are on site"', "Mention: how many activities are in the window and which are critical; "
+                "every OVER crew week with its crew-days and the assumed capacity (say it is an assumption); materials"):
+        assert old not in note.replace("\n", " ")
+    assert "the need-by dates; activities outside the cut." not in note.replace("\n", " ")
+
+
+def test_weekly_issues_has_no_summing_wording():
+    text = prompt_loader_for(ROOT / "site-gate/weekly-progress-report")("weekly_issues")
+    assert ("When a day's total hours figure is given, quote it as that day's total as given; never use "
+            '"totaling", "in total" or "combined" to imply you added figures.') in text
+    assert "totaling" not in prompt_loader_for(ROOT / "site-gate/weekly-progress-report")("weekly_study")
+
+def test_look_ahead_study_copies_started_before_and_does_not_compare_dates():
+    """Run7 wrote 'Started before the data date: none' although A005 started 2026-04-23, before data date 2026-05-01.
+    Study DATA has no started-before list today; the prompt is written for the Programme change that passes
+    DATA.started_before (they must land together). The model must not compare dates."""
+    study = prompt_loader_for(ROOT / "planner/three-week-look-ahead")("study")
+    assert "DATA.started_before" in study
+    assert "Do not compare dates and do not\ndecide membership of this list (code computed it)." in study or (
+        "Do not compare dates and do not decide membership of this list (code computed it)." in study.replace("\n", " "))
+    assert "whose early start is" not in study
+    assert "before DATA.data_date" not in study
+

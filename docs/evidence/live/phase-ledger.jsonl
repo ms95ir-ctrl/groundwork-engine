@@ -172,3 +172,9 @@
 {"ts": "2026-12-05T00:37:27", "tool_id": "site-gate.weekly-progress-report", "tokens": 1363, "usd": 0.0003354, "phase": "B2"}
 {"ts": "2026-12-05T00:37:33", "tool_id": "planner.three-week-look-ahead", "tokens": 800, "usd": 0.0001632, "phase": "B2"}
 {"ts": "2026-12-05T00:37:37", "tool_id": "planner.three-week-look-ahead", "tokens": 2709, "usd": 0.0005319, "phase": "B2"}
+{"ts": "2026-12-05T00:54:12", "tool_id": "planner.three-week-look-ahead", "tokens": 838, "usd": 0.00014865, "phase": "B2"}
+{"ts": "2026-12-05T00:54:15", "tool_id": "planner.three-week-look-ahead", "tokens": 2686, "usd": 0.00051945, "phase": "B2"}
+{"ts": "2026-12-05T00:54:20", "tool_id": "site-gate.weekly-progress-report", "tokens": 363, "usd": 5.625e-05, "phase": "B2"}
+{"ts": "2026-12-05T00:54:23", "tool_id": "site-gate.weekly-progress-report", "tokens": 1316, "usd": 0.0002901, "phase": "B2"}
+{"ts": "2026-12-05T01:17:00", "tool_id": "planner.three-week-look-ahead", "tokens": 1081, "usd": 0.00021255, "phase": "B2"}
+{"ts": "2026-12-05T01:17:02", "tool_id": "planner.three-week-look-ahead", "tokens": 2538, "usd": 0.00043065, "phase": "B2"}
