@@ -1,0 +1,30 @@
+{
+ "as_of": "2027-01-11",
+ "long_lead_days": 84,
+ "packages": [
+  {
+   "package_id": "PKG-AH-01",
+   "name": "Air handling units",
+   "activity": "AHU install plant room",
+   "need_by": "2027-04-01",
+   "design_days": 60,
+   "submittal_days": 20,
+   "fabrication_days": 10,
+   "delivery_days": 5,
+   "float_days": 5,
+   "leads_confirmed": "yes"
+  },
+  {
+   "package_id": "PKG-GR-01",
+   "name": "Grilles and diffusers",
+   "activity": "First-fix grilles",
+   "need_by": "2027-05-17",
+   "design_days": 7,
+   "submittal_days": 14,
+   "fabrication_days": 21,
+   "delivery_days": 7,
+   "float_days": 5,
+   "leads_confirmed": "yes"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+Three-way match report — PO-3301 Parkettwerk Test GmbH
+Tolerance: unit price must match the PO within EUR 0.01. Payable quantity is the minimum of invoiced, remaining received and remaining ordered. Matched amounts are at PO rates.
+
+RE-880  2027-01-20  billed 9,100.00  matched 9,100.00  recommend pay 9,100.00  flags: none
+  L1  inv 200 m2 x 42.00 = 8,400.00  received 200  prior claimed 0  payable 200  matched 8,400.00
+  L2  inv 200 m2 x 3.50 = 700.00     received 200  prior claimed 0  payable 200  matched 700.00
+  Action: approve payment of the invoice total (three-way match).
+
+PO residual after this pack
+  L1  ordered 200  received 200  claimed 200
+  L2  ordered 200  received 200  claimed 200
+Total recommended payable: 9,100.00

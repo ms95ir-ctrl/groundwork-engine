@@ -50,8 +50,8 @@ def rows(name):
     return res, {r["package_id"]: r for r in res["rows"]}
 
 
-def test_there_are_four_variant_packs():
-    assert len(NAMES) == 4
+def test_there_are_five_variant_packs():
+    assert len(NAMES) == 5
 
 
 @pytest.mark.parametrize("name", NAMES)
@@ -141,3 +141,19 @@ def test_negative_lead_time_is_refused():
     pkg = dict(pack("custom-long-lead-limit-and-assumed-flag")["packages"][1], float_days=-1)
     with pytest.raises(ValueError, match="lead times must not be negative"):
         calc.backward_pass(pkg, d_("2027-01-11"))
+
+
+def test_design_release_can_be_late_while_order_by_is_still_ahead(eng):
+    """Confirmed leads: the design-release date has passed, but the order-by date has not (a late design gate)."""
+    name = "design-release-passed-order-by-still-ahead"
+    res, r = rows(name)
+    ahu = r["PKG-AH-01"]
+    assert (ahu["design_release_by"], ahu["order_by"]) == (d_("2026-12-22"), d_("2027-02-20"))
+    assert ahu["design_release_overdue"] and not ahu["order_by_overdue"] and ahu["overdue"]
+    assert ahu["design_days_from_as_of"] == -20 and ahu["order_by_days_from_as_of"] == 40
+    assert not r["PKG-GR-01"]["overdue"]
+    assert [x["package_id"] for x in res["rows"]] == ["PKG-AH-01", "PKG-GR-01"]  # overdue first
+    d, _, f = run(eng, name)
+    assert ("high", "PKG-AH-01 Air handling units: design release date passed") in f
+    assert not [t for _, t in f if "order-by date passed" in t]
+    assert d["signoffs"][0]["shows"]["overdue_for_the_planner"] == ["PKG-AH-01"]

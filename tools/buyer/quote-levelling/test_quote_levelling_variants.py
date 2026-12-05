@@ -52,8 +52,8 @@ def row(res, quoter):
     return next(r for r in res["rows"] if r["quoter"] == quoter)
 
 
-def test_there_are_six_variant_packs():
-    assert len(NAMES) == 6
+def test_there_are_seven_variant_packs():
+    assert len(NAMES) == 7
 
 
 @pytest.mark.parametrize("name", NAMES)
@@ -187,3 +187,20 @@ def test_long_quoter_names_keep_every_column_apart(eng):
     # a name of 13 characters or fewer keeps the old width, so the original demo sheet is byte-identical
     demo = json.loads((HERE / "fixtures/demo.json").read_text())
     assert calc.render_sheet(calc.level(demo)) == (HERE / "fixtures/expected_output.txt").read_text()
+
+
+def test_combined_lump_that_leaves_a_silent_item_is_plugged_and_loses_the_ranking(eng):
+    """A combined lump that is said to include edge protection still leaves RF-02 silent, so rule 3 plugs it."""
+    name = "combined-lump-leaves-a-silent-item"
+    res = calc.level(pack(name))
+    assert (row(res, "Linden Roofing")["original"], row(res, "Moor Fit")["original"]) == (D("37300.00"), D("37800.00"))
+    (plug,) = row(res, "Linden Roofing")["plugs"]
+    assert (plug["item"], plug["kind"], plug["amount"], plug["source"]) == ("RF-02", "silent", D("2500.00"), "Moor Fit")
+    assert row(res, "Linden Roofing")["adjusted"] == D("39800.00")
+    assert [(r["quoter"], r["adjusted"]) for r in res["ranking"]] == [
+        ("Moor Fit", D("37800.00")), ("Linden Roofing", D("39800.00"))]
+    # cheaper on the cover prices, dearer after the silent item is filled
+    assert res["cover_ranking"][0]["quoter"] == "Linden Roofing"
+    _, _, f = run(eng, name)
+    assert ("medium", "Linden Roofing silent on RF-02") in f
+    assert ("medium", "Ranking changes after levelling") in f

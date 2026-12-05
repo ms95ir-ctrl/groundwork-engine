@@ -48,8 +48,8 @@ def inv(res, number, date=None):
     return next(i for i in res["invoices"] if i["invoice"] == number and (date is None or i["date"] == date))
 
 
-def test_there_are_nine_variant_packs():
-    assert len(NAMES) == 9
+def test_there_are_ten_variant_packs():
+    assert len(NAMES) == 10
 
 
 @pytest.mark.parametrize("name", NAMES)
@@ -393,3 +393,18 @@ def test_three_identical_copies_one_paid_two_held_each_with_its_own_finding(eng)
     assert len(dups) == 2   # one finding per extra copy
     assert all("billed 7,000.00 held at 0.00" in x["detail"] for x in dups)   # each shows one copy, not 14,000.00 / 21,000.00
     assert report.count("flags: duplicate-invoice") == 2 and "Total recommended payable: 7,000.00" in report
+
+
+def test_a_delivery_note_dated_after_the_invoice_still_counts_as_received(eng):
+    """The invoice is dated 20 Jan, the delivery note 25 Jan. Code totals all notes in the pack, so the invoice is paid."""
+    name = "delivery-note-dated-after-the-invoice"
+    res = calc.match(pack(name))
+    (i,) = res["invoices"]
+    assert i["date"] == "2027-01-20" and pack(name)["delivery_notes"][0]["date"] == "2027-01-25"
+    assert (i["flags"], i["billed"], i["matched"], i["recommend"]) == ([], D("9100.00"), D("9100.00"), D("9100.00"))
+    assert all(l["received"] == l["inv_qty"] == D("200") for l in i["lines"])
+    assert res["total_recommended"] == D("9100.00")
+    assert all(r["notes"] == [] and r["received"] == r["ordered"] for r in res["residual"])
+    _, report, f = run(eng, name)
+    assert "approve payment of the invoice total" in report
+    assert not [t for _, t in f if "duplicate" in t or "delivery" in t or "quantity" in t or "price differs" in t]

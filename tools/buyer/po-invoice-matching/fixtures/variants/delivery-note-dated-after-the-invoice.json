@@ -1,0 +1,57 @@
+{
+ "as_of": "2027-02-01",
+ "po": {
+  "po": "PO-3301",
+  "supplier": "Parkettwerk Test GmbH",
+  "currency": "EUR",
+  "price_tolerance": "0.01",
+  "lines": [
+   {
+    "line": "L1",
+    "description": "Oak parquet 14 mm",
+    "unit": "m2",
+    "qty": "200",
+    "rate": "42.00"
+   },
+   {
+    "line": "L2",
+    "description": "Underlay",
+    "unit": "m2",
+    "qty": "200",
+    "rate": "3.50"
+   }
+  ]
+ },
+ "delivery_notes": [
+  {
+   "dn": "DN-440",
+   "date": "2027-01-25",
+   "line": "L1",
+   "qty": "200"
+  },
+  {
+   "dn": "DN-440",
+   "date": "2027-01-25",
+   "line": "L2",
+   "qty": "200"
+  }
+ ],
+ "invoices": [
+  {
+   "invoice": "RE-880",
+   "date": "2027-01-20",
+   "line": "L1",
+   "qty": "200",
+   "rate": "42.00",
+   "amount": "8400.00"
+  },
+  {
+   "invoice": "RE-880",
+   "date": "2027-01-20",
+   "line": "L2",
+   "qty": "200",
+   "rate": "3.50",
+   "amount": "700.00"
+  }
+ ]
+}
