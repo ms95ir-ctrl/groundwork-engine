@@ -4,7 +4,7 @@
     uv run python scripts/handover_refresh.py                       # runs pytest for the count, offline for comments
     uv run python scripts/handover_refresh.py --skip-pytest --test-count "1533 passed, 1 skipped"   # fast hourly refresh
     uv run python scripts/handover_refresh.py --skip-pytest         # count shown as "not run in this refresh"
-    GH_TOKEN=... uv run python scripts/handover_refresh.py --fetch-comments --skip-pytest   # also read GitHub commit comments
+    GH_TOKEN=... GW_GITHUB_REPO=<owner>/<repo> uv run python scripts/handover_refresh.py --fetch-comments --skip-pytest
     uv run python scripts/handover_refresh.py --check               # exit 1 if the block in the file is out of date
 
 Only the text between the markers
@@ -17,7 +17,8 @@ scripts/status_report.py (imported, not copied), tool table from the catalog and
 whatever pytest printed (or what you pass with --test-count); nothing is estimated.
 
 Review comments: docs/evidence/review-comments.json holds one item per review point (commit, summary, status fixed |
-unfixed | unknown, evidence). `--fetch-comments` asks GitHub (`gh api`, token only from the environment, never printed) for the
+unfixed | unknown, evidence). `--fetch-comments` asks GitHub (`gh api`, token only from the environment, never printed; the repo
+slug comes from GW_GITHUB_REPO or `git remote get-url origin`, never from this file) for the
 comments on the commits of branch engine that have any, adds new ones as `unknown` (body read, not triaged) and keeps the status
 and evidence a person set. Offline or without a token the block says "not fetched" and shows the cached file as it is.
 """
@@ -39,7 +40,7 @@ from scripts import status_report as sr  # noqa: E402
 
 START = "<!-- handover:auto:start -->"
 END = "<!-- handover:auto:end -->"
-REPO = "ms95ir-ctrl/groundwork-engine"
+REPO_PLACEHOLDER = "<owner>/groundwork-engine"  # what the generated block shows; the real slug is never written to a file
 CAP_USD = 10.0
 HANDOVER = Path("docs/HANDOVER.md")
 COMMENTS = Path("docs/evidence/review-comments.json")
@@ -93,19 +94,30 @@ def run_pytest(root: Path) -> str:
 def load_comments(root: Path) -> dict:
     p = root / COMMENTS
     if not p.is_file():
-        return {"repo": REPO, "fetched": None, "items": []}
+        return {"fetched": None, "items": []}
     try:
         d = json.loads(p.read_text())
     except ValueError:
-        return {"repo": REPO, "fetched": None, "items": [], "broken": True}
-    d.setdefault("repo", REPO)
+        return {"fetched": None, "items": [], "broken": True}
+    d.pop("repo", None)  # the slug is never stored in the cache
     d.setdefault("fetched", None)
     d.setdefault("items", [])
     return d
 
 
-def comments_api(sha: str, repo: str = REPO) -> str:
-    """Exact gh api path Claude posts to: repos/<owner>/<repo>/commits/<sha>/comments."""
+def resolve_repo(root: Path, env=None) -> str | None:
+    """`owner/name` of the GitHub repo: GW_GITHUB_REPO if set, else parsed from `git remote get-url origin`, else None."""
+    env = os.environ if env is None else env
+    slug = (env.get("GW_GITHUB_REPO") or "").strip().strip("/")
+    if not slug:
+        url = _git(root, "remote", "get-url", "origin") or ""
+        m = re.search(r"github\.com[:/]+([^/\s]+/[^/\s]+?)(?:\.git)?/?$", url)
+        slug = m.group(1) if m else ""
+    return slug if re.fullmatch(r"[\w.-]+/[\w.-]+", slug) else None
+
+
+def comments_api(sha: str, repo: str) -> str:
+    """Exact gh api path commit comments are posted to: repos/<owner>/<repo>/commits/<sha>/comments."""
     return f"repos/{repo}/commits/{sha}/comments"
 
 
@@ -124,16 +136,18 @@ def _gh(args: list[str]):
     return json.loads(r.stdout or "null")
 
 
-def fetch_comments(root: Path, gh=_gh, now: dt.datetime | None = None) -> tuple[bool, str]:
+def fetch_comments(root: Path, gh=_gh, now: dt.datetime | None = None, repo: str | None = None) -> tuple[bool, str]:
     """Read commit comments from GitHub into the cache file. Returns (ok, one-line note). Never raises, never prints a token.
 
-    Comments are read with `gh api repos/ms95ir-ctrl/groundwork-engine/commits/<sha>/comments`
-    (GH_TOKEN from the environment). New comments are appended as status `unknown`; a status and
-    evidence a person already set are left alone.
+    Comments are read with `gh api repos/<owner>/<repo>/commits/<sha>/comments` (GH_TOKEN from the environment; repo from
+    `repo`, GW_GITHUB_REPO or the origin remote). New comments are appended as status `unknown`; a status and evidence a
+    person already set are left alone. The repo slug is not written to the cache or the document.
     """
     cache = load_comments(root)
+    repo = repo or resolve_repo(root)
+    if not repo:
+        return False, "not fetched (RuntimeError: repo unknown; set GW_GITHUB_REPO=<owner>/<repo> or add an origin remote)"
     try:
-        repo = cache.get("repo") or REPO
         commits = gh([f"repos/{repo}/commits?sha=engine&per_page=100"])
         seen = {str(i.get("id")) for i in cache["items"] if i.get("id") is not None}
         for c in commits or []:
@@ -200,7 +214,7 @@ def render_block(root: Path, test_line: str, comments_note: str, git: dict | Non
     else:
         L += ["None: every tool has live evidence and is clean on its latest run."]
     L += ["", "### Review comments", "",
-          f"GitHub commit comments ({cm['repo']}): {comments_note}. Cache `docs/evidence/review-comments.json`"
+          f"GitHub commit comments ({REPO_PLACEHOLDER}): {comments_note}. Cache `docs/evidence/review-comments.json`"
           f"{', last fetched ' + cm['fetched'] if cm.get('fetched') else ', never fetched by a script'}.", ""]
     if cm.get("broken"):
         L += ["The cache file is not valid JSON; fix it.", ""]
@@ -244,7 +258,7 @@ def main(argv: list[str] | None = None) -> int:
     if a.fetch_comments:
         _, note = fetch_comments(root)
     else:
-        note = "not fetched in this refresh (run with --fetch-comments and GH_TOKEN in the environment)"
+        note = "not fetched in this refresh (run with --fetch-comments, GH_TOKEN and GW_GITHUB_REPO in the environment)"
     new = replace_block(text, render_block(root, test_line, note))
     if a.check:
         print("up to date" if new == text else "STALE: run scripts/handover_refresh.py")

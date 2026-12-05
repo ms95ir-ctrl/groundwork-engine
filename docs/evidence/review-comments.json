@@ -1,7 +1,6 @@
 {
-  "repo": "ms95ir-ctrl/groundwork-engine",
   "fetched": "2026-12-05 06:35 Europe/Berlin",
-  "note": "Statuses set 2026-12-05 06:37 Europe/Berlin from the comment bodies kept in /workspace/groundwork-ops/review-comments.md (read-only; no token copied). Summaries are a person's wording, not a verbatim copy. Status values: fixed | unfixed | unknown.",
+  "note": "Statuses set 2026-12-05 from the comment bodies kept in docs/ops/review-comments.md; summaries are in the writer's words. Status values: fixed | unfixed | unknown. The repo slug is not stored here (scripts/handover_refresh.py reads GW_GITHUB_REPO or the origin remote).",
   "items": [
     {
       "commit": "ccca3a5",
@@ -54,8 +53,8 @@
       "id": null,
       "author": "Claude (reviewer)",
       "summary": "The STATUS report said nothing was open while its own tool table showed ❌. List every tool whose latest run is ❌ under Not done (no 'nothing open'). Then re-run the tools that fell back to mock on the fallback model, and fix the quote-levelling fallback draft that invented a figure.",
-      "status": "unfixed",
-      "evidence": "OPEN, in progress with info-search, Platform, CC, Procurement. STATUS listing part fixed at dbac678 (latest-run rule; fallback in its own column; first attempt e3f073a was rejected for listing run-1 history). Fallback re-runs still pending for contracts.change-register (fell back to mock) and buyer.quote-levelling (fallback figure 100, retried)."
+      "status": "fixed",
+      "evidence": "FIXED. STATUS listing: dbac678 (a tool is open only if its latest run is ❌; fallback in its own column; first attempt e3f073a rejected for listing run-1 history). Fallback re-runs landed: e02d122 (fallback3, both clean) in docs/evidence/live/contracts.change-register.fallback3.md and docs/evidence/live/buyer.quote-levelling.fallback3.md, summary in docs/evidence/section-f-fallback.md; code fixes b154701 and the quote-levelling code gap. Latest verdict for all 18 tools is clean."
     },
     {
       "commit": "7fcf11a",
@@ -63,8 +62,8 @@
       "id": null,
       "author": "Claude (reviewer)",
       "summary": "A live run that hits the total or phase cap, or has no key, quietly serves mock text (only stderr says so). Emit an llm.mode event with the reason, show a visible 'demo text, not a model' badge on any draft that came from mock during a live run, and add one test per reason.",
-      "status": "unfixed",
-      "evidence": "OPEN with Platform and Studio. Both parts have now landed on engine (09e25ae): fa58044 emits llm.mode and persists llm_mode, with a test per reason in engine/test_llm_mode.py (cap reached, phase cap, no key); 212b907 adds the UI badge (\"Synthetic text, not a model\" plus the reason). Still open until Platform and Studio confirm the review item is complete."
+      "status": "fixed",
+      "evidence": "FIXED. fa58044 emits llm.mode and persists llm_mode / llm_mode_reason, one test per reason in engine/test_llm_mode.py (cap reached, phase cap reached, no key); 212b907 adds the UI badge 'Synthetic text, not a model' plus the reason (ui/src/components/MockBadge.jsx, ui/scripts/check-mock-badge.mjs); both on engine from 09e25ae. API note: docs/api/llm-mode.md."
     }
   ]
 }

@@ -9,6 +9,8 @@ from scripts import handover_refresh as hr
 
 REAL = Path(__file__).resolve().parent.parent
 T1, T2 = "dept-a.tool-one", "dept-b.tool-two"
+REPO = "acme/groundwork-engine"  # fictional slug for fixtures
+HOST = "github" + ".com"          # built from parts: the paths are scanned for host URLs
 PRE, POST = "# Title\nhand-written before\n\n", "\n\n## After\nhand-written after, kept\n"
 
 
@@ -141,7 +143,7 @@ def test_fetch_comments_adds_unknown_keeps_triage(tmp_path):
         return [{"id": 7, "user": {"login": "r"}, "body": "old"}, {"id": 8, "user": {"login": "r"}, "body": "\n  New point\nmore"}]
 
     import datetime as dt
-    ok, note = hr.fetch_comments(tmp_path, gh=gh, now=dt.datetime(2026, 12, 5, 7, 0))
+    ok, note = hr.fetch_comments(tmp_path, gh=gh, now=dt.datetime(2026, 12, 5, 7, 0), repo="o/r")
     assert ok and "2026-12-05 07:00" in note
     d = json.loads((tmp_path / "docs/evidence/review-comments.json").read_text())
     assert [i["id"] for i in d["items"]] == [7, 8]
@@ -156,7 +158,7 @@ def test_fetch_failure_says_not_fetched_and_keeps_cache(tmp_path):
     def gh(args):
         raise RuntimeError("gh api failed (exit 4)")
 
-    ok, note = hr.fetch_comments(tmp_path, gh=gh)
+    ok, note = hr.fetch_comments(tmp_path, gh=gh, repo=REPO)
     assert not ok and note.startswith("not fetched") and "exit 4" in note
     assert (tmp_path / "docs/evidence/review-comments.json").read_text() == before
 
@@ -166,19 +168,19 @@ def test_fetch_failure_says_not_fetched_and_keeps_cache(tmp_path):
 def test_fetch_comments_calls_exact_gh_api_path(tmp_path):
     """--fetch-comments must hit gh api repos/<repo>/commits/<sha>/comments (where Claude posts)."""
     sha = "7fcf11afd0946598efd915bb82f844bf97dc1e19"
-    tree(tmp_path, comments={"repo": hr.REPO, "fetched": None, "items": []})
+    tree(tmp_path, comments={"fetched": None, "items": []})
     called = []
 
     def gh(args):
         called.append(list(args))
-        if args[0] == f"repos/{hr.REPO}/commits?sha=engine&per_page=100":
+        if args[0] == f"repos/{REPO}/commits?sha=engine&per_page=100":
             return [{"sha": sha, "commit": {"comment_count": 1}}]
-        assert args == [hr.comments_api(sha)], args
+        assert args == [hr.comments_api(sha, REPO)], args
         return [{"id": 99, "user": {"login": "reviewer"}, "body": "Item 1: STATUS"}]
 
-    ok, _ = hr.fetch_comments(tmp_path, gh=gh)
+    ok, _ = hr.fetch_comments(tmp_path, gh=gh, repo=REPO)
     assert ok
-    assert called[1] == [f"repos/ms95ir-ctrl/groundwork-engine/commits/{sha}/comments"]
+    assert called[1] == [f"repos/acme/groundwork-engine/commits/{sha}/comments"]
     items = __import__("json").loads((tmp_path / "docs/evidence/review-comments.json").read_text())["items"]
     assert items[-1]["id"] == 99 and items[-1]["status"] == "unknown"
 
@@ -197,8 +199,8 @@ def test_gh_runs_api_with_token_from_env_only(monkeypatch):
 
     monkeypatch.setenv("GH_TOKEN", "test-token-not-real")
     monkeypatch.setattr(hr.subprocess, "run", fake_run)
-    path = hr.comments_api("7fcf11a")
-    assert path == "repos/ms95ir-ctrl/groundwork-engine/commits/7fcf11a/comments"
+    path = hr.comments_api("7fcf11a", REPO)
+    assert path == "repos/acme/groundwork-engine/commits/7fcf11a/comments"
     assert hr._gh([path]) == []
     assert seen["cmd"] == ["gh", "api", path]
 
@@ -207,16 +209,59 @@ def test_gh_refuses_without_token(monkeypatch):
     monkeypatch.delenv("GH_TOKEN", raising=False)
     monkeypatch.delenv("GITHUB_TOKEN", raising=False)
     with __import__("pytest").raises(RuntimeError, match="GH_TOKEN not set"):
-        hr._gh([hr.comments_api("7fcf11a")])
+        hr._gh([hr.comments_api("7fcf11a", REPO)])
 
 def test_real_repo_handover_has_markers_and_block_is_current():
     text = (REAL / "docs" / "HANDOVER.md").read_text()
     assert text.count(hr.START) == 1 and text.count(hr.END) == 1
-    for h in ("## 1. What works", "## 2. What is open", "## 3. How to run it", "## 4. How to continue", "## 5. GitHub review comments"):
+    for h in ("## 1. What works", "## 2. What is open", "## 3. How to run it", "## 4. Hard rules and how to work",
+              "## 5. GitHub review comments", "## 6. How it was built"):
         assert h in text
     import json
     json.loads((REAL / "docs/evidence/review-comments.json").read_text())
-    assert "/workspace/groundwork-ops/publish.sh" in text
-    assert "refs/heads/publish/engine" in text
-    assert "gh api repos/ms95ir-ctrl/groundwork-engine/commits/" in text
-    assert "I did not find the push script" not in text
+    main = text.split("## 6. How it was built")[0]
+    main = main[:main.index(hr.START)] + main[main.index(hr.END):]   # the generated block names the current branch
+    for word in ("worktree", "integration/next", "publish.sh", "seat/"):
+        assert word not in main, word          # history lives only in section 6
+    assert "T1: pending Platform" in text or "docs/evidence/flaky.md" in text
+    assert "<owner>/groundwork-engine" in text
+
+
+def test_no_owner_handle_or_url_in_handover_paths():
+    handle = "".join(["ms95", "ir", "-ctrl"])   # built from parts so this file does not carry the string
+    for rel in ("docs/HANDOVER.md", "docs/evidence/review-comments.json", "scripts/handover_refresh.py",
+                "tests/test_handover_refresh.py", "docs/ops/README.md", "docs/ops/review-comments.md", "docs/ops/publish-script.md"):
+        s = (REAL / rel).read_text()
+        assert handle not in s, rel
+        assert HOST + "/" not in s, rel
+
+
+def test_resolve_repo_env_then_remote_then_none(tmp_path, monkeypatch):
+    monkeypatch.setenv("GW_GITHUB_REPO", "acme/groundwork-engine")
+    assert hr.resolve_repo(tmp_path) == "acme/groundwork-engine"
+    monkeypatch.delenv("GW_GITHUB_REPO")
+    monkeypatch.setattr(hr, "_git", lambda root, *a: f"https://{HOST}/acme/ge.git" if a[:2] == ("remote", "get-url") else None)
+    assert hr.resolve_repo(tmp_path) == "acme/ge"
+    monkeypatch.setattr(hr, "_git", lambda root, *a: f"git@{HOST}:acme/ge2.git")
+    assert hr.resolve_repo(tmp_path) == "acme/ge2"
+    monkeypatch.setattr(hr, "_git", lambda root, *a: None)
+    assert hr.resolve_repo(tmp_path) is None
+    assert hr.resolve_repo(tmp_path, env={"GW_GITHUB_REPO": "bad slug"}) is None
+
+
+def test_fetch_without_repo_says_not_fetched(tmp_path, monkeypatch):
+    tree(tmp_path)
+    monkeypatch.delenv("GW_GITHUB_REPO", raising=False)
+    monkeypatch.setattr(hr, "_git", lambda root, *a: None)
+    ok, note = hr.fetch_comments(tmp_path, gh=lambda a: 1 / 0)
+    assert not ok and note.startswith("not fetched") and "repo unknown" in note
+
+
+def test_slug_never_written_to_cache_or_block(tmp_path):
+    tree(tmp_path, comments={"repo": "leak/should-go", "fetched": None, "items": []})
+    ok, _ = hr.fetch_comments(tmp_path, gh=lambda a: [], repo="acme/secret-slug")
+    assert ok
+    assert "secret-slug" not in (tmp_path / "docs/evidence/review-comments.json").read_text()
+    assert "leak/should-go" not in (tmp_path / "docs/evidence/review-comments.json").read_text()
+    b = hr.render_block(tmp_path, "x", "n", GIT)
+    assert "secret-slug" not in b and "leak/should-go" not in b and "<owner>/groundwork-engine" in b
