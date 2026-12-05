@@ -15,12 +15,12 @@ export default function Feed({ feed, state }) {
   return (
     <section className="panel" aria-labelledby="feed-h" data-testid="feed">
       <h2 id="feed-h" className="panel-h">Activity feed</h2>
-      <div role="tablist" aria-label="Feed filter" className="flex gap-1 px-2 pt-2 pb-1 overflow-x-auto">
+      <div role="tablist" aria-label="Feed filter" className="flex flex-wrap gap-2 px-2 pt-2 pb-1 min-w-0">
         {TABS.map((t) => {
           const n = feed.filter((f) => inTab(f, t)).length;
           return (
             <button key={t} data-testid={`feed-tab-${t}`} role="tab" aria-selected={tab === t} onClick={() => setTab(t)}
-              className={`px-2.5 py-1 rounded text-xs font-mono whitespace-nowrap border focus-visible:outline focus-visible:outline-2 focus-visible:outline-info ${tab === t ? 'border-info bg-info/10' : 'border-line text-mute hover:bg-line/60'}`}>
+              className={`px-2.5 py-1 rounded text-xs font-mono whitespace-nowrap shrink-0 border focus-visible:outline focus-visible:outline-2 focus-visible:outline-info ${tab === t ? 'border-info bg-info/10' : 'border-line text-mute hover:bg-line/60'}`}>
               {t} <span className={t === 'Errors' && n ? 'text-bad' : 'text-mute'}>{n}</span>
             </button>
           );

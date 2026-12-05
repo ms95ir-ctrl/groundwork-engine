@@ -22,9 +22,16 @@ export default function RequestBox({ tools, running, onConfirm, onChange }) {
       <h2 id="req-h" className="panel-h">Ask the Coordinator <span>plain request</span></h2>
       <form onSubmit={submit} className="p-2 flex flex-col sm:flex-row gap-2">
         <label htmlFor="req-in" className="sr-only">Describe what you need</label>
-        <input id="req-in" data-testid="request-input" value={text} onChange={(e) => setText(e.target.value)} disabled={running}
-          placeholder="e.g. Check this month's valuation against measured quantities"
-          className="flex-1 min-w-0 bg-bg border border-line rounded px-2 py-1.5 text-sm disabled:opacity-40" />
+        <div className="flex-1 min-w-0 grid">
+          <textarea id="req-in" data-testid="request-input" rows={1} value={text} onChange={(e) => setText(e.target.value)} disabled={running}
+            placeholder="e.g. Check this month's valuation against measured quantities"
+            onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); e.currentTarget.form?.requestSubmit(); } }}
+            className="col-start-1 row-start-1 w-full resize-none overflow-hidden bg-bg border border-line rounded px-2 py-1.5 text-base sm:text-sm leading-snug disabled:opacity-40" />
+          {/* Invisible sizer: same padding/font/border as the field, so wrapped text is never clipped. */}
+          <div aria-hidden className="col-start-1 row-start-1 invisible whitespace-pre-wrap break-words overflow-hidden px-2 py-1.5 text-base sm:text-sm leading-snug border border-transparent rounded pointer-events-none">
+            {(text || "e.g. Check this month's valuation against measured quantities") + "\n"}
+          </div>
+        </div>
         <button data-testid="request-submit" className="btn" disabled={busy || running || !text.trim()}>{busy ? 'Routing' : 'Route request'}</button>
       </form>
       {err && <p role="alert" className="px-3 pb-2 text-sm text-bad">{err}</p>}
