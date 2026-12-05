@@ -41,7 +41,7 @@ def test_dry_run_prints_plan(capsys, tmp_path):
 def test_selectors_use_testids_only():
     assert all("data-testid" in v for v in s.SEL.values())
 
-    for key in ("crew_handover", "feed_tab_crew", "chat_input", "chat_send", "unverified_badge", "unverified_finding_link"):
+    for key in ("crew_handover", "feed_tab_crew", "chat_input", "chat_send", "unverified_badge", "unverified_finding_link", "mock_badge"):
         assert key in s.SEL
 
 
@@ -53,7 +53,7 @@ def test_planned_shots_at_390_adds_feed_tabs_chat_and_findings(tmp_path):
     for k in (
         "overview", "route", "signoff", "finished", "unverified",
         "feed-all", "feed-agent", "feed-crew", "feed-code", "feed-sign-off", "feed-errors",
-        "chat", "findings",
+        "chat", "findings", "mock-badge",
     ):
         assert k in kinds, k
     extras = [x for x in shots if x["kind"] in {
@@ -61,7 +61,10 @@ def test_planned_shots_at_390_adds_feed_tabs_chat_and_findings(tmp_path):
     }]
     assert extras and all(x["tool"] == "site-gate.daily-site-report" for x in extras)
     assert all(x["path"].parent == tmp_path for x in extras)
-    assert len(shots) == 1 + 3 * len(s.CREW_TOOLS) + 6 + 2 + 1
+    badge = next(x for x in shots if x["kind"] == "mock-badge")
+    assert badge["name"] == "mock-badge" and badge["path"].name == "mock-badge.png"
+    assert badge["tool"] == "qs-office.monthly-valuation-check"
+    assert len(shots) == 1 + 3 * len(s.CREW_TOOLS) + 6 + 2 + 1 + 1
 
 
 def test_dry_run_width_390_lists_mobile_shots_and_defaults_out_dir(capsys):
@@ -75,8 +78,9 @@ def test_dry_run_width_390_lists_mobile_shots_and_defaults_out_dir(capsys):
     assert "docs/shots/390/daily-site-report-chat.png" in out
     assert "docs/shots/390/daily-site-report-findings.png" in out
     assert "docs/shots/390/change-register-unverified.png" in out
+    assert "docs/shots/390/mock-badge.png" in out
     assert "docs/shots/overview.png " not in out
-    assert out.count(".png") == 19
+    assert out.count(".png") == 20
 
 
 def test_viewport_for_390_and_default():

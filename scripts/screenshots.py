@@ -11,7 +11,7 @@
 Server: the same stack as `sh demo.sh` — uvicorn api.app:app (which mounts ui/dist), mock LLM,
 GW_MOCK=1, GW_MOCK_STEP_MS=0, no OPENROUTER_API_KEY / GW_LIVE, a fresh GROUNDWORK_DATA / temp DB
 (an old DB crashes minutes-action-tracker). Nothing in api/ or ui/ is edited. Binds 127.0.0.1
-on ${PORT:-a free port} and stops cleanly at the end. The extra shot docs/shots/change-register-unverified.png is taken against ui/fixtures/replay_unverified.py (default port 8010): recorded drafts through the real engine, no key, no model call. --width 390 writes a mobile set under docs/shots/390/ (same crew shots plus every feed tab, chat, and findings with explain) and does not overwrite the desktop PNGs.
+on ${PORT:-a free port} and stops cleanly at the end. The extra shot docs/shots/change-register-unverified.png is taken against ui/fixtures/replay_unverified.py (default port 8010): recorded drafts through the real engine, no key, no model call. --width 390 writes a mobile set under docs/shots/390/ (same crew shots plus every feed tab, chat, findings with explain, and one mock-badge shot at ?fallback=no-key) and does not overwrite the desktop PNGs.
 
 UI build: the served tree is <repo>/ui/dist (same as demo.sh). Rebuild with scripts/build_ui.sh
 when that directory is missing. Selectors are the data-testid names Studio announced; they live
@@ -97,6 +97,7 @@ SEL = {
     "chat_send": '[data-testid="chat-send"]',
     "unverified_badge": '[data-testid="unverified-badge"]',
     "unverified_finding_link": '[data-testid="unverified-finding-link"]',
+    "mock_badge": '[data-testid="mock-badge"]',
 }
 
 # All catalogued tools are served on this tree. Leave empty unless a tool is absent again.
@@ -112,7 +113,8 @@ def planned_shots(out_dir: Path, width: int = WIDTH) -> list[dict]:
     """Overview, then per crew tool: route confirm, waiting sign-off with the crew visible, finished,
     then the recorded unverified change-register case (replay fixture, no model call).
 
-    At width 390, also plan every feed tab plus chat and findings-with-explain for MOBILE_EXTRA_TOOL.
+    At width 390, also plan every feed tab plus chat and findings-with-explain for MOBILE_EXTRA_TOOL,
+    and one mock-badge shot (live-to-mock 'no key' fallback at ?fallback=no-key; no model call).
     """
     shots = [{"name": "overview", "tool": None, "kind": "overview", "path": out_dir / "overview.png"}]
     for t in CREW_TOOLS:
@@ -147,6 +149,13 @@ def planned_shots(out_dir: Path, width: int = WIDTH) -> list[dict]:
         "kind": "unverified",
         "path": out_dir / "change-register-unverified.png",
     })
+    if width == MOBILE_WIDTH:
+        shots.append({
+            "name": "mock-badge",
+            "tool": "qs-office.monthly-valuation-check",
+            "kind": "mock-badge",
+            "path": out_dir / "mock-badge.png",
+        })
     return shots
 
 
@@ -412,8 +421,11 @@ def _crew_run(page, base: str, tool: str, shots: dict, result: dict, PWTimeout) 
                      return b && b.getAttribute('data-available') === 'true'; }""",
         arg=tool, timeout=30_000)
     page.fill(SEL["request_input"], CREW_TOOLS[tool])
-    page.click(SEL["request_submit"])
+    # Studio's wrapping textarea: Enter (no Shift) still submits via form.requestSubmit().
+    page.locator(SEL["request_input"]).press("Enter")
     page.wait_for_selector(SEL["route_confirm"], timeout=15_000)
+    if "Enter submitted the wrapped request box" not in result.setdefault("notes", []):
+        result["notes"].append("Enter submitted the wrapped request box")
     page.wait_for_selector(SEL["route_pick"], timeout=5_000)
     page.wait_for_selector(SEL["route_reason"], timeout=5_000)
     pick = page.inner_text(SEL["route_pick"]) or ""
@@ -669,6 +681,116 @@ def _unverified(page, base: str, shot: dict, result: dict, PWTimeout) -> None:
     _shoot(page, shot["path"], result, shot["name"], PWTimeout)
 
 
+class NoKeyFallbackServer:
+    """Real engine + Llm(mode='live') with no key and GW_MOCK unset.
+
+    A live call falls back to mock with reason 'no key' (local mock text, no
+    network). Used only for the 390 px mock-badge shot. Cost log must have no
+    live lines.
+    """
+
+    def __init__(self, port: int):
+        self.port, self.tmp = port, Path(tempfile.mkdtemp(prefix="gw-nokey-shots-"))
+        self.server = self.thread = self.llm = None
+        self.cost_log = self.tmp / "cost-log.jsonl"
+
+    def start(self):
+        import uvicorn
+        from api.app import create_app
+        from engine.runner import Engine
+        from engine.store import Store
+        from models.llm import Llm
+        os.environ["GROUNDWORK_DATA"] = str(self.tmp)
+        os.environ["GW_MOCK_STEP_MS"] = "0"
+        os.environ.pop("OPENROUTER_API_KEY", None)
+        os.environ.pop("GW_LIVE", None)
+        os.environ.pop("GW_MOCK", None)  # complete() would otherwise force mock with no llm.mode event
+        os.environ.pop("GROUNDWORK_LLM_MODE", None)
+        self.llm = Llm(mode="live", cost_log=self.cost_log)
+        if self.llm.mode != "live":
+            raise RuntimeError(f"NoKeyFallbackServer: Llm.mode is {self.llm.mode!r}, not live")
+        engine = Engine(Store(str(self.tmp / "engine.db")), self.llm)
+        engine.step_delay_ms = 0
+        cfg = uvicorn.Config(create_app(engine), host="127.0.0.1", port=self.port, log_level="warning")
+        self.server = uvicorn.Server(cfg)
+        self.thread = threading.Thread(target=self.server.run, daemon=True)
+        self.thread.start()
+        t0 = time.time()
+        while not self.server.started:
+            if time.time() - t0 > 30 or not self.thread.is_alive():
+                raise RuntimeError("no-key fallback server did not start")
+            time.sleep(0.05)
+
+    def check_cost_log(self):
+        if not self.cost_log.is_file():
+            return
+        import json
+        live = []
+        for line in self.cost_log.read_text().splitlines():
+            if not line.strip():
+                continue
+            e = json.loads(line)
+            if e.get("mode") == "live":
+                live.append(e)
+        if live:
+            raise RuntimeError(f"no-key fallback cost log has {len(live)} live line(s); refusing to keep the shot")
+
+    def stop(self):
+        if self.server:
+            self.server.should_exit = True
+        if self.thread:
+            self.thread.join(timeout=15)
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+
+def _shoot_mock_badge(page, base: str, shot: dict, result: dict, PWTimeout) -> None:
+    """Open ?tool=...&run=1&fallback=no-key, wait for the badge, confirm its copy, shoot."""
+    tool = shot["tool"]
+    page.goto(f"{base}/?tool={tool}&run=1&fallback=no-key")
+    page.wait_for_selector(SEL["mock_badge"], timeout=SIGNOFF_TIMEOUT_MS)
+    page.wait_for_selector(SEL["signoff_ready"], timeout=SIGNOFF_TIMEOUT_MS)
+    badge = page.locator(SEL["mock_badge"]).first
+    reason = badge.get_attribute("data-reason") or ""
+    text = (badge.inner_text() or "").replace("\n", " ").strip()
+    label = badge.get_attribute("aria-label") or ""
+    if reason != "no key":
+        raise PWTimeout(f"mock-badge data-reason={reason!r}, expected 'no key'")
+    if "Synthetic text, not a model" not in text or "no model key set" not in text:
+        raise PWTimeout(f"mock-badge text missing expected copy: {text!r}")
+    if "Synthetic text, not a model" not in label or "no model key set" not in label:
+        raise PWTimeout(f"mock-badge aria-label missing expected copy: {label!r}")
+    result.setdefault("notes", []).append(f"mock-badge visible ({text})")
+    page.locator(SEL["mock_badge"]).first.scroll_into_view_if_needed()
+    _shoot(page, shot["path"], result, shot["name"], PWTimeout)
+
+
+def take_mock_badge_shot(out_dir: Path, result: dict, width: int = WIDTH) -> None:
+    """390 px only: live-to-mock 'no key' badge at ?fallback=no-key. No-op at other widths."""
+    from playwright.sync_api import sync_playwright, TimeoutError as PWTimeout
+    shot = result.pop("_mock_badge", None)
+    if shot is None:
+        return
+    srv = NoKeyFallbackServer(free_port())
+    srv.start()
+    try:
+        with sync_playwright() as p:
+            browser = launch_browser(p)
+            ctx = browser.new_context(viewport=viewport_for(width))
+            page = ctx.new_page()
+            try:
+                _shoot_mock_badge(page, f"http://127.0.0.1:{srv.port}", shot, result, PWTimeout)
+                srv.check_cost_log()
+            except (PWTimeout, TimeoutError, RuntimeError) as e:
+                result["failed"].append(
+                    ("mock-badge", f"mock-badge shot failed: {str(e).splitlines()[0]}")
+                )
+                if shot["path"].exists() and shot["name"] not in result["ok"]:
+                    shot["path"].unlink()
+            browser.close()
+    finally:
+        srv.stop()
+
+
 def take_shots(base: str, out_dir: Path, width: int = WIDTH) -> dict:
     from playwright.sync_api import sync_playwright, TimeoutError as PWTimeout
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -676,9 +798,13 @@ def take_shots(base: str, out_dir: Path, width: int = WIDTH) -> dict:
     plan = planned_shots(out_dir, width=width)
     by_tool: dict[str, dict] = {}
     unverified = None
+    mock_badge = None
     for s in plan:
         if s["kind"] == "unverified":
             unverified = s
+            continue
+        if s["kind"] == "mock-badge":
+            mock_badge = s
             continue
         if s["tool"]:
             by_tool.setdefault(s["tool"], {})[s["kind"]] = s
@@ -700,6 +826,7 @@ def take_shots(base: str, out_dir: Path, width: int = WIDTH) -> dict:
                 result["failed"].append((tool, f"crew shots failed (run-status={_status(page) or '?'}): {str(e).splitlines()[0]}"))
         browser.close()
     result["_unverified"] = unverified
+    result["_mock_badge"] = mock_badge
     return result
 
 
@@ -787,6 +914,7 @@ def main(argv=None) -> int:
         finally:
             srv.stop()
     take_unverified_shot(out_dir, res, width=width)
+    take_mock_badge_shot(out_dir, res, width=width)
     print("saved:", ", ".join(res["ok"]) or "none")
     for tool, why in res.get("skipped") or []:
         print(f"SKIPPED {tool}: {why}")
