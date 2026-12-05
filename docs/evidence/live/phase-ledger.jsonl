@@ -249,3 +249,11 @@
 {"ts": "2026-12-05T06:16:29", "tool_id": "planner.monthly-update-review", "tokens": 399, "usd": 0.00025061, "phase": "F-FALLBACK"}
 {"ts": "2026-12-05T06:16:30", "tool_id": "planner.monthly-update-review", "tokens": 532, "usd": 0.00032508, "phase": "F-FALLBACK"}
 {"ts": "2026-12-05T06:16:32", "tool_id": "planner.monthly-update-review", "tokens": 3516, "usd": 0.00253152, "phase": "F-FALLBACK"}
+{"ts": "2026-12-05T06:42:49", "tool_id": "contracts.change-register", "tokens": 831, "usd": 0.00051349, "phase": "F-FALLBACK"}
+{"ts": "2026-12-05T06:42:50", "tool_id": "contracts.change-register", "tokens": 1167, "usd": 0.00075993, "phase": "F-FALLBACK"}
+{"ts": "2026-12-05T06:42:51", "tool_id": "contracts.change-register", "tokens": 741, "usd": 0.00044779, "phase": "F-FALLBACK"}
+{"ts": "2026-12-05T06:42:52", "tool_id": "contracts.change-register", "tokens": 898, "usd": 0.00064656, "phase": "F-FALLBACK"}
+{"ts": "2026-12-05T06:42:57", "tool_id": "buyer.quote-levelling", "tokens": 299, "usd": 0.00021229, "phase": "F-FALLBACK"}
+{"ts": "2026-12-05T06:42:58", "tool_id": "buyer.quote-levelling", "tokens": 1149, "usd": 0.00069551, "phase": "F-FALLBACK"}
+{"ts": "2026-12-05T06:43:00", "tool_id": "buyer.quote-levelling", "tokens": 550, "usd": 0.0003905, "phase": "F-FALLBACK"}
+{"ts": "2026-12-05T06:43:01", "tool_id": "buyer.quote-levelling", "tokens": 717, "usd": 0.00047943, "phase": "F-FALLBACK"}

@@ -249,3 +249,11 @@
 {"tool_id": "planner.monthly-update-review", "mode": "live", "model": "openrouter/meta-llama/llama-3.3-70b-instruct", "tokens": 399, "usd": 0.00025061, "ts": "2026-12-05T06:16:29"}
 {"tool_id": "planner.monthly-update-review", "mode": "live", "model": "openrouter/meta-llama/llama-3.3-70b-instruct", "tokens": 532, "usd": 0.00032508, "ts": "2026-12-05T06:16:30"}
 {"tool_id": "planner.monthly-update-review", "mode": "live", "model": "openrouter/meta-llama/llama-3.3-70b-instruct", "tokens": 3516, "usd": 0.00253152, "ts": "2026-12-05T06:16:32"}
+{"tool_id": "contracts.change-register", "mode": "live", "model": "openrouter/meta-llama/llama-3.3-70b-instruct", "tokens": 831, "usd": 0.00051349, "ts": "2026-12-05T06:42:49"}
+{"tool_id": "contracts.change-register", "mode": "live", "model": "openrouter/meta-llama/llama-3.3-70b-instruct", "tokens": 1167, "usd": 0.00075993, "ts": "2026-12-05T06:42:50"}
+{"tool_id": "contracts.change-register", "mode": "live", "model": "openrouter/meta-llama/llama-3.3-70b-instruct", "tokens": 741, "usd": 0.00044779, "ts": "2026-12-05T06:42:51"}
+{"tool_id": "contracts.change-register", "mode": "live", "model": "openrouter/meta-llama/llama-3.3-70b-instruct", "tokens": 898, "usd": 0.00064656, "ts": "2026-12-05T06:42:52"}
+{"tool_id": "buyer.quote-levelling", "mode": "live", "model": "openrouter/meta-llama/llama-3.3-70b-instruct", "tokens": 299, "usd": 0.00021229, "ts": "2026-12-05T06:42:57"}
+{"tool_id": "buyer.quote-levelling", "mode": "live", "model": "openrouter/meta-llama/llama-3.3-70b-instruct", "tokens": 1149, "usd": 0.00069551, "ts": "2026-12-05T06:42:58"}
+{"tool_id": "buyer.quote-levelling", "mode": "live", "model": "openrouter/meta-llama/llama-3.3-70b-instruct", "tokens": 550, "usd": 0.0003905, "ts": "2026-12-05T06:43:00"}
+{"tool_id": "buyer.quote-levelling", "mode": "live", "model": "openrouter/meta-llama/llama-3.3-70b-instruct", "tokens": 717, "usd": 0.00047943, "ts": "2026-12-05T06:43:01"}

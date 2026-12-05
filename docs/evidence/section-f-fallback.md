@@ -7,11 +7,11 @@ A second live run of all 18 catalog tools on the fallback model from `config/mod
   (`--model` already existed; no new override was added).
 - Phase: `GW_PHASE=F-FALLBACK`, cap USD 1.00. The key was read from the environment and never printed.
 - Drafts: `docs/evidence/live/<tool-id>.fallback1.md` (first-run and earlier rerun files are kept).
-- Ledger: `docs/evidence/live-runs.jsonl` (6 fields), 251 lines, exact sum USD 0.070543735 (was 237 lines / USD 0.061639138 after fallback1).
-- This phase (F-FALLBACK, cap USD 1.00): USD 0.026684335 over 63 calls (under the cap; the run was not stopped). fallback1 was USD 0.017779738 over 49 calls; fallback2 added USD 0.008904597 over 14 calls.
+- Ledger: `docs/evidence/live-runs.jsonl` (6 fields), 259 lines, exact sum USD 0.074689235 (was 251 lines / USD 0.070543735 after fallback2).
+- This phase (F-FALLBACK): USD 0.030829835 over 71 calls. Cap was USD 1.00 through fallback2; raised to USD 1.50 for fallback3 only. fallback1 was USD 0.017779738 over 49 calls; fallback2 added USD 0.008904597 over 14 calls; fallback3 added USD 0.004145500 over 8 calls.
 - Previous ledger total before this phase was USD 0.04385940 (188 lines).
 - Phase map rebuilt with `scripts/phase_ledger.py --cost-log var/cost-log.jsonl`.
-- `scripts/check_live_evidence.py --expected-total 0.070543735`: 5 PASS.
+- `scripts/check_live_evidence.py --expected-total 0.074689235`: 5 PASS.
 
 Primary in the table is the first gpt-4o-mini run (`<tool-id>.md`). Where a later gpt-4o-mini rerun is the current
 reference (prompt or guard fixes), it is named in the notes. Engine verdicts are `verified` / `unsupported_figures` /
@@ -96,3 +96,34 @@ fallback2 spend USD 0.008904597 (14 calls). F-FALLBACK total USD 0.026684335 (63
 | REVIEW1 | 0.00145485 |
 | F-FALLBACK | 0.026684335 |
 | **Ledger total** | **0.070543735** |
+
+
+## fallback3 (after change-register id assignment and quote-levelling code gaps)
+
+One live re-run of the two tools still open after fallback2, on the same fallback model
+(`openrouter/meta-llama/llama-3.3-70b-instruct`), `GW_PHASE=F-FALLBACK`, phase cap USD 1.50,
+`--rerun-tag fallback3 --item F`. Code fixes already on engine: `b154701` (change-register assigns
+`CR-001`… in code when an id is missing, `'not given'`, or colliding) and `2b6cb05` (quote-levelling
+`calc.gaps()` / `DATA.gaps[].qty_gap`, prompt copies and forbids arithmetic). First-run, fallback1 and
+fallback2 files are kept. The key was never printed. No further Section F runs after this unless asked.
+
+| Tool | Previous latest fallback | fallback3 | Engine verdict |
+| --- | --- | --- | --- |
+| contracts.change-register | fallback2 failed in calculate after three clean agent steps (study wrote `change_id` `'not given'`), USD 0.001720, 3 calls | **done**, clean, no retry, USD 0.002368, 4 calls (gather, normalise, study, narrative) | all four verified, no retry |
+| buyer.quote-levelling | fallback1 done, study retried once (invented 100 = 1200−1100; retry quoted `1200 - 1100`), USD 0.002037, 5 calls | **done**, clean, no retry, USD 0.001778, 4 calls (get-data, normalise, study, check) | all four verified, no retry |
+
+fallback3 spend USD 0.004145500 (8 calls). F-FALLBACK total USD 0.030829835 (71 calls), under the USD 1.50 cap used for this pair. Ledger 259 lines, USD 0.074689235 exact. `scripts/check_live_evidence.py --expected-total 0.074689235`: 5 PASS.
+
+## Phase spend (after fallback3)
+
+| Phase | USD (exact) |
+| --- | ---: |
+| pre-brief (4 Dec one live run, 009bddb) | 0.00049815 |
+| A1 | 0.00151740 |
+| A2 | 0.01392780 |
+| A3 | 0.00704625 |
+| B1 | 0.01002795 |
+| B2 | 0.00938700 |
+| REVIEW1 | 0.00145485 |
+| F-FALLBACK | 0.030829835 |
+| **Ledger total** | **0.074689235** |

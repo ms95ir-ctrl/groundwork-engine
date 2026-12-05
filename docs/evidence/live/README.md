@@ -6,8 +6,8 @@ One run per catalog tool through sign-off, drafts in `<tool-id>.md`, cost lines 
 | --- | --- | ---: | --- | --- | --- |
 | `buyer.po-invoice-matching` | `openrouter/openai/gpt-4o-mini` | 0.000579 | none | `7856b1a83c91` 2026-12-04T23:09:08 | fallback1: $0.0012, unsupported none |
 | `buyer.procurement-schedule` | `openrouter/openai/gpt-4o-mini` | 0.000664 | none | `309fbd5c40af` 2026-12-04T23:09:18 | fallback1: $0.0016, unsupported none |
-| `buyer.quote-levelling` | `openrouter/openai/gpt-4o-mini` | 0.000553 | none | `846ba87c819c` 2026-12-04T23:09:29 | fallback1: $0.0020, unsupported 100 |
-| `contracts.change-register` | `openrouter/openai/gpt-4o-mini` | 0.000841 | 6 | `90fc275869dd` 2026-12-04T23:09:37 | fallback1: $0.0006, unsupported none; fallback2: $0.0017, unsupported none; rev1: $0.0009, unsupported none; run2: $0.0008, unsupported none |
+| `buyer.quote-levelling` | `openrouter/openai/gpt-4o-mini` | 0.000553 | none | `846ba87c819c` 2026-12-04T23:09:29 | fallback1: $0.0020, unsupported 100; fallback3: $0.0018, unsupported none |
+| `contracts.change-register` | `openrouter/openai/gpt-4o-mini` | 0.000841 | 6 | `90fc275869dd` 2026-12-04T23:09:37 | fallback1: $0.0006, unsupported none; fallback2: $0.0017, unsupported none; fallback3: $0.0024, unsupported none; rev1: $0.0009, unsupported none; run2: $0.0008, unsupported none |
 | `contracts.delay-claim-build-up` | `openrouter/openai/gpt-4o-mini` | 0.000446 | none | `11f1e3c8dde9` 2026-12-04T23:09:51 | fallback1: $0.0004, unsupported none; fallback2: $0.0019, unsupported none |
 | `contracts.notice-deadline-tracking` | `openrouter/openai/gpt-4o-mini` | 0.000991 | 2026-01-01 | `8a660da8188c` 2026-12-04T23:09:57 | fallback1: $0.0002, unsupported none; fallback2: $0.0022, unsupported none; run2: $0.0008, unsupported none |
 | `meeting-room.decision-trail` | `openrouter/openai/gpt-4o-mini` | 0.000648 | none | `ec37921bc065` 2026-12-04T23:10:18 | fallback1: $0.0016, unsupported none |
