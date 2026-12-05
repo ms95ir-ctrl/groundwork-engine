@@ -9,6 +9,9 @@ Groundwork is an AI crew for construction project controls. Each of its 18 tools
 3. See the screens without running anything: `docs/shots/overview.png`, and every tool's inputs, steps and sign-offs in `docs/tools.md`.
 
 <!-- studio:recording -->
+<img src="docs/media/run-mock.gif" alt="A full run in the war-room UI: a plain request, the Coordinator's pick and reason, the department handover, the steps, a finding, and the sign-off" width="100%">
+
+*One full run in mock mode, synthetic data, 22 s. [MP4 version](docs/media/run-mock.mp4)*
 <!-- /studio:recording -->
 
 A showcase of agentic workflows for civil-engineering teams. It is **not a SaaS product**: there is no login, no pricing and no landing page. You run it locally, pick a department and a tool, give it input, watch the run, and sign off the result. All projects, firms and people in it are fictional; the data is synthetic.
