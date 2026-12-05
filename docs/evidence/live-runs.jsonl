@@ -235,3 +235,17 @@
 {"tool_id": "site-gate.labour-and-plant-records", "mode": "live", "model": "openrouter/meta-llama/llama-3.3-70b-instruct", "tokens": 756, "usd": 0.00053676, "ts": "2026-12-05T05:57:19"}
 {"tool_id": "site-gate.weekly-progress-report", "mode": "live", "model": "openrouter/meta-llama/llama-3.3-70b-instruct", "tokens": 387, "usd": 0.00022933, "ts": "2026-12-05T05:57:19"}
 {"tool_id": "site-gate.weekly-progress-report", "mode": "live", "model": "openrouter/meta-llama/llama-3.3-70b-instruct", "tokens": 1340, "usd": 0.0008298, "ts": "2026-12-05T05:57:20"}
+{"tool_id": "contracts.change-register", "mode": "live", "model": "openrouter/meta-llama/llama-3.3-70b-instruct", "tokens": 847, "usd": 0.00060137, "ts": "2026-12-05T06:15:57"}
+{"tool_id": "contracts.change-register", "mode": "live", "model": "openrouter/meta-llama/llama-3.3-70b-instruct", "tokens": 1137, "usd": 0.00074423, "ts": "2026-12-05T06:15:58"}
+{"tool_id": "contracts.change-register", "mode": "live", "model": "openrouter/meta-llama/llama-3.3-70b-instruct", "tokens": 627, "usd": 0.00037413, "ts": "2026-12-05T06:15:59"}
+{"tool_id": "contracts.delay-claim-build-up", "mode": "live", "model": "openrouter/meta-llama/llama-3.3-70b-instruct", "tokens": 319, "usd": 0.00019601, "ts": "2026-12-05T06:16:03"}
+{"tool_id": "contracts.delay-claim-build-up", "mode": "live", "model": "openrouter/meta-llama/llama-3.3-70b-instruct", "tokens": 527, "usd": 0.00037944, "ts": "2026-12-05T06:16:04"}
+{"tool_id": "contracts.delay-claim-build-up", "mode": "live", "model": "openrouter/meta-llama/llama-3.3-70b-instruct", "tokens": 377, "usd": 0.00027144, "ts": "2026-12-05T06:16:05"}
+{"tool_id": "contracts.delay-claim-build-up", "mode": "live", "model": "openrouter/meta-llama/llama-3.3-70b-instruct", "tokens": 1664, "usd": 0.00100576, "ts": "2026-12-05T06:16:06"}
+{"tool_id": "contracts.notice-deadline-tracking", "mode": "live", "model": "openrouter/meta-llama/llama-3.3-70b-instruct", "tokens": 608, "usd": 0.00037792, "ts": "2026-12-05T06:16:10"}
+{"tool_id": "contracts.notice-deadline-tracking", "mode": "live", "model": "openrouter/meta-llama/llama-3.3-70b-instruct", "tokens": 1152, "usd": 0.00082944, "ts": "2026-12-05T06:16:13"}
+{"tool_id": "contracts.notice-deadline-tracking", "mode": "live", "model": "openrouter/meta-llama/llama-3.3-70b-instruct", "tokens": 955, "usd": 0.00058265, "ts": "2026-12-05T06:16:13"}
+{"tool_id": "contracts.notice-deadline-tracking", "mode": "live", "model": "openrouter/meta-llama/llama-3.3-70b-instruct", "tokens": 809, "usd": 0.000434997, "ts": "2026-12-05T06:16:25"}
+{"tool_id": "planner.monthly-update-review", "mode": "live", "model": "openrouter/meta-llama/llama-3.3-70b-instruct", "tokens": 399, "usd": 0.00025061, "ts": "2026-12-05T06:16:29"}
+{"tool_id": "planner.monthly-update-review", "mode": "live", "model": "openrouter/meta-llama/llama-3.3-70b-instruct", "tokens": 532, "usd": 0.00032508, "ts": "2026-12-05T06:16:30"}
+{"tool_id": "planner.monthly-update-review", "mode": "live", "model": "openrouter/meta-llama/llama-3.3-70b-instruct", "tokens": 3516, "usd": 0.00253152, "ts": "2026-12-05T06:16:32"}

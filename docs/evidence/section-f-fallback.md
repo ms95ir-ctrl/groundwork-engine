@@ -7,11 +7,11 @@ A second live run of all 18 catalog tools on the fallback model from `config/mod
   (`--model` already existed; no new override was added).
 - Phase: `GW_PHASE=F-FALLBACK`, cap USD 1.00. The key was read from the environment and never printed.
 - Drafts: `docs/evidence/live/<tool-id>.fallback1.md` (first-run and earlier rerun files are kept).
-- Ledger: `docs/evidence/live-runs.jsonl` (6 fields), 237 lines, exact sum USD 0.061639138.
-- This phase: USD 0.017779738 over 49 calls (under the USD 1.00 cap; the run was not stopped).
-- Previous ledger total was USD 0.04385940 (188 lines).
+- Ledger: `docs/evidence/live-runs.jsonl` (6 fields), 251 lines, exact sum USD 0.070543735 (was 237 lines / USD 0.061639138 after fallback1).
+- This phase (F-FALLBACK, cap USD 1.00): USD 0.026684335 over 63 calls (under the cap; the run was not stopped). fallback1 was USD 0.017779738 over 49 calls; fallback2 added USD 0.008904597 over 14 calls.
+- Previous ledger total before this phase was USD 0.04385940 (188 lines).
 - Phase map rebuilt with `scripts/phase_ledger.py --cost-log var/cost-log.jsonl`.
-- `scripts/check_live_evidence.py --expected-total 0.061639138`: 5 PASS.
+- `scripts/check_live_evidence.py --expected-total 0.070543735`: 5 PASS.
 
 Primary in the table is the first gpt-4o-mini run (`<tool-id>.md`). Where a later gpt-4o-mini rerun is the current
 reference (prompt or guard fixes), it is named in the notes. Engine verdicts are `verified` / `unsupported_figures` /
@@ -68,3 +68,31 @@ A small platform fix went with this evidence: `scripts/live_all.py` `figure_chec
 | **Ledger total** | **0.061639138** |
 
 Synthetic data only. No live rerun of the four failed tools was done in this phase.
+
+
+## fallback2 (after json_from prose/fence fix)
+
+`lib.common.json_from` was changed (commit on engine, same day) so a prose lead-in or trailer around valid JSON, and a fence that does not start on line 1, parse. The four fallback1 failures were re-run on the same fallback model (`openrouter/meta-llama/llama-3.3-70b-instruct`), `GW_PHASE=F-FALLBACK`, cap still USD 1.00, `--rerun-tag fallback2 --item F`. First-run and fallback1 files are kept. The key was never printed.
+
+| Tool | fallback1 | fallback2 | Engine verdict |
+| --- | --- | --- | --- |
+| contracts.change-register | failed at gather (JSON wrapped in prose), USD 0.000601, 1 call | **failed after three clean agent steps**, USD 0.001720, 3 calls. json_from now parses the wrapped gather/normalise JSON (all three steps verified, no retry, no unsupported figures). The run then failed in a later code step: the study draft used `"change_id": "not given"` (and action/of `"not given"`) instead of the candidate ids, so calculate had nothing usable. That is model wording, not a parse failure. Not retried again. | get_data, normalise, study: verified, no retry. Run status failed |
+| contracts.delay-claim-build-up | failed after a clean gather, later JSON step, USD 0.000378, 2 calls | **done**, clean, no retry, USD 0.001853, 4 calls (gather, normalise, study, draft_case) | all four verified, no retry |
+| contracts.notice-deadline-tracking | failed at gather, USD 0.000165, 1 call | **done**, clean, no retry, USD 0.002225, 4 calls (gather, normalise, study, draft_notice) | all four verified, no retry |
+| planner.monthly-update-review | failed at gather, USD 0.000294, 1 call | **done**, clean, no retry, USD 0.003107, 3 calls (gather, study, narrative) | all three verified, no retry |
+
+fallback2 spend USD 0.008904597 (14 calls). F-FALLBACK total USD 0.026684335 (63 calls), still under USD 1.00. Ledger 251 lines, USD 0.070543735 exact.
+
+## Phase spend (after fallback2)
+
+| Phase | USD (exact) |
+| --- | ---: |
+| pre-brief (4 Dec one live run, 009bddb) | 0.00049815 |
+| A1 | 0.00151740 |
+| A2 | 0.01392780 |
+| A3 | 0.00704625 |
+| B1 | 0.01002795 |
+| B2 | 0.00938700 |
+| REVIEW1 | 0.00145485 |
+| F-FALLBACK | 0.026684335 |
+| **Ledger total** | **0.070543735** |

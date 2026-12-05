@@ -525,11 +525,73 @@ def run_steps(tool, ctx, answers: dict | None = None, log=print):
     return "done", ctx, None
 
 
+def _first_balanced_json(text: str) -> str | None:
+    """Slice of the first balanced top-level JSON object or array, or None.
+
+    Brace matching is string-aware (quotes and backslash escapes). The first `{` or
+    `[` starts the scan; a mismatched closer or an unclosed value yields None.
+    """
+    start = next((i for i, ch in enumerate(text) if ch in "{["), None)
+    if start is None:
+        return None
+    opener, closer = ("{", "}") if text[start] == "{" else ("[", "]")
+    depth, in_str, esc = 0, False, False
+    for i, ch in enumerate(text[start:], start):
+        if in_str:
+            if esc:
+                esc = False
+            elif ch == "\\":
+                esc = True
+            elif ch == '"':
+                in_str = False
+            continue
+        if ch == '"':
+            in_str = True
+        elif ch in "{[":
+            depth += 1
+        elif ch in "}]":
+            depth -= 1
+            if depth == 0:
+                return text[start:i + 1] if ch == closer else None
+            if depth < 0:
+                return None
+    return None
+
+
 def json_from(text: str):
-    """Parse a model answer that must be JSON (a ```json fence is tolerated)."""
+    """Parse a model answer that must be JSON.
+
+    Kept from the original contract: a bare JSON value, and a ``` or ```json fence that
+    starts on the first line, still parse as before. In addition (5 Dec, Claude point 3:
+    the fallback model often wraps JSON in a short prose lead-in), a fenced JSON block
+    anywhere in the text is accepted, and otherwise the first balanced top-level object
+    or array (string-aware brace matching) is parsed. Invalid JSON is never accepted.
+    If several top-level objects or arrays appear outside a single valid fence, the first
+    complete value is used (documented; a bare concatenation used to raise JSONDecodeError
+    via json.loads). No JSON at all still raises json.JSONDecodeError, as json.loads does.
+    """
     t = text.strip()
-    if t.startswith("```"):
-        t = t.split("\n", 1)[1].rsplit("```", 1)[0]
+    # 1. the original contract: whole text, or a fence that starts the text
+    try:
+        if t.startswith("```"):
+            return json.loads(t.split("\n", 1)[1].rsplit("```", 1)[0])
+        return json.loads(t)
+    except json.JSONDecodeError:
+        pass
+    # 2. the first fenced block anywhere whose body is valid JSON
+    for m in re.finditer(r"```(?:json)?[ \t]*\n(.*?)```", t, flags=re.S | re.I):
+        try:
+            return json.loads(m.group(1))
+        except json.JSONDecodeError:
+            continue
+    # 3. the first balanced object or array (may follow or precede prose)
+    chunk = _first_balanced_json(t)
+    if chunk is not None:
+        try:
+            return json.loads(chunk)
+        except json.JSONDecodeError:
+            pass
+    # same error as json.loads on the stripped text (no JSON / invalid JSON)
     return json.loads(t)
 
 
