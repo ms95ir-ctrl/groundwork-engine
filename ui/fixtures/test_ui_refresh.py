@@ -88,6 +88,8 @@ def test_mode_label_from_health_in_both_modes(base, wire, title, tool_label):
                                                       body='{"ok": true, "llm_mode": "%s", "tools": 18}' % wire))
     page.goto(url + "/")
     page.wait_for_selector(f'[data-testid="mode-label"] [data-mode="{wire}"]', timeout=15_000)
+    # The catalogue rows read 'Not built' until GET /api/tools lands; wait for the served row.
+    page.wait_for_selector(f'[data-testid="tool-{TOOL}"][data-available="true"]', timeout=15_000)
     assert page.inner_text('[data-testid="mode-label"]').strip() == title
     assert page.inner_text(f'[data-testid="tool-mode-{TOOL}"]').strip() == tool_label
     assert "model run" not in page.inner_text('[data-testid="tool-picker"]').lower()

@@ -17,7 +17,7 @@ const MODE = { mock: 'DEMO MODE', live: 'LIVE MODEL' };
 
 function Cell({ label, children, testid, className = '' }) {
   return (
-    <div data-testid={testid} className={`px-3 py-2 border-ink border-b sm:border-b-0 sm:border-r last:border-r-0 last:border-b-0 min-w-0 ${className}`}>
+    <div data-testid={testid} className={`px-3 py-1.5 sm:py-2 border-ink border-r last:border-r-0 min-w-0 truncate ${className}`}>
       {label && <span className="text-ink-2 mr-1">{label}</span>}{children}
     </div>
   );
@@ -96,13 +96,16 @@ export default function App() {
   const findings = <Findings key="findings" ask={ask} state={s} />;
   return (
     <div className="min-h-screen flex flex-col">
-      <header data-testid="title-block" aria-label="Title block" className="mx-3 mt-3 border border-ink bg-sheet flex flex-col sm:flex-row sm:flex-wrap text-xs uppercase tracking-wide">
-        <Cell className="font-semibold text-ink text-sm tracking-widest"><h1>GROUNDWORK</h1></Cell>
-        <Cell label="PROJECT:" testid="tb-project"><span className="font-mono">{s.project || '—'}</span></Cell>
-        <Cell label="TOOL:" testid="tb-tool" className="sm:flex-1"><span>{s.run && runTool ? text(runTool.name).toUpperCase() : '—'}</span></Cell>
-        <Cell label="RUN" testid="tb-run"><span className="font-mono" title={s.run || undefined}>{s.run ? String(s.run).slice(0, 8) : '—'}</span>
-          <span className="ml-2 text-ink-2" role="status" data-testid="run-status" data-status={s.status}>{s.status === 'idle' ? '' : s.status.toUpperCase()}</span></Cell>
-        <Cell testid="mode-label" className="font-semibold"><span data-mode={mode || 'unknown'}>{MODE[mode] || '—'}</span></Cell>
+      <header data-testid="title-block" aria-label="Title block" className="mx-3 mt-3 border border-ink bg-sheet flex flex-wrap text-xs uppercase tracking-wide">
+        <Cell className="grow sm:grow-0 font-semibold text-ink text-sm tracking-widest"><h1>GROUNDWORK</h1></Cell>
+        {/* Phone: project, tool and run share the second line; from 640 px up they are cells of one row. */}
+        <div className="order-3 sm:order-none basis-full sm:basis-auto sm:grow flex sm:contents border-t border-ink sm:border-t-0 min-w-0">
+          <Cell label="PROJECT:" testid="tb-project" className="shrink-0"><span className="font-mono">{s.project || '—'}</span></Cell>
+          <Cell label="TOOL:" testid="tb-tool" className="flex-1"><span>{s.run && runTool ? text(runTool.name).toUpperCase() : '—'}</span></Cell>
+          <Cell label="RUN" testid="tb-run" className="shrink-0 sm:!border-r"><span className="font-mono" title={s.run || undefined}>{s.run ? String(s.run).slice(0, 8) : '—'}</span>
+            <span className="ml-2 text-ink-2" role="status" data-testid="run-status" data-status={s.status}>{s.status === 'idle' ? '' : s.status.toUpperCase()}</span></Cell>
+        </div>
+        <Cell testid="mode-label" className="order-2 sm:order-none font-semibold"><span data-mode={mode || 'unknown'}>{MODE[mode] || '—'}</span></Cell>
       </header>
       {err && <div role="alert" className="mx-3 mt-2 px-3 py-2 text-sm bg-sheet text-sev-high border border-sev-high rounded">{err}</div>}
       <div className="px-3 pt-3">
@@ -110,7 +113,7 @@ export default function App() {
           onConfirm={(t, rid) => { setSel(t.id); start(t, rid); }}
           onChange={() => { const b = document.querySelector('[data-testid=tool-picker] button:not([disabled])'); if (b) { b.scrollIntoView({ block: 'center' }); b.focus(); } }} />
       </div>
-      <main className="flex-1 grid grid-cols-[minmax(0,1fr)] gap-3 p-3 lg:grid-cols-[240px_minmax(0,1fr)_360px] items-start">
+      <main className={`flex-1 grid ${s.signoff ? 'max-sm:pb-[72vh]' : ''}`.trim() + '  grid-cols-[minmax(0,1fr)] gap-3 p-3 lg:grid-cols-[240px_minmax(0,1fr)_360px] items-start'}>
         <ToolPicker tools={tools} selected={sel} onSelect={setSel} onRun={start} running={busy} mode={mode} />
         <div className="min-w-0 grid gap-3 p-3 border border-line rounded" style={GRID} data-testid="run-column">
           {s.runLlm && <div><MockBadge reason={s.runLlm.reason} /></div>}

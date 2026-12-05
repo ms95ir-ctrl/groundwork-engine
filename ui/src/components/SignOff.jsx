@@ -57,7 +57,7 @@ function Dict({ entries, depth = 0 }) {
 
 function Shows({ shows }) {
   return (
-    <div className="max-h-64 overflow-auto border border-line rounded p-2 mb-3" tabIndex={0} aria-label="What the signer sees" data-testid="signoff-shows">
+    <div className="max-h-64 max-sm:max-h-40 overflow-auto border border-line rounded p-2 mb-3" tabIndex={0} aria-label="What the signer sees" data-testid="signoff-shows">
       {isObj(shows) ? <Dict entries={Object.entries(shows)} /> : <Value v={shows} depth={0} />}
     </div>
   );
@@ -102,8 +102,8 @@ export default function SignOff({ state: s }) {
   const done = s.signoffDone;
   const stamp = done && stampOf(done.choice);
   return (
-    <section className={`panel ${so ? 'border-2 border-act shadow-[0_1px_4px_rgba(31,35,40,0.08)]' : ''}`} aria-labelledby="so-h" data-testid="signoff-panel" data-state={so ? 'waiting' : 'idle'}>
-      <h2 id="so-h" className="panel-h">{so ? <>Waiting for you: {role(so.by)}</> : 'Sign-off'}</h2>
+    <section className={`panel ${so ? 'border-2 border-act shadow-[0_1px_4px_rgba(31,35,40,0.08)] max-sm:fixed max-sm:inset-x-0 max-sm:bottom-0 max-sm:z-20 max-sm:max-h-[70vh] max-sm:overflow-auto max-sm:rounded-none max-sm:border-x-0 max-sm:border-b-0 max-sm:shadow-[0_-2px_8px_rgba(31,35,40,0.12)]' : ''}`} aria-labelledby="so-h" data-testid="signoff-panel" data-state={so ? 'waiting' : 'idle'}>
+      <h2 id="so-h" className="panel-h max-sm:sticky max-sm:top-0 max-sm:bg-sheet max-sm:z-10">{so ? <>Waiting for you: {role(so.by)}</> : 'Sign-off'}</h2>
       <div className="p-3 text-sm">
         {so ? (
           <>

@@ -402,6 +402,8 @@ def launch_browser(playwright):
 def _overview(page, base: str, shot: dict, result: dict, PWTimeout) -> None:
     page.goto(base + "/")
     page.wait_for_selector(SEL["picker"], timeout=15_000)
+    # UI refresh: on a phone the tool list is a collapsed dropdown; open it for the overview.
+    page.eval_on_selector(SEL["picker"], "d => { if (d.tagName === 'DETAILS') d.open = true; }")
     # The picker lists the catalog rows as "not built" until /api/tools lands; wait for the served list.
     page.wait_for_function(
         """() => {

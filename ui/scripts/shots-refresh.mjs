@@ -33,7 +33,7 @@ const U = `http://127.0.0.1:${PORT}`;
 const b = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
 const want = new Set(SHOTS);
 const full = WIDTH > 640;
-const shot = async (p, name) => { const f = path.join(OUT, `${PREFIX}${name}-${WIDTH}.png`); await p.screenshot({ path: f, fullPage: full }); console.log('shot', path.relative(ROOT, f)); };
+const shot = async (p, name) => { const f = path.join(OUT, `${PREFIX}${name}-${WIDTH}.png`); await p.screenshot({ path: f, fullPage: full || name !== 'waiting' }); console.log('shot', path.relative(ROOT, f)); };
 const page = async () => b.newPage({ viewport: { width: WIDTH, height: HEIGHT } });
 const waiting = (p) => p.locator('[data-testid=signoff-panel][data-state=waiting]').waitFor({ timeout: 60000 });
 const pick = async (p, re) => { const opts = p.locator(T('signoff-option')); const n = await opts.count();

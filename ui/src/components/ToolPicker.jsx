@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { DEPARTMENTS } from '../departments.js';
 import { role, synthNames, text } from '../copy.js';
 
@@ -16,8 +16,10 @@ export default function ToolPicker({ tools, selected, onSelect, onRun, running, 
     .map((id) => [id, tools.find((t) => t.department === id).department_name, tools.filter((t) => t.department === id)]);
   const depts = [...known, ...extra].sort((a, b) => b[2].filter((t) => !t.unavailable).length - a[2].filter((t) => !t.unavailable).length);
   const sel = tools.find((t) => t.id === selected);
+  // Phone (< 640 px): the tool list starts collapsed, like a dropdown; desktop starts open.
+  const [open] = useState(() => typeof window === 'undefined' || !window.matchMedia || window.matchMedia('(min-width: 640px)').matches);
   return (
-    <details open className="panel group" data-testid="tool-picker">
+    <details open={open} className="panel group" data-testid="tool-picker">
       <summary className="panel-h cursor-pointer list-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus"><h2 id="picker-h" className="inline">Tools</h2> <span>{tools.length} served · <span aria-hidden className="group-open:hidden">show</span><span aria-hidden className="hidden group-open:inline">hide</span></span></summary>
       <div className="p-2 space-y-3 max-h-[60vh] lg:max-h-none overflow-auto">
         {depts.map(([id, name, list]) => (
