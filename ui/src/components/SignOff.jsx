@@ -27,7 +27,8 @@ function Value({ v, depth }) {
     if (entries.length === 0) return <span className="text-ink-2">–</span>;
     return <Dict entries={entries} depth={depth + 1} />;
   }
-  return <span className="break-words whitespace-pre-wrap">{t(scalar(v))}</span>;
+  const num = typeof v === 'number' || /^[-+]?[\d\s.,:/%€$£-]+$|^\d{4}-\d{2}-\d{2}/.test(String(v ?? ''));
+  return <span className={`break-words whitespace-pre-wrap ${num ? 'font-mono' : ''}`}>{t(scalar(v))}</span>;
 }
 
 // Values that need the full row: nested dicts/lists of dicts, and long or multi-line text.
@@ -62,6 +63,23 @@ function Shows({ shows }) {
   );
 }
 
+// Primary button: the approving option (or the first one). Stamp wording and colour follow the decision.
+const APPROVE = /^(accept|approve|sign off|sign|confirm|agree)/i;
+const stampOf = (choice) => {
+  const c = String(choice || '');
+  if (APPROVE.test(c)) return { word: 'APPROVED', cls: 'border-done text-done' };
+  if (/back/i.test(c)) return { word: 'SENT BACK', cls: 'border-sev-high text-sev-high' };
+  if (/reject/i.test(c)) return { word: 'REJECTED', cls: 'border-sev-high text-sev-high' };
+  return { word: t(c).toUpperCase(), cls: 'border-ink text-ink' };
+};
+export const stampDate = (ts) => {
+  const d = ts ? new Date(typeof ts === 'number' && ts < 1e12 ? ts * 1000 : ts) : new Date();
+  if (Number.isNaN(d.getTime())) return '';
+  const p = (n) => String(n).padStart(2, '0');
+  return `${p(d.getDate())} ${d.toLocaleString('en-GB', { month: 'short' }).toUpperCase()} ${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;
+};
+export const optionLabel = (o) => t(o);
+
 export default function SignOff({ state: s }) {
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
@@ -72,25 +90,35 @@ export default function SignOff({ state: s }) {
     try { await signOff(s.run, so.signoff_id, choice, note); setNote(''); } catch (e) { setErr(e.message); }
     setBusy(false);
   };
+  const primary = so ? (so.options.find((o) => APPROVE.test(o)) || so.options[0]) : null;
+  const done = s.signoffDone;
+  const stamp = done && stampOf(done.choice);
   return (
-    <section className={`panel ${so ? 'border-ink' : ''}`} aria-labelledby="so-h" data-testid="signoff-panel" data-state={so ? 'waiting' : 'idle'}>
-      <h2 id="so-h" className="panel-h">Sign-off {so && <span className="text-ink pulse">waiting</span>}</h2>
+    <section className={`panel ${so ? 'border-2 border-act shadow-[0_1px_4px_rgba(31,35,40,0.08)]' : ''}`} aria-labelledby="so-h" data-testid="signoff-panel" data-state={so ? 'waiting' : 'idle'}>
+      <h2 id="so-h" className="panel-h">{so ? <>Waiting for you: {role(so.by)}</> : 'Sign-off'}</h2>
       <div className="p-3 text-sm">
         {so ? (
           <>
-            <p className="font-semibold" title={synthNames(so.by) || undefined}>{role(so.by)}</p>
-            <p className="text-ink-2 mb-2">{t(so.question)}</p>
-            <p className="text-xs font-mono text-ink-2 mb-1">What the {role(so.by)} sees</p>
+            <p className="text-ink mb-2" title={synthNames(so.by) || undefined}>{t(so.question)}</p>
+            <p className="text-xs text-ink-2 mb-1">What the {role(so.by)} sees</p>
             <Shows shows={so.shows} />
-            <label className="block text-xs font-mono text-ink-2 mb-1" htmlFor="so-note">Note (optional)</label>
-            <input id="so-note" data-testid="signoff-note" value={note} onChange={(e) => setNote(e.target.value)} className="w-full bg-sheet border border-line rounded px-2 py-1 mb-3" />
-            <div className="flex flex-wrap gap-2">
-              {so.options.map((o) => <button key={o} data-testid="signoff-option" data-option={o} className="btn" disabled={busy} onClick={() => act(o)}>{t(o)}</button>)}
+            <label className="block text-xs text-ink-2 mb-1" htmlFor="so-note">Note (optional)</label>
+            <input id="so-note" data-testid="signoff-note" value={note} onChange={(e) => setNote(e.target.value)} className="w-full bg-sheet border border-line rounded px-2 py-1 mb-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus" />
+            <div className="flex flex-wrap items-center gap-2">
+              {so.options.map((o) => <button key={o} data-testid="signoff-option" data-option={o} disabled={busy} onClick={() => act(o)}
+                className={o === primary ? 'px-4 py-1.5 rounded border-2 border-act bg-act text-white text-[19px] font-semibold disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus' : 'btn'}>{optionLabel(o)}</button>)}
             </div>
             {err && <p role="alert" className="text-sev-high mt-2">{err}</p>}
           </>
-        ) : s.signoffDone ? (
-          <p>{role(s.signoffDone.by)} chose <b>{t(s.signoffDone.choice)}</b>.{s.signoffDone.note && <span className="text-ink-2"> Note: {t(s.signoffDone.note)}</span>}</p>
+        ) : done ? (
+          <div data-testid="signoff-done">
+            <p className="sr-only">{role(done.by)} chose {t(done.choice)}.</p>
+            <div data-testid="signoff-stamp" data-choice={done.choice} aria-hidden
+              className={`inline-block -rotate-3 my-2 border-2 rounded px-3 py-2 font-mono font-semibold text-sm tracking-wide ${stamp.cls}`}>
+              {[stamp.word, role(done.by).toUpperCase(), stampDate(done.ts)].filter(Boolean).join(' · ')}
+            </div>
+            {done.note && <p className="text-ink-2 mt-1">Note: {t(done.note)}</p>}
+          </div>
         ) : (
           <p className="text-ink-2">When a spec's sign-off point is reached, the run stops here and waits for the named person.</p>
         )}
