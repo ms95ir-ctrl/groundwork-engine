@@ -1,0 +1,46 @@
+{
+  "project": "Helmsford Riverside Cycle Bridge (fictional)",
+  "as_of": "2026-06-15",
+  "minutes": {
+    "id": "RCB-MOM-0015",
+    "date": "2026-05-04",
+    "chair": "Priya Nair",
+    "text": "Action 15.1 — Contractor to issue the Pier 2 berm access dates by 2026-05-11.\nAction 15.2 — Engineer to confirm the exclusion-zone radius by 2026-05-18."
+  },
+  "documents": [
+    {
+      "id": "RCB-EML-0301",
+      "date": "2026-05-08",
+      "kind": "email",
+      "text": "The due date for Action 15.1 of Progress Meeting 15 is extended to 2026-05-25."
+    },
+    {
+      "id": "RCB-EML-0310",
+      "date": "2026-05-20",
+      "kind": "email",
+      "text": "Please find the Pier 2 berm access dates, issued today in response to Action 15.1 of Progress Meeting 15."
+    }
+  ],
+  "actions": [
+    {
+      "id": "15.1",
+      "owner": "Contractor",
+      "due": "2026-05-11",
+      "quote": "Contractor to issue the Pier 2 berm access dates by 2026-05-11."
+    },
+    {
+      "id": "15.2",
+      "owner": "Engineer",
+      "due": "2026-05-18",
+      "quote": "Engineer to confirm the exclusion-zone radius by 2026-05-18."
+    }
+  ],
+  "matches": [
+    {
+      "action_id": "15.1",
+      "doc_id": "RCB-EML-0310",
+      "completes": true,
+      "quote": "Please find the Pier 2 berm access dates, issued today in response to Action 15.1 of Progress Meeting 15."
+    }
+  ]
+}
