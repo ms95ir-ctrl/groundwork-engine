@@ -5,10 +5,12 @@ const U = process.env.UI_URL || 'http://127.0.0.1:4173';
 const TOOLS = (process.env.TOOLS || 'qs-office.monthly-valuation-check').split(',');
 const BAD = /\b(demo|mock|verified|live|scripted|processing|certified)\b|[✓✔✅✗✘❌]/gi;
 const b = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+// Owner spec (5 Dec UI refresh): the mode labels DEMO MODE / LIVE MODEL (title block) and Demo mode / Live model (tool list) are allowed.
+const MODE_OK = /\b(DEMO MODE|LIVE MODEL|Demo mode|Live model)\b/g;
 const hits = new Map();
 const grab = async (p, where) => {
   const strings = await p.evaluate(() => [document.body.textContent, ...[...document.querySelectorAll('[title],[aria-label],[placeholder]')].map((e) => e.getAttribute('title') || e.getAttribute('aria-label') || e.getAttribute('placeholder'))]);
-  for (const s of strings) for (const m of s.matchAll(BAD)) {
+  for (const s of strings) for (const m of String(s).replace(MODE_OK, '').matchAll(BAD)) {
     const ctx = s.slice(Math.max(0, m.index - 30), m.index + m[0].length + 30).replace(/\s+/g, ' ');
     hits.set(`${where}: ${ctx}`, 1);
   }

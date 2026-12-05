@@ -3,9 +3,12 @@ import { DEPARTMENTS } from '../departments.js';
 import { role, synthNames, text } from '../copy.js';
 
 // Catalog vocabulary (live|engine|calc|spec) shown in plain words; 'live' is not shown as a claim.
-const STATUS_LABEL = { live: 'model run', engine: 'ready', calc: 'calc only', spec: 'spec only' };
+// U4 honest labels: tools the engine runs show the real mode from /api/health, not 'model run' on everything.
+const STATUS_LABEL = { calc: 'Calculated only', spec: 'Spec only', 'not built': 'Not built' };
+const MODE_LABEL = { mock: 'Demo mode', live: 'Live model' };
+const modeLabel = (t, mode) => (t.unavailable ? 'Not built' : STATUS_LABEL[t.status] || MODE_LABEL[mode] || '');
 
-export default function ToolPicker({ tools, selected, onSelect, onRun, running }) {
+export default function ToolPicker({ tools, selected, onSelect, onRun, running, mode }) {
   // Always show the 6 x 3 catalogue; tools the engine does not serve yet are listed but disabled.
   const served = new Map(tools.map((t) => [t.id, t]));
   const known = DEPARTMENTS.map((d) => [d.id, d.name, d.tools.map(([slug, name, star]) => (served.has(`${d.id}.${slug}`) ? { ...served.get(`${d.id}.${slug}`), starred: !!served.get(`${d.id}.${slug}`).starred } : null) || { id: `${d.id}.${slug}`, name, department: d.id, starred: false, status: 'not built', unavailable: true })]);
@@ -26,7 +29,7 @@ export default function ToolPicker({ tools, selected, onSelect, onRun, running }
                   <button data-testid={`tool-${t.id}`} data-starred={t.starred ? 'true' : 'false'} data-available={t.unavailable ? 'false' : 'true'} disabled={t.unavailable} onClick={() => onSelect(t.id)} aria-pressed={t.id === selected}
                     className={`w-full text-left px-2 py-1.5 rounded border text-sm flex items-center justify-between gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus ${t.id === selected ? 'border-ink bg-paper' : 'border-line hover:bg-paper'} disabled:opacity-40 disabled:hover:bg-transparent`}>
                     <span className="min-w-0"><span className="block">{t.starred && <span aria-label="first tool to run end to end" className="text-ink-2">★ </span>}{text(t.name)}</span><span className="block text-xs text-ink-2" title={synthNames(t.signoff_by) || undefined}>{t.unavailable ? 'not served by the engine yet' : `signs off: ${role(t.signoff_by)}`}</span></span>
-                    <span className="text-xs text-ink-2 shrink-0">{STATUS_LABEL[t.status] || text(t.status)}</span>
+                    <span data-testid={`tool-mode-${t.id}`} className="text-xs text-ink-2 shrink-0">{modeLabel(t, mode)}</span>
                   </button>
                 </li>
               ))}

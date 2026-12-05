@@ -78,7 +78,15 @@ export const stampDate = (ts) => {
   const p = (n) => String(n).padStart(2, '0');
   return `${p(d.getDate())} ${d.toLocaleString('en-GB', { month: 'short' }).toUpperCase()} ${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;
 };
-export const optionLabel = (o) => t(o);
+// Honest labels (U4): the engine records the choice and sends nothing, so outward-sounding options
+// say what the button does. The value sent back to the API is always the original option.
+const human = (o) => { const x = String(o).replace(/[_-]+/g, ' ').trim(); return x.charAt(0).toUpperCase() + x.slice(1); };
+export const optionLabel = (o) => {
+  const v = String(o).trim();
+  if (/^(accept|approve|sign|sign off|confirm)$/i.test(v)) return 'Approve';
+  if (/\b(send|issue|submit|notify|email|publish|forward|release)\b/i.test(v.replace(/[_-]+/g, ' ')) && !/\b(back|not)\b/i.test(v.replace(/[_-]+/g, ' '))) return `Record decision: ${t(human(v)).toLowerCase()}`;
+  return t(human(v));
+};
 
 export default function SignOff({ state: s }) {
   const [note, setNote] = useState('');

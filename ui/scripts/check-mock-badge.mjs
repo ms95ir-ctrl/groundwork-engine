@@ -47,7 +47,7 @@ for (const w of [1440, 390]) {
   const banned = await p.evaluate(() => {
     const BAD = /\b(demo|mock|verified|live|scripted|processing|certified)\b|[✓✔✅✗✘❌]/gi;
     const strings = [document.body.innerText, ...[...document.querySelectorAll('[title],[aria-label],[placeholder]')].map((e) => e.getAttribute('title') || e.getAttribute('aria-label') || e.getAttribute('placeholder'))];
-    return strings.flatMap((s) => [...String(s).matchAll(BAD)].map((m) => s.slice(Math.max(0, m.index - 24), m.index + m[0].length + 24).replace(/\s+/g, ' ')));
+    return strings.flatMap((s) => [...String(s).replace(/\b(DEMO MODE|LIVE MODEL|Demo mode|Live model)\b/g, '').matchAll(BAD)].map((m) => s.slice(Math.max(0, m.index - 24), m.index + m[0].length + 24).replace(/\s+/g, ' ')));
   });
   if (banned.length) throw new Error(`${w} banned visitor copy: ${banned.join(' | ')}`);
   const live = await check(p, `${w} live`);

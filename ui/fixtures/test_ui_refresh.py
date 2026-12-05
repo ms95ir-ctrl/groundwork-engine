@@ -77,3 +77,27 @@ def test_waiting_card_then_stamp_after_approve(base):
     stamp = page.wait_for_selector('[data-testid="signoff-stamp"]', timeout=30_000).inner_text()
     assert re.fullmatch(r"APPROVED · QUANTITY SURVEYOR · \d{2} [A-Z]{3} \d{4} \d{2}:\d{2}", stamp.strip()), stamp
     page.close()
+
+
+@pytest.mark.parametrize("wire,title,tool_label", [("mock", "DEMO MODE", "Demo mode"), ("live", "LIVE MODEL", "Live model")])
+def test_mode_label_from_health_in_both_modes(base, wire, title, tool_label):
+    """Title block and tool list show the real mode from GET /api/health (stubbed for 'live': no key, no model call)."""
+    url, browser = base
+    page = browser.new_page(viewport={"width": 1440, "height": 900})
+    page.route("**/api/health", lambda r: r.fulfill(status=200, content_type="application/json",
+                                                      body='{"ok": true, "llm_mode": "%s", "tools": 18}' % wire))
+    page.goto(url + "/")
+    page.wait_for_selector(f'[data-testid="mode-label"] [data-mode="{wire}"]', timeout=15_000)
+    assert page.inner_text('[data-testid="mode-label"]').strip() == title
+    assert page.inner_text(f'[data-testid="tool-mode-{TOOL}"]').strip() == tool_label
+    assert "model run" not in page.inner_text('[data-testid="tool-picker"]').lower()
+    page.close()
+
+
+def test_signoff_buttons_say_what_they_do(base):
+    url, browser = base
+    page = browser.new_page(viewport={"width": 1440, "height": 900})
+    page.goto(f"{url}/?tool={TOOL}&run=1")
+    page.wait_for_selector('[data-testid="signoff-panel"][data-state="waiting"]', timeout=60_000)
+    assert page.inner_text('[data-testid="signoff-option"][data-option="Accept"]').strip() == "Approve"
+    page.close()
