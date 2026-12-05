@@ -28,6 +28,7 @@ for (const id of TOOLS) {
   await p.locator('[data-testid=run-status][data-status=finished],[data-testid=run-status][data-status=waiting],[data-testid=run-status][data-status=failed]').first().waitFor({ timeout: 60000 });
   await p.waitForTimeout(800);
   for (const tab of ['Agent', 'Code', 'Sign-off', 'Errors', 'All']) { await p.click(`[data-testid="feed-tab-${tab}"]`); await grab(p, `${id} feed ${tab}`); }
+  await p.locator('[data-testid=tab-chat]').click().catch(() => {});
   await p.fill('#chat-in', 'Where does the total come from?'); await p.click('button:has-text("Send")'); await p.waitForTimeout(1200);
   await grab(p, `${id} chat`);
   await p.close();

@@ -76,7 +76,7 @@ export function reduce(s, e) {
       }
       break;
     case 'agent.handover': next.handovers = [...s.handovers, { seq: e.seq, from: e.from, to: e.to, text: e.text }]; break;
-    case 'run.started': next.run = e.run_id; next.status = 'running'; next.steps = e.steps; next.signoffBy = e.signoff_by;
+    case 'run.started': next.run = e.run_id; next.toolId = e.tool_id; next.project = e.project_name || e.project || null; next.status = 'running'; next.steps = e.steps; next.signoffBy = e.signoff_by;
       next.nodes = { coordinator: 'running', [`department:${e.department}`]: 'idle' }; next.department = e.department; break;
     case 'node.status':
       if (e.node.startsWith('step:')) next.stepStatus = { ...s.stepStatus, [e.node.slice(5)]: e.status };

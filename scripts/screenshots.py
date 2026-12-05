@@ -310,8 +310,16 @@ def _assert_crew_handover(page, PWTimeout) -> str:
     return text
 
 
+def _open_tab(page, name: str) -> None:
+    """UI refresh: Activity and Chat sit in tabs under the columns; open one if the tab bar exists."""
+    loc = page.locator(f'[data-testid="tab-{name}"]')
+    if loc.count():
+        loc.click()
+
+
 def _ask_chat(page, PWTimeout) -> None:
     """Type into [data-testid=chat-input] and send, then wait for a Coordinator reply (canned, no model call)."""
+    _open_tab(page, "chat")
     page.wait_for_selector(SEL["chat_input"], timeout=10_000)
     loc = page.locator('[data-testid^="finding-"]').first
     loc.wait_for(timeout=10_000)
@@ -328,6 +336,7 @@ def _ask_chat(page, PWTimeout) -> None:
 
 
 def _click_feed_tab(page, sel_key, PWTimeout) -> bool:
+    _open_tab(page, "activity")
     loc = page.locator(SEL[sel_key])
     if not loc.count():
         return False
@@ -357,6 +366,7 @@ def _shoot_chat(page, shots: dict, result: dict, PWTimeout) -> None:
     shot = shots.get("chat")
     if not shot:
         return
+    _open_tab(page, "chat")
     page.locator(SEL["chat"]).scroll_into_view_if_needed()
     page.wait_for_selector(SEL["chat_message"], timeout=10_000)
     _shoot(page, shot["path"], result, shot["name"], PWTimeout)

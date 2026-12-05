@@ -24,7 +24,7 @@ export default function Chat({ state: s, ask, error }) {
   };
   return (
     <section className="panel" aria-labelledby="chat-h" data-testid="chat">
-      <h2 id="chat-h" className="panel-h">Chat <span>ask · instruct · re-run</span></h2>
+      <h2 id="chat-h" className="sr-only">Chat</h2>
       <ul className="p-2 h-40 overflow-auto text-sm space-y-1" aria-live="polite">
         {s.chat.length === 0 && <li className="text-ink-2">{s.run ? 'Ask the Coordinator about this run.' : 'Start a run to chat.'}</li>}
         {s.chat.map((m) => {

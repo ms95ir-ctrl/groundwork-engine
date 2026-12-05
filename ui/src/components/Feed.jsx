@@ -14,7 +14,7 @@ export default function Feed({ feed, state }) {
   useEffect(() => { if (box.current) box.current.scrollTop = box.current.scrollHeight; }, [rows.length, tab]);
   return (
     <section className="panel" aria-labelledby="feed-h" data-testid="feed">
-      <h2 id="feed-h" className="panel-h">Activity feed</h2>
+      <h2 id="feed-h" className="sr-only">Activity</h2>
       <div role="tablist" aria-label="Feed filter" className="flex flex-wrap gap-2 px-2 pt-2 pb-1 min-w-0">
         {TABS.map((t) => {
           const n = feed.filter((f) => inTab(f, t)).length;

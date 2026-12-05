@@ -2,6 +2,7 @@
 const j = async (r) => { if (!r.ok) { const b = await r.json().catch(() => ({})); throw new Error(b.detail || b.error || r.statusText); }; return r.json(); };
 const post = (u, b, method = 'POST') => fetch(u, { method, headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) }).then(j);
 
+export const getHealth = () => fetch('/api/health').then(j);
 export const getTools = () => fetch('/api/tools').then(j).then((d) => d.tools);
 export const startRun = (tool_id, input = {}, route_id, extra = {}) => post('/api/runs', { tool_id, input, ...(route_id ? { route_id } : {}), ...extra });
 // A1 (Platform-confirmed): POST /api/route {text} -> {route_id, tool_id|null, department, reason}

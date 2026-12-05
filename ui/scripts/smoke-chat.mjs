@@ -33,6 +33,7 @@ for (const w of [1440, 390]) {
   await p.locator(T('findings')).scrollIntoViewIfNeeded();
   await p.screenshot({ path: `docs/shots/${LABEL}-chat-rerun-${w}.png`, fullPage: w === 1440 });
   // 404 inline: unknown finding via typed text
+  await p.locator('[data-testid=tab-chat]').click().catch(() => {});
   await p.fill('#chat-in', 'Explain finding f99'); await p.getByRole('button', { name: 'Send', exact: true }).click();
   await p.locator(T('chat-error')).waitFor({ timeout: 8000 });
   ok(true, `${w} inline error: ${await p.locator(T('chat-error')).innerText()}`);

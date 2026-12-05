@@ -11,7 +11,7 @@ export default function Findings({ state: s, ask }) {
     <section className="panel" aria-labelledby="f-h" data-testid="findings">
       <h2 id="f-h" className="panel-h">Findings <span>{rows.filter((f) => f.status !== 'Superseded').length}</span></h2>
       <ul className="p-2 space-y-2">
-        {rows.length === 0 && <li className="text-sm text-ink-2 px-1">No findings yet.</li>}
+        {rows.length === 0 && <li className="text-sm text-ink-2 px-1">Findings appear here as the run checks the data.</li>}
         {rows.map((f) => (
           <li key={f.id} id={`finding-${f.id}`} tabIndex={-1} data-testid={`finding-${f.id}`} data-severity={f.severity} className={`border rounded p-2 focus:outline focus:outline-2 focus:outline-focus ${f.status === 'Dismissed' ? 'opacity-50' : ''} ${f.status === 'Superseded' ? 'opacity-40' : ''} border-line`}>
             <div className="flex items-center gap-2 mb-1">
