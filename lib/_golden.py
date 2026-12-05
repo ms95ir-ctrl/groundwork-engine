@@ -1,6 +1,7 @@
 """Test helpers: load golden fixtures exported from the JS schedule engine and compare results exactly."""
 from __future__ import annotations
 
+import copy
 import json
 import math
 from pathlib import Path
@@ -44,6 +45,9 @@ def calendar_from_info(info: dict) -> Calendar:
 
 
 def revive_model(m, cal_info=None):
+    # Work on a copy: the fixtures are module-level and shared, and tests mutate the revived model (e.g. add a loop),
+    # which otherwise leaks into every later test on the same case (order-dependent failures under random order).
+    m = copy.deepcopy(m)
     info = cal_info or m.get("cal") or m.get("cal_info")
     if info is not None and not isinstance(m.get("defCal"), Calendar):
         m["defCal"] = calendar_from_info(info)
