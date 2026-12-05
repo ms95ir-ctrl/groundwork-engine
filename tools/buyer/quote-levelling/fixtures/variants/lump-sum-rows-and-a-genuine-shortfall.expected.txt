@@ -1,0 +1,18 @@
+Levelling sheet — flat roof package (lump sums) (synthetic)
+Gap-fill rule: shortfall at the quoter's own rate; excluded/silent at the lowest included amount from the other quotes; buyer allowance only if nobody included the item. Alternatives: none in this pack.
+
+Quoter        Original    RF-03 plug   Adjusted
+Kiefer        38,100.00        0.00   38,100.00
+Larch         39,420.00        0.00   39,420.00
+Mallow        38,100.00      900.00   39,000.00
+
+Plug reasons
+- Mallow RF-03: quantity shortfall 10 m x quoted rate 90.00 = 900.00
+
+Lump sums (levelled as quoted; the buyer must confirm each covers the full scope quantity)
+- Kiefer RF-01: lump sum 32,000.00 for the whole item (scope 800 m2); not treated as a quantity shortfall
+- Larch RF-01: lump sum 33,500.00 for the whole item (scope 800 m2); not treated as a quantity shortfall
+
+Ranking by adjusted total: 1 Kiefer 38,100.00; 2 Mallow 39,000.00; 3 Larch 39,420.00
+Kiefer is lowest on the cover prices and after levelling.
+Recommendation (not an award): take Kiefer forward, subject to the buyer's usual checks on programme, qualifications and capacity.

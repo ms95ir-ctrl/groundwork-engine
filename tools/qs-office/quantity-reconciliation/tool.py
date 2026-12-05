@@ -89,6 +89,16 @@ class QuantityReconciliation(Tool):
                 issues.append(f"duplicate bill id {i} is listed, not merged")
             if not r.get("unit", "").strip():
                 issues.append(f"{i}: no unit; units are compared, not guessed")
+            present = []
+            for side, col, qty in (("design", "design_unit", "design_qty"),
+                                   ("bill", "bill_unit", "bill_qty"),
+                                   ("installed", "installed_unit", "installed_qty")):
+                if (r.get(qty) or "").strip():
+                    present.append((side, (r.get(col) or "").strip() or (r.get("unit") or "").strip()))
+            sides = {u for _, u in present}
+            if len(sides) > 1:
+                detail = ", ".join(f"{s} {u}" for s, u in present)
+                issues.append(f"{i}: mixed units ({detail}); quantities not added")
             if not (r.get("design_qty") or "").strip():
                 issues.append(f"{i}: no design quantity (not zero)")
             if not (r.get("bill_qty") or "").strip():
@@ -108,8 +118,12 @@ class QuantityReconciliation(Tool):
         for row in r["rows"]:
             if not row["needs_decision"]:
                 continue
-            outs = [f"{p['pair']} {p['diff']} ({p['pct']}) {p['verdict']}/{p['cause']}" for p in row["pairs"].values()
-                    if p["verdict"] in ("outside_tolerance", "no_design_content", "extra_element")]
+            outs = []
+            for p in row["pairs"].values():
+                if p["verdict"] == "unit_mismatch":
+                    outs.append(f"{p['pair']} unit mismatch ({p['first']} {p.get('units', '')}); not added")
+                elif p["verdict"] in ("outside_tolerance", "no_design_content", "extra_element"):
+                    outs.append(f"{p['pair']} {p['diff']} ({p['pct']}) {p['verdict']}/{p['cause']}")
             sev = "high" if any(p["price_band_flag"] for p in row["pairs"].values()) else "medium"
             ctx.finding(Finding(sev, f"Surveyor decision needed: {row['item']} {row['description']}",
                                 f"status {row['status']}, method {row['method']}. " + "; ".join(outs)

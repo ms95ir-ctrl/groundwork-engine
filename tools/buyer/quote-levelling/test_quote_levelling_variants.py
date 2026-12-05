@@ -52,8 +52,8 @@ def row(res, quoter):
     return next(r for r in res["rows"] if r["quoter"] == quoter)
 
 
-def test_there_are_seven_variant_packs():
-    assert len(NAMES) == 7
+def test_there_are_nine_variant_packs():
+    assert len(NAMES) == 9
 
 
 @pytest.mark.parametrize("name", NAMES)
@@ -204,3 +204,212 @@ def test_combined_lump_that_leaves_a_silent_item_is_plugged_and_loses_the_rankin
     _, _, f = run(eng, name)
     assert ("medium", "Linden Roofing silent on RF-02") in f
     assert ("medium", "Ranking changes after levelling") in f
+
+
+# ---- lump-sum rows and revised quote rows (CEO 07:24) --------------------------------------------------------------
+
+LUMP = "lump-sum-rows-and-a-genuine-shortfall"
+REVISED = "revised-quote-rows-keep-both-and-say-which-is-used"
+
+
+def test_qty_one_lump_against_800_m2_levels_at_the_quoted_amount_not_25_million(eng):
+    res = calc.level(pack(LUMP))
+    k = row(res, "Kiefer")
+    assert k["original"] == D("38100.00") and k["adjusted"] == D("38100.00") and k["plugs"] == []
+    assert [(l["quoter"], l["item"], l["amount"]) for l in res["lumps"]] == [
+        ("Kiefer", "RF-01", D("32000.00")), ("Larch", "RF-01", D("33500.00"))]
+    d, sheet, f = run(eng, LUMP)
+    assert "25,568,000.00" not in sheet and "25,602,500.00" not in sheet
+    assert ("medium", "Kiefer lump sum on RF-01") in f and ("medium", "Larch lump sum on RF-01") in f
+    detail = next(x["detail"] for x in d["findings"] if x["title"] == "Kiefer lump sum on RF-01")
+    assert "Kiefer" in detail and "32,000.00" in detail and "Flat roof membrane" in detail
+    assert "must confirm the lump covers the full scope quantity" in detail
+    assert not [t for _, t in f if "short" in t.lower() and "Kiefer" in t]
+
+
+def test_a_genuine_shortfall_still_plugs_next_to_lumps():
+    res = calc.level(pack(LUMP))
+    (plug,) = row(res, "Mallow")["plugs"]
+    assert (plug["item"], plug["kind"], plug["qty_gap"], plug["amount"]) == ("RF-03", "shortfall", D("10"), D("900.00"))
+    assert row(res, "Mallow")["adjusted"] == D("39000.00")
+    assert [r["quoter"] for r in res["ranking"]] == ["Kiefer", "Mallow", "Larch"]
+
+
+@pytest.mark.parametrize("unit", ["LS", "ls", " Lump ", "lump sum", "LUMP   SUM", "Pauschal", "PAUSCHAL "])
+def test_every_lump_unit_spelling_is_a_lump_even_when_qty_is_not_one(unit):
+    data = pack("tie-on-adjusted-total")
+    for r in data["quotes"]:
+        if r["quoter"] == "Aldersgate" and r["item"] == "RF-01":
+            r.update(unit=unit, qty="750")   # would be a shortfall of 50 if it were read as a quantity
+    res = calc.level(data)
+    assert row(res, "Aldersgate")["plugs"] == []
+    assert ("Aldersgate", "RF-01", D("32000.00")) in [(l["quoter"], l["item"], l["amount"]) for l in res["lumps"]]
+
+
+def test_a_unit_that_is_not_a_lump_with_a_short_quantity_is_still_a_shortfall():
+    data = pack("tie-on-adjusted-total")
+    for r in data["quotes"]:
+        if r["quoter"] == "Aldersgate" and r["item"] == "RF-01":
+            r.update(unit="m2", qty="700", amount="28000.00")
+    res = calc.level(data)
+    assert res["lumps"] == []
+    (plug,) = row(res, "Aldersgate")["plugs"]
+    assert (plug["kind"], plug["amount"]) == ("shortfall", D("4000.00"))
+
+
+def test_a_lump_with_no_amount_levels_at_qty_times_rate_and_the_checks_agree():
+    data = pack(LUMP)
+    for r in data["quotes"]:
+        if r["quoter"] == "Kiefer" and r["item"] == "RF-01":
+            del r["amount"]
+    res = calc.level(data)
+    assert row(res, "Kiefer")["original"] == D("38100.00") and row(res, "Kiefer")["adjusted"] == D("38100.00")
+    c = calc.check_levelling(res, data)
+    assert c["ok"] is True and c["alternatives_inside"] == []
+
+
+def test_scope_items_measured_in_ls_are_not_lumps_unless_the_row_says_so():
+    res = calc.level(pack("tie-on-adjusted-total"))
+    assert res["lumps"] == []
+
+
+def test_the_demo_has_no_lump_and_no_revision_so_its_sheet_is_unchanged():
+    demo = json.loads((HERE / "fixtures/demo.json").read_text())
+    res = calc.level(demo)
+    assert res["lumps"] == [] and res["revisions"] == []
+    assert calc.render_sheet(res) == (HERE / "fixtures/expected_output.txt").read_text()
+
+
+def test_revised_rows_use_highest_revision_even_when_it_is_listed_first(eng):
+    res = calc.level(pack(REVISED))
+    v = next(x for x in res["revisions"] if (x["quoter"], x["item"]) == ("Oakley", "RF-01"))
+    assert v["rule"] == "highest revision"
+    assert (v["used"]["position"], v["used"]["amount"]) == (1, D("32000.00"))
+    assert [(x["position"], x["amount"]) for x in v["superseded"]] == [(2, D("35200.00"))]
+    assert row(res, "Oakley")["original"] == D("38100.00")   # 32,000.00 + 2,500.00 + 3,600.00, not 70,000-odd
+
+
+def test_revised_rows_without_revision_use_the_latest_date_else_the_last_row_in_file_order():
+    res = calc.level(pack(REVISED))
+    by = {(x["quoter"], x["item"]): x for x in res["revisions"]}
+    assert by[("Pine", "RF-03")]["rule"] == "latest date"
+    assert (by[("Pine", "RF-03")]["used"]["position"], by[("Pine", "RF-03")]["used"]["amount"]) == (8, D("3400.00"))
+    assert by[("Pine", "RF-02")]["rule"] == "last row in file order"
+    assert (by[("Pine", "RF-02")]["used"]["position"], by[("Pine", "RF-02")]["used"]["amount"]) == (7, D("2300.00"))
+    assert row(res, "Pine")["original"] == D("38500.00")
+
+
+def test_revised_rows_stay_visible_in_the_sheet_and_raise_a_finding_saying_which_row_is_used(eng):
+    d, sheet, f = run(eng, REVISED)
+    assert "Revised quote rows (every row is kept; one is used)" in sheet
+    assert "35,200.00" in sheet and "32,000.00" in sheet and "3,680.00" in sheet
+    for t in ("Oakley revised row on RF-01", "Pine revised row on RF-02", "Pine revised row on RF-03"):
+        assert ("medium", t) in f
+    detail = next(x["detail"] for x in d["findings"] if x["title"] == "Oakley revised row on RF-01")
+    assert "row 1" in detail and "32,000.00" in detail and "highest revision" in detail and "row 2" in detail
+    assert not [t for _, t in f if "does not foot" in t or "alternative" in t.lower()]
+
+
+def test_a_revision_that_excludes_the_item_is_the_row_used_and_gets_plugged():
+    data = pack(REVISED)
+    data["quotes"].insert(0, {"quoter": "Oakley", "item": "RF-02", "status": "included", "qty": "1", "rate": "2500.00",
+                              "amount": "2500.00", "revision": "1"})
+    data["quotes"] = [r for r in data["quotes"] if not (r["quoter"] == "Oakley" and r["item"] == "RF-02" and "revision" not in r)]
+    data["quotes"].append({"quoter": "Oakley", "item": "RF-02", "status": "excluded", "revision": "2"})
+    res = calc.level(data)
+    (plug,) = row(res, "Oakley")["plugs"]
+    assert (plug["item"], plug["kind"], plug["source"]) == ("RF-02", "excluded", "Pine")
+    assert row(res, "Oakley")["original"] == D("35600.00")
+
+
+# ---- Change-claims review of f9aace6 -------------------------------------------------------------------------------
+
+def _two_rows(a, b, item="RF-02"):
+    """Pine has two rows for `item`; a and b are the extra fields of row 1 and row 2 (amounts 10,000.00 and 20,000.00 as rate x 1)."""
+    data = pack(REVISED)
+    data["quotes"] = [r for r in data["quotes"] if not (r["quoter"] == "Pine" and r["item"] == item)]
+    for amt, extra in (("10000.00", a), ("20000.00", b)):
+        data["quotes"].append({"quoter": "Pine", "item": item, "status": "included", "qty": "1", "rate": amt, "amount": amt, **extra})
+    return data
+
+
+def _used(data):
+    res = calc.level(data)
+    v = next(x for x in res["revisions"] if (x["quoter"], x["item"]) == ("Pine", "RF-02"))
+    return v["used"]["amount"], v["rule"]
+
+
+def test_a_silent_item_is_plugged_from_a_rate_only_lump_at_qty_times_rate():
+    """Repro from the review: Kiefer's RF-01 lump has no amount; Mallow silent on RF-01 was plugged 0.00."""
+    data = pack(LUMP)
+    for r in data["quotes"]:
+        if r["quoter"] == "Kiefer" and r["item"] == "RF-01":
+            del r["amount"]
+    data["quotes"] = [r for r in data["quotes"] if not (r["quoter"] == "Mallow" and r["item"] == "RF-01")]
+    data["quotes"] = [r for r in data["quotes"] if r["quoter"] != "Larch"]   # Kiefer is then the only included RF-01
+    res = calc.level(data)
+    plug = next(p for p in row(res, "Mallow")["plugs"] if p["item"] == "RF-01")
+    assert (plug["kind"], plug["amount"], plug["source"]) == ("silent", D("32000.00"), "Kiefer")
+    assert row(res, "Mallow")["adjusted"] == D("2600.00") + D("2700.00") + D("900.00") + D("32000.00")
+    assert row(res, "Kiefer")["original"] == D("38100.00")
+
+
+def test_a_revised_row_description_shows_a_rate_only_lump_amount():
+    data = pack(REVISED)
+    data["quotes"].append({"quoter": "Oakley", "item": "RF-01", "status": "included", "qty": "1", "rate": "31000.00", "revision": "3"})
+    res = calc.level(data)
+    v = next(x for x in res["revisions"] if (x["quoter"], x["item"]) == ("Oakley", "RF-01"))
+    assert v["used"]["amount"] == D("31000.00") and row(res, "Oakley")["original"] == D("37100.00")
+
+
+def test_revision_rev_b_never_outranks_a_number():
+    amt, rule = _used(_two_rows({"revision": "Rev B"}, {"revision": "10"}))
+    assert (amt, rule) == (D("20000.00"), "highest revision")
+    amt, _ = _used(_two_rows({"revision": "10"}, {"revision": "Rev B"}))   # the number wins whichever is listed last
+    assert amt == D("10000.00")
+
+
+def test_revision_rev_10_beats_rev_9_as_numbers_not_as_text():
+    assert _used(_two_rows({"revision": "Rev 10"}, {"revision": "Rev 9"}))[0] == D("10000.00")
+    assert _used(_two_rows({"revision": "9"}, {"revision": "Rev 10"}))[0] == D("20000.00")
+
+
+def test_letter_revisions_rank_among_themselves_by_letter():
+    assert _used(_two_rows({"revision": "Rev B"}, {"revision": "Rev A"}))[0] == D("10000.00")
+    assert _used(_two_rows({"revision": "Rev Z"}, {"revision": "Rev AA"}))[0] == D("20000.00")
+
+
+def test_german_dates_compare_as_dates_so_01_11_2026_beats_31_10_2026():
+    amt, rule = _used(_two_rows({"date": "01.11.2026"}, {"date": "31.10.2026"}))
+    assert (amt, rule) == (D("10000.00"), "latest date")      # the later date wins although it is listed first
+    amt, _ = _used(_two_rows({"date": "31.10.2026"}, {"date": "01.11.2026"}))
+    assert amt == D("20000.00")
+    assert _used(_two_rows({"date": "2026-11-01"}, {"date": "9.10.2026"}))[0] == D("10000.00")   # ISO and D.M.YYYY mix
+
+
+def test_an_unreadable_date_falls_back_to_file_order_without_a_crash():
+    amt, rule = _used(_two_rows({"date": "01.11.2026"}, {"date": "next Tuesday"}))
+    assert amt == D("20000.00") and rule == "last row in file order (a date could not be read)"
+    assert _used(_two_rows({"date": "31.02.2026"}, {"date": "05.01.2026"}))[0] == D("20000.00")   # 31 February does not exist
+
+
+def test_parse_date_and_revision_key_edges():
+    assert calc.parse_date("1.2.2027") == calc.parse_date("01.02.2027") == calc.parse_date("2027-02-01")
+    assert calc.parse_date("") is None and calc.parse_date(None) is None and calc.parse_date("2027/02/01") is None
+    assert calc.revision_key("Rev 10") == calc.revision_key("10") == calc.revision_key(10)
+    assert calc.revision_key(None) < calc.revision_key("A") < calc.revision_key("Z") < calc.revision_key("AA") < calc.revision_key("0")
+
+
+@pytest.mark.parametrize("unit", ["l.s.", "L.S.", "l/s", "lump-sum", "Lump-Sum", "pauschale", "Pauschale", "psch", "Psch."])
+def test_more_lump_unit_spellings_are_lumps(unit):
+    data = pack("tie-on-adjusted-total")
+    for r in data["quotes"]:
+        if r["quoter"] == "Aldersgate" and r["item"] == "RF-01":
+            r.update(unit=unit, qty="750")
+    res = calc.level(data)
+    assert row(res, "Aldersgate")["plugs"] == [] and [l["quoter"] for l in res["lumps"]] == ["Aldersgate"]
+
+
+def test_a_unit_that_only_looks_like_a_lump_is_not_one():
+    for unit in ("m/s", "lumps of clay", "ps", "m2"):
+        assert calc._unit_key(unit) not in calc.LUMP_UNITS

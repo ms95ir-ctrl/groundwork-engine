@@ -1,0 +1,6 @@
+{
+  "project": "SYN-Reed Fen Outfall (synthetic)",
+  "cutoff_date": "2026-11-30",
+  "currency": "EUR, exclusive of VAT/USt",
+  "divergence_flag_threshold": "0.10"
+}

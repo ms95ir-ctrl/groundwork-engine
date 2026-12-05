@@ -191,3 +191,70 @@ def test_budget_clean_raises_no_findings(run_tool):
     assert t["vac_commit_cents"] == 0 and r["flagged"] == [] and r["risks"] == []
     assert bcalc.check_forecast(r) == []
     assert _titles(d) == []
+
+
+# ---- T6: one more awkward-but-realistic fixture per tool ------------------------------------
+
+def test_valuation_mid_period_rate_change(run_tool):
+    """Same item code split across two rates (a mid-period re-rate). Previous work stays
+    at 18.50; only the new quantity is at 21.00. Rows are listed, not joined.
+    valuation_date is an ISO datetime (2026-11-30T23:59:04Z); parse_date keeps the date only."""
+    (eng, rid, d), bundle = _run(run_tool, VID, vcalc, VAL / "fixtures/mid-period-rate-change")
+    r = vcalc.compute_valuation(bundle)
+    assert bundle["project"]["valuation_date"] == "2026-11-30"
+    assert bundle["project"]["project"].startswith("SYN-Reed Fen")
+    assert r["amount_due_claimed_cents"] == 49875
+    assert r["amount_due_recommended_cents"] == 39900
+    assert r["difference_cents"] == 9975
+    assert r["heads"]["recommended"]["measured_works"] == 190000
+    assert r["heads"]["claimed"]["measured_works"] == 200500
+    assert [g["id"] for g in r["gap_lines"]] == ["1.1.10"]
+    assert vcalc.check_valuation(r) == []
+    titles = _titles(d)
+    assert ("medium", "Normalise: unmatched or incomplete line") in titles
+    assert ("medium", "Claimed above measured: 1.1.10") in titles
+    assert ("high", "Application exceeds the recommended amount") in titles
+
+
+def test_quantity_mixed_units_are_not_added(run_tool):
+    """Design and bill in metres, installed recorded in m2: do not subtract or add, flag instead."""
+    (eng, rid, d), bundle = _run(run_tool, QID, qcalc, QTY / "fixtures/mixed-units")
+    r = qcalc.compute_reconciliation(bundle)
+    assert r["summary"] == {"rows": 2, "needs_decision": 1, "within": 1}
+    assert r["needs_decision"] == ["4.1.10"]
+    ok = next(x for x in r["rows"] if x["item"] == "3.1.10")
+    assert ok["needs_decision"] is False
+    assert ok["design"] == ok["bill"] == ok["installed"] == "250.00"
+    bad = next(x for x in r["rows"] if x["item"] == "4.1.10")
+    assert bad["pairs"]["design_vs_bill"]["verdict"] == "within_tolerance"
+    assert bad["pairs"]["installed_vs_design"]["verdict"] == "unit_mismatch"
+    assert bad["pairs"]["installed_vs_bill"]["verdict"] == "unit_mismatch"
+    assert bad["pairs"]["installed_vs_design"]["diff"] is None
+    assert bad["pairs"]["installed_vs_design"]["pct"] is None
+    assert qcalc.check_reconciliation(r) == []
+    titles = _titles(d)
+    assert ("medium", "Normalise: missing or unmatched quantity") in titles
+    assert ("medium", "Surveyor decision needed: 4.1.10 Filter drain") in titles
+    assert all("3.1.10" not in t for _, t in titles)
+
+
+def test_budget_closed_package_keeps_the_accrual(run_tool):
+    """A package at 100% progress still has an un-invoiced accrual (open commitment).
+    EAC_commit stays at budget (invoiced + accrual); VAC_commit is 0; the 10% CPI
+    divergence is flagged because the accrual has not yet been invoiced."""
+    (eng, rid, d), bundle = _run(run_tool, BID, bcalc, BUD / "fixtures/closed-with-accrual")
+    r = bcalc.compute_forecast(bundle)
+    t = r["totals"]
+    assert t["budget_cents"] == 4800000
+    assert t["committed_cents"] == 4800000
+    assert t["invoiced_cents"] == 4320000
+    assert t["eac_commit_cents"] == 4800000
+    assert t["vac_commit_cents"] == 0
+    by = {p["package"]: p for p in r["packages"]}
+    assert by["P-CLS"]["progress"] == "1"
+    assert by["P-CLS"]["open_commitment_cents"] == 480000     # the accrual
+    assert by["P-CLS"]["cpi"] == "1.1111"
+    assert by["P-CLS"]["eac_cpi_cents"] == 4320000
+    assert r["flagged"] == ["P-CLS"]
+    assert bcalc.check_forecast(r) == []
+    assert _titles(d) == [("medium", "Forecast divergence: P-CLS")]

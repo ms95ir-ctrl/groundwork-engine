@@ -123,14 +123,28 @@ def compute_reconciliation(bundle: dict) -> dict:
         if status not in STATUSES:
             raise CalcRefusal(f"{item}: status {status!r} is not one of {STATUSES}")
         design, bill, inst = _opt(raw.get("design_qty")), _opt(raw.get("bill_qty")), _opt(raw.get("installed_qty"))
-        band = _band(proj, unit)
+        u_design = (raw.get("design_unit") or "").strip() or unit
+        u_bill = (raw.get("bill_unit") or "").strip() or unit
+        u_inst = (raw.get("installed_unit") or "").strip() or unit
         complete = status == "complete"
+
+        def pair_or_mismatch(name, first, second, u_first, u_second):
+            if first is not None and second is not None and u_first != u_second:
+                return {
+                    "pair": name, "first": fmt(first, u_first), "second": fmt(second, u_second),
+                    "diff": None, "pct": None, "verdict": "unit_mismatch", "cause": "unit_mismatch",
+                    "remaining": None, "band": "—", "price_band_flag": False,
+                    "units": f"{u_first} vs {u_second}",
+                }
+            band = _band(proj, u_second or u_first or unit)
+            return _pair(name, first, second, u_second or u_first or unit, status, band, price_band, complete)
+
         pairs = {
-            "design_vs_bill": _pair("design_vs_bill", design, bill, unit, status, band, price_band, complete),
-            "installed_vs_design": _pair("installed_vs_design", inst, design, unit, status, band, price_band, complete),
-            "installed_vs_bill": _pair("installed_vs_bill", inst, bill, unit, status, band, price_band, complete),
+            "design_vs_bill": pair_or_mismatch("design_vs_bill", design, bill, u_design, u_bill),
+            "installed_vs_design": pair_or_mismatch("installed_vs_design", inst, design, u_inst, u_design),
+            "installed_vs_bill": pair_or_mismatch("installed_vs_bill", inst, bill, u_inst, u_bill),
         }
-        needs = any(p["verdict"] == "outside_tolerance" for p in pairs.values()) \
+        needs = any(p["verdict"] in ("outside_tolerance", "unit_mismatch") for p in pairs.values()) \
             or design is None or bill is None
         rows.append({
             "item": item, "description": raw.get("description", ""), "unit": unit, "status": status,

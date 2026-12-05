@@ -86,6 +86,18 @@ class QuoteLevelling(Tool):
                                         f"{u['status']}; no other quote and no allowance. {r['quoter']} is not ranked."))
             if res["ranking"] and res["cover_ranking"][0]["quoter"] != res["ranking"][0]["quoter"]:
                 ctx.finding(Finding("medium", "Ranking changes after levelling", cmp_line))
+            for l in res["lumps"]:
+                ctx.finding(Finding("medium", f"{l['quoter']} lump sum on {l['item']}",
+                                    f"{l['quoter']} quoted {calc.money(l['amount'])} as a lump for {res['scope'][l['item']]['description']}; "
+                                    f"the buyer must confirm the lump covers the full scope quantity ({calc.qty_str(l['scope_qty'])} {l['unit']}). "
+                                    "It is levelled at the quoted amount, not as a quantity shortfall."))
+            for v in res["revisions"]:
+                u = v["used"]
+                ctx.finding(Finding("medium", f"{v['quoter']} revised row on {v['item']}",
+                                    f"{1 + len(v['superseded'])} rows for {v['quoter']} {v['item']}: row {u['position']} "
+                                    f"({u['status']}, {calc.money(u['amount'])}) is used, rule: {v['rule']}; superseded: "
+                                    + "; ".join(f"row {x['position']} ({x['status']}, {calc.money(x['amount'])})" for x in v["superseded"])
+                                    + ". The buyer confirms which row is the live offer."))
             for t in calc.ties(res):
                 ctx.finding(Finding("info", f"Tie on adjusted total: {', '.join(t['quoters'])}",
                                     f"{', '.join(t['quoters'])} share the adjusted total {calc.money(t['adjusted'])}; "
