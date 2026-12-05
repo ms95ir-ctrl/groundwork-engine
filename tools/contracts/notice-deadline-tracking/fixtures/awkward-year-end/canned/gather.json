@@ -1,0 +1,21 @@
+{
+  "files": [
+    {
+      "source_id": "C-088",
+      "date": "2026-12-25"
+    },
+    {
+      "source_id": "C-089",
+      "date": "2026-12-28"
+    }
+  ],
+  "rule_packs_loaded": [
+    "FIDIC-2017-20.2-lab-v1",
+    "NEC4-ECC-61.3-lab-v1",
+    "VOB-B-2016-para6-lab-v1",
+    "JCT-SBC-2.27-lab-v1"
+  ],
+  "notices_already_sent": [],
+  "desk_date": "2027-01-08",
+  "timezone": "Europe/Berlin"
+}

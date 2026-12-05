@@ -1,0 +1,67 @@
+{
+  "desk_date": "2026-11-20",
+  "timezone": "Europe/Berlin",
+  "example_dates": true,
+  "candidates": [
+    {
+      "change_id": "CR-001",
+      "description": "Additional DN1200 pipe at the east outfall",
+      "sources": [
+        {
+          "id": "ENG-201",
+          "date": "2026-11-08",
+          "ref": ""
+        },
+        {
+          "id": "C-201",
+          "date": "2026-11-10",
+          "ref": ""
+        }
+      ],
+      "quantity": "12",
+      "unit": "m",
+      "item_code": "PIPE-1200",
+      "clause_label": ""
+    },
+    {
+      "change_id": "CR-002",
+      "description": "Additional DN1200 pipe at the east outfall (second letter)",
+      "sources": [
+        {
+          "id": "ENG-201",
+          "date": "2026-11-08",
+          "ref": ""
+        },
+        {
+          "id": "C-202",
+          "date": "2026-11-12",
+          "ref": ""
+        }
+      ],
+      "quantity": "12",
+      "unit": "m",
+      "item_code": "PIPE-1200",
+      "clause_label": ""
+    },
+    {
+      "change_id": "CR-003",
+      "description": "Trial pits on the east bank, verbal instruction confirmed in writing",
+      "sources": [
+        {
+          "id": "ENG-203",
+          "date": "2026-11-05",
+          "ref": "confirms verbal instruction of 3 November 2026"
+        },
+        {
+          "id": "MOM-040",
+          "date": "2026-11-10",
+          "ref": "item 3.1"
+        }
+      ],
+      "quantity": "4",
+      "unit": "nr",
+      "item_code": "PIT-TRIAL",
+      "clause_label": ""
+    }
+  ]
+}

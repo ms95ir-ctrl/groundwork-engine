@@ -1,0 +1,2 @@
+Awkward-but-realistic synthetic look-ahead for three-week-look-ahead (Hazel Yard, fictional).
+Exercises: a Saturday data date (2026-05-02) — the tool does not read a holiday calendar, so a weekend stands in; A002 straddles into the window (started 2026-04-27, finishes 2026-05-08); A003 starts in the window and finishes after it; three crew labels that differ only in case or whitespace (Civil, civil, leading space).

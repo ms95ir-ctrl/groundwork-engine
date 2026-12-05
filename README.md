@@ -1,5 +1,16 @@
 # Groundwork engine
 
+Groundwork is an AI crew for construction project controls. Each of its 18 tools does one job a project team now does by hand, such as checking a monthly valuation, tracking contract notice deadlines or levelling supplier quotes. The agent drafts the wording, ordinary code calculates every figure and date, and a named person signs off before anything is final. It is meant for project managers, quantity surveyors, planners, buyers and contract managers in civil engineering, and for anyone judging whether this kind of tool can be trusted. It runs on your own machine on synthetic data only: no real project, firm or person is in it.
+
+**What to look at first**
+
+1. Run `sh demo.sh`, open http://127.0.0.1:8000, then type a plain request or pick a ★ tool (needs `uv`; mock mode, no key).
+2. See where code stops the agent from inventing figures: `tools/qs-office/monthly-valuation-check/calc.py` and `tool.py`.
+3. See the screens without running anything: `docs/shots/overview.png`, and every tool's inputs, steps and sign-offs in `docs/tools.md`.
+
+<!-- studio:recording -->
+<!-- /studio:recording -->
+
 A showcase of agentic workflows for civil-engineering teams. It is **not a SaaS product**: there is no login, no pricing and no landing page. You run it locally, pick a department and a tool, give it input, watch the run, and sign off the result. All projects, firms and people in it are fictional; the data is synthetic.
 
 ## 1. What the engine is

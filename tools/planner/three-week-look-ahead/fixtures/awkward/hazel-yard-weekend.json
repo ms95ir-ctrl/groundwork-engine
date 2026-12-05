@@ -1,0 +1,99 @@
+{
+  "project": "Hazel Yard (fictional)",
+  "data_date": "2026-05-02",
+  "lookahead_weeks": 3,
+  "key_date": "2026-06-30",
+  "capacity_crew_days_per_week": 40,
+  "capacity_source": "assumption for this fixture",
+  "network": {
+    "plan_start": "2026-03-02",
+    "data_date": "2026-05-02",
+    "dd_next": true,
+    "activities": [
+      {
+        "id": "A001",
+        "name": "Set out",
+        "dur": 5,
+        "status": "cp",
+        "rem": 0,
+        "crew": "Civil",
+        "material": "Pegs",
+        "as": "2026-03-02",
+        "af": "2026-03-06"
+      },
+      {
+        "id": "A002",
+        "name": "Excavate",
+        "dur": 10,
+        "status": "ip",
+        "rem": 5,
+        "crew": "Civil",
+        "material": "Shoring",
+        "as": "2026-04-27"
+      },
+      {
+        "id": "A003",
+        "name": "Lay pipe",
+        "dur": 15,
+        "status": "ns",
+        "rem": 15,
+        "crew": "civil",
+        "material": "Pipe"
+      },
+      {
+        "id": "A004",
+        "name": "Place fill",
+        "dur": 3,
+        "status": "ns",
+        "rem": 3,
+        "crew": " Civil",
+        "material": "Fill"
+      },
+      {
+        "id": "MS1",
+        "name": "Complete",
+        "dur": 0,
+        "status": "ns",
+        "rem": 0,
+        "kind": "ms",
+        "cstr": {
+          "k": "FB",
+          "code": "FNLT",
+          "d": "2026-06-30"
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "from": "A001",
+        "to": "A002",
+        "type": "FS",
+        "lag": 0
+      },
+      {
+        "from": "A002",
+        "to": "A003",
+        "type": "FS",
+        "lag": 0
+      },
+      {
+        "from": "A001",
+        "to": "A004",
+        "type": "FS",
+        "lag": 0
+      },
+      {
+        "from": "A003",
+        "to": "MS1",
+        "type": "FS",
+        "lag": 0
+      },
+      {
+        "from": "A004",
+        "to": "MS1",
+        "type": "FS",
+        "lag": 0
+      }
+    ]
+  }
+}
