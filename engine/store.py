@@ -31,7 +31,7 @@ CREATE TABLE IF NOT EXISTS handover_notes(run_id TEXT, seq INTEGER, src TEXT, ds
   rejected TEXT, reason TEXT, retried INTEGER DEFAULT 0, retry_rejected TEXT, retry_reason TEXT,
   PRIMARY KEY(run_id, seq));
 CREATE TABLE IF NOT EXISTS step_checks(run_id TEXT, step_id TEXT, verified INTEGER, unsupported TEXT, retried INTEGER,
-  PRIMARY KEY(run_id, step_id));
+  llm_mode TEXT, llm_mode_reason TEXT, PRIMARY KEY(run_id, step_id));
 CREATE TABLE IF NOT EXISTS schema_version(version INTEGER NOT NULL);
 """
 
@@ -53,6 +53,10 @@ class Store:
             self._migrate()
             if "findings" in self._tables():  # optional machine code on a finding; idempotent, older files gain the column
                 self._add_column("findings", "code", "TEXT")
+                self._db.commit()
+            if "step_checks" in self._tables():  # live→mock badge on a step; idempotent
+                self._add_column("step_checks", "llm_mode", "TEXT")
+                self._add_column("step_checks", "llm_mode_reason", "TEXT")
                 self._db.commit()
             self._handover_notes_columns()
             self._db.commit()
@@ -244,9 +248,11 @@ class Store:
         self._x("DELETE FROM step_checks WHERE run_id=?", (run_id,))
 
     def save_check(self, run_id, step_id, chk):
-        """Figure-check verdict of an agent step (engine/figure_guard.py): verified, unsupported_figures, retried."""
-        self._x("INSERT OR REPLACE INTO step_checks VALUES(?,?,?,?,?)",
-                (run_id, step_id, int(bool(chk["verified"])), json.dumps(chk["unsupported_figures"]), int(bool(chk["retried"]))))
+        """Figure-check verdict of an agent step, plus optional live→mock fields (docs/api/llm-mode.md)."""
+        self._x("INSERT OR REPLACE INTO step_checks(run_id, step_id, verified, unsupported, retried, "
+                "llm_mode, llm_mode_reason) VALUES(?,?,?,?,?,?,?)",
+                (run_id, step_id, int(bool(chk["verified"])), json.dumps(chk["unsupported_figures"]),
+                 int(bool(chk["retried"])), chk.get("llm_mode"), chk.get("llm_mode_reason")))
 
     def clear_steps_from(self, run_id, idx, step_ids=()):
         """Drop step rows from idx on and the sign-offs of those steps (re-run from a step; earlier rows stay)."""
@@ -262,6 +268,9 @@ class Store:
             c = checks.get(r["step_id"])
             if c:  # agent steps only; absent for code/human steps and for runs made before the figure check
                 r.update(verified=bool(c["verified"]), unsupported_figures=json.loads(c["unsupported"]), retried=bool(c["retried"]))
+                if c.get("llm_mode"):  # live→mock fallback only; plain mock mode leaves these off
+                    r["llm_mode"] = c["llm_mode"]
+                    r["llm_mode_reason"] = c.get("llm_mode_reason")
         return rows
 
     # findings

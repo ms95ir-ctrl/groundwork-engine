@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import Unverified from './Unverified.jsx';
+import MockBadge from './MockBadge.jsx';
 import { text, nodeLabel } from '../copy.js';
+import { llmReason } from '../state.js';
 
 const DOT = { idle: 'bg-line', running: 'bg-run pulse', done: 'bg-ok', waiting: 'bg-info pulse', failed: 'bg-bad' };
 const KIND = { code: 'CODE', agent: 'AGENT', human: 'PERSON' };
@@ -53,6 +55,7 @@ export default function Graph({ state: s, tool, ask }) {
               <li key={st.id}><Node id={st.id} title={`${i + 1}. ${text(st.title)}`} kind={st.kind} status={stepStatus(st.id)}
                 extra={s.run !== null && (
                   <div className="pl-[18px] mt-1 flex flex-wrap items-center gap-1.5">
+                    <MockBadge stepId={st.id} reason={llmReason(s, st.id)} />
                     <Unverified stepId={st.id} flag={s.stepFlags[st.id]} findings={s.findings} />
                     {st.kind !== 'human' && <button data-testid={`rerun-${st.id}`} className="text-xs font-mono text-info underline underline-offset-2 disabled:opacity-40 disabled:no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-info"
                       disabled={!canRerun} title={canRerun ? 'Ask the Coordinator to re-run from this step' : 'Not while the run is running'} onClick={() => rerun(st)}>re-run from here</button>}

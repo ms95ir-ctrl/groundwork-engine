@@ -100,15 +100,17 @@ def calculate_row(c: dict, rates: dict, prod: dict) -> dict:
     return row
 
 
-def calculate_register(candidates: list[dict], rates_csv: str, productivity_csv: str) -> dict:
+def calculate_register(candidates: list[dict], rates_csv: str, productivity_csv: str,
+                       source_dates: dict | None = None, register: list | None = None) -> dict:
     rates, prod = load_rates(rates_csv), load_productivity(productivity_csv)
+    candidates = repair_candidates(candidates, source_dates=source_dates, rates=rates, register=register)
     rows = [calculate_row(c, rates, prod) for c in candidates]
     total = sum((r["_amount"] for r in rows if r["amount_eur"]), Decimal("0"))
     workings = []
-    for r in rows:
+    for r, c in zip(rows, candidates):
         if r["amount_eur"]:
             workings.append(f"{r['change_id']} amount: {r['quantity'].split()[0]} × {r['rate'].split()[0]} = {r['amount_eur']} EUR."
-                            + (f" Duration: {r['quantity'].split()[0]} ÷ {_per_day(prod, candidates, r)} = {r['duration_wd']} working days." if r["duration_wd"] else ""))
+                            + (f" Duration: {r['quantity'].split()[0]} ÷ {_per_day(prod, c)} = {r['duration_wd']} working days." if r["duration_wd"] else ""))
         # not-calculated reasons are shown in the table cells (spec Exact output has no extra workings line)
     calculated_ids = [r["change_id"] for r in rows if r["amount_eur"]]
     workings.append(f"Calculated register total (only {' and '.join(calculated_ids)}): "
@@ -122,8 +124,9 @@ def calculate_register(candidates: list[dict], rates_csv: str, productivity_csv:
             "disclaimer": DISCLAIMER}
 
 
-def _per_day(prod, candidates, r):
-    item = next(c["item_code"] for c in candidates if c["change_id"] == r["change_id"])
+def _per_day(prod, candidate: dict, r=None):
+    """Productivity for this row's own item (join by the paired candidate, never by a shared change_id)."""
+    item = candidate.get("item_code")
     return _fmt_qty(prod[item]["per_day"])
 
 
@@ -281,3 +284,105 @@ def rule_findings(candidates: list[dict], source_texts: dict, desk_date: str) ->
         hits.append(_hit("CR-QUANTITY-NOT-POSITIVE", "; ".join(f"{c['change_id']}: quantity {c['quantity']}" for c in nonpos)
                          + ". A zero or negative quantity gives no usable estimate.", ids(nonpos)))
     return hits
+
+
+# ---- code-derived ids (5 Dec): a model "not given" / missing / colliding id is never used as a key ----
+_MISSING_ID = frozenset({"", "not given", "none", "null", "n/a", "na", "unknown", "-"})
+
+
+def missing_id(v) -> bool:
+    """True when the model omitted a key, or wrote a placeholder such as 'not given'."""
+    return v is None or str(v).strip().lower() in _MISSING_ID
+
+
+def _next_change_ids(used: set[str], n: int) -> list[str]:
+    out, i = [], 1
+    while len(out) < n:
+        cid = f"CR-{i:03d}"
+        if cid not in used:
+            out.append(cid)
+        i += 1
+    return out
+
+
+def repair_candidates(candidates: list[dict] | None, *, source_dates: dict | None = None,
+                      rates: dict | None = None, register: list | None = None) -> list[dict]:
+    """Copy candidates and fill keys calculate needs, in code.
+
+    change_id: keep a model id only when it is unique, non-empty and not a placeholder; otherwise
+    assign the next unused CR-001, CR-002, … (register ids, if any, are also reserved).
+    Source dates: if the model date is missing, a placeholder, or not ISO, use the code-read
+    ISO date from source_dates when one exists. Quantities, rates and dates are never invented.
+    item_code / unit / clause_label / quantity written as 'not given' are treated as missing.
+    An item_code that is not in the rate table is dropped (same rule as the tool already applied).
+    """
+    source_dates = source_dates or {}
+    rates = rates or {}
+    used = {str(r.get("change_id")).strip() for r in (register or []) if not missing_id((r or {}).get("change_id"))}
+    out = []
+    for c in candidates or []:
+        row = dict(c)
+        row["sources"] = [dict(s) for s in (c.get("sources") or [])]
+        for s in row["sources"]:
+            if _iso(s.get("date")) is None:
+                coded = source_dates.get(str(s.get("id") or "").strip())
+                if coded and coded != "not given" and _iso(coded):
+                    s["date"] = coded  # code-read from the source text, not invented
+        if missing_id(row.get("item_code")) or (rates and row.get("item_code") not in rates):
+            row["item_code"] = None
+        if missing_id(row.get("unit")):
+            row["unit"] = None
+        if missing_id(row.get("clause_label")):
+            row["clause_label"] = ""
+        if missing_id(row.get("quantity")):
+            row["quantity"] = None
+        out.append(row)
+    keep = []
+    for row in out:
+        cid = row.get("change_id")
+        if not missing_id(cid):
+            cid = str(cid).strip()
+            if cid not in used:
+                used.add(cid)
+                row["change_id"] = cid
+                keep.append(True)
+                continue
+        keep.append(False)
+    fills = iter(_next_change_ids(used, sum(1 for k in keep if not k)))
+    for row, ok in zip(out, keep):
+        if not ok:
+            row["change_id"] = next(fills)
+    return out
+
+
+def repair_study(study, candidates: list[dict]) -> dict:
+    """Join study rows to the code-derived candidate ids.
+
+    A model change_id that is missing, 'not given', or not a candidate id is replaced by the
+    candidate at the same position, or the row is dropped. Every candidate still gets a row
+    (action defaults to 'new'; of defaults to null). No figures are invented.
+    """
+    cands = list(candidates or [])
+    known = {c["change_id"] for c in cands}
+    raw = study if isinstance(study, list) else (study or {}).get("rows") or []
+    out, used = [], set()
+    for i, r in enumerate(raw):
+        row = dict(r)
+        cid = row.get("change_id")
+        if not missing_id(cid) and str(cid).strip() in known and str(cid).strip() not in used:
+            row["change_id"] = str(cid).strip()
+        elif i < len(cands) and cands[i]["change_id"] not in used:
+            row["change_id"] = cands[i]["change_id"]
+        else:
+            continue
+        used.add(row["change_id"])
+        if missing_id(row.get("action")):
+            row["action"] = "new"
+        if "of" in row and missing_id(row.get("of")):
+            row["of"] = None  # placeholder -> null; do not add an 'of' key the model omitted
+        out.append(row)
+    for c in cands:
+        if c["change_id"] not in used:
+            out.append({"change_id": c["change_id"], "action": "new", "of": None})
+            used.add(c["change_id"])
+    return {"rows": out}

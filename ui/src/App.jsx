@@ -8,6 +8,7 @@ import SignOff from './components/SignOff.jsx';
 import Findings from './components/Findings.jsx';
 import Chat from './components/Chat.jsx';
 import RequestBox from './components/RequestBox.jsx';
+import MockBadge from './components/MockBadge.jsx';
 
 const STATUS_COLOUR = { idle: 'text-mute', running: 'text-run', waiting: 'text-info', finished: 'text-ok', failed: 'text-bad' };
 
@@ -32,7 +33,11 @@ export default function App() {
     dispatch({ type: 'reset' }); setChatErr('');
     setErr('');
     try {
-      const { run_id } = await startRun(tool.id, {}, routeId);
+      const raw = new URLSearchParams(window.location.search).get('fallback');
+      const allow = { 'no key': 'no key', 'no-key': 'no key', 'cap reached': 'cap reached', 'cap-reached': 'cap reached',
+        'phase cap reached': 'phase cap reached', 'phase-cap-reached': 'phase cap reached' };
+      const fallback = allow[String(raw || '').replace(/\+/g, ' ').trim().toLowerCase()];
+      const { run_id } = await startRun(tool.id, {}, routeId, fallback ? { llm_fallback: fallback } : {});
       lastSeq.current = 0; runRef.current = run_id;
       getRun(run_id).then((d) => dispatch({ type: 'hydrate.steps', steps: d.steps })).catch(() => {});
       close.current = openEvents(run_id, (e) => { lastSeq.current = Math.max(lastSeq.current, e.seq || 0); dispatch(e); }, (c) => { connRef.current = c; setConn(c); });
@@ -79,6 +84,7 @@ export default function App() {
         <span className="ml-auto text-xs font-mono flex items-center gap-2">
           <span className="border border-line rounded px-2 py-0.5 text-run">synthetic data</span>
           <span className={STATUS_COLOUR[s.status]} role="status" data-testid="run-status" data-status={s.status}>run: {s.status}</span>
+          {s.runLlm && <MockBadge reason={s.runLlm.reason} />}
           {conn && <span className="text-mute">stream: {conn}</span>}
         </span>
       </header>

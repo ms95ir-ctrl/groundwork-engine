@@ -24,6 +24,10 @@ const send = (res, code, body) => {
 const body = (req) => new Promise((ok) => { let b = ''; req.on('data', (c) => (b += c)); req.on('end', () => { try { ok(JSON.parse(b || '{}')); } catch { ok({}); } }); });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+const FALLBACK_REASON = { 'no key': 'no key', 'cap reached': 'cap reached', 'phase cap reached': 'phase cap reached' };
+const fallbackReason = (v) => FALLBACK_REASON[String(v || process.env.MOCK_FALLBACK || '').replace(/-/g, ' ').trim().toLowerCase()] || null;
+const llmFields = (run, s) => (run.llmFallback && s && s.kind === 'agent') ? { llm_mode: 'mock', llm_mode_reason: run.llmFallback } : {};
+
 function emit(run, type, data = {}) {
   const ev = { type, run_id: run.id, seq: run.events.length + 1, ts: new Date().toISOString(), ...data };
   run.events.push(ev);
@@ -51,6 +55,8 @@ async function drive(run) {
   emit(run, 'node.status', { node: `department:${tool.department}`, status: 'running' });
   const firstAgent = run.steps.find((x) => x.kind === 'agent');
   if (firstAgent) emit(run, 'agent.handover', { from: tool.department_name, to: firstAgent.title, text: `Start with "${firstAgent.title}". Use only figures from the code steps. (synthetic)` });
+  // Live-to-mock fallback only (Platform: llm.mode is never sent when the run was mock from the start). step_id null = every later agent step.
+  if (run.llmFallback) emit(run, 'llm.mode', { mode: 'mock', reason: run.llmFallback, step_id: null });
   return execSteps(run, run.steps);
 }
 
@@ -65,7 +71,7 @@ async function execSteps(run, steps) {
     if (s.say) {
       const v = verdict(run, s);
       const bad = v.verified === false;
-      emit(run, 'agent.message', { step_id: s.id, actor: tool.department_name, text: s.say, ...v });
+      emit(run, 'agent.message', { step_id: s.id, actor: tool.department_name, text: s.say, ...v, ...llmFields(run, s) });
       if (v.verified && v.retried) {
         const fid = `f${run.findings.length + 1}`;
         const f = { id: fid, step_id: s.id, code: 'figure_check', severity: 'info', title: 'Agent draft passed the figure check on retry', detail: 'Synthetic: the first draft quoted a figure that is not in the run data; the retry used only run data.', status: 'Open' };
@@ -96,7 +102,7 @@ async function execSteps(run, steps) {
       emit(run, 'signoff.resolved', { signoff_id: so.signoff_id, by: so.by, choice: choice.choice, note: choice.note || '' });
       if (choice.choice === 'Send back') { emit(run, 'step.failed', { step_id: s.id, error: `Sent back by ${so.by}` }); emit(run, 'run.failed', { error: `Sent back by ${so.by}` }); return; }
     }
-    emit(run, 'step.finished', s.kind === 'agent' ? { step_id: s.id, ...verdict(run, s) } : { step_id: s.id });
+    emit(run, 'step.finished', s.kind === 'agent' ? { step_id: s.id, ...verdict(run, s), ...llmFields(run, s) } : { step_id: s.id });
     emit(run, 'node.status', { node: `step:${s.id}`, status: 'done' });
   }
   emit(run, 'node.status', { node: `department:${tool.department}`, status: 'done' });
@@ -135,7 +141,7 @@ http.createServer(async (req, res) => {
     const tool = TOOLS.find((t) => t.id === toolId);
     if (!tool) return send(res, 404, { detail: 'unknown tool' });
     const id = `run-${++n}`;
-    const run = { id, tool, steps: buildSteps(tool), events: [], clients: new Set(), findings: [], failAt: b.input?.fail_at, unverified: b.input?.unverified ?? tool.id === 'qs-office.monthly-valuation-check', route_id: b.route_id };
+    const run = { id, tool, steps: buildSteps(tool), events: [], clients: new Set(), findings: [], failAt: b.input?.fail_at, unverified: b.input?.unverified ?? tool.id === 'qs-office.monthly-valuation-check', route_id: b.route_id, llmFallback: fallbackReason(b.llm_fallback) };
     runs.set(id, run);
     run.state = 'running'; drive(run).then(() => { run.state = run.events.some((e) => e.type === 'run.failed') ? 'failed' : 'finished'; });
     return send(res, 201, { run_id: id });
@@ -144,7 +150,7 @@ http.createServer(async (req, res) => {
   if (one && req.method === 'GET') {
     const r = runs.get(one[1]);
     if (!r) return send(res, 404, { detail: 'unknown run' });
-    return send(res, 200, { id: r.id, tool_id: r.tool.id, status: r.state, steps: r.steps.map((st) => ({ step_id: st.id, kind: st.kind, title: st.title, ...verdict(r, st) })) });
+    return send(res, 200, { id: r.id, tool_id: r.tool.id, status: r.state, steps: r.steps.map((st) => ({ step_id: st.id, kind: st.kind, title: st.title, ...verdict(r, st), ...llmFields(r, st) })) });
   }
   let m = p.match(/^\/api\/runs\/([^/]+)\/(events|signoff|chat)$/);
   const run = m && runs.get(m[1]);

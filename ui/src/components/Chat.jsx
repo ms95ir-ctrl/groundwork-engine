@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { text as t } from '../copy.js';
 import Unverified from './Unverified.jsx';
+import MockBadge from './MockBadge.jsx';
+import { llmReason } from '../state.js';
 
 function RefChip({ r }) {
   const o = typeof r === 'string' ? { label: r } : r;
@@ -25,7 +27,11 @@ export default function Chat({ state: s, ask, error }) {
       <h2 id="chat-h" className="panel-h">Chat <span>ask · instruct · re-run</span></h2>
       <ul className="p-2 h-40 overflow-auto text-sm space-y-1" aria-live="polite">
         {s.chat.length === 0 && <li className="text-mute">{s.run ? 'Ask the Coordinator about this run.' : 'Start a run to chat.'}</li>}
-        {s.chat.map((m) => <li key={m.seq} data-testid="chat-message"><b className={m.actor === 'You' ? 'text-ok' : 'text-info'}>{m.actor}: </b>{t(m.text)}{m.verified === false && <> <Unverified flag={{ verified: false, unsupported: m.unsupported, retried: m.retried }} findings={s.findings} /></>}{m.refs?.length > 0 && <span className="flex flex-wrap gap-1 mt-0.5" data-testid="chat-refs">{m.refs.map((r, i) => <RefChip key={i} r={r} />)}</span>}</li>)}
+        {s.chat.map((m) => {
+          const stepRef = (m.refs || []).find((r) => r.type === 'step');
+          const why = m.llm_mode === 'mock' ? m.llm_mode_reason : (stepRef && llmReason(s, stepRef.id));
+          return <li key={m.seq} data-testid="chat-message"><b className={m.actor === 'You' ? 'text-ok' : 'text-info'}>{m.actor}: </b>{t(m.text)}{why && <> <MockBadge stepId={stepRef?.id || m.step_id} reason={why} /></>}{m.verified === false && <> <Unverified flag={{ verified: false, unsupported: m.unsupported, retried: m.retried }} findings={s.findings} /></>}{m.refs?.length > 0 && <span className="flex flex-wrap gap-1 mt-0.5" data-testid="chat-refs">{m.refs.map((r, i) => <RefChip key={i} r={r} />)}</span>}</li>;
+        })}
       </ul>
       <form onSubmit={submit} className="p-2 border-t border-line flex gap-2">
         <label htmlFor="chat-in" className="sr-only">Message</label>

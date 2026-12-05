@@ -60,7 +60,11 @@ class QuoteLevelling(Tool):
 
         def study(ctx):
             p = pack(ctx)
-            return ctx.llm("quote-levelling.study", {"gaps": calc.gaps(p)})
+            gaps = calc.gaps(p)
+            # shortfalls: the quantity differences, computed in code (never by the model)
+            shortfalls = [{k: g[k] for k in ("quoter", "item", "quoted_qty", "scope_qty", "qty_gap", "unit")}
+                          for g in gaps if g["gap"] == "short quantity"]
+            return ctx.llm("quote-levelling.study", {"gaps": gaps, "shortfalls": shortfalls})
 
         def calculate(ctx):
             res = _result(ctx)

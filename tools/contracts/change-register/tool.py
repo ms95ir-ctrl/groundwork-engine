@@ -52,20 +52,28 @@ class ChangeRegister(Tool):
                                                                    "desk_date": ctx.input["desk_date"], "timezone": ctx.input["timezone"],
                                                                    "example_dates": ctx.input.get("example_dates", True)}))
         rates = calc.load_rates(ctx.input["rates_csv"])
-        for c in out["candidates"]:
-            c.setdefault("clause_label", "")
-            if c.get("item_code") and c["item_code"] not in rates:
-                c["item_code"] = None  # code never accepts an item that is not in the rate table
+        # code assigns change_id (and fills ISO source dates); a model "not given" / missing / colliding id is not used
+        out["candidates"] = calc.repair_candidates(out.get("candidates") or [],
+                                                   source_dates=source_dates(ctx.input["source_texts"]),
+                                                   rates=rates, register=ctx.input.get("register") or [])
         return out
 
     def study(self, ctx: RunContext):
         C.with_demo_defaults(ctx, "change-register")  # a resumed run rebuilds ctx.input from the stored input only
-        return C.json_from(C.ask(ctx, "change-register", "study", {"candidates": ctx.results["normalise"]["candidates"], "register": ctx.input.get("register", [])}))
+        raw = C.json_from(C.ask(ctx, "change-register", "study", {"candidates": ctx.results["normalise"]["candidates"], "register": ctx.input.get("register", [])}))
+        return calc.repair_study(raw, ctx.results["normalise"]["candidates"])  # join on code-derived ids
 
     # -- code steps -----------------------------------------------------------------------------
     def calculate(self, ctx: RunContext):
         C.with_demo_defaults(ctx, "change-register")  # a resumed run rebuilds ctx.input from the stored input only
-        res = calc.calculate_register(ctx.results["normalise"]["candidates"], ctx.input["rates_csv"], ctx.input["productivity_csv"])
+        cands = calc.repair_candidates(ctx.results["normalise"].get("candidates") or [],
+                                       source_dates=source_dates(ctx.input["source_texts"]),
+                                       rates=calc.load_rates(ctx.input["rates_csv"]),
+                                       register=ctx.input.get("register") or [])
+        ctx.results["normalise"]["candidates"] = cands  # later steps (check, findings) join on the same ids
+        res = calc.calculate_register(cands, ctx.input["rates_csv"], ctx.input["productivity_csv"],
+                                      source_dates=source_dates(ctx.input["source_texts"]),
+                                      register=ctx.input.get("register") or [])
         for r in res["rows"]:
             if r["amount_eur"]:
                 ctx.finding(Finding("info", f"{r['change_id']} ready for pursue / do-not-pursue decision",

@@ -13,8 +13,11 @@ Confirm in two or three sentences that each quote is laid out as one row per sco
 included, excluded or silent. Name any row where the quantity or unit looks different from the scope. Do not restate or change a price.
 
 ## quote-levelling.study
-For each gap in the data (excluded, silent, or short quantity), write one line: who, which item, what kind
-of gap, and what the buyer should ask the quoter in writing. Do not price any gap; code prices it.
+For each gap in DATA.gaps, write one line: who, which item, what kind of gap, and what the buyer should ask
+the quoter in writing. When the gap is a short quantity, copy qty_gap, quoted_qty, scope_qty and unit from
+that row, or from the matching row in DATA.shortfalls, exactly as given. Do not subtract, add or otherwise
+compute a figure; code already computed qty_gap (it is the shortfall). If DATA.shortfalls is empty, write
+none and invent no difference. Do not price any gap; code prices it.
 
 ## quote-levelling.check
 Check the draft comparison against the data: say whether (1) each original total is shown, (2) each plug cites

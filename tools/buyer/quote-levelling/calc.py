@@ -269,6 +269,9 @@ def gaps(data: dict) -> list[dict]:
             if st in GAP_STATUSES:
                 out.append({"quoter": qr, "item": item, "gap": st})
             elif r.get("qty") not in (None, "") and D(r["qty"]) < D(s["qty"]):
+                quoted, scope_q = D(r["qty"]), D(s["qty"])
+                # qty_gap is computed here so a study draft never has to subtract (fallback1 invented "100 = 1200-1100")
                 out.append({"quoter": qr, "item": item, "gap": "short quantity",
-                            "quoted_qty": qty_str(D(r["qty"])), "scope_qty": qty_str(D(s["qty"]))})
+                            "quoted_qty": qty_str(quoted), "scope_qty": qty_str(scope_q),
+                            "qty_gap": qty_str(scope_q - quoted), "unit": s["unit"]})
     return out

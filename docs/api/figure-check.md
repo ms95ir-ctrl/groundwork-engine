@@ -24,3 +24,7 @@ triggers exactly one automatic retry with `_instruction` (the stricter text) add
 
 Fields, on `agent.message` and `step.finished` events and on the agent step record in `GET /api/runs/{id}`:
 `verified: bool`, `unsupported_figures: [str]` (sorted), `retried: bool`. Code and human steps carry none of them.
+
+When a **live** call for that step fell back to mock, the same records also carry `llm_mode: "mock"` and
+`llm_mode_reason` (`"cap reached"` | `"phase cap reached"` | `"no key"`). The run also emits an `llm.mode`
+event. See [llm-mode.md](llm-mode.md). These fields are absent in plain mock mode.

@@ -224,28 +224,57 @@ def parse_verdicts_table(text: str) -> dict[str, dict[int, list[str]]]:
     return out
 
 
+def _is_fallback(label: str) -> bool:
+    """True for fallbackN evidence files, not for primary re-runs (runN, revN)."""
+    return str(label).startswith("fallback")
+
+
+def latest_verdict(runs: list[dict]) -> dict | None:
+    """The latest run for a tool, by meta-comment date then label, across every evidence file."""
+    if not runs:
+        return None
+    return max(runs, key=lambda r: (str(r.get("date") or ""), str(r.get("label") or "")))
+
+
+def latest_primary_verdict(runs: list[dict]) -> dict | None:
+    """Latest non-fallback run (run1, runN, revN, or any tag that is not fallbackN)."""
+    return latest_verdict([r for r in runs if not _is_fallback(r.get("label") or "")])
+
+
+def latest_fallback_verdict(runs: list[dict]) -> dict | None:
+    """Latest fallbackN run, or None if the tool has no fallback evidence file."""
+    return latest_verdict([r for r in runs if _is_fallback(r.get("label") or "")])
+
+
 def runs_for(live_dir: Path, tid: str, verdicts: dict[str, dict[int, list[str]]]) -> list[dict]:
-    """Runs of one tool in order: [{label, hits|None (no data), path}]. Run 1 is <tid>.md; others <tid>.<tag>.md by meta date."""
+    """Runs of one tool: [{label, hits|None, path, date}].
+
+    Reads <tid>.md (run 1) and every <tid>.<tag>.md (runN, revN, fallbackN, ...). The list keeps run 1
+    first then the others in meta-date order (for the existing run1 → last figure cell). Dates come from
+    the `<!-- live-run: {...} -->` comment; latest_verdict() picks the newest by that date.
+    """
     files = []
     base = live_dir / f"{tid}.md"
     if base.is_file():
-        files.append((0, "", base, "run1"))
+        meta = run_meta(base.read_text(errors="replace"))
+        files.append((0, str(meta.get("date", "")), base.name, base, "run1"))
     others = []
     for p in sorted(live_dir.glob(f"{tid}.*.md")):
         text = p.read_text(errors="replace")
         meta = run_meta(text)
         others.append((str(meta.get("date", "")), p.name, p, meta.get("tag") or p.stem.rsplit(".", 1)[-1]))
-    files += [(1, d, p, tag) for d, _, p, tag in sorted(others, key=lambda o: (o[0], o[1]))]
+    files += [(1, d, name, p, tag) for d, name, p, tag in
+              [(o[0], o[1], o[2], o[3]) for o in sorted(others, key=lambda o: (o[0], o[1]))]]
     runs = []
-    for n, (_, _, p, label) in enumerate(files, start=1):
+    for n, (_, date, _, p, label) in enumerate(files, start=1):
         v = md_verdict(p.read_text(errors="replace"))
         hits = None if v is None else list(v["hits"])
         extra = verdicts.get(tid, {}).get(n)
         if extra is not None:
             hits = (hits or []) + extra
-        runs.append({"label": label, "hits": hits, "path": p})
+        runs.append({"label": label, "hits": hits, "path": p, "date": date})
     if not runs and verdicts.get(tid, {}).get(1) is not None:
-        runs.append({"label": "run1", "hits": list(verdicts[tid][1]), "path": None})
+        runs.append({"label": "run1", "hits": list(verdicts[tid][1]), "path": None, "date": ""})
     return runs
 
 
@@ -286,10 +315,16 @@ def tool_rows(root: Path, evidence: list[dict], cost_log: list[dict]) -> list[di
         live = OK if not missing else f"{NO} missing: {', '.join(missing)}"
         runs = runs_for(live_dir, tid, verdicts)
         fig, first, last = figure_cell(runs)
-        if live != OK and "clean" in (first, last) and "hit" not in (first, last):
+        lv, lp, lf = latest_verdict(runs), latest_primary_verdict(runs), latest_fallback_verdict(runs)
+        st = lambda r: "none" if r is None or r["hits"] is None else ("hit" if r["hits"] else "clean")
+        latest, primary, fallback = st(lv), (_mark(lp) if lp else "no data"), (_mark(lf) if lf else "no fallback")
+        latest_mark = _mark(lv) if lv else "no data"
+        if live != OK and "clean" in (first, last, st(lv)) and "hit" not in (first, last, st(lv)):
             fig, first, last = "no data", "none", "none"  # a clean verdict without a live run is not evidence
+            latest, primary, fallback, latest_mark = "none", "no data", "no fallback", "no data"
         rows.append({"id": tid, "live": live, "figure": fig, "cost": round(sum(_usd(c) for c in mine), 6),
-                     "calls": len(mine), "is_live": live == OK, "run1": first, "latest": last, "runs": len(runs)})
+                     "calls": len(mine), "is_live": live == OK, "run1": first, "latest": latest, "runs": len(runs),
+                     "primary": primary, "fallback": fallback, "latest_mark": latest_mark})
     return rows
 
 
@@ -567,6 +602,44 @@ def _tool_and_cost_sections(root: Path, date: str | None, cost_log: Path | None)
     return lines
 
 
+def status_tool_and_cost_sections(root: Path, rows: list[dict], date: str | None, cost_log: Path | None) -> list[str]:
+    """STATUS tool table: latest primary and fallback in separate columns; then USD / phase / evidence from build_report."""
+    L = ["## Per tool (18 catalog tools)", "",
+         "| Tool id | Live run | Latest primary | Fallback | Cost USD |",
+         "|---|---|---|---|---|"]
+    for r in rows:
+        L.append(f"| `{r['id']}` | {r['live']} | {r.get('primary', 'no data')} | {r.get('fallback', 'no fallback')} | {r['cost']:.6f} |")
+    live_n = sum(1 for r in rows if r["is_live"])
+    hit1 = sum(1 for r in rows if r["run1"] == "hit")
+    clean_latest = sum(1 for r in rows if r["latest"] == "clean")
+    nodata = sum(1 for r in rows if r["latest"] == "none" and r["run1"] == "none")
+    L += ["", f"{len(rows)} tools: {live_n} with live run evidence; {hit1} with a run-1 figure hit; "
+          f"{clean_latest} clean on their latest run (fallback counts when it is the latest); "
+          f"{nodata} with no figure data.", ""]
+    # USD total, phase table, evidence paths from build_report (skip its tool table, whose figure cell stays run1 → last)
+    rest = _tool_and_cost_sections(root, date, cost_log)
+    for i, line in enumerate(rest):
+        if line.startswith("## USD total"):
+            return L + rest[i:]
+    return L + rest
+
+
+def cross_tool_notes(rows: list[dict]) -> list[str]:
+    """Tools still open: latest run is ❌ (fallback counts when it is the latest), or live evidence is missing.
+
+    An earlier ❌ that was superseded by a later clean run is not listed. The figure cell may still show
+    run1 → latest for the data table; Not done uses latest_verdict() only.
+    """
+    out = []
+    for r in rows:
+        if r.get("latest") == "hit":
+            out.append(f"`{r['id']}`: latest {r.get('latest_mark') or r['figure']}; "
+                       f"latest primary {r.get('primary', 'no data')}; fallback {r.get('fallback', 'no fallback')}")
+        elif not r["is_live"]:
+            out.append(f"`{r['id']}`: live {r['live']}; figure check {r['figure']}")
+    return out
+
+
 def build_status(root: Path, date: str | None = None, cost_log: Path | None = None,
                  raw: str | None = None) -> str:
     """Morning STATUS (brief 4 Dec section 4; CEO 5 Dec 05:15): Decisions needed, Done and verified, Not done, then data."""
@@ -663,6 +736,8 @@ def build_status(root: Path, date: str | None = None, cost_log: Path | None = No
             f"{e['task']}: missing evidence path(s) — found {e['found']}/{e['total']} "
             f"(`{'`, `'.join(e['paths'])}`)."
         )
+    for line in cross_tool_notes(rows):
+        not_done.append(line)
     if not not_done:
         L.append("Nothing in the file-backed checks is open at generation time.")
     else:
@@ -670,7 +745,7 @@ def build_status(root: Path, date: str | None = None, cost_log: Path | None = No
             L.append(f"{i}. {line}")
     L.append("")
 
-    L += _tool_and_cost_sections(root, date, cost_log)
+    L += status_tool_and_cost_sections(root, rows, date, cost_log)
     if raw:
         L += ["", "## Raw output (brief section 4)", "", raw.rstrip(), ""]
     if not L[-1].endswith("") and L[-1] != "":

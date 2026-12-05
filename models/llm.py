@@ -42,6 +42,8 @@ SYSTEM = ("You draft wording for a person to sign off. Use ONLY the figures and 
 # The run loop sets this around each model call so every cost-log line carries the tool id.
 TOOLS_ROOT = Path(__file__).resolve().parent.parent / "tools"
 CURRENT_TOOL: ContextVar[str] = ContextVar("gw_current_tool", default="")
+# Engine.execute sets this so a live→mock fallback can emit a run event (docs/api/llm-mode.md).
+ON_LIVE_FALLBACK: ContextVar[Callable[[str], None] | None] = ContextVar("gw_on_live_fallback", default=None)
 
 
 class BudgetExceeded(RuntimeError):
@@ -95,6 +97,12 @@ class Llm:
                   f"total spent USD {self.spent_total():.4f} of {self.cap_usd:.2f}", file=sys.stderr)
         except (OSError, ValueError):
             pass
+
+    def _notify_live_fallback(self, reason: str) -> None:
+        """Tell the run loop that a live call fell back to mock. Reasons: cap reached, phase cap reached, no key."""
+        hook = ON_LIVE_FALLBACK.get()
+        if hook is not None:
+            hook(reason)
 
     # ---- cost log -------------------------------------------------------
     def _entries(self) -> list[dict]:
@@ -244,18 +252,21 @@ class Llm:
             if self.spent_total() >= self.cap_usd:  # total, re-read from disk before every live call
                 self.fell_back = True
                 out = self._mock(prompt_name, data, department, system)  # demo mode after the cap
+                self._notify_live_fallback("cap reached")
                 self._report("mock (cap reached)")
                 return out
             pcap = self.phase_cap()
             if pcap is not None and self.spent_phase() >= pcap:
                 self.fell_back = True
                 out = self._mock(prompt_name, data, department, system)
+                self._notify_live_fallback("phase cap reached")
                 self._report(f"mock (phase cap reached: {self.phase() or 'untagged'} USD {pcap:.2f})")
                 return out
             key = os.environ.get("OPENROUTER_API_KEY")  # read at call time; never printed or logged
             if not key and self._completion is None:
                 self.fell_back = True
                 out = self._mock(prompt_name, data, department, system)
+                self._notify_live_fallback("no key")
                 self._report("mock (no key)")
                 return out
             model = self.model_for(department)

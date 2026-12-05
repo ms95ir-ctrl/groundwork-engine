@@ -28,6 +28,7 @@ steps:
   - {id: normalise,     title: "Normalise",             kind: agent, prompt: normalise, note: "code validates dates, units, money"}
   - {id: study,         title: "Study",                 kind: agent, prompt: study}
   - {id: calculate,     title: "Calculate in code",     kind: code,  calc: calc.calculate_register}
+    # joins on code-derived change_ids; a model 'not given' or colliding id is replaced in code
   - {id: check,         title: "Check",                 kind: code,  calc: calc.check_register, note: "then the agent may add a question, never a number"}
   - {id: produce,       title: "Produce output",        kind: agent, prompt: narrative, note: "code locks figures; figure check on the draft"}
   - {id: decision,      title: "Commercial manager decision", kind: human, options: [pursue, do_not_pursue, need_more_information]}
@@ -47,6 +48,7 @@ example_dates: >-
   Demo dates (March 2026 and June 2026) are example dates and are labelled so in every output.
 assumptions:
   - "ASSUMPTION: amount = quantity x rate and duration = quantity / productivity are rounded half-up to 2 decimals. The spec says 'rounded only by an authored rounding rule' and authors none; the demo values are exact at 2 decimals."
+  - "ASSUMPTION: change_id is assigned in code (CR-001, CR-002, …) when the model omits it, writes 'not given', or writes an id that collides or does not match a normalised entry. Calculate joins on the code-derived id. A number word is not turned into digits."
   - "ASSUMPTION: a row is estimate_ready only when BOTH amount and duration are calculated; otherwise estimate_incomplete. The spec demo only shows both-or-neither rows."
   - "ASSUMPTION: a unit mismatch between quantity unit and rate/productivity unit makes that figure 'not calculated' (no conversion by guess)."
   - "ASSUMPTION: the engine never sets pursue / do_not_pursue itself; rows leave the decision step as pending_decision until the commercial manager answers."

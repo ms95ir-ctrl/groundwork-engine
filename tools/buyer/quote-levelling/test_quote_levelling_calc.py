@@ -146,3 +146,12 @@ def test_demo_adjusted_totals_are_the_spec_figures():
     sheet = (HERE / "fixtures/expected_output.txt").read_text()
     assert calc.render_sheet(RES) == sheet
     assert "75,200.00" in sheet and "73,900.00" in sheet and "80,400.00" in sheet
+
+
+def test_short_quantity_gap_includes_the_code_computed_difference():
+    """Demo pack: NordFit quoted 1100 m2 of a 1200 m2 scope. qty_gap is 100, computed in code (fallback1)."""
+    short = [g for g in calc.gaps(DATA) if g["gap"] == "short quantity"]
+    assert short == [{"quoter": "NordFit", "item": "PW-01", "gap": "short quantity",
+                      "quoted_qty": "1100", "scope_qty": "1200", "qty_gap": "100", "unit": "m2"}]
+    # the difference is scope minus quoted; the model must not invent this (fallback1 wrote "100 = 1200-1100")
+    assert short[0]["qty_gap"] == calc.qty_str(calc.D(short[0]["scope_qty"]) - calc.D(short[0]["quoted_qty"]))

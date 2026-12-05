@@ -254,7 +254,7 @@ Answered 'approve' -> options were ['approve', 'clarify', 'reject']
   "outcome": "continue",
   "payload": null
  },
- "study": "[mock draft: quote-levelling.study] Based on the supplied data only: {\"gaps\": [{\"gap\": \"short quantity\", \"item\": \"PW-01\", \"quoted_qty\": \"1100\", \"quoter\": \"NordFit\", \"scope_qty\": \"1200\"}, {\"gap\": \"excluded\", \"item\": \"PW-03\", \"quoter\": \"NordFit\"}, {\"gap\": \"silent\", \"item\": \"PW-04\", \"quoter\": \"NordFit\"}, {\"gap\": \"excluded\", \"item\": \"PW-05\", \"quoter\": \"WallCraft\"}]}"
+ "study": "[mock draft: quote-levelling.study] Based on the supplied data only: {\"gaps\": [{\"gap\": \"short quantity\", \"item\": \"PW-01\", \"qty_gap\": \"100\", \"quoted_qty\": \"1100\", \"quoter\": \"NordFit\", \"scope_qty\": \"1200\", \"unit\": \"m2\"}, {\"gap\": \"excluded\", \"item\": \"PW-03\", \"quoter\": \"NordFit\"}, {\"gap\": \"silent\", \"item\": \"PW-04\", \"quoter\": \"NordFit\"}, {\"gap\": \"excluded\", \"item\": \"PW-05\", \"quoter\": \"WallCraft\"}], \"shortfalls\": [{\"item\": \"PW-01\", \"qty_gap\": \"100\", \"quoted_qty\": \"1100\", \"quoter\": \"NordFit\", \"scope_qty\": \"1200\", \"unit\": \"m2\"}]}"
 }
 findings:
   [low] NordFit quoted short on PW-01: Metal stud dry lining: quantity shortfall 100 m2 x quoted rate 48.00 = 4,800.00

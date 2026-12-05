@@ -3,7 +3,7 @@ const j = async (r) => { if (!r.ok) { const b = await r.json().catch(() => ({}))
 const post = (u, b, method = 'POST') => fetch(u, { method, headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) }).then(j);
 
 export const getTools = () => fetch('/api/tools').then(j).then((d) => d.tools);
-export const startRun = (tool_id, input = {}, route_id) => post('/api/runs', { tool_id, input, ...(route_id ? { route_id } : {}) });
+export const startRun = (tool_id, input = {}, route_id, extra = {}) => post('/api/runs', { tool_id, input, ...(route_id ? { route_id } : {}), ...extra });
 // A1 (Platform-confirmed): POST /api/route {text} -> {route_id, tool_id|null, department, reason}
 export const getRun = (id) => fetch(`/api/runs/${id}`).then(j);
 export const routeRequest = (text) => post('/api/route', { text });
@@ -13,7 +13,7 @@ export const sendChat = (run, text, extra = {}) => post(`/api/runs/${run}/chat`,
 export const setFinding = (run, fid, status) => post(`/api/runs/${run}/findings/${fid}`, { status }, 'PATCH');
 
 export const EVENT_TYPES = ['run.started', 'run.waiting', 'run.finished', 'run.failed', 'node.status', 'step.started', 'step.finished',
-  'step.failed', 'agent.message', 'code.result', 'finding.created', 'finding.updated', 'signoff.requested', 'signoff.resolved', 'chat.message', 'agent.handover', 'run.rerun'];
+  'step.failed', 'agent.message', 'code.result', 'finding.created', 'finding.updated', 'signoff.requested', 'signoff.resolved', 'chat.message', 'agent.handover', 'run.rerun', 'llm.mode'];
 
 export function openEvents(run, onEvent, onState, after = 0) {
   const es = new EventSource(`/api/runs/${run}/events${after ? `?after=${after}` : ''}`);

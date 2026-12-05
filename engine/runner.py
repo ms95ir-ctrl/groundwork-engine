@@ -19,7 +19,7 @@ from engine.figure_guard import _check_agent_output
 from engine.registry import discover
 from engine import chat as chat_mod
 from engine.store import Store
-from models.llm import CURRENT_TOOL, Llm
+from models.llm import CURRENT_TOOL, Llm, ON_LIVE_FALLBACK
 
 
 DEPT_NAMES = {"planner": "Planner", "meeting-room": "Meeting room", "qs-office": "QS office",
@@ -113,6 +113,12 @@ class Engine:
         self.store.set_run(run_id, status=status, next_step=i)
         self._ev(run_id, "run.failed", error=error)
 
+    def _on_live_fallback(self, run_id, ctx, reason: str) -> None:
+        """SSE `llm.mode` when a live call falls back to mock (docs/api/llm-mode.md)."""
+        ctx._llm_fallback["reason"] = reason
+        step_id = (getattr(ctx, "_cur", None) or {}).get("step") or None
+        self._ev(run_id, "llm.mode", mode="mock", reason=reason, step_id=step_id)
+
     def execute(self, run_id: str) -> dict:
         """Run until the next sign-off or the end. No-op unless queued/running."""
         with self._lock(run_id):
@@ -126,6 +132,14 @@ class Engine:
             dname = DEPT_NAMES.get(dept, dept)
             steps = tool_cls().steps()
             ctx = self._ctx(run, tool_cls, self.store.steps(run_id))
+            ctx._llm_fallback = {"reason": None}  # last live→mock reason in the current step
+            tok = ON_LIVE_FALLBACK.set(lambda reason: self._on_live_fallback(run_id, ctx, reason))
+            try:
+                return self._execute_locked(run_id, run, tool_cls, steps, ctx, dept, dname)
+            finally:
+                ON_LIVE_FALLBACK.reset(tok)
+
+    def _execute_locked(self, run_id, run, tool_cls, steps, ctx, dept, dname) -> dict:
             fresh = run["status"] == "queued"
             self.store.set_run(run_id, status="running")
             if fresh:
@@ -137,6 +151,7 @@ class Engine:
             while i < len(steps):
                 st = steps[i]
                 ctx._cur["step"] = st.id  # type: ignore[attr-defined]
+                ctx._llm_fallback["reason"] = None
                 if st.when is not None and not st.when(ctx):
                     self.store.save_step(run_id, i, st.id, st.kind, "skipped", None)
                     self._node(run_id, f"step:{st.id}", "skipped")
@@ -155,6 +170,10 @@ class Engine:
                 fig = {}  # figure rule for every agent step (engine/figure_guard.py): {verified, unsupported_figures, retried}
                 if st.kind == "agent":
                     out, fig = _check_agent_output(ctx, st, out)
+                    reason = ctx._llm_fallback.get("reason")
+                    if reason:
+                        fig["llm_mode"] = "mock"
+                        fig["llm_mode_reason"] = reason
                 if st.kind == "human":
                     if not isinstance(out, SignOff):
                         self._fail(run_id, dept, st.id, i, st.kind, "human step must return SignOff")

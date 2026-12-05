@@ -438,3 +438,57 @@ def test_figure_guard_sources_falls_back_to_test_presence_when_import_fails(tmp_
     text = sr.build_status(root, "2026-12-05")
     assert "checks drafts only against the step's `given`" in text.split("## Done and verified", 1)[1]
     assert "regression test" in text
+
+
+def test_status_not_done_lists_every_cross_tool_and_keeps_nothing_open_when_none(tmp_path):
+    """Every tool whose live or figure cell has ❌ is listed under Not done; the 'nothing open' line is only used when there are none."""
+    # Two ❌ tools: T1 has a figure hit; T2 is missing its live line (md only).
+    root = tree(tmp_path, lines=[live(T1)],
+                md=[(T1, md(hits="6", check="unverified", figs="[6]", verified=False)), (T2, md())])
+    not_done = sr.build_status(root, "2026-12-05").split("## Not done", 1)[1].split("## Per tool", 1)[0]
+    assert "Nothing in the file-backed checks is open at generation time." not in not_done
+    assert f"`{T1}`" in not_done and f"`{T2}`" in not_done
+    assert "❌ run1 (6, unverified)" in not_done
+    assert "❌ missing: live line" in not_done
+
+    # None: both tools have a live run and a clean figure check, and A1-E2 evidence paths exist.
+    clean = tree(tmp_path / "clean", lines=[live(T1), live(T2)], md=[(T1, md()), (T2, md())])
+    for d in ("docs/evidence/crew", "config/departments", "docs/shots", "tests", "engine", "docs/changelog"):
+        (clean / d).mkdir(parents=True, exist_ok=True)
+    (clean / "docs/evidence/crew/a.md").write_text("x")
+    (clean / "config/departments/a.yaml").write_text("x")
+    (clean / "docs/shots/a.png").write_text("x")
+    (clean / "tests/test_figure_guard_tools.py").write_text("# x\n")
+    (clean / "engine/figure_guard.py").write_text("def _sources(ctx, given):\n    return list(given)\n")
+    (clean / "docs/evidence/fresh-clone.md").write_text("x")
+    (clean / "README.md").write_text("x")
+    (clean / "docs/changelog/2026-12-04.md").write_text("x")
+    (clean / "docs/changelog/2026-12-05.md").write_text("x")
+    (clean / "SKILL.md").write_text("x")
+    not_done = sr.build_status(clean, "2026-12-05").split("## Not done", 1)[1].split("## Per tool", 1)[0]
+    assert "Nothing in the file-backed checks is open at generation time." in not_done
+    assert f"`{T1}`" not in not_done and f"`{T2}`" not in not_done
+
+
+def test_status_not_done_uses_latest_run_not_an_earlier_hit(tmp_path):
+    """An earlier ❌ superseded by a later clean run is not under Not done; a tool whose latest run is ❌ is listed.
+
+    Fallback counts when it is the latest run.
+    """
+    root = tree(tmp_path, lines=[live(T1), live(T2)],
+                md=[(T1, md(hits="6", check="unverified", figs="[6]", verified=False)), (T2, md())])
+    put(root, f"{T1}.fallback1.md", md(date="2026-12-05T05:56:00", tag="fallback1"))  # later, clean
+    put(root, f"{T2}.fallback1.md", md(hits="100", figs="[100]", retried=True, date="2026-12-05T05:56:05", tag="fallback1"))
+    not_done = sr.build_status(root, "2026-12-05").split("## Not done", 1)[1].split("## Per tool", 1)[0]
+    assert f"`{T1}`" not in not_done
+    assert f"`{T2}`" in not_done
+    assert "fallback1" in not_done
+    assert "Nothing in the file-backed checks is open at generation time." not in not_done
+    # helpers: latest overall is the fallback file
+    live_dir = root / "docs" / "evidence" / "live"
+    r1 = sr.runs_for(live_dir, T1, {})
+    r2 = sr.runs_for(live_dir, T2, {})
+    assert sr.latest_verdict(r1)["label"] == "fallback1" and not sr.latest_verdict(r1)["hits"]
+    assert sr.latest_verdict(r2)["label"] == "fallback1" and "100" in sr.latest_verdict(r2)["hits"]
+    assert sr.latest_primary_verdict(r1)["label"] == "run1"
+    assert sr.latest_fallback_verdict(r2)["label"] == "fallback1"
