@@ -88,13 +88,13 @@ export default function App() {
           onConfirm={(t, rid) => { setSel(t.id); start(t, rid); }}
           onChange={() => { const b = document.querySelector('[data-testid=tool-picker] button:not([disabled])'); if (b) { b.scrollIntoView({ block: 'center' }); b.focus(); } }} />
       </div>
-      <main className="flex-1 grid gap-3 p-3 lg:grid-cols-[18rem_minmax(0,1fr)_22rem] items-start">
+      <main className="flex-1 grid grid-cols-[minmax(0,1fr)] gap-3 p-3 lg:grid-cols-[18rem_minmax(0,1fr)_22rem] items-start">
         <ToolPicker tools={tools} selected={sel} onSelect={setSel} onRun={start} running={s.status === 'running' || s.status === 'waiting'} />
-        <div className="grid gap-3 min-w-0">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-3 min-w-0">
           <Graph ask={ask} state={s} tool={tools.find((t) => t.id === sel)} />
           <Feed feed={s.feed} state={s} />
         </div>
-        <div className="grid gap-3 min-w-0">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-3 min-w-0">
           <SignOff state={s} />
           <Findings ask={ask} state={s} />
           <Chat ask={ask} state={s} error={chatErr} />

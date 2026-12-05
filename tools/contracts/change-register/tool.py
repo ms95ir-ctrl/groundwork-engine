@@ -11,6 +11,21 @@ from lib import common as C  # noqa: E402
 calc = C.load("change-register", "calc")
 
 
+def source_dates(source_texts: dict) -> dict:
+    """Per source id: the first date the text states, as ISO (code reads it; the model only copies it).
+    'not given' when the text states none. Long dates ('12 February 2026') and ISO dates are read."""
+    out = {}
+    for sid, text in sorted(source_texts.items()):
+        m, iso = C._LONG.search(text), C._ISO.search(text)
+        found = None
+        if m and (not iso or m.start() < iso.start()):
+            found = C._iso(int(m.group(3)), C.MONTHS.index(m.group(2)) + 1, int(m.group(1)))
+        elif iso:
+            found = C._iso(int(iso.group(1)), int(iso.group(2)), int(iso.group(3)))
+        out[sid] = found or "not given"
+    return out
+
+
 class ChangeRegister(Tool):
     id = "contracts.change-register"
     department = "contracts"
@@ -22,7 +37,10 @@ class ChangeRegister(Tool):
     # -- agent steps (model may only quote what it is given) ---------------------------------
     def get_data(self, ctx: RunContext):
         C.with_demo_defaults(ctx, "change-register")  # a resumed run rebuilds ctx.input from the stored input only
-        out = C.json_from(C.ask(ctx, "change-register", "gather", {"files": sorted(ctx.input["source_texts"]), "desk_date": ctx.input["desk_date"]}))
+        texts = ctx.input["source_texts"]
+        # the prompt asks for a date, type and file per source: the texts and the code-read dates are the step's own data
+        out = C.json_from(C.ask(ctx, "change-register", "gather", {"files": sorted(texts), "desk_date": ctx.input["desk_date"],
+                                                                 "source_texts": texts, "source_dates": source_dates(texts)}))
         for m in out.get("missing", []):
             ctx.finding(Finding("low", "Source missing", f"{m} could not be opened; not guessed."))
         return out
@@ -67,6 +85,8 @@ class ChangeRegister(Tool):
             ctx.finding(Finding("low", "Duplicate source", d))
         for u in chk["unit_mismatches"]:
             ctx.finding(Finding("low", "Unit mismatch", f"{u}: not converted by guess"))
+        for h in calc.rule_findings(ctx.results["normalise"]["candidates"], ctx.input["source_texts"], ctx.input["desk_date"]):
+            ctx.finding(Finding(h["severity"], h["title"], h["detail"], h["code"]))  # brief F rules, computed in code
         return chk
 
     # -- agent drafts, code locks figures -----------------------------------------------------------

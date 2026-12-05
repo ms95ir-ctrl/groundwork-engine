@@ -13,4 +13,4 @@ Input: case input (programme ref, calendar, method, notice status, letters). Out
 Input: event. Output JSON {"method":"the method the pack authorises","affected_activities":[{"activity","record"}],"questions":[...]}. Never pick a more generous method.
 
 ## draft_case
-Input: the coded result. Output: the draft case header in plain text (project, event, method, calendar, calculator, desk date), then the coded EOT in working days, impacted completion, calculated cost, what is not calculated, and the sentence that concurrency was not assessed and that this is not an expert determination or legal finding. All figures exactly as in the data; a figure check runs on your text.
+Input: the coded result, the event (name and window as given), desk date, timezone. Output: the draft case header in plain text (project, event, method, calendar, calculator, desk date), then the coded EOT in working days, impacted completion, calculated cost, what is not calculated, and the sentence that concurrency was not assessed and that this is not an expert determination or legal finding. All figures exactly as in the data; a figure check runs on your text.

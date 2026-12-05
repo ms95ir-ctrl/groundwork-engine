@@ -1,0 +1,1 @@
+monthly.finish_movement FIRE: A002 started late; forecast finish moves 5 working days (default thr_finish_move_wd 5). Duration is unchanged. Boundary: fails at 5, passes at 6.

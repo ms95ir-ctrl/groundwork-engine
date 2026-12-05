@@ -13,6 +13,7 @@ import json
 import re
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
+from tools.qs_office_numbers import parse_date, parse_qty
 
 FIXTURES = Path(__file__).parent / "fixtures"
 PAIRS = ("design_vs_bill", "installed_vs_design", "installed_vs_bill")
@@ -24,7 +25,7 @@ class CalcRefusal(ValueError):
 
 
 def D(x) -> Decimal:
-    return x if isinstance(x, Decimal) else Decimal(str(x))
+    return x if isinstance(x, Decimal) else parse_qty(x)
 
 
 def _opt(s):
@@ -42,10 +43,18 @@ def pct2(ratio: Decimal) -> str:
     return f"{(ratio * 100).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)}%"
 
 
+
+def _project(path: Path) -> dict:
+    p = json.loads(Path(path).read_text())
+    for k in ("valuation_date", "cutoff_date"):
+        if k in p:
+            p[k] = parse_date(p[k])
+    return p
+
 def load_fixture_bundle(folder: Path = FIXTURES) -> dict:
     folder = Path(folder)
     return {"items": list(csv.DictReader(io.StringIO((folder / "items.csv").read_text()))),
-            "project": json.loads((folder / "project.json").read_text())}
+            "project": _project(folder / "project.json")}
 
 
 def _band(project: dict, unit: str):

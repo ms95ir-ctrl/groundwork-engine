@@ -32,11 +32,11 @@ def rules(act=ACT, p3=P3, p4=P4, dates=DATES, thresholds=None):
     return {c["id"]: c for c in r["rule_checks"]}, r
 
 
-# a tiny clean network: A002 is one day behind (the file must have some slip), nothing else is flagged at the defaults
+# a tiny clean on-plan network: A002 remaining shrinks with the data date, so nothing slips or grows
 CLEAN_ACT = ("id,name,wbs,dur_wd,predecessors,constraint,constraint_date,crew,material\n"
              "A001,One,1,5,,,,G,-\nA002,Two,1,8,A001FS,,,G,-\nMS,Done,1,0,A002FS,FNLT,2026-04-30,-,-\n")
 CLEAN_P3 = "id,status,pct,actual_start,actual_finish,remaining_wd\nA001,cp,100,2026-03-02,2026-03-06,0\n"
-CLEAN_P4 = CLEAN_P3 + "A002,ip,37.5,2026-03-09,,4\n"
+CLEAN_P4 = CLEAN_P3 + "A002,ip,62.5,2026-03-09,,3\n"   # 5 worked + 3 remaining = planned 8
 CLEAN_DATES = {"plan_start": "2026-03-02", "key_date": "2026-04-30", "rev03_data_date": "2026-03-06", "rev04_data_date": "2026-03-13"}
 
 
@@ -48,8 +48,8 @@ def test_all_four_rules_pass_on_a_clean_network():
     rc, _ = clean()
     assert list(rc) == ["finish_movement", "duration_grew", "not_started_late", "missed_tasks"]
     assert {k: c["status"] for k, c in rc.items()} == dict.fromkeys(rc, "pass")
-    assert (rc["finish_movement"]["value"], rc["missed_tasks"]["value"]) == (1, 0)
-    assert rc["duration_grew"]["status"] == "pass"       # +1 working day is not MORE than the limit of 1
+    assert (rc["finish_movement"]["value"], rc["missed_tasks"]["value"]) == (0, 0)
+    assert rc["duration_grew"]["status"] == "pass"
 
 
 # ---- finish movement ------------------------------------------------------------------------------------
@@ -134,7 +134,7 @@ def test_missed_tasks_zero_due_does_not_divide_by_zero():
     # data date before anything is due: nothing is due, so nothing is missed (0 %, pass)
     dates = dict(CLEAN_DATES, rev03_data_date="2026-03-02", rev04_data_date="2026-03-03")
     hdr = "id,status,pct,actual_start,actual_finish,remaining_wd\n"
-    c = rules(CLEAN_ACT, hdr, hdr + "A001,ip,20,2026-03-02,,5\n", dates)[0]["missed_tasks"]
+    c = rules(CLEAN_ACT, hdr, hdr, dates)[0]["missed_tasks"]
     assert (c["status"], c["value"]) == ("pass", 0) and "0 of 0" in c["text"]
 
 

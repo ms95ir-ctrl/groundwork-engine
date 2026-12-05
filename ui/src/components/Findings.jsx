@@ -15,11 +15,11 @@ export default function Findings({ state: s, ask }) {
         {rows.map((f) => (
           <li key={f.id} id={`finding-${f.id}`} tabIndex={-1} data-testid={`finding-${f.id}`} data-severity={f.severity} className={`border rounded p-2 focus:outline focus:outline-2 focus:outline-amber-300 ${f.status === 'Dismissed' ? 'opacity-50' : ''} ${f.status === 'Superseded' ? 'opacity-40' : ''} border-line`}>
             <div className="flex items-center gap-2 mb-1">
-              <span className={`text-[10px] font-mono border rounded px-1.5 ${SEV[f.severity]}`}>{f.severity.toUpperCase()}</span>
-              <span className={`text-sm ${f.status === 'Superseded' ? 'line-through' : ''}`}>{text(f.title)}</span>{f.status === 'Superseded' && <span data-testid="superseded" className="ml-auto text-[11px] font-mono text-mute">superseded by re-run</span>}
+              <span className={`text-xs font-mono border rounded px-1.5 ${SEV[f.severity]}`}>{f.severity.toUpperCase()}</span>
+              <span className={`text-sm ${f.status === 'Superseded' ? 'line-through' : ''}`}>{text(f.title)}</span>{f.status === 'Superseded' && <span data-testid="superseded" className="ml-auto text-xs font-mono text-mute">superseded by re-run</span>}
             </div>
             <p className="text-xs text-mute mb-2">{text(f.detail)}</p>
-            {f.status !== 'Superseded' && (<div className="flex gap-1" role="group" aria-label={`Status of ${text(f.title)}`}>
+            {f.status !== 'Superseded' && (<div className="flex flex-wrap items-center gap-1" role="group" aria-label={`Status of ${text(f.title)}`}>
               {STATUSES.map((st) => (
                 <button key={st} aria-pressed={f.status === st} onClick={() => setFinding(s.run, f.id, st).catch(() => {})}
                   className={`text-xs font-mono px-2 py-0.5 rounded border focus-visible:outline focus-visible:outline-2 focus-visible:outline-info ${f.status === st ? 'border-info bg-info/10' : 'border-line text-mute hover:bg-line/60'}`}>{st}</button>

@@ -1,0 +1,11 @@
+date,party,plant,activity,operating_h,idle_h,idle_reason
+2027-07-26,Bauhof Nord GmbH,Mobile crane,Rebar soffit Shaft 4,4,0,
+2027-07-26,Bauhof Nord GmbH,Mobile crane,Concrete Column A1,3,0,
+2027-07-27,Bauhof Nord GmbH,Mobile crane,Rebar soffit Shaft 4,4,0,
+2027-07-27,Bauhof Nord GmbH,Mobile crane,Concrete Column A1,3,0,
+2027-07-28,Bauhof Nord GmbH,Mobile crane,Rebar soffit Shaft 4,4,0,
+2027-07-28,Bauhof Nord GmbH,Mobile crane,Concrete Column A1,3,0,
+2027-07-29,Bauhof Nord GmbH,Mobile crane,Rebar soffit Shaft 4,4,0,
+2027-07-29,Bauhof Nord GmbH,Mobile crane,Concrete Column A1,3,0,
+2027-07-30,Bauhof Nord GmbH,Mobile crane,Rebar soffit Shaft 4,4,1,breakdown
+2027-07-30,Bauhof Nord GmbH,Mobile crane,Concrete Column A1,3,0,

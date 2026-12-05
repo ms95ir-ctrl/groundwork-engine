@@ -10,6 +10,6 @@ RE-802  2027-01-22  billed 150.00  matched 0.00  recommend pay 0.00  flags: quan
   Action: hold residual / pay matched quantity at PO rates only (here 0.00).
 
 PO residual after this pack
-  L1  ordered 500  received 520  claimed 520  (over-claimed by 20 on RE-801)
+  L1  ordered 500  received 520  claimed 520  (over-delivered by 20; over-claimed by 20 on RE-801)
   L2  ordered 50   received 50   claimed 50
 Total recommended payable: 7,450.00

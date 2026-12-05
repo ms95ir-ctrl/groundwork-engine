@@ -6,7 +6,7 @@ function RefChip({ r }) {
   const o = typeof r === 'string' ? { label: r } : r;
   const target = o.finding_id || (o.type === 'finding' && o.id) ? `finding-${o.finding_id || o.id}` : null;
   const label = o.label || o.ref || o.id || o.step_id || o.finding_id;
-  const cls = 'text-[11px] font-mono border border-line rounded px-1.5 py-px text-mute';
+  const cls = 'text-xs font-mono border border-line rounded px-1.5 py-px text-mute';
   return target
     ? <a href={`#${target}`} className={`${cls} underline`} onClick={(e) => { e.preventDefault(); const el = document.getElementById(target); if (el) { el.scrollIntoView({ block: 'center' }); el.focus({ preventScroll: true }); } }}>{t(String(label))}</a>
     : <span className={cls}>{String(label)}</span>;
@@ -30,7 +30,7 @@ export default function Chat({ state: s, ask, error }) {
       <form onSubmit={submit} className="p-2 border-t border-line flex gap-2">
         <label htmlFor="chat-in" className="sr-only">Message</label>
         <input id="chat-in" data-testid="chat-input" value={text} onChange={(e) => setText(e.target.value)} disabled={!s.run} placeholder="Message the Coordinator"
-          className="flex-1 min-w-0 bg-bg border border-line rounded px-2 py-1 text-sm disabled:opacity-40" />
+          className="flex-1 min-w-0 bg-bg border border-line rounded px-2 py-1 text-base sm:text-sm disabled:opacity-40" />
         <button data-testid="chat-send" className="btn" disabled={!s.run || !text.trim()}>Send</button>
       </form>
       {(error || err) && <p role="alert" data-testid="chat-error" className="px-3 pb-2 text-xs text-bad">{error || err}</p>}

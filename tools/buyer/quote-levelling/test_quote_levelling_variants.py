@@ -44,12 +44,16 @@ def run(eng, name):
     return d, sheet, [(f["severity"], f["title"]) for f in d["findings"]]
 
 
+def sheet_of(eng, name):
+    return run(eng, name)[1]
+
+
 def row(res, quoter):
     return next(r for r in res["rows"] if r["quoter"] == quoter)
 
 
-def test_there_are_five_variant_packs():
-    assert len(NAMES) == 5
+def test_there_are_six_variant_packs():
+    assert len(NAMES) == 6
 
 
 @pytest.mark.parametrize("name", NAMES)
@@ -71,6 +75,9 @@ def test_single_bidder_uses_allowance_then_stays_unranked_on_the_unpriced_gap(en
     assert [(p["item"], p["amount"], p["source"]) for p in r["plugs"]] == [("RF-02", D("3000.00"), "buyer allowance")]
     assert r["unresolved"] == [{"quoter": "Dachwerk Test", "item": "RF-03", "status": "silent"}]
     assert res["ranking"] == [] and calc.summary_lines(res)[0].startswith("No quote can be ranked")
+    # B-L5: a clear ranking line, no empty trailing line
+    sheet = calc.render_sheet(res)
+    assert sheet.endswith("Ranking by adjusted total: none (every quote has an unpriced gap, so none is ranked).\n")
     _, _, f = run(eng, name)
     assert ("high", "Unpriced gap: Dachwerk Test RF-03") in f
     assert ("medium", "Dachwerk Test excluded on RF-02") in f
@@ -88,7 +95,10 @@ def test_tie_keeps_listed_order_for_the_plug_source_and_name_order_for_the_ranki
     assert (plug["amount"], plug["source"], plug["kind"]) == (D("2500.00"), "Aldersgate", "silent")
     assert row(res, "Delta Roofing")["adjusted"] == D("41300.00")
     _, _, f = run(eng, name)
-    assert f == [("medium", "Delta Roofing silent on RF-02")]  # a tie raises no finding of its own
+    # B-L4: the tie raises an info finding naming the tied quoters (it used to raise none; this assertion encoded that)
+    assert f == [("medium", "Delta Roofing silent on RF-02"), ("info", "Tie on adjusted total: Aldersgate, Cobalt")]
+    assert calc.ties(res) == [{"adjusted": D("38000.00"), "quoters": ["Aldersgate", "Cobalt"]}]
+    assert "Tie on adjusted total 38,000.00: Aldersgate, Cobalt." in sheet_of(eng, name)
 
 
 def test_every_quote_has_a_gap_and_nobody_is_ranked(eng):
@@ -98,7 +108,9 @@ def test_every_quote_has_a_gap_and_nobody_is_ranked(eng):
     assert [r["quoter"] for r in res["cover_ranking"]] == ["Brightline", "Aldersgate"]
     assert (row(res, "Aldersgate")["original"], row(res, "Brightline")["original"]) == (D("35500.00"), D("33500.00"))
     d, sheet, f = run(eng, name)
-    assert "No quote can be ranked" in sheet and "UNPRICED GAP" in sheet
+    # (was: "No quote can be ranked" in sheet; B-L5 replaced the empty ranking line and the repeated sentence by one clear line)
+    assert "Ranking by adjusted total: none (every quote has an unpriced gap, so none is ranked)." in sheet and "UNPRICED GAP" in sheet
+    assert sheet.endswith("so none is ranked).\n") and "\n\n\n" not in sheet and not sheet.endswith("\n\n")
     assert sorted(f) == [("high", "Unpriced gap: Aldersgate RF-02"), ("high", "Unpriced gap: Brightline RF-02")]
     assert d["signoffs"][0]["shows"]["provisional_ranking"] == []
 
@@ -144,3 +156,34 @@ def test_missing_rows_footing_error_shortfall_comma_amounts_and_oversupply(eng):
     assert ("low", "Brightline quoted short on RF-01") in f
     assert ("medium", "Ranking changes after levelling") in f
     assert not [t for _, t in f if t.startswith("Cobalt quoted short")]
+
+
+def test_no_tie_no_finding_and_a_three_way_tie_names_all_three(eng):
+    res = calc.level(pack("provisional-sum-alternative-and-open-clarification"))
+    assert calc.ties(res) == []
+    data = pack("tie-on-adjusted-total")
+    data["quotes"] = [r for r in data["quotes"] if r["quoter"] != "Delta Roofing"]
+    for r in data["quotes"]:
+        if r["quoter"] == "Brightline":   # bring Brightline up to 38,000.00 as well
+            r["amount"], r["rate"] = {"RF-01": ("30400.00", "38.00"), "RF-02": ("4100.00", "4100.00"), "RF-03": ("3500.00", "3500.00")}[r["item"]]
+    res = calc.level(data)
+    assert calc.ties(res) == [{"adjusted": D("38000.00"), "quoters": ["Aldersgate", "Brightline", "Cobalt"]}]
+
+
+def test_long_quoter_names_keep_every_column_apart(eng):
+    """B-L3: the name column is sized from the data, so a long name never runs into the Original column."""
+    name = "long-quoter-names-keep-columns-apart"
+    _, sheet, _ = run(eng, name)
+    longest = "Aldersgate Roofing & Cladding Test Ltd"
+    nw = len(longest) + 1  # name column = longest name + one space
+    lines = sheet.splitlines()
+    header = next(l for l in lines if l.startswith("Quoter"))
+    assert header[:nw] == "Quoter".ljust(nw) and header[nw:].split() == ["Original", "RF-03", "plug", "Adjusted"]
+    rows = {l[:nw].rstrip(): l[nw:].split() for l in lines if l[:nw].rstrip() in (longest, "Brightline Roofing")}
+    assert rows == {longest: ["38,000.00", "0.00", "38,000.00"], "Brightline Roofing": ["33,300.00", "3,500.00", "36,800.00"]}
+    # amounts end in the same columns on every row
+    ends = {len(l) for l in lines if l[:nw].rstrip() in rows}
+    assert len(ends) == 1
+    # a name of 13 characters or fewer keeps the old width, so the original demo sheet is byte-identical
+    demo = json.loads((HERE / "fixtures/demo.json").read_text())
+    assert calc.render_sheet(calc.level(demo)) == (HERE / "fixtures/expected_output.txt").read_text()

@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import csv
 import io
+import re
 from datetime import date, timedelta
 
 CALCULATOR_VERSION = "notice-clock-lab-0.1"
@@ -253,3 +254,82 @@ def render_draft_notice(clock: dict, desk_date: str, tz: str, contractor="Norths
                 f"Lab clock ({clock['rule_pack']}, {CALCULATOR_VERSION}): {clock['clock']}: {NC} — {clock['reason']}. "
                 "No deadline is stated. This is an aid. It is not a legal determination.\n")
     return head + body + "\nWe will issue this notice only if the director decides to send it.\n"
+
+
+# ---- findings rules (5 Dec, brief F): computed in code; a deadline is an aid, never a legal determination ----
+RULES = {  # code -> (severity, title); mirrored in catalog/contracts/notice-deadline-tracking.yaml findings_rules (a test keeps them equal)
+    "NT-AWARENESS-FUTURE": ("high", "Awareness date is after the desk date"),
+    "NT-AWARENESS-AFTER-SOURCE": ("medium", "Awareness date is later than the cited source's own date"),
+    "NT-DEADLINE-WEEKEND": ("info", "Coded deadline falls on a weekend"),
+    "NT-PARTICULARS-OPEN": ("medium", "Notice clock has passed; the detailed-claim clock is still running"),
+    "NT-DUPLICATE-EVENT": ("low", "Possible duplicate event"),
+    "NT-NOTICE-STATUS-UNCLEAR": ("low", "Notice status is not yes or no"),
+    "NT-RULE-PACK-NOT-LOADED": ("medium", "Event names a rule pack that is not loaded"),
+}
+_SRC_DATE = re.compile(r"\((\d{4}-\d{2}-\d{2})\)")
+
+
+def _hit(code: str, detail: str, ids: list[str]) -> dict:
+    sev, title = RULES[code]
+    return {"code": code, "severity": sev, "title": title, "detail": detail, "ids": ids}
+
+
+def _norm(s) -> str:
+    return re.sub(r"\s+", " ", str(s or "").strip().lower())
+
+
+def rule_findings(events: list[dict], packs: dict, sheet: dict, desk_date: str) -> list[dict]:
+    """One hit per rule that fires, listing event ids. Dates and day counts come from code (sheet, calendar), never a model."""
+    desk = _iso(desk_date)
+    hits = []
+    ids = lambda xs: [e["event_id"] for e in xs]
+    future = [(e, d) for e in events if (d := _iso(e.get("awareness_date"))) and desk and d > desk]
+    if future:
+        hits.append(_hit("NT-AWARENESS-FUTURE", "; ".join(f"{e['event_id']}: {d}" for e, d in future)
+                         + f", after the desk date {desk_date}. Check the date or the desk date; no clock should start in the future.",
+                         ids([e for e, _ in future])))
+    late = []
+    for e in events:
+        a, m = _iso(e.get("awareness_date")), _SRC_DATE.search(e.get("awareness_stated_in") or "")
+        s = _iso(m.group(1)) if m else None
+        if a and s and a > s:
+            late.append((e, a, s))
+    if late:
+        hits.append(_hit("NT-AWARENESS-AFTER-SOURCE", "; ".join(f"{e['event_id']}: awareness {a}, cited source dated {s}" for e, a, s in late)
+                         + ". A source cannot state an awareness date later than its own date; a person checks both.", ids([e for e, _, _ in late])))
+    clocks = sheet.get("clocks", [])
+    wk = [c for c in clocks if c.get("deadline") and (_iso(c["deadline"]) or date(2000, 1, 3)).weekday() >= 5]
+    if wk:
+        hits.append(_hit("NT-DEADLINE-WEEKEND", "; ".join(f"{c['event_id']} {c['clock']}: {c['deadline']} is a {WEEKDAYS[_iso(c['deadline']).weekday()]}" for c in wk)
+                         + ". The lab rule has no roll-over, so the date is not moved. A person checks the contract's own rule.",
+                         sorted({c["event_id"] for c in wk})))
+    open_ev = []
+    for eid in dict.fromkeys(c["event_id"] for c in clocks):
+        mine = [c for c in clocks if c["event_id"] == eid]
+        notice = [c for c in mine if c["clock"].startswith(("Notice", "Compensation")) and c["status"] == "past_coded_deadline"]
+        part = [c for c in mine if c["clock"].startswith("Fully detailed") and c["status"] == "calculated"]
+        if notice and part:
+            open_ev.append((eid, notice[0]["deadline"], part[0]["deadline"]))
+    if open_ev:
+        hits.append(_hit("NT-PARTICULARS-OPEN", "; ".join(f"{e}: notice clock coded {n}, detailed-claim clock coded {p}" for e, n, p in open_ev)
+                         + ". Not a finding that anything is lost; take advice.", [e for e, _, _ in open_ev]))
+    dup, seen = [], {}
+    for e in events:
+        for key in (("id", e["event_id"]), ("awareness", (e.get("awareness_date"), e.get("rule_pack"))), ("text", _norm(e.get("description")))):
+            if key[1] in (None, "", (None, None)) or (key[0] == "awareness" and not key[1][0]):
+                continue
+            if key in seen and seen[key] is not e:
+                dup.append((seen[key]["event_id"], e["event_id"], {"id": "same event id", "awareness": "same awareness date and rule pack", "text": "same description"}[key[0]]))
+            seen.setdefault(key, e)
+    if dup:
+        hits.append(_hit("NT-DUPLICATE-EVENT", "; ".join(f"{a} and {b} ({why})" for a, b, why in dict.fromkeys(dup)) + ". Check before two clocks are tracked.",
+                         sorted({i for a, b, _ in dup for i in (a, b)})))
+    unclear = [e for e in events if str(e.get("notice_already_sent", "")).strip().lower() not in ("yes", "no")]
+    if unclear:
+        hits.append(_hit("NT-NOTICE-STATUS-UNCLEAR", "; ".join(f"{e['event_id']}: '{e.get('notice_already_sent', '')}'" for e in unclear)
+                         + ". Only yes or no is read; anything else is not treated as sent.", ids(unclear)))
+    nopack = [e for e in events if not str(e.get("rule_pack") or "").strip() or e.get("rule_pack") not in packs]
+    if nopack:
+        hits.append(_hit("NT-RULE-PACK-NOT-LOADED", "; ".join(f"{e['event_id']}: '{e.get('rule_pack') or ''}'" for e in nopack)
+                         + ". No clock is calculated for these events.", ids(nopack)))
+    return hits

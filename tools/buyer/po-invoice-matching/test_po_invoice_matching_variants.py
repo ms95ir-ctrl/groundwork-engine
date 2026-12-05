@@ -99,18 +99,42 @@ def test_price_variance_at_inside_and_outside_tolerance_and_underbilling(eng):
     assert not [t for _, t in f if t.startswith("RE-601") and "price differs" in t]
 
 
-def test_duplicate_invoice_number_is_held_but_the_same_number_from_another_supplier_is_not(eng):
+def test_duplicate_invoice_number_is_held_and_the_same_number_from_another_supplier_is_off_po(eng):
     name = "duplicate-invoice-and-same-number-other-supplier"
     res = calc.match(pack(name))
     first, dup, other = (inv(res, "RE-700", d) for d in ("2027-01-20", "2027-01-22", "2027-01-23"))
     assert (first["flags"], first["recommend"]) == ([], D("7000.00"))
     assert (dup["flags"], dup["duplicate"], dup["matched"], dup["recommend"], dup["lines"]) == (["duplicate-invoice"], True, D("0.00"), D("0.00"), [])
-    assert (other["supplier"], other["duplicate"], other["flags"], other["recommend"]) == ("Befestigung Test KG", False, [], D("450.00"))
-    assert res["total_recommended"] == D("7450.00")
-    # a duplicate does not use up quantity: nothing is over-claimed
-    assert all(not r["notes"] for r in res["residual"])
-    _, _, f = run(eng, name)
+    # the same number from another supplier is not a duplicate (numbers belong to a supplier). B-L1: it is off the PO.
+    # (This assertion used to expect flags [] and a recommendation of 450.00, which encoded the missing-flag bug.)
+    assert (other["supplier"], other["duplicate"], other["flags"], other["recommend"]) == ("Befestigung Test KG", False, ["supplier"], D("0.00"))
+    assert other["matched"] == D("450.00") and other["po_supplier"] == "Daemmstoff Test GmbH"
+    assert res["total_recommended"] == D("7000.00")
+    # neither a duplicate nor an off-PO invoice uses up quantity on the PO: nothing is claimed for L2, nothing over-claimed
+    assert [(r["line"], r["claimed"], r["notes"]) for r in res["residual"]] == [("L1", D("500"), []), ("L2", D("50") * 0, [])]
+    _, report, f = run(eng, name)
     assert ("high", "RE-700 (2027-01-22): duplicate invoice") in f
+    assert ("high", "RE-700 (2027-01-23): invoice supplier is not the PO supplier") in f
+    assert "the invoice is from Befestigung Test KG, but Daemmstoff Test GmbH is the supplier on the PO" in report
+
+
+def test_off_po_supplier_is_matched_by_normalised_name_and_never_uses_up_po_room():
+    data = pack("duplicate-invoice-and-same-number-other-supplier")
+    l1, l2 = data["invoices"][0], data["invoices"][2]   # l2 carries the other supplier
+    data["invoices"] = [dict(l1, supplier="  daemmstoff TEST gmbh "),   # same supplier, other spelling: not flagged
+                        dict(l2, invoice="RE-710", date="2027-01-24")]  # other supplier
+    res = calc.match(data)
+    a, b = res["invoices"]
+    assert (a["flags"], a["off_po_supplier"], a["recommend"]) == ([], False, D("7000.00"))
+    assert (b["flags"], b["off_po_supplier"], b["recommend"]) == (["supplier"], True, D("0.00"))
+    assert res["held_claims"] == []   # an off-PO invoice is not 'held, still occupying' PO quantity
+    # an off-PO invoice for the whole delivery leaves the room to the PO supplier's own invoice
+    off = {k: v for k, v in dict(l1, supplier="Befestigung Test KG").items()}
+    own = {k: v for k, v in dict(l1, invoice="RE-711", date="2027-01-25").items() if k != "supplier"}
+    data["invoices"] = [dict(off, invoice="RE-710", date="2027-01-24"), own]
+    first, second = calc.match(data)["invoices"]
+    assert first["off_po_supplier"] and first["recommend"] == D("0.00")
+    assert (second["recommend"], second["flags"]) == (D("7000.00"), [])
 
 
 def test_lines_not_on_the_po_footing_error_and_over_delivery(eng):
@@ -123,8 +147,11 @@ def test_lines_not_on_the_po_footing_error_and_over_delivery(eng):
     # 520 delivered and invoiced against 500 ordered: 500 payable; the stated 460.00 is replaced by qty x rate
     assert (a["billed"], a["matched"], a["recommend"], a["flags"]) == (D("7730.00"), D("7450.00"), D("7450.00"), ["quantity"])
     assert (b["billed"], b["matched"], b["recommend"], b["flags"]) == (D("150.00"), D("0.00"), D("0.00"), ["quantity"])
-    assert [r["notes"] for r in res["residual"]] == [["over-claimed by 20 on RE-801"], []]
+    # B-L2: the 20 delivered above the 500 ordered is noted on its own (it was only an over-claim note before)
+    assert [r["notes"] for r in res["residual"]] == [["over-delivered by 20", "over-claimed by 20 on RE-801"], []]
+    assert [r["over_delivered"] for r in res["residual"]] == [D("20"), D("0")]
     _, _, f = run(eng, name)
+    assert ("medium", "L1 over-delivered against the PO") in f
     assert f.count(("low", "Document issue")) == 3
     assert ("medium", "L1 over-claimed against the PO") in f
 
@@ -161,6 +188,8 @@ def test_a_pack_without_a_po_fails_at_the_first_step_and_recommends_nothing(eng)
     d = eng.detail(rid)
     assert [s["step_id"] for s in d["steps"]] == ["get-data"] and d["steps"][0]["status"] == "failed"
     assert not d["signoffs"]
+    # B-L6: the error names the missing input (it was the bare KeyError text 'po')
+    assert d["steps"][0]["result"]["error"] == "po-invoice-matching input is missing: po (the purchase order: po, supplier, lines)"
 
 
 def test_same_number_same_date_identical_repeat_is_held_not_paid_twice(eng):
@@ -259,3 +288,28 @@ def test_study_lists_an_identical_same_date_repeat_as_a_number_seen_more_than_on
     e = Engine(Store(tmp_path / "e.db"), Spy(mode="mock", cost_log=tmp_path / "c.jsonl"), tools)
     e.execute(e.start(TID, pack("same-date-identical-repeat-is-held")))
     assert seen["po-invoice-matching.study"]["invoice_numbers_seen_more_than_once"] == ["RE-700"]
+
+
+def test_missing_inputs_are_all_named(eng):
+    base = pack("price-variance-inside-and-outside-tolerance")
+    with pytest.raises(ValueError, match=r"^po-invoice-matching input is missing: po \(the purchase order"):
+        calc.match({k: v for k, v in base.items() if k != "po"})
+    with pytest.raises(ValueError, match=r"missing: invoices \(at least one invoice row\)$"):
+        calc.match({"po": base["po"], "invoices": []})
+    bad_po = {k: v for k, v in base["po"].items() if k not in ("supplier", "lines")}
+    with pytest.raises(ValueError, match=r"missing: po\.supplier; po\.lines \(at least one line"):
+        calc.match(dict(base, po=bad_po))
+    # through the tool: a pack with a PO but no invoice rows is refused with the same naming, not run on the demo data
+    rid = eng.start(TID, {"po": base["po"]})
+    assert eng.execute(rid)["status"] == "failed"
+    assert eng.detail(rid)["steps"][0]["result"]["error"] == "po-invoice-matching input is missing: invoices (at least one invoice row)"
+
+
+def test_over_delivery_is_noted_even_when_nothing_is_invoiced_over():
+    data = pack("price-variance-inside-and-outside-tolerance")
+    data["delivery_notes"] = [dict(data["delivery_notes"][0], qty="520"), data["delivery_notes"][1]]
+    res = calc.match(data)
+    l1 = next(r for r in res["residual"] if r["line"] == "L1")
+    assert (l1["ordered"], l1["received"], l1["over_delivered"]) == (D("500"), D("520"), D("20"))
+    assert "over-delivered by 20" in l1["notes"] and not any("over-claimed" in n for n in l1["notes"])
+    assert next(r for r in res["residual"] if r["line"] == "L2")["over_delivered"] == D("0")

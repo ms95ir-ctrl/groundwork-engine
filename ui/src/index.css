@@ -8,9 +8,17 @@
 html, body { background: #0b0e13; }
 @layer components {
   .panel { @apply bg-panel border border-line rounded-md; }
-  .panel-h { @apply px-3 py-2 border-b border-line text-xs uppercase tracking-widest text-mute font-mono flex items-center justify-between gap-2; }
+  .panel-h { @apply px-3 py-2 border-b border-line text-xs uppercase tracking-widest text-mute font-mono flex flex-wrap items-center justify-between gap-x-2; }
   .btn { @apply px-3 py-1.5 rounded border border-line text-sm hover:bg-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-info; }
 }
 @keyframes pulse-dot { 50% { opacity: .35; } }
 .pulse { animation: pulse-dot 1.2s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+
+/* <= 767px: every control is at least 44 px tall and wide (touch targets). */
+@media (max-width: 767px) {
+  button, [role=tab], input:not([type=checkbox]):not([type=radio]), select, textarea { min-height: 44px; }
+  button, [role=tab] { min-width: 44px; }
+  a[href] { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+  .btn { padding-top: .625rem; padding-bottom: .625rem; }
+}

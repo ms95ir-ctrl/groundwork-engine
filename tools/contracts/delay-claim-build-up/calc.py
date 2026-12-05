@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import csv
 import io
+import re
 from datetime import date, timedelta
 from decimal import ROUND_HALF_UP, Decimal
 
@@ -306,3 +307,55 @@ def render_case(res: dict, inputs: dict, desk_date: str, tz: str, example_dates:
     L.append(f"| **Calculated case total** |  |  | **{res['total_eur']}** | Sum of calculated lines only |")
     L += ["", "Coded workings (locked in the output):"] + [f"- {w}" for w in res["workings"]]
     return "\n".join(L)
+
+
+# ---- findings rules (5 Dec, brief F): computed in code; no entitlement view, concurrency is flagged, not assessed ----
+NOTICE_AGE_DAYS = 28  # ASSUMPTION: lab review threshold in calendar days, not a contractual period
+RULES = {  # code -> (severity, title); mirrored in catalog/contracts/delay-claim-build-up.yaml findings_rules (a test keeps them equal)
+    "DC-STANDING-OUTSIDE-WINDOW": ("medium", "Standing-plant record is outside the event window"),
+    "DC-COST-WITHOUT-EOT": ("medium", "Cost lines are calculated but the event moves no completion date"),
+    "DC-CONCURRENT-WORK-IN-WINDOW": ("medium", "Other work was scheduled in the event window"),
+    "DC-NOTICE-NOT-SENT-AGED": ("medium", f"Notice is not recorded as sent more than {NOTICE_AGE_DAYS} days after the earliest source"),
+}
+_SRC_DATE = re.compile(r"\((\d{4}-\d{2}-\d{2})\)")
+
+
+def _hit(code: str, detail: str) -> dict:
+    sev, title = RULES[code]
+    return {"code": code, "severity": sev, "title": title, "detail": detail}
+
+
+def rule_findings(res: dict, event: dict, programme_csv: str, site_records_csv: str, notice_status: str, desk_date: str) -> list[dict]:
+    """One hit per rule that fires. Needs a calculated time impact; otherwise nothing is flagged here (the tool already stops)."""
+    ti = res.get("time_impact") or {}
+    if ti.get("status") != "calculated":
+        return []
+    ws, wf = _d(event["window_start"]), _d(event["window_finish"])
+    hits = []
+    outside = []
+    for r in parse_csv(site_records_csv):
+        if r["status"].lower().startswith("standing"):
+            d = _d(r["date"])
+            if not (ws <= d <= wf) or not is_wd(d):
+                outside.append(f"{r['resource']} {r['date']}" + ("" if is_wd(d) else f" ({d.strftime('%A')})"))
+    if outside:
+        hits.append(_hit("DC-STANDING-OUTSIDE-WINDOW", "; ".join(outside) + f" (event window {ws} to {wf}). These days are not priced."))
+    eot = ti["eot_working_days"]
+    priced = [l for l in res["cost_lines"] if l["amount_eur"] != NC and Decimal(l["amount_eur"].replace(",", "")) > 0]
+    if eot == 0 and priced:
+        hits.append(_hit("DC-COST-WITHOUT-EOT", "EOT is 0 working days, yet these lines are calculated: " + ", ".join(l["line"] for l in priced)
+                         + ". Time-related cost without a completion impact needs a reason."))
+    wid = event["withholds_activity"]
+    busy = [r for r in ti["rows"] if r["activity_id"] != wid and not r["changed"]
+            and _d(r["planned_start"]) <= wf and _d(r["planned_finish"]) >= ws]
+    if busy:
+        hits.append(_hit("DC-CONCURRENT-WORK-IN-WINDOW", "; ".join(f"{r['activity_id']} {r['name']} ({r['planned_start']} to {r['planned_finish']})" for r in busy)
+                         + f" overlap the event window {ws} to {wf}. Concurrency is not assessed by this pack."))
+    stated = [_d(m.group(1)) for s in event.get("stated_in", []) if (m := _SRC_DATE.search(s))]
+    desk = _d(desk_date)
+    ns = notice_status or ""
+    sent = bool(re.search(r"\bsent\b", ns, re.I)) and not re.search(r"not sent|draft", ns, re.I)
+    if stated and not sent and (desk - min(stated)).days > NOTICE_AGE_DAYS:
+        hits.append(_hit("DC-NOTICE-NOT-SENT-AGED", f"Notice status '{ns or 'not given'}'; earliest source {min(stated)} is {(desk - min(stated)).days} days "
+                         f"before the desk date {desk_date}. Check the notice clock in the notice workflow. Not a finding that anything is time-barred."))
+    return hits

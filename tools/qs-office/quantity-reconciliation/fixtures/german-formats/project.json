@@ -1,0 +1,7 @@
+{
+  "project": "SYN-Copper Brook Sluice (synthetic)",
+  "valuation_date": "31.10.2026",
+  "bands": {"m": "0.005", "m2": "0.005", "m3": "0.005", "t": "0.015", "nr": "exact"},
+  "price_band": "0.10",
+  "price_band_label": "VOB/B § 2 (3) style price conversation, not a measurement verdict"
+}

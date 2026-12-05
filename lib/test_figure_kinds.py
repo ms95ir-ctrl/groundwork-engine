@@ -207,3 +207,49 @@ def test_section_number_in_a_draft_is_flagged_when_not_in_the_data():
     """Documented: draft-side counter words are not exempt; 'Section 3' is a figure like any other."""
     assert unsupported_figures("Section 3 total EUR 3,000.", {"total": 3000}) == {"3"}
     assert unsupported_figures("Section 3 total EUR 3,000.", {"total": 3000, "section_no": 3}) == set()
+
+
+# ---- C&C follow-ups, round 3 ------------------------------------------------------------------
+
+def test_scaled_money_m_k_mio_mrd():
+    """2.5m = 2,500,000 (k=1e3, m/Mio=1e6, Mrd=1e9). Strict: a bare 2.5 is not that amount.
+    'EUR 2.5m' is one money figure (not a leftover 2). 'EUR 12 m' (currency before, space, m) stays 12.
+    340 m3 stays a quantity."""
+    for src in ("EUR 2.5m", "2.5 m EUR", "EUR 2.5 Mio", "€2.5m", "2.5m EUR"):
+        assert typed_figures(src) == [(M, "2500000")], src
+        assert unsupported_figures("The budget is EUR 2,500,000.", src) == set(), src
+        assert unsupported_figures("The budget is EUR 2.5m.", {"total": 2500000}) == set()
+        assert unsupported_figures("The budget is EUR 2.5.", src) == {"2.5"}, src
+    assert typed_figures("EUR 2.5m") == [(M, "2500000")]          # not '2'
+    assert typed_figures("€1.2k") == [(M, "1200")]
+    assert typed_figures("EUR 1.5 Mrd") == [(M, "1500000000")]
+    assert typed_figures("EUR 12 m") == [(M, "12")]
+    assert unsupported_figures("Pay EUR 12.", "budget EUR 12 m") == set()
+    assert unsupported_figures("Pay EUR 340.", "excavated 340 m3") == {"340"}
+    assert unsupported_figures("Excavated 340.", "excavated 340 m3") == set()
+
+
+def test_space_and_dot_thousands_next_to_currency():
+    for src in ("12 000 EUR", "EUR 12 000", "12.000 EUR", "EUR 12.000",
+                "12\u00A0000 EUR", "12\u2009000 EUR", "12\u202F000 EUR"):
+        assert typed_figures(src) == [(M, "12000")], repr(src)
+        assert unsupported_figures("Pay EUR 12,000.", src) == set(), repr(src)
+    assert typed_figures("1.234") == [(N, "1.234")]                 # no currency: still a decimal
+    assert typed_figures("59.892,75") == [(N, "59892.75")]
+    assert typed_figures("31.10.2026") == [(D, "2026-10-31")]
+    assert unsupported_figures("Valued 31.10.2026.", "59.892,75 EUR on 31.10.2026") == set()
+
+
+def test_short_month_names_english_and_german():
+    for src in ("31 Oct 2026", "31 Oct. 2026", "31. Okt. 2026", "31. Okt 2026", "31 Okt 2026"):
+        assert typed_figures(src) == [(D, "2026-10-31")], src
+        assert unsupported_figures("Valued 31.10.2026.", src) == set(), src
+    assert typed_figures("1 Mrz 2026") == typed_figures("1. Mär. 2026") == [(D, "2026-03-01")]
+    assert typed_figures("30 Sept 2026") == [(D, "2026-09-30")]
+    assert typed_figures("15 Dez 2026") == typed_figures("15 Dec 2026") == [(D, "2026-12-15")]
+    assert typed_figures("5 Mai 2026") == [(D, "2026-05-05")]
+    assert unsupported_figures("31. Okt. 2026", {"valuation_date": "2026-10-31"}) == set()  # also as a whole draft
+
+
+def test_plural_units_tons_and_litres():
+    assert unsupported_figures("Pay EUR 12.", "12 tons") == {"12"} and unsupported_figures("Pay EUR 12.", "12 litres") == {"12"} and unsupported_figures("It is 12.", "12 tons and 12 litres") == set()

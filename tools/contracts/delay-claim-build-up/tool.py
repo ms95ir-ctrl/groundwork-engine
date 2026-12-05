@@ -64,6 +64,9 @@ class DelayClaimBuildUp(Tool):
         for w in chk.get("weak_records") or calc.weak_records(calc_res):
             ctx.finding(Finding("medium", "Weak record",
                                 f"{w}. The agent flags a weak record; the coded numbers are not changed."))
+        for h in calc.rule_findings(calc_res, ctx.input["event"], ctx.input["programme_csv"], ctx.input["site_records_csv"],
+                                    ctx.input["case_input"].get("notice_status", ""), ctx.input["desk_date"]):
+            ctx.finding(Finding(h["severity"], h["title"], h["detail"], h["code"]))  # brief F rules, computed in code
         return chk
 
     def produce(self, ctx: RunContext):
@@ -72,7 +75,7 @@ class DelayClaimBuildUp(Tool):
         inp = ctx.input["case_input"]
         pack = calc.render_case(r, {**inp, "stated_in": ctx.input["event"].get("stated_in", [])}, ctx.input["desk_date"], ctx.input["timezone"],
                                 ctx.input.get("example_dates", True))
-        text = C.ask(ctx, "delay-claim-build-up", "draft_case", {"result": r, "desk_date": ctx.input["desk_date"], "timezone": ctx.input["timezone"]})
+        text = C.ask(ctx, "delay-claim-build-up", "draft_case", {"result": r, "event": ctx.input["event"], "desk_date": ctx.input["desk_date"], "timezone": ctx.input["timezone"]})
         bad = C.unsupported_figures(text, r, ctx.input["desk_date"], ctx.input["event"])
         src = "agent (figure check passed)"
         if bad:

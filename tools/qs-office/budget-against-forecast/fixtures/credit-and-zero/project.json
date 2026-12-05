@@ -1,0 +1,6 @@
+{
+  "project": "SYN-Copper Brook Sluice (synthetic)",
+  "cutoff_date": "31.10.2026",
+  "currency": "EUR, exclusive of VAT/USt; 0% VAT applied in this draft (not computed by code)",
+  "divergence_flag_threshold": "0.10"
+}

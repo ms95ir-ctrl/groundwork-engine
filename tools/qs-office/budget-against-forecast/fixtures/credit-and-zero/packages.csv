@@ -1,0 +1,3 @@
+package,description,budget_eur,committed_eur,invoiced_eur,qty_budget,qty_installed,unit,progress_basis
+P-ZRO,Mobilisation (nothing invoiced yet),10000.00,10000.00,0,,,,stated_0.50
+P-CRD,Credit for omitted silt fence,-1850.00,-1850.00,-1850.00,1,1,item,quantity

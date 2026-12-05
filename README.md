@@ -68,7 +68,7 @@ sh scripts/demo_smoke.sh           # starts demo.sh on a free port, checks /api/
 
 `scripts/morning_raw.py` prints one raw status report (recent engine commits, the pytest tail, the demo's first lines, open pull requests via `gh`, the status table if `scripts/status_table.py` exists, and the cost-log total). It reports a failing command as a failure; for instance `gh` not being logged in is shown as an error, not as zero pull requests.
 
-`scripts/status_report.py` prints the data for the STATUS report (brief 4 Dec, section 4) from files only: a per-tool table (live run, figure check for run 1 and the latest run, cost; from `docs/evidence/live-runs.jsonl`, `docs/evidence/live/<tool-id>[.<tag>].md` and `figure-verdicts.md`), the USD total, and which evidence paths exist. It makes no model calls and exits 0 even when evidence is missing; `--out FILE` and `--date` are optional.
+`scripts/status_report.py` prints the data for the STATUS report (brief 4 Dec, section 4) from files only: a per-tool table (live run, figure check for run 1 and the latest run, cost; from `docs/evidence/live-runs.jsonl`, `docs/evidence/live/<tool-id>[.<tag>].md` and `figure-verdicts.md`), the USD total, cost by phase from the tracked map `docs/evidence/live/phase-ledger.jsonl` (the 6-field ledger has no `phase` field), and which evidence paths exist. `--status` writes the morning STATUS (`docs/changelog/<date>-STATUS.md`) with sections Decisions needed, Done and verified, and Not done; `--raw` appends the brief's git/pytest/demo_smoke output. It makes no model calls and exits 0 even when evidence is missing; `--out FILE` and `--date` are optional.
 
 ## 4. Architecture
 

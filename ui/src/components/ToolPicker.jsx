@@ -25,8 +25,8 @@ export default function ToolPicker({ tools, selected, onSelect, onRun, running }
                 <li key={t.id}>
                   <button data-testid={`tool-${t.id}`} data-starred={t.starred ? 'true' : 'false'} data-available={t.unavailable ? 'false' : 'true'} disabled={t.unavailable} onClick={() => onSelect(t.id)} aria-pressed={t.id === selected}
                     className={`w-full text-left px-2 py-1.5 rounded border text-sm flex items-center justify-between gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-info ${t.id === selected ? 'border-info bg-info/10' : 'border-line hover:bg-line/60'} disabled:opacity-40 disabled:hover:bg-transparent`}>
-                    <span className="min-w-0"><span className="block">{t.starred && <span aria-label="first tool to run end to end" className="text-run">★ </span>}{text(t.name)}</span><span className="block text-[11px] text-mute" title={synthNames(t.signoff_by) || undefined}>{t.unavailable ? 'not served by the engine yet' : `signs off: ${role(t.signoff_by)}`}</span></span>
-                    <span className="text-[10px] font-mono text-mute uppercase shrink-0">{STATUS_LABEL[t.status] || text(t.status)}</span>
+                    <span className="min-w-0"><span className="block">{t.starred && <span aria-label="first tool to run end to end" className="text-run">★ </span>}{text(t.name)}</span><span className="block text-xs text-mute" title={synthNames(t.signoff_by) || undefined}>{t.unavailable ? 'not served by the engine yet' : `signs off: ${role(t.signoff_by)}`}</span></span>
+                    <span className="text-xs font-mono text-mute uppercase shrink-0">{STATUS_LABEL[t.status] || text(t.status)}</span>
                   </button>
                 </li>
               ))}

@@ -1,0 +1,4 @@
+id,name,wbs,dur_wd,predecessors,constraint,constraint_date,crew,material
+A001,Set out,1.1 Works,5,,,,Civil,-
+A002,Excavate,1.1 Works,8,A001FS,,,Civil,-
+MS1,Complete,1.2 End,0,A002FS,FNLT,2026-04-30,-,-

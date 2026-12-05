@@ -13,7 +13,7 @@ export default function Feed({ feed, state }) {
   return (
     <section className="panel" aria-labelledby="feed-h" data-testid="feed">
       <h2 id="feed-h" className="panel-h">Activity feed</h2>
-      <div role="tablist" aria-label="Feed filter" className="flex gap-1 px-2 pt-2 overflow-x-auto">
+      <div role="tablist" aria-label="Feed filter" className="flex gap-1 px-2 pt-2 pb-1 overflow-x-auto">
         {TABS.map((t) => {
           const n = feed.filter((f) => inTab(f, t)).length;
           return (
@@ -27,9 +27,9 @@ export default function Feed({ feed, state }) {
       <ul ref={box} role="tabpanel" aria-live="polite" className="p-2 h-64 overflow-auto font-mono text-xs space-y-1">
         {rows.length === 0 && <li className="text-mute">Nothing here yet.</li>}
         {rows.map((f) => (
-          <li key={f.seq + f.type} data-testid={f.handover ? 'feed-handover' : undefined} className={`flex gap-2 ${f.handover ? 'border-l-2 border-info pl-1' : ''}`}>
-            <span className="text-mute shrink-0">{new Date(f.ts).toLocaleTimeString('en-GB')}</span>
-            <span className={`${COL[f.cat]} shrink-0 w-[4.5rem] whitespace-nowrap`}>{f.cat}</span>
+          <li key={f.seq + f.type} data-testid={f.handover ? 'feed-handover' : undefined} className={`flex flex-col sm:flex-row sm:gap-2 ${f.handover ? 'border-l-2 border-info pl-1' : ''}`}>
+            <span className="flex gap-2 shrink-0"><span className="text-mute">{new Date(f.ts).toLocaleTimeString('en-GB')}</span>
+            <span className={`${COL[f.cat]} sm:w-[4.5rem] whitespace-nowrap`}>{f.cat}</span></span>
             <span className="break-words min-w-0">{f.actor ? <b className="font-semibold">{text(f.actor)}: </b> : null}{text(f.text)}{f.type === 'agent.message' && state?.stepFlags[f.step_id] && <> <Unverified stepId={f.step_id} flag={state.stepFlags[f.step_id]} findings={state.findings} /></>}</span>
           </li>
         ))}

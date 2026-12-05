@@ -1,0 +1,1 @@
+monthly.not_started_late FIRE: A002 baseline start 2026-03-09 is before the data date 2026-03-10 and has no actual start (default thr_late_start_wd 0).

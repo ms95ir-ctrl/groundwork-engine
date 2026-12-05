@@ -1,0 +1,11 @@
+date,party,plant,activity,operating_h,idle_h,idle_reason
+2027-07-19,Bauhof Nord GmbH,Mobile crane,Rebar soffit Shaft 4,10,0,
+2027-07-19,Al-Nahr Civil LLC,MTBM,Pipe jacking Drive 4,10,0,
+2027-07-20,Bauhof Nord GmbH,Mobile crane,Rebar soffit Shaft 4,10,0,
+2027-07-20,Al-Nahr Civil LLC,MTBM,Pipe jacking Drive 4,10,0,
+2027-07-21,Bauhof Nord GmbH,Mobile crane,Rebar soffit Shaft 4,10,0,
+2027-07-21,Al-Nahr Civil LLC,MTBM,Pipe jacking Drive 4,10,2,breakdown
+2027-07-22,Bauhof Nord GmbH,Mobile crane,Rebar soffit Shaft 4,10,0,
+2027-07-22,Al-Nahr Civil LLC,MTBM,Pipe jacking Drive 4,10,0,
+2027-07-23,Bauhof Nord GmbH,Mobile crane,Rebar soffit Shaft 4,10,0,
+2027-07-23,Al-Nahr Civil LLC,MTBM,Pipe jacking Drive 4,10,0,

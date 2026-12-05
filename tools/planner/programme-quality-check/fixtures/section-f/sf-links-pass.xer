@@ -1,0 +1,20 @@
+ERMHDR	23.12	2026-10-24	Project	gw		PM	EUR
+%T	CALENDAR
+%F	clndr_id	clndr_name	day_hr_cnt	week_hr_cnt	default_flag	clndr_data
+%R	1	Mon-Fri	8	40	Y	(0||CalendarData()((0||DaysOfWeek()((0||1()())(0||2()((0||0(s|08:00|f|16:00)())))(0||3()((0||0(s|08:00|f|16:00)())))(0||4()((0||0(s|08:00|f|16:00)())))(0||5()((0||0(s|08:00|f|16:00)())))(0||6()((0||0(s|08:00|f|16:00)())))(0||7()()))(0||Exceptions()())))
+%T	PROJECT
+%F	proj_id	proj_short_name	clndr_id	plan_start_date	plan_end_date	last_recalc_date	project_flag
+%R	1	CEDAR	1	2026-03-02 08:00		2026-03-02 08:00	Y
+%T	PROJWBS
+%F	wbs_id	proj_id	parent_wbs_id	wbs_short_name	wbs_name
+%R	10	1		CP	Cedar Plot
+%T	TASK
+%F	task_id	proj_id	wbs_id	clndr_id	task_code	task_name	task_type	status_code	target_drtn_hr_cnt	remain_drtn_hr_cnt	act_start_date	act_end_date	cstr_type	cstr_date
+%R	100	1	10	1	A001	Set out	TT_Task	TK_NotStart	40	40				
+%R	101	1	10	1	A002	Excavate	TT_Task	TK_NotStart	40	40				
+%R	102	1	10	1	MS1	Complete	TT_FinMile	TK_NotStart	0	0			CS_MEOB	2026-06-30 08:00
+%T	TASKPRED
+%F	task_pred_id	task_id	pred_task_id	proj_id	pred_proj_id	pred_type	lag_hr_cnt
+%R	500	101	100	1	1	PR_FS	0
+%R	501	102	101	1	1	PR_FS	0
+%E

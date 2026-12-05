@@ -7,6 +7,8 @@ from __future__ import annotations
 
 import csv
 import io
+import re
+from datetime import date
 from decimal import Decimal, InvalidOperation
 from fractions import Fraction
 
@@ -182,3 +184,100 @@ def estimate_sheet(row: dict, desk_date: str) -> str:
             f"{row['description']}\nSources: " + ", ".join(s["id"] for s in row["sources"]) + "\n"
             f"Quantity {row['quantity']} × rate {row['rate']} = {row['amount_eur']} EUR; duration {row['duration_wd']} working days.\n"
             + DISCLAIMER)
+
+
+# ---- findings rules (5 Dec, brief F): computed in code from the register data, no model, no legal determination ----
+AGED_DAYS = 28  # ASSUMPTION: lab review threshold in calendar days, not a contractual period
+RULES = {  # code -> (severity, title); mirrored in catalog/contracts/change-register.yaml findings_rules (a test keeps them equal)
+    "CR-NO-INSTRUCTION": ("medium", "Change has no instruction on file"),
+    "CR-NO-CLAUSE": ("low", "Change has no contract clause reference"),
+    "CR-DUPLICATE-ENTRY": ("medium", "Possible duplicate change entry"),
+    "CR-AGED-UNDECIDED": ("medium", f"Change logged more than {AGED_DAYS} days before the desk date"),
+    "CR-SOURCE-AFTER-DESK": ("high", "Change source is dated after the desk date"),
+    "CR-SOURCE-DATE-INVALID": ("low", "Change source date is missing or not a valid date"),
+    "CR-QUANTITY-NOT-POSITIVE": ("medium", "Change quantity is zero or negative"),
+}
+
+
+def _iso(s):
+    try:
+        return date.fromisoformat(str(s).strip())
+    except (ValueError, TypeError):
+        return None
+
+
+def source_kind(text: str | None) -> str:
+    """instruction / minutes / letter / unknown, from the first three lines of the source text (code, not the model).
+    ASSUMPTION: the header names what the document is ('Instruction ENG-012', 'Progress meeting 14', 'letter C-044')."""
+    head = " ".join((text or "").splitlines()[:3]).lower()
+    if re.search(r"\binstruction\b", head):
+        return "instruction"
+    if re.search(r"\b(minutes|meeting)\b", head):
+        return "minutes"
+    if re.search(r"\bletter\b", head):
+        return "letter"
+    return "unknown"
+
+
+def _norm(s) -> str:
+    return re.sub(r"\s+", " ", str(s or "").strip().lower())
+
+
+def _hit(code: str, detail: str, ids: list[str]) -> dict:
+    sev, title = RULES[code]
+    return {"code": code, "severity": sev, "title": title, "detail": detail, "ids": ids}
+
+
+def rule_findings(candidates: list[dict], source_texts: dict, desk_date: str) -> list[dict]:
+    """One hit per rule that fires, listing the change ids. Every figure and date in a detail is computed here."""
+    desk = _iso(desk_date)
+    hits, rows = [], list(candidates)
+    ids = lambda xs: [c["change_id"] for c in xs]
+    no_instr = [c for c in rows if "instruction" not in [source_kind(source_texts.get(s["id"])) for s in c.get("sources", [])]]
+    if no_instr:
+        hits.append(_hit("CR-NO-INSTRUCTION", ", ".join(ids(no_instr)) + ": no source is an instruction (only minutes, letters or "
+                         "sources not provided). An instruction is not on file. This is a check aid, not a view on entitlement.", ids(no_instr)))
+    no_clause = [c for c in rows if not str(c.get("clause_label") or "").strip()]
+    if no_clause:
+        hits.append(_hit("CR-NO-CLAUSE", ", ".join(ids(no_clause)) + ": no clause is written in the source, so none is shown. "
+                         "Code does not guess a clause.", ids(no_clause)))
+    pairs = []
+    for i, a in enumerate(rows):
+        for b in rows[i + 1:]:
+            same_desc = _norm(a.get("description")) and _norm(a.get("description")) == _norm(b.get("description"))
+            key = lambda c: (c.get("item_code"), str(c.get("quantity") or "").strip(), c.get("unit"))
+            same_item = key(a)[0] and key(a)[1] and key(a) == key(b)
+            if same_desc or same_item:
+                pairs.append((a["change_id"], b["change_id"], "same description" if same_desc else "same item, quantity and unit"))
+    if pairs:
+        hits.append(_hit("CR-DUPLICATE-ENTRY", "; ".join(f"{x} and {y} ({why})" for x, y, why in pairs) + ". Check before both are priced.",
+                         sorted({i for x, y, _ in pairs for i in (x, y)})))
+    aged, after, bad_date = [], [], []
+    for c in rows:
+        ds = [_iso(s.get("date")) for s in c.get("sources", [])]
+        if not ds or any(d is None for d in ds):
+            bad_date.append(c)
+            continue
+        first = min(ds)
+        if desk and first > desk:
+            after.append((c, first))
+        elif desk and (desk - first).days > AGED_DAYS:
+            aged.append((c, first, (desk - first).days))
+    if aged:
+        hits.append(_hit("CR-AGED-UNDECIDED", "; ".join(f"{c['change_id']}: {n} days since {d}" for c, d, n in aged)
+                         + f" (desk date {desk_date}). No pursue / do-not-pursue decision is recorded by this tool.", ids([c for c, _, _ in aged])))
+    if after:
+        hits.append(_hit("CR-SOURCE-AFTER-DESK", "; ".join(f"{c['change_id']}: source dated {d}" for c, d in after)
+                         + f", after the desk date {desk_date}. Check the date or the desk date.", ids([c for c, _ in after])))
+    if bad_date:
+        hits.append(_hit("CR-SOURCE-DATE-INVALID", ", ".join(ids(bad_date)) + ": a source date is missing or not an ISO date, "
+                         "so its age is not calculated.", ids(bad_date)))
+    nonpos = []
+    for c in rows:
+        q = _dec(c.get("quantity"))
+        if q is not None and q <= 0:
+            nonpos.append(c)
+    if nonpos:
+        hits.append(_hit("CR-QUANTITY-NOT-POSITIVE", "; ".join(f"{c['change_id']}: quantity {c['quantity']}" for c in nonpos)
+                         + ". A zero or negative quantity gives no usable estimate.", ids(nonpos)))
+    return hits

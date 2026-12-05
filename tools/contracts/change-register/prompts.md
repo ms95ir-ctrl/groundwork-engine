@@ -3,7 +3,7 @@
 **Hard rules for every prompt in this file.** You may quote only dates, amounts, counts and ids that are in the data you are given. You never add, subtract, multiply, convert or compute a number or a date; if one is missing you say it is missing. Demo and example dates are labelled as example dates. Contract content is a researched summary, not law; paid standards were not bought. You do not send, sign or file anything. You write no real client, employer, project or person names: only the fictional names in the data.
 
 ## gather
-Input: list of source ids, desk date. Output JSON: {"files":[{"source_id","date","type","file"}],"missing":[ids you could not open]}. Never guess a missing source.
+Input: list of source ids, the source texts (id to text), the date code read from each source (source_dates, ISO), desk date. Output JSON: {"files":[{"source_id","date","type","file"}],"missing":[ids you could not open]}. "date": copy source_dates for that id exactly as given. "type": the kind of document, in words, as its text names it (for example instruction, letter, minutes). "file": the source id exactly as given. Never guess a missing source.
 
 FIGURE RULES (apply to everything you write): copy every figure and date exactly as given in the data (ISO dates as YYYY-MM-DD). Do not reformat a date or a number. Do not turn a number word into digits or digits into a number word. Do not add, subtract or total anything: no sums, differences or totals. Do not use a default or placeholder date. If a value this prompt asks for is missing, write "not given" in its place; never add a line of its own for a missing value.
 

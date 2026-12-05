@@ -178,3 +178,11 @@
 {"ts": "2026-12-05T00:54:23", "tool_id": "site-gate.weekly-progress-report", "tokens": 1316, "usd": 0.0002901, "phase": "B2"}
 {"ts": "2026-12-05T01:17:00", "tool_id": "planner.three-week-look-ahead", "tokens": 1081, "usd": 0.00021255, "phase": "B2"}
 {"ts": "2026-12-05T01:17:02", "tool_id": "planner.three-week-look-ahead", "tokens": 2538, "usd": 0.00043065, "phase": "B2"}
+{"ts": "2026-12-05T05:45:28", "tool_id": "site-gate.labour-and-plant-records", "tokens": 236, "usd": 3.9e-05, "phase": "REVIEW1"}
+{"ts": "2026-12-05T05:45:31", "tool_id": "site-gate.labour-and-plant-records", "tokens": 697, "usd": 0.00019725, "phase": "REVIEW1"}
+{"ts": "2026-12-05T05:45:39", "tool_id": "site-gate.weekly-progress-report", "tokens": 363, "usd": 5.625e-05, "phase": "REVIEW1"}
+{"ts": "2026-12-05T05:45:42", "tool_id": "site-gate.weekly-progress-report", "tokens": 1340, "usd": 0.0003045, "phase": "REVIEW1"}
+{"ts": "2026-12-05T05:45:48", "tool_id": "contracts.change-register", "tokens": 840, "usd": 0.00019215, "phase": "REVIEW1"}
+{"ts": "2026-12-05T05:45:53", "tool_id": "contracts.change-register", "tokens": 1169, "usd": 0.00036345, "phase": "REVIEW1"}
+{"ts": "2026-12-05T05:45:54", "tool_id": "contracts.change-register", "tokens": 698, "usd": 0.00012945, "phase": "REVIEW1"}
+{"ts": "2026-12-05T05:45:55", "tool_id": "contracts.change-register", "tokens": 942, "usd": 0.0001728, "phase": "REVIEW1"}

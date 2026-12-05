@@ -74,3 +74,11 @@ assumptions:
   - "ASSUMPTION: the Exact output Start column is 'YYYY-MM-DD (source-id)', where source-id is the letter or minutes id only (C-061, SITE-017, C-070, MOM-018), not the full awareness_stated_in value from the CSV (which includes a date and, for EV-04, 'item 3.1')."
   - "ASSUMPTION: the Exact output header line already includes 'Every date is an aid for the director, not a legal determination.' The render keeps that line verbatim and then adds the rest of the required disclaimer (lab pack; not a finding that a claim is lost or time-barred) and the example-dates label, which the Exact output section does not repeat."
 disclaimer: "Every date is an aid for the director, not a legal determination."
+findings_rules:
+  - {code: NT-AWARENESS-FUTURE, severity: high, when: "an awareness date is after the desk date", title: "Awareness date is after the desk date"}
+  - {code: NT-AWARENESS-AFTER-SOURCE, severity: medium, when: "the awareness date is later than the date of the source that states it", title: "Awareness date is later than the cited source's own date"}
+  - {code: NT-DEADLINE-WEEKEND, severity: info, when: "a coded deadline falls on a Saturday or Sunday (the lab rule has no roll-over)", title: "Coded deadline falls on a weekend"}
+  - {code: NT-PARTICULARS-OPEN, severity: medium, when: "the notice clock of an event is past while its detailed-claim clock is still running", title: "Notice clock has passed; the detailed-claim clock is still running"}
+  - {code: NT-DUPLICATE-EVENT, severity: low, when: "two events share an id, an awareness date and rule pack, or a description", title: "Possible duplicate event"}
+  - {code: NT-NOTICE-STATUS-UNCLEAR, severity: low, when: "notice_already_sent is neither yes nor no", title: "Notice status is not yes or no"}
+  - {code: NT-RULE-PACK-NOT-LOADED, severity: medium, when: "an event names no rule pack or one that is not loaded", title: "Event names a rule pack that is not loaded"}

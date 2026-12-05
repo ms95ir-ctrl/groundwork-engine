@@ -21,6 +21,16 @@ def rows(text: str) -> list[dict]:
     return list(csv.DictReader(io.StringIO(text.strip())))
 
 
+
+def hours_from(raw, unit: str | None = None) -> D:
+    """Interpret a time quantity. Default unit is hours; `min` / `minutes` is converted (÷ 60)."""
+    v = D(str(raw).strip())
+    u = (unit or "h").strip().lower()
+    if u in {"min", "mins", "minute", "minutes"}:
+        return v / D(60)
+    return v
+
+
 def r2(x: D) -> D:
     return x.quantize(D("0.01"), rounding=ROUND_HALF_UP)
 
@@ -37,7 +47,7 @@ def compute_register(labour, plant, quantities, delay_hours: int | None = None, 
         if r["hours_each"] in ("", None) or r["people"] in ("", None):
             missing.append(r)          # flagged, left empty, never defaulted to 8 h
             continue
-        n, h = int(r["people"]), D(r["hours_each"])
+        n, h = int(r["people"]), hours_from(r["hours_each"], r.get("hours_unit"))
         if r["trade"] not in KNOWN_TRADES:
             unknown_trades.append(r)
         k = (r["trade"], r["party"], r["activity"])
@@ -62,7 +72,7 @@ def compute_register(labour, plant, quantities, delay_hours: int | None = None, 
     by_plant: "OrderedDict[tuple, dict]" = OrderedDict()
     by_pact: "OrderedDict[str, dict]" = OrderedDict()
     for r in plant:
-        op, idle = D(r["operating_h"]), D(r["idle_h"])
+        op, idle = hours_from(r["operating_h"], r.get("operating_unit")), hours_from(r["idle_h"], r.get("idle_unit"))
         if r["plant"] not in KNOWN_PLANTS:
             unknown_plants.append(r)
         k = (r["plant"], r["party"], r["activity"])

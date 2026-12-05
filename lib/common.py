@@ -58,6 +58,29 @@ def parse_iso(s) -> date | None:
 _ISO = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b")
 _LONG = re.compile(r"\b(\d{1,2}) (%s) (\d{4})\b" % "|".join(MONTHS))
 _DE_DATE = re.compile(r"(?<![\w.\-/])(\d{1,2})\.(\d{1,2})\.(\d{4})(?![\w\-]|\.\d)")
+# Short month names (EN Jan..Dec incl. Sept; DE Jan, Feb, Mär/Mrz, Apr, Mai, Jun, Jul, Aug, Sep, Okt, Nov, Dez),
+# optional dot after the day and after the month: '31 Oct 2026', '31. Okt. 2026' -> 2026-10-31. Longer first (Sept).
+_SHORT_MONTH = {"jan": 1, "feb": 2, "mar": 3, "mär": 3, "mrz": 3, "apr": 4, "may": 5, "mai": 5, "jun": 6, "jul": 7,
+                "aug": 8, "sep": 9, "sept": 9, "oct": 10, "okt": 10, "nov": 11, "dec": 12, "dez": 12}
+_SHORT = re.compile(r"(?<![\w.\-/])(\d{1,2})\.?\s+(" + "|".join(sorted(_SHORT_MONTH, key=len, reverse=True))
+                    + r")\.?\s+(\d{4})(?![\w\-]|[.,]\d)", re.I)
+_CUR_WORD = r"(?:EUR|USD|GBP|euros?|€|\$|£)"
+# Space thousands: regular / NBSP / figure / thin / narrow-NBSP + exactly 3 digits ('12 000', '12 000 000').
+_SPACE = "[ \u00A0\u2007\u2009\u202F]"
+_SPACE_THOUSANDS = re.compile(r"(?<![\w.\-/])(-?)(\d{1,3}(?:" + _SPACE + r"\d{3})+)(?![\w\-]|[.,]\d)")
+# Scaled money (k=1e3, m/Mio=1e6, Mrd=1e9) next to a currency. '2.5m' = 2,500,000; a bare 2.5 is not supported (strict).
+# Joined (no space): 'EUR 2.5m', '€1.2k', '2.5m EUR'. Spaced k/Mio/Mrd: 'EUR 2.5 Mio', '1.2 k EUR'.
+# Spaced 'm' scales only when the currency FOLLOWS ('2.5 m EUR'); 'EUR 12 m' (currency before, space, m) stays 12:
+# money, not metres, not millions (earlier unit rule). m3/mm/kg do not match (word boundary after m/k).
+_SCALE_JOINED = re.compile(
+    r"(?:(" + _CUR_WORD + r")\s*)?(?<![\w.\-/])(-?)(\d+(?:[.,]\d+)*)(Mio|Mrd|[mMkK])\b(?:\s*(" + _CUR_WORD + r"))?",
+    re.I)
+_SCALE_SPACED = re.compile(
+    r"(?:(" + _CUR_WORD + r")\s*)?(?<![\w.\-/])(-?)(\d+(?:[.,]\d+)*)\s+(Mio|Mrd|[kK])\b(?:\s*(" + _CUR_WORD + r"))?",
+    re.I)
+_SCALE_M_AFTER = re.compile(
+    r"(?<![\w.\-/])(-?)(\d+(?:[.,]\d+)*)\s+[mM]\b\s*(" + _CUR_WORD + r")", re.I)
+_SCALE_MUL = {"k": Decimal(1000), "m": Decimal(1_000_000), "mio": Decimal(1_000_000), "mrd": Decimal(1_000_000_000)}
 _NUMTOK = re.compile(r"(?<![\w.\-/])(-?)(\d+(?:[.,]\d+)*)(?![\w\-])")
 _PCT_AFTER = re.compile(r"\s?(?:%|percent\b|per cent\b|Prozent\b)", re.I)
 _CENTS_AFTER = re.compile(r"\s?(?:cents?\b|ct\b)", re.I)
@@ -122,18 +145,45 @@ def _cents_to_money(v: str) -> str | None:
     return f"{Decimal(v) / 100:.2f}"
 
 
+def _canon_num(v: str) -> str:
+    d = Decimal(v)
+    return format(d.normalize(), "f") if d != d.to_integral() else str(int(d))
+
+
+def _scale_money(v: str, suffix: str) -> str | None:
+    mul = _SCALE_MUL.get(suffix.lower())
+    if mul is None:
+        return None
+    try:
+        return _canon_num(str(Decimal(v) * mul))
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _dot_thousands(raw: str) -> str | None:
+    """'12.000' next to a currency is 12000 (German thousands). One dot + exactly 3 digits, no comma.
+    Unchanged: 1.234 without currency stays decimal; 59.892,75 uses both separators; dates are already consumed."""
+    if raw.count(".") != 1 or "," in raw:
+        return None
+    a, b = raw.split(".")
+    if a.lstrip("-").isdigit() and b.isdigit() and len(b) == 3:
+        return a + b
+    return None
+
+
 def typed_figures(text: str, skip_list_markers: bool = False) -> list[tuple[str, str]]:
     """(kind, value) for every date and number in a text, in order.
 
-    Dates: ISO 2026-10-31, long English 31 October 2026, German 31.10.2026 (day.month.4-digit year, a real date),
-    all as ISO. A number is a PERCENT when followed by %, 'percent', 'per cent' or 'Prozent'; MONEY when preceded
-    by EUR/€/USD/$/GBP/£ or followed by EUR/€/euro(s)/USD/GBP/£, or when an integer is followed by 'cent(s)'/'ct'
-    (then converted to euros: 5,989,275 cents -> 59892.75); otherwise a NUMBER (count, id, quantity; units such as
-    m3 or t are not parsed). Separators: see _plain_value.
+    Dates: ISO 2026-10-31, long English 31 October 2026, short EN/DE 31 Oct 2026 / 31. Okt. 2026, German 31.10.2026
+    (day.month.4-digit year, a real date), all as ISO. A number is a PERCENT when followed by %, 'percent',
+    'per cent' or 'Prozent'; MONEY when preceded by EUR/€/USD/$/GBP/£ or followed by EUR/€/euro(s)/USD/GBP/£, or when
+    an integer is followed by 'cent(s)'/'ct' (then converted to euros: 5,989,275 cents -> 59892.75), or when joined
+    to k/m/Mio/Mrd next to a currency (2.5m = 2,500,000; k=1e3, m/Mio=1e6, Mrd=1e9; a bare 2.5 is not that amount);
+    otherwise a NUMBER. 'EUR 12 m' (currency before, space, m) stays 12 (not metres, not millions). 340 m3 is a
+    quantity, not money. Separators: see _plain_value; '12 000' (space/thin/NBSP + 3 digits) and '12.000 EUR'
+    (dot + 3 digits next to a currency) are 12000.
     """
     out: list[tuple[int, str, str]] = []
-    if skip_list_markers:
-        text = _LIST_MARKER.sub(r"\1", text)
 
     def blank(m):
         return " " * (m.end() - m.start())
@@ -153,12 +203,60 @@ def typed_figures(text: str, skip_list_markers: bool = False) -> list[tuple[str,
         out.append((m.start(), DATE, v))
         return blank(m)
 
+    def short(m):
+        mon = _SHORT_MONTH[m.group(2).lower()]
+        v = _iso(int(m.group(3)), mon, int(m.group(1)))
+        if v is None:
+            return m.group(0)
+        out.append((m.start(), DATE, v))
+        return blank(m)
+
+    def take_scale(m, sign, raw, suffix, cur_before, cur_after):
+        if not (cur_before or cur_after):
+            return m.group(0)
+        vals = _plain_value(raw)
+        if len(vals) != 1:
+            return m.group(0)
+        v = _scale_money(("" if not sign else sign) + vals[0], suffix)
+        if v is None:
+            return m.group(0)
+        out.append((m.start(), MONEY, v))
+        return blank(m)
+
+    def scale_joined(m):
+        return take_scale(m, m.group(2), m.group(3), m.group(4), m.group(1), m.group(5))
+
+    def scale_spaced(m):
+        return take_scale(m, m.group(2), m.group(3), m.group(4), m.group(1), m.group(5))
+
+    def scale_m_after(m):
+        return take_scale(m, m.group(1), m.group(2), "m", None, m.group(3))
+
+    def space_thousands(m):
+        raw = re.sub(_SPACE, "", m.group(2))
+        v = (m.group(1) or "") + raw
+        after, before = t[m.end():m.end() + 12], t[max(0, m.start() - 6):m.start()]
+        kind = MONEY if (_CUR_BEFORE.search(before) or _CUR_AFTER.match(after)) else NUMBER
+        out.append((m.start(), kind, v))
+        return blank(m)
+
     t = _ISO.sub(iso, text)
     t = _LONG.sub(lng, t)
+    t = _SHORT.sub(short, t)
     t = _DE_DATE.sub(de, t)
+    if skip_list_markers:          # after dates, so '31. Okt. 2026' is not mistaken for a list marker
+        t = _LIST_MARKER.sub(r"\1", t)
+    t = _SCALE_JOINED.sub(scale_joined, t)
+    t = _SCALE_SPACED.sub(scale_spaced, t)
+    t = _SCALE_M_AFTER.sub(scale_m_after, t)
+    t = _SPACE_THOUSANDS.sub(space_thousands, t)
     for m in _NUMTOK.finditer(t):
         sign, raw = m.group(1), m.group(2)
         after, before = t[m.end():m.end() + 12], t[max(0, m.start() - 6):m.start()]
+        moneyish = bool(_CUR_BEFORE.search(before) or _CUR_AFTER.match(after))
+        if moneyish and (th := _dot_thousands(raw)):
+            out.append((m.start(), MONEY, sign + th))
+            continue
         vals = _plain_value(raw)
         if len(vals) > 1:
             out += [(m.start(), NUMBER, v) for v in vals]
@@ -171,7 +269,7 @@ def typed_figures(text: str, skip_list_markers: bool = False) -> list[tuple[str,
                 out.append((m.start(), NUMBER, v))
         elif _CENTS_AFTER.match(after) and _cents_to_money(v) is not None:
             out.append((m.start(), MONEY, _cents_to_money(v)))
-        elif _CUR_BEFORE.search(before) or _CUR_AFTER.match(after):
+        elif moneyish:
             out.append((m.start(), MONEY, v))
         else:
             out.append((m.start(), NUMBER, v))
@@ -230,7 +328,8 @@ _QTY_PARTS = {"qty", "quantity", "days", "hours", "weeks", "year", "years", "mon
 #   size:  m, m2, m², m3, m³, km, mm, cm, t, tonne(s), ton(s), kg, l, litre(s), liter(s)
 # Not units on purpose: 'h' and 'mo' (too short and ambiguous); month NAMES are dates ('31 October 2026'), not units.
 _UNIT_TEXT = re.compile(
-    r"(?<![\w.\-/])(\d+(?:[.,]\d+)*)\s*(?:(?:working|calendar)\s+days?|days?|weeks?|months?|years?|hours?|hrs?|"
+    r"(?<![\w.\-/])(\d{1,3}(?:" + "[ \u00A0\u2007\u2009\u202F]" + r"\d{3})+|\d+(?:[.,]\d+)*)\s*"
+    r"(?:(?:working|calendar)\s+days?|days?|weeks?|months?|years?|hours?|hrs?|"
     r"minutes?|mins?|m2|m²|m3|m³|km|mm|cm|m|tonnes?|tons?|t|kg|litres?|liters?|l)(?![\w²³])", re.I)
 _UNIT_LAST = {"m", "m2", "m3", "t", "kg"}
 _COUNTER_WORDS = ("application", "step", "page", "item", "line", "row", "clause", "section", "figure", "table",
@@ -288,9 +387,11 @@ def _text_figures(text: str) -> set[tuple[str, str]]:
             out.update(_key_kinds("counter_no", m.group(1)))
             spans.append((m.start(1), m.end(1)))
     for m in _UNIT_TEXT.finditer(text):                              # '12 days', '340 m3'
-        if any(a <= m.start(1) < b for a, b in spans) or _CUR_BEFORE.search(text[max(0, m.start(1) - 5):m.start(1)]):
+        if (any(a <= m.start(1) < b for a, b in spans)
+                or _CUR_BEFORE.search(text[max(0, m.start(1) - 5):m.start(1)])
+                or _CUR_AFTER.match(text[m.end():m.end() + 12])):
             continue
-        out.update(_key_kinds("text_qty", m.group(1)))
+        out.update(_key_kinds("text_qty", re.sub("[ \u00A0\u2007\u2009\u202F]", "", m.group(1))))
         spans.append((m.start(1), m.end(1)))
     rest = text
     for a, b in sorted(spans, reverse=True):

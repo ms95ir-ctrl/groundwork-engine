@@ -67,3 +67,7 @@ assumptions:
 disclaimer: "Not an expert determination and not a legal finding of entitlement. Coded result for the claims lead's review, not for issue."
 findings_rules:
   - {severity: medium, when: "a cost line is not calculated because a quantity or rate is missing", title: "Weak record"}
+  - {code: DC-STANDING-OUTSIDE-WINDOW, severity: medium, when: "a standing-plant record is outside the event window or on a non-working day", title: "Standing-plant record is outside the event window"}
+  - {code: DC-COST-WITHOUT-EOT, severity: medium, when: "EOT is 0 working days but a cost line has an amount", title: "Cost lines are calculated but the event moves no completion date"}
+  - {code: DC-CONCURRENT-WORK-IN-WINDOW, severity: medium, when: "an unchanged activity is scheduled in the event window (concurrency is flagged, not assessed)", title: "Other work was scheduled in the event window"}
+  - {code: DC-NOTICE-NOT-SENT-AGED, severity: medium, when: "the notice is not recorded as sent and the earliest source is more than 28 calendar days before the desk date (lab threshold, ASSUMPTION)", title: "Notice is not recorded as sent more than 28 days after the earliest source"}

@@ -95,3 +95,36 @@ def test_fail_closed_on_unsupported_logic_and_loops():
         calc.topo(calc.parse_activities(loop))
     chk = calc.check_inputs(calc.parse_activities(ACT), {"rev04": calc.parse_progress(P4.replace("A013,", "Z999,"))}, {"rev04": "2026-05-01"})
     assert chk["missing_ids"] and chk["logic_loop"] is None
+
+
+# ---- no slip between identical monthly programmes ----------------------------------------------------------
+NO_SLIP_ACT = ("id,name,wbs,dur_wd,predecessors,constraint,constraint_date,crew,material\n"
+               "A001,One,1.1 Works,5,,,,G,-\nA002,Two,1.1 Works,8,A001FS,,,G,-\n"
+               "MS,Done,1.2 End,0,A002FS,FNLT,2026-04-30,-,-\n")
+NO_SLIP_PROG = ("id,status,pct,actual_start,actual_finish,remaining_wd\n"
+                "A001,cp,100,2026-03-02,2026-03-06,0\n"
+                "A002,cp,100,2026-03-09,2026-03-18,0\n"
+                "MS,cp,100,2026-03-18,2026-03-18,0\n")
+NO_SLIP_DATES = {"plan_start": "2026-03-02", "key_date": "2026-04-30",
+                 "rev03_data_date": "2026-03-20", "rev04_data_date": "2026-04-17"}
+
+
+def test_identical_programmes_do_not_crash_and_show_no_slip():
+    """The same completed programme in both months: compare() used to raise ValueError on max() of an empty WBS list."""
+    r = calc.compare(NO_SLIP_ACT, NO_SLIP_PROG, NO_SLIP_PROG, NO_SLIP_DATES, 0, "retained")
+    assert r["rev04_vs_rev03"] == {"cal": 0, "wd": 0}
+    assert r["files"]["rev03"]["forecast_finish"] == r["files"]["rev04"]["forecast_finish"] == "2026-03-18"
+    assert r["files"]["rev04"]["slip_vs_baseline_wd"] == 0
+    assert r["slip_by_wbs"] == []
+    assert r["largest_on_path"] is None
+    assert r["main_wbs_for_new_slip"] is None
+    assert r["newly_critical"] == [] and r["dropped_critical"] == []
+    assert all(row["slip_cal"] == 0 and row["slip_wd"] == 0 for row in r["activities"])
+    assert {c["id"]: c["status"] for c in r["rule_checks"]} == dict.fromkeys(
+        ("finish_movement", "duration_grew", "not_started_late", "missed_tasks"), "pass")
+    text = calc.narrative_text(r)
+    assert "There is no slip on the driving path versus last month" in text
+    assert "No WBS has new slip" in text
+    pack = calc.render_pack(r, text)
+    assert "0 calendar days / 0 working days later than last month" in text
+    assert "Rev 04 versus rev 03: +0 calendar days, +0 working days" in pack

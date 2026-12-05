@@ -1,0 +1,1 @@
+no-slip pair: the same completed programme in both months. compare() must not crash; finish movement 0; no slipped WBS; all four Section F rules pass.

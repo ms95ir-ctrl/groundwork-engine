@@ -30,7 +30,8 @@ def plain(x):
 
 
 def pack(ctx: RunContext) -> dict:
-    if ctx.input.get("invoices"):
+    if ctx.input.get("invoices") or ctx.input.get("po"):
+        calc.check_pack(ctx.input)   # a clear error naming the missing input, not a bare KeyError
         return ctx.input
     return json.loads((HERE / "fixtures" / "demo.json").read_text())
 
@@ -81,6 +82,10 @@ class PoInvoiceMatching(Tool):
                     if fl == "duplicate-invoice":
                         ctx.finding(Finding("high", f"{tag}: duplicate invoice",
                                             f"Same supplier and invoice number already on file; billed {calc.money(inv['billed'])} held at 0.00"))
+                    elif fl == "supplier":
+                        ctx.finding(Finding("high", f"{tag}: invoice supplier is not the PO supplier",
+                                            f"invoice from {inv['supplier']}, PO supplier {inv['po_supplier']}; held at 0.00, "
+                                            "not counted against the PO until accounts decide"))
                     elif fl == "price":
                         for l in inv["lines"]:
                             if l["price_variance"] is not None:
@@ -101,6 +106,10 @@ class PoInvoiceMatching(Tool):
                                     f"claimed quantity {calc.q(h['occupied'])} stays used (total claimed {calc.q(h['claimed_total'])}, "
                                     f"room left {calc.q(h['room_left'])}), so a second invoice cannot be paid for the same goods"))
             for r in res["residual"]:
+                if r["over_delivered"]:
+                    ctx.finding(Finding("medium", f"{r['line']} over-delivered against the PO",
+                                        f"ordered {calc.q(r['ordered'])}, received {calc.q(r['received'])}; "
+                                        f"{calc.q(r['over_delivered'])} more than ordered, only the ordered quantity can be paid"))
                 if r["claimed"] > r["ordered"]:
                     ctx.finding(Finding("medium", f"{r['line']} over-claimed against the PO",
                                         f"ordered {calc.q(r['ordered'])}, claimed {calc.q(r['claimed'])}"))

@@ -138,6 +138,14 @@ def summary_lines(res: dict) -> tuple[str, str]:
     return lines[0], rec
 
 
+def ties(res: dict) -> list[dict]:
+    """Groups of two or more ranked quoters with the same adjusted total, in ranking order."""
+    groups: dict[Decimal, list[str]] = {}
+    for r in res["ranking"]:
+        groups.setdefault(r["adjusted"], []).append(r["quoter"])
+    return [{"adjusted": a, "quoters": q} for a, q in groups.items() if len(q) > 1]
+
+
 RULE_LINE = ("Gap-fill rule: shortfall at the quoter's own rate; excluded/silent at the lowest included amount "
              "from the other quotes; buyer allowance only if nobody included the item.")
 
@@ -148,16 +156,17 @@ def render_sheet(res: dict) -> str:
         f"{a['quoter']} {a['item']} {money(a['amount'])} ({a['status']})" for a in res["alternatives"])
     out = [f"Levelling sheet — {res['package']} (synthetic)",
            f"{RULE_LINE} Alternatives: {alt}.", ""]
-    hdr = "Quoter".ljust(14) + "Original".rjust(8)
-    ends = 22
+    nw = max(14, max((len(r["quoter"]) for r in res["rows"]), default=0) + 1)  # name column sized from the data
+    hdr = "Quoter".ljust(nw) + "Original".rjust(8)
+    ends = nw + 8
     for n, i in enumerate(plug_items):
         ends += 14 if n == 0 else 13
         hdr += f"{i} plug".rjust(ends - len(hdr))
-    width = 14 + 9 + (12 + 13 * (len(plug_items) - 1) if plug_items else 0) + 12
+    width = nw + 9 + (12 + 13 * (len(plug_items) - 1) if plug_items else 0) + 12
     hdr += "Adjusted".rjust(width - len(hdr))
     out.append(hdr)
     for r in res["rows"]:
-        row = r["quoter"].ljust(14) + money(r["original"]).rjust(9)
+        row = r["quoter"].ljust(nw) + money(r["original"]).rjust(9)
         for n, i in enumerate(plug_items):
             v = sum((p["amount"] for p in r["plugs"] if p["item"] == i), Decimal("0"))
             row += money(v).rjust(12 if n == 0 else 13)
@@ -170,8 +179,14 @@ def render_sheet(res: dict) -> str:
         for u in r["unresolved"]:
             out.append(f"- {r['quoter']} {u['item']}: {u['status']}; no other quote and no allowance: UNPRICED GAP, not ranked")
     out.append("")
+    if not res["ranking"]:
+        out.append("Ranking by adjusted total: none (every quote has an unpriced gap, so none is ranked).")
+        return "\n".join(out) + "\n"
     out.append("Ranking by adjusted total: " + "; ".join(
         f"{r['rank']} {r['quoter']} {money(r['adjusted'])}" for r in res["ranking"]))
+    for t in ties(res):
+        out.append(f"Tie on adjusted total {money(t['adjusted'])}: {', '.join(t['quoters'])}. "
+                   "Equal totals are listed by original total, then by name; the buyer decides between them.")
     cmp_line, rec = summary_lines(res)
     out.append(cmp_line)
     out.append(rec)

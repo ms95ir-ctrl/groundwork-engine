@@ -27,7 +27,8 @@ class NoticeDeadlineTracking(Tool):
     def get_data(self, ctx: RunContext):
         C.with_demo_defaults(ctx, "notice-deadline-tracking")  # a resumed run rebuilds ctx.input from the stored input only
         out = C.json_from(C.ask(ctx, "notice-deadline-tracking", "gather", {"sources": sorted(ctx.input["source_texts"]),
-                                             "rule_packs": sorted(ctx.input["rule_packs"]), "desk_date": ctx.input["desk_date"]}))
+                                             "rule_packs": sorted(ctx.input["rule_packs"]), "desk_date": ctx.input["desk_date"],
+                                             "timezone": ctx.input["timezone"]}))  # the prompt asks for desk_date and timezone back
         loaded = set(out.get("rule_packs_loaded", []))
         out["rule_packs_loaded"] = sorted(loaded & set(ctx.input["rule_packs"]))  # code: only packs that really exist
         return out
@@ -101,7 +102,10 @@ class NoticeDeadlineTracking(Tool):
 
     def check(self, ctx: RunContext):
         C.with_demo_defaults(ctx, "notice-deadline-tracking")  # a resumed run rebuilds ctx.input from the stored input only
-        return calc.check_sheet(ctx.results["calculate"], ctx.input["rule_packs"])
+        chk = calc.check_sheet(ctx.results["calculate"], ctx.input["rule_packs"])
+        for h in calc.rule_findings(ctx.results["normalise"]["events"], ctx.input["rule_packs"], ctx.results["calculate"], ctx.input["desk_date"]):
+            ctx.finding(Finding(h["severity"], h["title"], h["detail"], h["code"]))  # brief F rules, computed in code
+        return chk
 
     def produce(self, ctx: RunContext):
         C.with_demo_defaults(ctx, "notice-deadline-tracking")  # a resumed run rebuilds ctx.input from the stored input only

@@ -11,6 +11,7 @@ for (const w of [1440, 390]) {
   p.on('response', async (r) => { if (r.request().method() === 'POST' && /\/api\/runs$/.test(r.url())) runId = (await r.json()).run_id; });
   await p.goto(`${U}/?tool=contracts.change-register&run=1`);
   await p.locator('[data-testid=signoff-panel][data-state=waiting]').waitFor({ timeout: 60000 });
+  console.log(w, 'live-path department node:', JSON.stringify((await p.locator(T('node-department')).innerText()).split('\n')[0]));
   const badge = p.locator(T('unverified-badge')).first();
   console.log(w, 'badges:', await p.locator(T('unverified-badge')).count(), '| text:', (await badge.innerText()).replace(/\s+/g, ' '), '| title:', await badge.getAttribute('title'));
   await p.click(`${T('unverified-finding-link')} >> nth=0`);
@@ -27,5 +28,5 @@ for (const w of [1440, 390]) {
 // reopen the stored run: hydrate from GET /api/runs/:id and replay of the stream
 const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
 await p.goto(`${U}/?run_id=${runId}`); await p.waitForTimeout(2500);
-console.log('reopen ?run_id=' + runId, 'badges:', await p.locator(T('unverified-badge')).count());
+console.log('reopen ?run_id=' + runId, 'badges:', await p.locator(T('unverified-badge')).count(), '| department node:', JSON.stringify((await p.locator(T('node-department')).innerText()).split('\n')[0]));
 await b.close(); console.log(errs.length ? errs.join('\n') : 'no console errors');

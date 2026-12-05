@@ -351,5 +351,8 @@ findings:
   [info] CR-001 ready for pursue / do-not-pursue decision: 34,000.00 EUR, 5.00 working days (coded).
   [info] CR-002 ready for pursue / do-not-pursue decision: 7,500.00 EUR, 3.00 working days (coded).
   [medium] CR-003 has no coded estimate: not calculated — no quantity and no rate.
+  [medium] Change has no instruction on file: CR-002, CR-003: no source is an instruction (only minutes, letters or sources not provided). An instruction is not on file. This is a check aid, not a view on entitlement.
+  [low] Change has no contract clause reference: CR-001, CR-002, CR-003: no clause is written in the source, so none is shown. Code does not guess a clause.
+  [medium] Change logged more than 28 days before the desk date: CR-001: 36 days since 2026-02-12; CR-002: 35 days since 2026-02-13; CR-003: 32 days since 2026-02-16 (desk date 2026-03-20). No pursue / do-not-pursue decision is recorded by this tool.
 cost log total: USD 0.00
 DEMO OK

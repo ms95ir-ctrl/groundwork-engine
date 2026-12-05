@@ -1,0 +1,4 @@
+vo_id,description,unit,agreed_rate_or_lump_eur,prev_certified_qty,claimed_qty,measured_or_agreed_qty
+VO-07,Temporary access road (lump),item,EUR 2.5m,0,1,1
+VO-08,Site compound,item,12.000 EUR,0,1,1
+VO-09,Survey lump,item,"59.892,75",0,1,1

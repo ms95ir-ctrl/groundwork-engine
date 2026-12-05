@@ -8,6 +8,4 @@ Plug reasons
 - Dachwerk Test RF-02: excluded; no other quote included it, buyer allowance 3,000.00
 - Dachwerk Test RF-03: silent; no other quote and no allowance: UNPRICED GAP, not ranked
 
-Ranking by adjusted total: 
-No quote can be ranked: every quote still has an unpriced gap.
-
+Ranking by adjusted total: none (every quote has an unpriced gap, so none is ranked).

@@ -23,7 +23,7 @@ from decimal import Decimal, ROUND_HALF_UP
 
 CENT = Decimal("0.01")
 ZERO = Decimal("0")
-FLAG_ORDER = ("duplicate-invoice", "price", "quantity", "missing-delivery")
+FLAG_ORDER = ("duplicate-invoice", "supplier", "price", "quantity", "missing-delivery")
 
 
 def D(v) -> Decimal:
@@ -38,7 +38,28 @@ def q(v: Decimal) -> str:
     return format(v.normalize(), "f") if v != 0 else "0"
 
 
+def check_pack(data: dict) -> None:
+    """Refuse a pack that lacks a required input, naming every missing input (a bare KeyError says nothing)."""
+    missing = []
+    po = data.get("po")
+    if not isinstance(po, dict) or not po:
+        missing.append("po (the purchase order: po, supplier, lines)")
+    else:
+        missing += [f"po.{k}" for k in ("po", "supplier") if not po.get(k)]
+        if not po.get("lines"):
+            missing.append("po.lines (at least one line with line, qty, rate)")
+    if not data.get("invoices"):
+        missing.append("invoices (at least one invoice row)")
+    if missing:
+        raise ValueError("po-invoice-matching input is missing: " + "; ".join(missing))
+
+
+def _same_supplier(a, b) -> bool:
+    return " ".join(str(a).split()).casefold() == " ".join(str(b).split()).casefold()
+
+
 def match(data: dict) -> dict:
+    check_pack(data)
     po = data["po"]
     tol = D(po.get("price_tolerance", "0.01"))
     lines = {l["line"]: l for l in po["lines"]}
@@ -112,7 +133,8 @@ def match(data: dict) -> dict:
             matched += line_matched
             room_claimed[ln] += iq
             flags.update(lf)
-        if not dup:
+        off_po = not _same_supplier(doc["supplier"], po["supplier"])
+        if not dup and not off_po:   # an off-PO supplier's invoice does not use up this PO's room
             for l in out_lines:
                 ln = l["line"]
                 claimed[ln] += l["inv_qty"]
@@ -122,30 +144,37 @@ def match(data: dict) -> dict:
                     held_price.setdefault(ln, doc["invoice"])
                 if "missing-delivery" in l["flags"]:
                     missing[ln] = True
-        else:
+        elif dup:
             matched = ZERO
             flags = {"duplicate-invoice"}   # a duplicate is held on its own; its lines are not matched
-        held = dup or "price" in flags
+        if off_po:
+            flags.add("supplier")
+        held = dup or off_po or "price" in flags
         recommend = ZERO if held else matched
         results.append({"invoice": doc["invoice"], "date": doc["date"], "supplier": doc["supplier"],
                         "billed": billed, "matched": matched, "recommend": recommend, "duplicate": dup,
+                        "off_po_supplier": off_po, "po_supplier": po["supplier"],
                         "flags": [f for f in FLAG_ORDER if f in flags], "lines": [] if dup else out_lines})
 
     residual = []
     for ln, l in lines.items():
         notes = []
+        over_delivered = max(ZERO, received[ln] - po_qty[ln])
+        if over_delivered:
+            notes.append(f"over-delivered by {q(over_delivered)}")
         if claimed[ln] > po_qty[ln]:
             notes.append(f"over-claimed by {q(claimed[ln] - po_qty[ln])} on {first_over[ln]}")
         if ln in held_price:
             notes.append(f"held with {held_price[ln]} because of the price flag")
         if missing[ln]:
             notes.append("held: missing delivery")
-        residual.append({"line": ln, "ordered": po_qty[ln], "received": received[ln], "claimed": claimed[ln], "notes": notes})
+        residual.append({"line": ln, "ordered": po_qty[ln], "received": received[ln], "claimed": claimed[ln],
+                         "over_delivered": over_delivered, "notes": notes})
     # A held invoice (price flag) still occupies its claimed quantity: it stays in `claimed`, so a second
     # invoice for the same goods finds no room. Computed from the finished claim table (spec 03, Check).
     held_claims = []
     for res_ in results:
-        if res_["duplicate"] or "price" not in res_["flags"]:
+        if res_["duplicate"] or res_["off_po_supplier"] or "price" not in res_["flags"]:
             continue
         for l in res_["lines"]:
             ln = l["line"]
@@ -170,6 +199,10 @@ def _action(inv: dict) -> str:
                 f"{money(abs(diff))} {side} that (price within tolerance); the recommendation is the PO-rate amount.")
     if "duplicate-invoice" in fl:
         return "hold — duplicate invoice number for this supplier. Claimed quantities are unchanged."
+    if "supplier" in fl:
+        return (f"hold — the invoice is from {inv['supplier']}, but {inv['po_supplier']} is the supplier on the PO. Accounts check "
+                f"whether it belongs to this PO; {money(inv['matched'])} at PO rates is shown for information only and its quantities "
+                "are not counted against the PO.")
     if "price" in fl:
         bad = ", ".join(l["line"] for l in inv["lines"] if "price" in l["flags"])
         return (f"hold — price flag on {bad}. Accounts may release {money(inv['matched'])} at PO rates, "

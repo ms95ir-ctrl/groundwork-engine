@@ -7,7 +7,7 @@ One run per catalog tool through sign-off, drafts in `<tool-id>.md`, cost lines 
 | `buyer.po-invoice-matching` | `openrouter/openai/gpt-4o-mini` | 0.000579 | none | `7856b1a83c91` 2026-12-04T23:09:08 | - |
 | `buyer.procurement-schedule` | `openrouter/openai/gpt-4o-mini` | 0.000664 | none | `309fbd5c40af` 2026-12-04T23:09:18 | - |
 | `buyer.quote-levelling` | `openrouter/openai/gpt-4o-mini` | 0.000553 | none | `846ba87c819c` 2026-12-04T23:09:29 | - |
-| `contracts.change-register` | `openrouter/openai/gpt-4o-mini` | 0.000841 | 6 | `90fc275869dd` 2026-12-04T23:09:37 | run2: $0.0008, unsupported none |
+| `contracts.change-register` | `openrouter/openai/gpt-4o-mini` | 0.000841 | 6 | `90fc275869dd` 2026-12-04T23:09:37 | rev1: $0.0009, unsupported none; run2: $0.0008, unsupported none |
 | `contracts.delay-claim-build-up` | `openrouter/openai/gpt-4o-mini` | 0.000446 | none | `11f1e3c8dde9` 2026-12-04T23:09:51 | - |
 | `contracts.notice-deadline-tracking` | `openrouter/openai/gpt-4o-mini` | 0.000991 | 2026-01-01 | `8a660da8188c` 2026-12-04T23:09:57 | run2: $0.0008, unsupported none |
 | `meeting-room.decision-trail` | `openrouter/openai/gpt-4o-mini` | 0.000648 | none | `ec37921bc065` 2026-12-04T23:10:18 | - |
@@ -20,8 +20,8 @@ One run per catalog tool through sign-off, drafts in `<tool-id>.md`, cost lines 
 | `qs-office.monthly-valuation-check` | `openrouter/openai/gpt-4o-mini` | 0.000328 | none | `0fb28a69b1f2` 2026-12-04T23:11:20 | - |
 | `qs-office.quantity-reconciliation` | `openrouter/openai/gpt-4o-mini` | 0.000144 | none | `6d0f933d8801` 2026-12-04T23:11:26 | - |
 | `site-gate.daily-site-report` | `openrouter/openai/gpt-4o-mini` | 0.000423 | none | `fb38efc978a5` 2026-12-04T23:11:29 | - |
-| `site-gate.labour-and-plant-records` | `openrouter/openai/gpt-4o-mini` | 0.000194 | 120 | `e6181dd53978` 2026-12-04T23:11:36 | run2: $0.0002, unsupported none; run3: $0.0003, unsupported none |
-| `site-gate.weekly-progress-report` | `openrouter/openai/gpt-4o-mini` | 0.000381 | 14, 17 | `ed1cd6e09684` 2026-12-04T23:11:40 | run2: $0.0004, unsupported none; run3: $0.0004, unsupported none; run4: $0.0004, unsupported none; run5: $0.0004, unsupported none; run6: $0.0004, unsupported none; run7: $0.0003, unsupported none |
+| `site-gate.labour-and-plant-records` | `openrouter/openai/gpt-4o-mini` | 0.000194 | 120 | `e6181dd53978` 2026-12-04T23:11:36 | rev1: $0.0002, unsupported none; run2: $0.0002, unsupported none; run3: $0.0003, unsupported none |
+| `site-gate.weekly-progress-report` | `openrouter/openai/gpt-4o-mini` | 0.000381 | 14, 17 | `ed1cd6e09684` 2026-12-04T23:11:40 | rev1: $0.0004, unsupported none; run2: $0.0004, unsupported none; run3: $0.0004, unsupported none; run4: $0.0004, unsupported none; run5: $0.0004, unsupported none; run6: $0.0004, unsupported none; run7: $0.0003, unsupported none |
 
 ## Figure-check verdicts for the 18 run-1 drafts (brief B2)
 

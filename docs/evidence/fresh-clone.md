@@ -279,3 +279,173 @@ pkill: killing pid 1212892 failed: Operation not permitted
 pkill: killing pid 1212903 failed: Operation not permitted
 Terminated
 ```
+
+## Attempt 7: GitHub clone edeb2e2, 5 Dec 2026, README Before you start + demo steps verbatim
+
+Rerun of D1 from GitHub now that `engine` is `edeb2e216befb68ec718f7dba5f1622e886e417c` ("Sync engine 642c68b"; matches local `642c68b`). Same setup as the heading above: new Linux user `gwfresh`, `/usr/local/bin` hidden in an `unshare -m` mount namespace, `PATH=/usr/bin:/bin`, no uv/node/npm. Clone: `git clone -b engine https://github.com/ms95ir-ctrl/groundwork-engine.git`, authenticated with an `http.extraHeader` taken from the environment (the token never appears in a command line, the URL or `.git/config`). Right after cloning: `git remote set-url origin https://github.com/ms95ir-ctrl/groundwork-engine.git`. The "Before you start" block was extracted from this clone's README.md and compared byte for byte (677 bytes) before it was run. The user was deleted afterwards.
+
+Hiding check as the fresh user (GitHub clone step):
+
+```
+$ id -un; echo "HOME=$HOME PATH=$PATH"; ls -A $HOME; for c in uv node npm; do command -v $c || echo "$c: not found"; done
+gwfresh
+HOME=/home/gwfresh PATH=/usr/bin:/bin
+.bash_logout  .bashrc  .profile
+uv: not found
+node: not found
+npm: not found
+```
+
+Raw output below was captured as that user and passed through a scrubber (the token, its base64 form and any user:secret@ URL credential are replaced by `***`). Nothing here is edited except the scrubbing and the headings.
+
+```
+===== hide check =====
+gwfresh
+HOME=/home/gwfresh PATH=/usr/bin:/bin
+.bash_logout
+.bashrc
+.profile
+uv: not found
+node: not found
+npm: not found
+===== clone =====
+Cloning into 'groundwork-engine'...
+===== HEAD and remotes =====
+edeb2e216befb68ec718f7dba5f1622e886e417c edeb2e2 Sync engine 642c68b
+HEAD=edeb2e216befb68ec718f7dba5f1622e886e417c
+origin	https://github.com/ms95ir-ctrl/groundwork-engine.git (fetch)
+origin	https://github.com/ms95ir-ctrl/groundwork-engine.git (push)
+===== remotes in git config (keys only if secret-free; values printed) =====
+remote.origin.url https://github.com/ms95ir-ctrl/groundwork-engine.git
+remote.origin.fetch +refs/heads/*:refs/remotes/origin/*
+===== extract Before you start from this clone's README =====
+----- extracted Before you start commands (byte-for-byte from README) -----
+curl -LsSf https://astral.sh/uv/install.sh | sh     # installs uv to ~/.local/bin, no sudo
+. "$HOME/.local/bin/env"                             # puts ~/.local/bin on PATH (or open a new shell)
+# Node + npm, Linux x86-64, no sudo (elsewhere: your distro's nodejs and npm, nvm, or the installer from nodejs.org):
+f=$(curl -fsSL https://nodejs.org/dist/latest-v22.x/SHASUMS256.txt | grep linux-x64.tar.gz | sed 's/.*  //')
+mkdir -p ~/.local/bin && curl -fsSL -o /tmp/node.tar.gz "https://nodejs.org/dist/latest-v22.x/$f"
+tar -xzf /tmp/node.tar.gz -C ~/.local && ln -sf ~/.local/"${f%.tar.gz}"/bin/node ~/.local/bin/node && ln -sf ~/.local/"${f%.tar.gz}"/bin/npm ~/.local/bin/npm
+----- end extracted block, bytes=677 -----
+===== run Before you start verbatim =====
+downloading uv 0.13.13 x86_64-unknown-linux-gnu
+installing to /home/gwfresh/.local/bin
+  uv
+  uvx
+everything's installed!
+
+To add $HOME/.local/bin to your PATH, either restart your shell or run:
+
+    source $HOME/.local/bin/env (sh, bash, zsh)
+    source $HOME/.local/bin/env.fish (fish)
+Before you start exit=0
+PATH after Before you start: /home/gwfresh/.local/bin:/usr/bin:/bin
+uv: /home/gwfresh/.local/bin/uv  node: /home/gwfresh/.local/bin/node  npm: /home/gwfresh/.local/bin/npm
+v22.23.5
+10.9.9
+===== sh demo.sh (README demo step) =====
+----- demo.sh output so far -----
+GROUNDWORK_DATA=/tmp/gw-demo.bLLZiV
+Downloading cpython-3.12.16-linux-x86_64-gnu (download) (33.2MiB)
+ Downloaded cpython-3.12.16-linux-x86_64-gnu (download)
+Using CPython 3.12.16
+Creating virtual environment at: .venv
+Downloading playwright (51.9MiB)
+Downloading botocore (16.7MiB)
+Downloading tiktoken (1.1MiB)
+Downloading tokenizers (3.2MiB)
+Downloading openai (2.4MiB)
+Downloading aiohttp (1.8MiB)
+Downloading hf-xet (4.1MiB)
+Downloading pydantic-core (2.2MiB)
+Downloading pygments (1.2MiB)
+Downloading litellm (52.1MiB)
+ Downloaded tiktoken
+ Downloaded pygments
+ Downloaded aiohttp
+ Downloaded pydantic-core
+ Downloaded tokenizers
+ Downloaded hf-xet
+ Downloaded openai
+ Downloaded botocore
+ Downloaded playwright
+ Downloaded litellm
+Installed 71 packages in 207ms
+[llm] mock call done; running total tonight USD 0.0000; total spent USD 0.0424 of 10.00
+Groundwork engine demo (mode=mock, no key needed)
+tools: buyer.po-invoice-matching, buyer.procurement-schedule, buyer.quote-levelling, contracts.change-register, contracts.delay-claim-build-up, contracts.notice-deadline-tracking, demo.totals, meeting-room.decision-trail, meeting-room.handover-pack, meeting-room.minutes-action-tracker, planner.monthly-update-review, planner.programme-quality-check, planner.three-week-look-ahead, qs-office.budget-against-forecast, qs-office.monthly-valuation-check, qs-office.quantity-reconciliation, site-gate.daily-site-report, site-gate.labour-and-plant-records, site-gate.weekly-progress-report
+run 01bc88215700: waiting (paused for sign-off)
+  sign-off asked: Is this summary right? shows sum=100 options=['Sign off', 'Send back', 'Annotate']
+  person answered 'Sign off' -> run done
+  step calc     [code ] done
+  step draft    [agent] done
+  step signoff  [human] done
+  step publish  [code ] done
+  finding [info] Counted: 3 numbers
+  events: run.started > node.status > agent.handover > node.status > agent.handover > node.status > step.started > node.status > finding.created > code.result > step.finished > node.status > step.started > node.status > agent.message > step.finished > node.status > step.started > node.status > node.status > signoff.requested > run.waiting > signoff.resolved > step.finished > node.status > node.status > step.started > node.status > code.result > step.finished > node.status > node.status > run.finished
+cost log: /tmp/gw-demo-8lv6mpqe/cost-log.jsonl
+cost log total: USD 0.00 (cap USD 10.00 total)
+DEMO OK
+
+UI: building ui/dist (npm ci && npm run build); log: var/ui-build.log
+UI: built ui/dist
+UI: serving ui/dist
+Groundwork engine demo: http://127.0.0.1:8000  (API: /api/health, /api/tools)
+INFO:     Started server process [218398]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+----- end demo.sh output so far, server_up=1 -----
+----- curl -----
+GET /api/health -> {"ok":true,"llm_mode":"mock","tools":19}
+18 tools
+GET / -> HTTP 200, 462 bytes, content-type text/html;
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="data:," />
+<title>Groundwork engine: war room</title>
+  <script type="module" crossorigin src="/assets/index-CpbXbBb6.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-Rzxh-tRJ.css">
+</head>
+<body class="bg-
+ui/dist:
+assets
+index.html
+ui/dist/assets (first 8):
+ibm-plex-mono-cyrillic-400-normal-BSMlKf0J.woff2
+ibm-plex-mono-cyrillic-400-normal-CEL4l2ZJ.woff
+ibm-plex-mono-cyrillic-600-normal-CTOM6hUh.woff2
+ibm-plex-mono-cyrillic-600-normal-fLZuRloM.woff
+ibm-plex-mono-cyrillic-ext-400-normal-DMdlQ8Kv.woff
+ibm-plex-mono-cyrillic-ext-400-normal-xuaO2J-f.woff2
+ibm-plex-mono-cyrillic-ext-600-normal-9HEixskS.woff
+ibm-plex-mono-cyrillic-ext-600-normal-V-xxqcpd.woff2
+demo.sh stopped
+===== uv run pytest -q  (README: Tests and smoke test) =====
+tests/test_catalog_schema.py::test_every_input_has_desc[qs-office.quantity-reconciliation]
+tests/test_catalog_schema.py::test_every_step_has_a_title[qs-office.quantity-reconciliation]
+tests/test_catalog_schema.py::test_every_human_step_has_signoff_by_and_options[qs-office.quantity-reconciliation]
+  /home/gwfresh/groundwork-engine/tests/test_catalog_schema.py:62: UserWarning: qs-office.quantity-reconciliation: `summary` used as purpose (deprecated alias)
+    warnings.warn(f"{_tid(f)}: `{a}` used as purpose (deprecated alias)")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1268 passed, 55 warnings in 77.61s (0:01:17)
+pytest exit=0
+===== sh scripts/demo_smoke.sh  (README: Tests and smoke test) =====
+started demo.sh (pgid 225909) on http://127.0.0.1:57965
+GET /api/health -> {"ok":true,"llm_mode":"mock","tools":19}
+GET /api/tools -> 18 tools
+POST /api/runs -> {"run_id":"055fd037d990"}
+SSE first human gate: event=signoff.requested
+data: {"signoff_id": "so-chair_12_1", "step_id": "chair_12_1", "by": "Chair", "question": "Action 12.1: does the later document complete the action? Confirm closure, or reject the match (stays open).", "shows": {"action": "12.1", "minutes_id": "RCB-MOM-0012", "minutes_quote": "Contractor to issue th
+port 57965 free: yes
+orphan processes: 0
+SMOKE OK
+demo_smoke exit=0
+===== done (pytest=0 smoke=0 demo_server=1 bys=0) =====
+```
+
+Result: pass. Clone HEAD is `edeb2e216befb68ec718f7dba5f1622e886e417c`. `git remote -v` and `git config` remotes show only the plain `https://github.com/ms95ir-ctrl/groundwork-engine.git` URL. Before you start exit 0 (uv 0.13.13, Node v22.23.5, npm 10.9.9). `sh demo.sh`: DEMO OK, `ui/dist` built, server on `http://127.0.0.1:8000`, `GET /api/health` `{"ok":true,"llm_mode":"mock","tools":19}`, `/api/tools` 18 tools, `GET /` HTTP 200 with the built `ui/dist/index.html`. `uv run pytest -q`: 1268 passed, 55 warnings in 77.61s, exit 0. `sh scripts/demo_smoke.sh`: SMOKE OK, exit 0. No gaps on the README path.

@@ -82,6 +82,10 @@ class QuoteLevelling(Tool):
                                         f"{u['status']}; no other quote and no allowance. {r['quoter']} is not ranked."))
             if res["ranking"] and res["cover_ranking"][0]["quoter"] != res["ranking"][0]["quoter"]:
                 ctx.finding(Finding("medium", "Ranking changes after levelling", cmp_line))
+            for t in calc.ties(res):
+                ctx.finding(Finding("info", f"Tie on adjusted total: {', '.join(t['quoters'])}",
+                                    f"{', '.join(t['quoters'])} share the adjusted total {calc.money(t['adjusted'])}; "
+                                    "the ranking lists equal totals by original total, then by name, so the order between them is not a judgement"))
             return {"sheet": sheet, "comparison": cmp_line, "recommendation": rec, "gap_fill_rule": calc.RULE_LINE,
                     "rows": plain([{k: r[k] for k in ("quoter", "original", "adjusted", "plugs", "unresolved")}
                                    for r in res["rows"]]),

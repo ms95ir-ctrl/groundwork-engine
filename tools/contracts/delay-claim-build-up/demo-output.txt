@@ -398,5 +398,7 @@ findings:
   [info] Notice status: drafted, not sent (notice-deadline workflow shows a draft only)
   [medium] Weak record: Head-office overhead: missing rate. The agent flags a weak record; the coded numbers are not changed.
   [medium] Weak record: Disruption: missing records. The agent flags a weak record; the coded numbers are not changed.
+  [medium] Other work was scheduled in the event window: D East bank works (2026-05-18 to 2026-06-05) overlap the event window 2026-06-01 to 2026-06-12. Concurrency is not assessed by this pack.
+  [medium] Notice is not recorded as sent more than 28 days after the earliest source: Notice status 'drafted, not sent (notice-deadline workflow shows a draft only)'; earliest source 2026-03-03 is 104 days before the desk date 2026-06-15. Check the notice clock in the notice workflow. Not a finding that anything is time-barred.
 cost log total: USD 0.00
 DEMO OK

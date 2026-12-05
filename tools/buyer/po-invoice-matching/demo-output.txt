@@ -173,6 +173,8 @@ Answered 'approve' -> options were ['approve', 'hold', 'part-pay', 'reject']
      }
     ],
     "matched": "3362.50",
+    "off_po_supplier": false,
+    "po_supplier": "BetonNord GmbH",
     "recommend": "3362.50",
     "supplier": "BetonNord GmbH"
    },
@@ -186,6 +188,8 @@ Answered 'approve' -> options were ['approve', 'hold', 'part-pay', 'reject']
     "invoice": "INV-9001",
     "lines": [],
     "matched": "0",
+    "off_po_supplier": false,
+    "po_supplier": "BetonNord GmbH",
     "recommend": "0",
     "supplier": "BetonNord GmbH"
    },
@@ -247,6 +251,8 @@ Answered 'approve' -> options were ['approve', 'hold', 'part-pay', 'reject']
      }
     ],
     "matched": "2867.50",
+    "off_po_supplier": false,
+    "po_supplier": "BetonNord GmbH",
     "recommend": "0",
     "supplier": "BetonNord GmbH"
    },
@@ -280,6 +286,8 @@ Answered 'approve' -> options were ['approve', 'hold', 'part-pay', 'reject']
      }
     ],
     "matched": "0.00",
+    "off_po_supplier": false,
+    "po_supplier": "BetonNord GmbH",
     "recommend": "0.00",
     "supplier": "BetonNord GmbH"
    },
@@ -311,6 +319,8 @@ Answered 'approve' -> options were ['approve', 'hold', 'part-pay', 'reject']
      }
     ],
     "matched": "0.00",
+    "off_po_supplier": false,
+    "po_supplier": "BetonNord GmbH",
     "recommend": "0.00",
     "supplier": "BetonNord GmbH"
    }
@@ -325,6 +335,7 @@ Answered 'approve' -> options were ['approve', 'hold', 'part-pay', 'reject']
      "over-claimed by 5 on INV-9004"
     ],
     "ordered": "40",
+    "over_delivered": "0",
     "received": "40"
    },
    {
@@ -334,6 +345,7 @@ Answered 'approve' -> options were ['approve', 'hold', 'part-pay', 'reject']
      "held with INV-9002 because of the price flag"
     ],
     "ordered": "1",
+    "over_delivered": "0",
     "received": "1"
    },
    {
@@ -341,6 +353,7 @@ Answered 'approve' -> options were ['approve', 'hold', 'part-pay', 'reject']
     "line": "L3",
     "notes": [],
     "ordered": "40",
+    "over_delivered": "0",
     "received": "40"
    },
    {
@@ -350,12 +363,13 @@ Answered 'approve' -> options were ['approve', 'hold', 'part-pay', 'reject']
      "held: missing delivery"
     ],
     "ordered": "20",
+    "over_delivered": "0",
     "received": "0"
    }
   ],
   "total_recommended": "3362.50"
  },
- "check": "[mock draft: po-invoice-matching.check] Based on the supplied data only: {\"invoices\": [{\"billed\": \"3362.50\", \"date\": \"2026-10-22\", \"flags\": [], \"invoice\": \"INV-9001\", \"matched\": \"3362.50\", \"recommend\": \"3362.50\"}, {\"billed\": \"3362.50\", \"date\": \"2026-10-23\", \"flags\": [\"duplicate-invoice\"], \"invoice\": \"INV-9001\", \"matched\": \"0\", \"recommend\": \"0\"}, {\"billed\": \"2917.50\", \"date\": \"2026-10-30\", \"flags\": [\"price\"], \"invoice\": \"INV-9002\", \"matched\": \"2867.50\", \"recommend\": \"0\"}, {\"billed\": \"80.00\", \"date\": \"2026-11-02\", \"flags\": [\"quantity\", \"missing-delivery\"], \"invoice\": \"INV-9003\", \"matched\": \"0.00\", \"recommend\": \"0.00\"}, {\"billed\": \"640.00\", \"date\": \"2026-11-03\", \"flags\": [\"quantity\"], \"invoice\": \"INV-9004\", \"matched\": \"0.00\", \"recommend\": \"0.00\"}], \"residual\": [{\"claimed\": \"45\", \"line\": \"L1\", \"notes\": [\"over-claimed by 5 on INV-9004\"], \"ordered\": \"40\", \"received\": \"40\"}, {\"claimed\": \"1\", \"line\": \"L2\", \"notes\": [\"held with INV-9002 because of the price flag\"], \"ordered\": \"1\", \"received\": \"1\"}, {\"claimed\": \"40\", \"line\": \"L3\", \"notes\": [], \"ordered\": \"40\", \"received\": \"40\"}, {\"claimed\": \"20\", \"line\": \"L4\", \"notes\": [\"held: missing delivery\"], \"ordered\": \"20\", \"received\": \"0\"}], \"total_recommended\": \"3362.50\"}",
+ "check": "[mock draft: po-invoice-matching.check] Based on the supplied data only: {\"invoices\": [{\"billed\": \"3362.50\", \"date\": \"2026-10-22\", \"flags\": [], \"invoice\": \"INV-9001\", \"matched\": \"3362.50\", \"recommend\": \"3362.50\"}, {\"billed\": \"3362.50\", \"date\": \"2026-10-23\", \"flags\": [\"duplicate-invoice\"], \"invoice\": \"INV-9001\", \"matched\": \"0\", \"recommend\": \"0\"}, {\"billed\": \"2917.50\", \"date\": \"2026-10-30\", \"flags\": [\"price\"], \"invoice\": \"INV-9002\", \"matched\": \"2867.50\", \"recommend\": \"0\"}, {\"billed\": \"80.00\", \"date\": \"2026-11-02\", \"flags\": [\"quantity\", \"missing-delivery\"], \"invoice\": \"INV-9003\", \"matched\": \"0.00\", \"recommend\": \"0.00\"}, {\"billed\": \"640.00\", \"date\": \"2026-11-03\", \"flags\": [\"quantity\"], \"invoice\": \"INV-9004\", \"matched\": \"0.00\", \"recommend\": \"0.00\"}], \"residual\": [{\"claimed\": \"45\", \"line\": \"L1\", \"notes\": [\"over-claimed by 5 on INV-9004\"], \"ordered\": \"40\", \"over_delivered\": \"0\", \"received\": \"40\"}, {\"claimed\": \"1\", \"line\": \"L2\", \"notes\": [\"held with INV-9002 because of the price flag\"], \"ordered\": \"1\", \"over_delivered\": \"0\", \"received\": \"1\"}, {\"claimed\": \"40\", \"line\": \"L3\", \"notes\": [], \"ordered\": \"40\", \"over_delivered\": \"0\", \"received\": \"40\"}, {\"claimed\": \"20\", \"line\": \"L4\", \"notes\": [\"held: missing delivery\"], \"ordered\": \"20\", \"over_delivered\": \"0\", \"received\": \"0\"}], \"total_recommended\": \"3362.50\"}",
  "display": {
   "columns": [
    "Invoice",

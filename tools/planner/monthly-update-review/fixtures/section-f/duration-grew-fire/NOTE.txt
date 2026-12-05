@@ -1,0 +1,1 @@
+monthly.duration_grew FIRE: A002 grows 8 to 10 working days (+2), more than default thr_dur_growth_wd 1. Boundary: fails when the limit is 1, passes when the limit is 2.

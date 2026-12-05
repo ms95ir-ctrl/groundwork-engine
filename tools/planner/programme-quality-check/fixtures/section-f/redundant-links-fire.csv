@@ -1,0 +1,5 @@
+id,name,dur_wd,predecessors,constraint,constraint_date
+A001,Set out,5,,,
+A002,Excavate,5,A001FS,,
+A003,Lay pipe,5,A002FS;A001FS,,
+MS1,Complete,0,A003FS,FNLT,2026-06-30

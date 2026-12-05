@@ -364,7 +364,7 @@ def compare(activities_csv: str, rev03_csv: str, rev04_csv: str, dates: dict, th
     rowby = {r["id"]: r for r in rows}
     path_rows = [{"id": i, "name": by[i]["name"], "earlier_ef": rowby[i]["earlier_ef"], "this_ef": rowby[i]["this_ef"],
                   "slip_cal": rowby[i]["slip_cal"]} for i in path]
-    biggest = max((p for p in path_rows if p["id"] != key["id"]), key=lambda p: p["slip_cal"])
+    biggest = max((p for p in path_rows if p["id"] != key["id"]), key=lambda p: p["slip_cal"], default=None)
     es3 = earned_schedule(acts, f2["R"], p3, dates["plan_start"], dates["rev03_data_date"])
     es4 = earned_schedule(acts, f2["R"], p4, dates["plan_start"], dates["rev04_data_date"])
     r43 = {"cal": (at(f4["finish_idx"]) - at(f3["finish_idx"])).days, "wd": f4["finish_idx"] - f3["finish_idx"]}
@@ -377,9 +377,10 @@ def compare(activities_csv: str, rev03_csv: str, rev04_csv: str, dates: dict, th
     res["rule_checks"] = rule_checks(acts, p3, p4, f2, f3, f4, dates, TH)
     res["rule_thresholds"] = TH
     res["rules_note"] = RULES_NOTE
-    big_wbs = max(wbs_rows, key=lambda w: w["slipped"])  # first in file order on a tie
-    res["largest_on_path"]["remaining_wd_now"] = p4.get(biggest["id"], {}).get("rem", by[biggest["id"]]["dur"])
-    res["main_wbs_for_new_slip"] = big_wbs["wbs"]
+    big_wbs = max(wbs_rows, key=lambda w: w["slipped"], default=None)  # first in file order on a tie
+    if biggest is not None:
+        res["largest_on_path"]["remaining_wd_now"] = p4.get(biggest["id"], {}).get("rem", by[biggest["id"]]["dur"])
+    res["main_wbs_for_new_slip"] = big_wbs["wbs"] if big_wbs else None
     return res
 
 
@@ -395,15 +396,18 @@ def narrative_text(res: dict) -> str:
     es = res["earned_schedule"]["rev04"]
     lm = f["rev03"]["forecast_finish"]
     path = " → ".join(x["id"] for x in res["driving_path"])
-    b = next(a for a in res["activities"] if a["id"] == p["id"])
+    if p is not None and p.get("slip_cal", 0) > 0:
+        slip = (f"The largest slip on that path versus last month is {p['id']} {p['name']}, "
+                f"{p['slip_cal']} calendar days (early finish moves from {p['earlier_ef']} to {p['this_ef']}; remaining duration {p['remaining_wd_now']} working days). "
+                f"Most of the new slip sits in WBS {res['main_wbs_for_new_slip']}. ")
+    else:
+        slip = "There is no slip on the driving path versus last month. No WBS has new slip. "
     return (f"At the data date {f['rev04']['data_date']} the recalculated forecast for {res['key_name']} ({res['key_milestone']}) is "
             f"{f['rev04']['forecast_finish']}. That is {res['rev04_vs_rev03']['cal']} calendar days / {res['rev04_vs_rev03']['wd']} working days "
             f"later than last month's forecast of {lm}, and {f['rev04']['slip_vs_baseline_cal']} calendar days / "
             f"{f['rev04']['slip_vs_baseline_wd']} working days later than the baseline finish of {f['rev02']['forecast_finish']}. "
             f"The margin to the key date {res['key_date']} is {f['rev04']['margin_to_key_date_cal']} calendar days (late). "
-            f"The driving path is {path}. The largest slip on that path versus last month is {p['id']} {p['name']}, "
-            f"{p['slip_cal']} calendar days (early finish moves from {p['earlier_ef']} to {p['this_ef']}; remaining duration {p['remaining_wd_now']} working days). "
-            f"Most of the new slip sits in WBS {res['main_wbs_for_new_slip']}. Duration-weighted SPI(t) at this data date is "
+            f"The driving path is {path}. {slip}Duration-weighted SPI(t) at this data date is "
             f"{_n(es['spi_t'])} and SV(t) is {_n(es['sv_t_wd'])} working days; those figures measure earned time against the baseline, "
             f"not the CPM finish. This comparison is not a determination of entitlement.")
 

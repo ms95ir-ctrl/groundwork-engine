@@ -1,0 +1,4 @@
+period_start,period_end,activity,zone,planned_qty,unit
+2027-07-05,2027-07-09,Rebar soffit,Shaft 4,50.0,m2
+2027-07-05,2027-07-09,Pipe jacking,Drive 4,40.0,m
+2027-07-05,2027-07-09,Concrete,Column A1,60.0,m3

@@ -12,6 +12,7 @@ import json
 import re
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
+from tools.qs_office_numbers import parse_date, parse_money, parse_qty
 
 FIXTURES = Path(__file__).parent / "fixtures"
 DEFAULT_RETENTION = Decimal("0.05")
@@ -22,7 +23,7 @@ class CalcRefusal(ValueError):
 
 
 def D(x) -> Decimal:
-    return x if isinstance(x, Decimal) else Decimal(str(x))
+    return x if isinstance(x, Decimal) else parse_qty(x)
 
 
 def cents(x) -> int:
@@ -31,7 +32,7 @@ def cents(x) -> int:
 
 
 def eur_to_cents(s) -> int:
-    return cents(D(s) * 100)
+    return cents(parse_money(s) * 100)
 
 
 def eur(c: int) -> str:
@@ -61,13 +62,21 @@ def _read(text: str) -> list[dict]:
     return list(csv.DictReader(io.StringIO(text)))
 
 
+
+def _project(path: Path) -> dict:
+    p = json.loads(Path(path).read_text())
+    for k in ("valuation_date", "cutoff_date"):
+        if k in p:
+            p[k] = parse_date(p[k])
+    return p
+
 def load_fixture_bundle(folder: Path = FIXTURES) -> dict:
     folder = Path(folder)
     return {
         "works": _read((folder / "works.csv").read_text()),
         "variations": _read((folder / "variations.csv").read_text()),
         "materials": _read((folder / "materials.csv").read_text()),
-        "project": json.loads((folder / "project.json").read_text()),
+        "project": _project(folder / "project.json"),
     }
 
 

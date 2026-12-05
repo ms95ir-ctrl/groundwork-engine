@@ -274,3 +274,106 @@ def test_phase_from_second_log_file(tmp_path):
     log.write_text(json.dumps(live(T1, 0.25, ts="a", phase="A1")) + "\n")
     rep = sr.build_report(root, cost_log=log)
     assert "| A1 | 1 | 0.250000 |" in rep and "over 1 live call(s)" in rep
+
+
+# ---- phase map (docs/evidence/live/phase-ledger.jsonl) and morning STATUS ------------------------------------
+
+def _write_phase_map(root, rows):
+    d = root / "docs" / "evidence" / "live"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "phase-ledger.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+
+
+def test_phase_table_from_phase_map_without_cost_log(tmp_path):
+    root = tree(tmp_path, lines=[live(T1, 0.25, ts="2026-12-05T10:00:00"),
+                                 live(T2, 0.5, ts="2026-12-05T10:00:05")])
+    _write_phase_map(root, [
+        {"ts": "2026-12-05T10:00:00", "tool_id": T1, "tokens": 100, "usd": 0.25, "phase": "B1"},
+        {"ts": "2026-12-05T10:00:05", "tool_id": T2, "tokens": 100, "usd": 0.5, "phase": "A1"},
+    ])
+    rep = sr.build_report(root)
+    assert "| B1 | 1 | 0.250000 |" in rep and "| A1 | 1 | 0.500000 |" in rep
+    assert "Phase is not recorded" not in rep
+
+
+def test_phase_map_wins_over_cost_log_for_the_same_call(tmp_path):
+    root = tree(tmp_path, lines=[live(T1, 0.25, ts="a")])
+    log = tmp_path / "c.jsonl"
+    log.write_text(json.dumps(live(T1, 0.25, ts="a", phase="A1")) + "\n")
+    _write_phase_map(root, [{"ts": "a", "tool_id": T1, "tokens": 100, "usd": 0.25, "phase": "B2"}])
+    rep = sr.build_report(root, cost_log=log)
+    assert "| B2 | 1 | 0.250000 |" in rep
+    assert "| A1 |" not in rep
+
+
+def test_status_sections_in_required_order(tmp_path):
+    text = sr.build_status(tree(tmp_path, lines=[live(T1)]), "2026-12-05")
+    assert text.startswith("# STATUS, 2026-12-05 (Europe/Berlin)")
+    assert text.index("## Decisions needed") < text.index("## Done and verified") < text.index("## Not done")
+
+
+def test_status_reports_06_changelog_absent(tmp_path):
+    text = sr.build_status(tree(tmp_path), "2026-12-05")
+    done = text.split("## Done and verified", 1)[1].split("## Not done", 1)[0]
+    decisions = text.split("## Done and verified", 1)[0]
+    assert "`docs/changelog/2026-12-06.md` is absent" in done
+    assert "2026-12-06 changelog file" not in decisions
+
+
+def test_status_reports_06_changelog_present_as_open(tmp_path):
+    root = tree(tmp_path)
+    (root / "docs" / "changelog").mkdir(parents=True)
+    (root / "docs" / "changelog" / "2026-12-06.md").write_text("# Changelog 2026-12-06 (Europe/Berlin)\n")
+    text = sr.build_status(root, "2026-12-05")
+    decisions = text.split("## Done and verified", 1)[0]
+    not_done = text.split("## Not done", 1)[1]
+    assert "2026-12-06 changelog file" in decisions
+    assert "`docs/changelog/2026-12-06.md` is still present (0 `HH:MM` log line(s))" in not_done
+    assert "`docs/changelog/2026-12-06.md` is absent" not in text
+
+
+def test_status_figure_guard_open_when_sources_include_earlier(tmp_path):
+    root = tree(tmp_path)
+    (root / "engine").mkdir()
+    (root / "engine" / "figure_guard.py").write_text(
+        "def _sources(ctx, given: list) -> list:\n    earlier = []\n    return [*given, *earlier, ctx.input]\n"
+    )
+    text = sr.build_status(root, "2026-12-05")
+    assert "Figure guard sources" in text.split("## Done and verified", 1)[0]
+    assert "still includes earlier step results and `ctx.input`" in text.split("## Not done", 1)[1]
+
+
+def test_status_figure_guard_closed_when_sources_are_given_only(tmp_path):
+    root = tree(tmp_path)
+    (root / "engine").mkdir()
+    (root / "engine" / "figure_guard.py").write_text("def _sources(ctx, given):\n    return list(given)\n")
+    text = sr.build_status(root, "2026-12-05")
+    decisions = text.split("## Done and verified", 1)[0]
+    done = text.split("## Done and verified", 1)[1].split("## Not done", 1)[0]
+    assert "Figure guard sources" not in decisions
+    assert "checks drafts only against the step's `given`" in done
+
+
+def test_status_flag_writes_status_heading(tmp_path, capsys):
+    root = tree(tmp_path)
+    out = tmp_path / "2026-12-05-STATUS.md"
+    assert sr.main(["--root", str(root), "--date", "2026-12-05", "--status", "--out", str(out)]) == 0
+    text = out.read_text()
+    assert text.startswith("# STATUS, 2026-12-05 (Europe/Berlin)")
+    assert capsys.readouterr().out == text
+
+
+def test_real_repo_phase_table_from_map_sums_to_total():
+    rep = sr.build_report(REAL, "2026-12-05")
+    assert "Phase is not recorded" not in rep
+    assert "| Phase | Live calls | USD |" in rep
+    rows = re.findall(r"^\| (?!Phase|---)(.+?) \| (\d+) \| ([0-9.]+) \|$", rep, re.M)
+    assert rows, rep
+    usd = sum(float(u) for _, _, u in rows)
+    m = re.search(r"\*\*([0-9.]+)\*\* over (\d+) live call\(s\)", rep)
+    total, live_n = float(m.group(1)), int(m.group(2))
+    calls = sum(int(n) for _, n, _ in rows)
+    assert calls == live_n
+    assert abs(usd - total) < 1.5e-6  # 6 dp per phase can be 1 ulp off the rounded total
+    assert any(name.strip() == "B1" for name, _, _ in rows)
+    assert any(name.strip() == "B2" for name, _, _ in rows)

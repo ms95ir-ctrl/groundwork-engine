@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """STATUS report (brief 2026-12-04 section 4): per-tool live/figure/cost table, USD total, phase costs, evidence paths.
 
-    .venv/bin/python scripts/status_report.py [--date 2026-12-05] [--out FILE] [--root DIR] [--cost-log FILE]
+    .venv/bin/python scripts/status_report.py [--date 2026-12-05] [--out FILE] [--root DIR] [--cost-log FILE] [--status] [--raw]
 
 No model calls, no network, reads files only; works in mock mode. Prints Markdown on stdout (and to --out). Always exits 0:
 missing evidence shows as missing, never as an error. The report states only what the files show; it never says "done".
@@ -16,9 +16,14 @@ Sources (the 18 tool ids come from catalog/*/*.yaml):
                                    seat/platform/b2): `| Tool | Real hits | List-marker hits | Verdict | Action |` gives the run-1
                                    real hits per tool; a table with columns `Run N real hits` (N >= 2) gives run N. List-marker
                                    hits (`1.`, `2)`) are not figure hits and are ignored.
+  docs/evidence/live/phase-ledger.jsonl
+                                   Platform's tracked phase map (scripts/phase_ledger.py, since 93a5265): one line per ledger
+                                   line, keyed (ts, tool_id, tokens, usd), with `phase`. The 6-field ledger never carries phase
+                                   (CEO 23:45). Cost-per-phase is read from this map when it is present.
   --cost-log FILE (optional)       a second cost-log-shaped file; merged with Platform's rule from the 22:48 changelog line:
                                    key (ts, tool_id, tokens, usd), per key the larger of the two files' counts, so a line in both
-                                   counts once while distinct calls inside one file all count. This file may carry `phase`.
+                                   counts once while distinct calls inside one file all count. This file may carry `phase`;
+                                   when the phase map is also present, the map wins for a key that is in both.
 
 Verdict formats read from a run's md (as written by scripts/live_all.py):
   `- Figure check: clean|unverified`            the engine verdict on the output it kept (engine/figure_guard.py)
@@ -35,8 +40,11 @@ Summary lines count tools with any run-1 hit and tools clean on their latest run
 ledger line exists for the tool AND docs/evidence/live/<tool-id>.md exists; otherwise ❌ and what is missing. A figure cell
 for a tool without live evidence is shown as no data. Cost = sum of the tool's live usd (re-runs included).
 
-Phase: if any ledger line carries `phase` (the 6-field ledger does not; the local cost log does, GW_PHASE) a cost-per-phase table
-is printed; otherwise one line says phase is not recorded.
+Phase: cost-per-phase is read from the tracked map docs/evidence/live/phase-ledger.jsonl when that file exists (CEO: ledger
+stays 6 fields; read phase from the map). If the map is absent, a `--cost-log` (or a ledger line) that carries `phase` is used.
+Otherwise one line says phase is not recorded. `--status` writes the morning STATUS (docs/changelog/<date>-STATUS.md) with
+sections in this order: Decisions needed, Done and verified, Not done; then the tool table, USD total, phase table, evidence
+paths, and optional `--raw` command output (brief section 4).
 
 ASSUMPTION list:
   - The latest run of a tool is the md with the latest meta date (ties: file name order); run 1 is `<tool-id>.md`.
@@ -52,11 +60,15 @@ import argparse
 import datetime as dt
 import json
 import re
+import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
 
 import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from phase_ledger import key as phase_key, load_phases  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OK, NO = "✅", "❌"
@@ -281,12 +293,32 @@ def tool_rows(root: Path, evidence: list[dict], cost_log: list[dict]) -> list[di
     return rows
 
 
-def phase_costs(evidence: list[dict], cost_log: list[dict]) -> dict[str, tuple[int, float]] | None:
-    """{phase: (live calls, usd)} when any line carries a `phase`; None if no line does. Same merge rule as the totals."""
-    if not any("phase" in e for e in [*evidence, *cost_log]):
+def _with_map_phase(calls: list[dict], root: Path | None) -> list[dict]:
+    """Copy live calls, setting `phase` from the tracked map when it has the key (map wins over a cost-log tag)."""
+    phases = load_phases(root) if root is not None else None
+    if phases is None:
+        return calls
+    out = []
+    for c in calls:
+        cc = dict(c)
+        ph = phases.get(phase_key(c))
+        if ph is not None:
+            cc["phase"] = ph
+        out.append(cc)
+    return out
+
+
+def phase_costs(evidence: list[dict], cost_log: list[dict], root: Path | None = None) -> dict[str, tuple[int, float]] | None:
+    """{phase: (live calls, usd)} when the phase map or any line carries a `phase`; None if neither does.
+
+    Same merge rule as the totals. The map (docs/evidence/live/phase-ledger.jsonl) is the source of phase when present;
+    `--cost-log` / in-line `phase` are used only for a call the map does not name, or when the map is absent.
+    """
+    calls = _with_map_phase(live_calls(evidence, cost_log), root)
+    if not any("phase" in e for e in calls):
         return None
     out: dict[str, list] = {}
-    for c in live_calls(evidence, cost_log):
+    for c in calls:
         ph = str(c.get("phase") or "(no phase)")
         n, u = out.setdefault(ph, [0, 0.0])
         out[ph] = [n + 1, u + _usd(c)]
@@ -357,7 +389,7 @@ def build_report(root: Path, date: str | None = None, cost_log: Path | None = No
           f"Live usd in docs/evidence/live-runs.jsonl{' plus ' + str(cost_log) if cost_log else ''}: "
           f"**{total:.6f}** over {len(calls)} live call(s)"
           + ("" if not cost_log else " (a line in both files counted once, Platform's rule)") + ".", ""]
-    ph = phase_costs(evidence, extra)
+    ph = phase_costs(evidence, extra, root)
     if ph is None:
         L += ["Phase is not recorded in the ledger (no line has a `phase` field), so there is no cost-per-phase table.", ""]
     else:
@@ -370,18 +402,208 @@ def build_report(root: Path, date: str | None = None, cost_log: Path | None = No
     return "\n".join(L)
 
 
+def changelog_06_state(root: Path) -> dict:
+    """Real state of the 6 Dec changelog file: exists or not, and how many HH:MM log lines it has."""
+    p = root / "docs" / "changelog" / "2026-12-06.md"
+    if not p.is_file():
+        return {"exists": False, "log_lines": 0, "path": "docs/changelog/2026-12-06.md"}
+    n = sum(1 for line in p.read_text(encoding="utf-8", errors="replace").splitlines()
+            if re.match(r"^\d{2}:\d{2} ", line))
+    return {"exists": True, "log_lines": n, "path": "docs/changelog/2026-12-06.md"}
+
+
+def figure_guard_sources_open(root: Path) -> bool | None:
+    """True when `_sources` still treats earlier results and/or ctx.input as sources (Claude item 1).
+
+    None if engine/figure_guard.py is missing or has no `_sources`. False when the body uses only `given`.
+    """
+    p = root / "engine" / "figure_guard.py"
+    if not p.is_file():
+        return None
+    text = p.read_text(encoding="utf-8", errors="replace")
+    m = re.search(r"def _sources\b[^\n]*:\n(.*?)(?=\ndef |\Z)", text, re.S)
+    if not m:
+        return None
+    body = m.group(1)
+    if "ctx.input" in body or re.search(r"\bearlier\b", body):
+        return True
+    if re.search(r"return\s+(list\(\s*given\s*\)|given\s*\[:\]|\[\s*\*\s*given\s*\])", body):
+        return False
+    return None
+
+
+def collect_raw(root: Path) -> str:
+    """Brief section 4 raw command output (local only, no model calls, no network)."""
+    def run(cmd: str, timeout: int) -> str:
+        try:
+            p = subprocess.run(cmd, shell=True, cwd=str(root), capture_output=True, text=True, timeout=timeout)
+            out = (p.stdout or "") + (("\nstderr:\n" + p.stderr) if p.stderr else "")
+            if not out.endswith("\n"):
+                out += "\n"
+            if p.returncode != 0:
+                out += f"exit code: {p.returncode}\n"
+            return out
+        except subprocess.TimeoutExpired as e:
+            out = (e.stdout or "") if isinstance(e.stdout, str) else (e.stdout or b"").decode()
+            return (out + f"\n[timed out after {timeout}s]\n")
+
+    blocks = []
+    cmds = [
+        ("git log refs/heads/engine --oneline -- | head -40", 30),
+        ("uv run pytest -q 2>&1 | tail -5", 300),
+        ("sh scripts/demo_smoke.sh 2>&1 | tail -8", 180),
+    ]
+    for cmd, to in cmds:
+        body = run(cmd, to)
+        tick = "```"
+        while tick in body:
+            tick += "`"
+        blocks.append(f"## `{cmd}`\n\n{tick}\n{body if body.endswith(chr(10)) else body + chr(10)}{tick}\n")
+    return "\n".join(blocks)
+
+
+def _tool_and_cost_sections(root: Path, date: str | None, cost_log: Path | None) -> list[str]:
+    """The data tables also used by build_report, as a list of markdown lines (no heading)."""
+    # Reuse build_report and drop its title block so the STATUS has a single heading.
+    text = build_report(root, date, cost_log)
+    lines = text.splitlines()
+    # skip title + intro until the first ##
+    for i, line in enumerate(lines):
+        if line.startswith("## "):
+            return lines[i:]
+    return lines
+
+
+def build_status(root: Path, date: str | None = None, cost_log: Path | None = None,
+                 raw: str | None = None) -> str:
+    """Morning STATUS (brief 4 Dec section 4; CEO 5 Dec 05:15): Decisions needed, Done and verified, Not done, then data."""
+    date = date or dt.date.today().isoformat()
+    evidence = read_jsonl(root / "docs" / "evidence" / "live-runs.jsonl")
+    extra = read_jsonl(cost_log)
+    rows = tool_rows(root, evidence, extra)
+    live_n = sum(1 for r in rows if r["is_live"])
+    hit1 = sum(1 for r in rows if r["run1"] == "hit")
+    clean_latest = sum(1 for r in rows if r["latest"] == "clean")
+    ev = evidence_rows(root)
+    fg = figure_guard_sources_open(root)
+    c06 = changelog_06_state(root)
+
+    L = [f"# STATUS, {date} (Europe/Berlin)", "",
+         "Generated by `scripts/status_report.py --status` from files only (no model calls, no network). "
+         "Every figure and date below is computed from the ledger, the phase map, the evidence files, or the raw commands.",
+         ""]
+
+    # ---- Decisions needed ----
+    L += ["## Decisions needed", ""]
+    decisions = []
+    if fg is True:
+        decisions.append(
+            "**Figure guard sources** (Claude review on GitHub commits `ccca3a5` and `edeb2e2`, still open): "
+            "`engine/figure_guard.py` `_sources` still counts earlier step results and `ctx.input` as sources, so model "
+            "arithmetic that matches an earlier code figure can pass clean (seen on `site-gate.labour-and-plant-records`). "
+            "The requested fix is to check each draft only against that step's `given`. Assigned to Change-claims "
+            "(plus the 110/10/120 test, due 06:30 Berlin) for Platform to merge. This tree still has the open form."
+        )
+    if c06["exists"]:
+        decisions.append(
+            f"**2026-12-06 changelog file**: `{c06['path']}` exists on this tree with {c06['log_lines']} `HH:MM` log "
+            "line(s). Claude asked that this future-day file be deleted now, and that the first seat working on 6 Dec "
+            "create it; `scripts/check_changelog.py` must not require a future day's file."
+        )
+    if not decisions:
+        L.append("None at generation time. Closed items are listed under Done and verified.")
+    else:
+        for i, d in enumerate(decisions, start=1):
+            L.append(f"{i}. {d}")
+    L.append("")
+
+    # ---- Done and verified ----
+    L += ["## Done and verified", ""]
+    done_lines = []
+    if not c06["exists"]:
+        done_lines.append(
+            f"`{c06['path']}` is absent on this tree (the early future-day file was removed; the first seat on 6 Dec "
+            "creates it). E1 evidence paths are 4 Dec and 5 Dec only, and both are required only when those files should exist."
+        )
+    if fg is False:
+        done_lines.append(
+            "`engine/figure_guard.py` `_sources` checks drafts only against the step's `given` (Claude item 1 closed on this tree)."
+        )
+    done_lines.append(
+        f"{live_n} of {len(rows)} catalog tools have live-run evidence; {clean_latest} are clean on their latest run; "
+        f"{hit1} had a run-1 figure hit."
+    )
+    # Path-exists tasks, with C1 held back while the sources item is open (file existence is not that review).
+    held = set()
+    if fg is True:
+        held.add("C1")
+    if c06["exists"]:
+        held.add("E1")
+    proven = [e for e in ev if e["state"] == "exists" and e["task"].split()[0] not in held]
+    if proven:
+        items = ", ".join(f"{e['task'].split()[0]} (`{'`, `'.join(e['paths'])}`)" for e in proven)
+        done_lines.append(
+            "Evidence paths found (this is path existence, not a claim that every review item is closed): " + items + "."
+        )
+    for i, line in enumerate(done_lines, start=1):
+        L.append(f"{i}. {line}")
+    L.append("")
+
+    # ---- Not done ----
+    L += ["## Not done", ""]
+    not_done = []
+    if fg is True:
+        not_done.append(
+            "C1 figure-guard sources: `_sources` still includes earlier step results and `ctx.input`. "
+            "The Change-claims fix is not on this tree. After it lands, mock-run all 18 tools and live re-run any whose "
+            "verdict flips (Platform)."
+        )
+    if c06["exists"]:
+        not_done.append(
+            f"`{c06['path']}` is still present ({c06['log_lines']} `HH:MM` log line(s)); deleting the early 6 Dec file is not done."
+        )
+    missing = [e for e in ev if e["state"] == "missing"]
+    for e in missing:
+        not_done.append(
+            f"{e['task']}: missing evidence path(s) — found {e['found']}/{e['total']} "
+            f"(`{'`, `'.join(e['paths'])}`)."
+        )
+    if not not_done:
+        L.append("Nothing in the file-backed checks is open at generation time.")
+    else:
+        for i, line in enumerate(not_done, start=1):
+            L.append(f"{i}. {line}")
+    L.append("")
+
+    L += _tool_and_cost_sections(root, date, cost_log)
+    if raw:
+        L += ["", "## Raw output (brief section 4)", "", raw.rstrip(), ""]
+    if not L[-1].endswith("") and L[-1] != "":
+        L.append("")
+    text = "\n".join(L)
+    if not text.endswith("\n"):
+        text += "\n"
+    return text
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="STATUS report data: per-tool live/figure/cost table, USD total, evidence paths.")
     p.add_argument("--root", type=Path, default=ROOT)
     p.add_argument("--out", type=Path, default=None, help="also write the Markdown to this file")
     p.add_argument("--date", default=None, help="heading date (default: today)")
     p.add_argument("--cost-log", type=Path, default=None, help="optional second cost-log file, merged with Platform's dedupe rule")
+    p.add_argument("--status", action="store_true",
+                   help="write the morning STATUS (Decisions needed / Done and verified / Not done, then the data tables)")
+    p.add_argument("--raw", action="store_true",
+                   help="with --status, append raw git log / pytest / demo_smoke output (local commands only)")
     a = p.parse_args(argv)
-    text = build_report(a.root.resolve(), a.date, a.cost_log)
-    sys.stdout.write(text)
+    root = a.root.resolve()
+    raw = collect_raw(root) if (a.status and a.raw) else None
+    text = build_status(root, a.date, a.cost_log, raw=raw) if a.status else build_report(root, a.date, a.cost_log)
+    sys.stdout.write(text if text.endswith("\n") else text + "\n")
     if a.out:
         a.out.parent.mkdir(parents=True, exist_ok=True)
-        a.out.write_text(text)
+        a.out.write_text(text if text.endswith("\n") else text + "\n")
     return 0
 
 

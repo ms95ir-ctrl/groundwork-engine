@@ -2,7 +2,7 @@
 
 Run 90fc275869dd (docs/evidence/live/contracts.change-register.md) stayed unverified: the live model wrote the
 number word 'six' as the digit 6. This server swaps only the model: a ReplayLlm hands back the recorded drafts
-(gather, normalise, normalise = the retry, study, produce), in order, from that evidence file. Everything else is
+(gather, normalise, normalise = the retry, study, narrative), in order, from that evidence file. Everything else is
 the real engine: runner, figure_guard, findings, SSE, sign-off, API routes. No key, no network, no cost.
 
 Usage (from the repo root):  uv run python ui/fixtures/replay_unverified.py --port 8010 [--data /tmp/gw-replay]
@@ -27,12 +27,25 @@ from models.llm import Llm  # noqa: E402
 EVIDENCE = ROOT / "docs/evidence/live/contracts.change-register.md"
 
 
+_HEAD = re.compile(r"^## \d+\. prompt `([\w-]+)`", re.M)
+# Any code fence of 3+ backticks with an optional language. The file uses a 4-backtick ````text fence around a
+# ```json draft (sections 1-4) and a plain 3-backtick ```text fence (section 5, narrative); the closing fence must
+# be the same length as the opening one, so a draft's own inner ```json fence stays part of the draft.
+_FENCE = re.compile(r"^(`{3,})[\w-]*[ \t]*\n(.*?)\n\1[ \t]*$", re.S | re.M)
+
+
 def recorded_drafts(path: Path = EVIDENCE) -> list[tuple[str, str]]:
-    """[(prompt_name, draft_text)] in call order, from the '## N. prompt `name`' sections."""
+    """[(prompt_name, draft_text)] in call order: for each '## N. prompt `name`' section, the first code fence."""
     text = path.read_text()
+    heads = list(_HEAD.finditer(text))
     out = []
-    for m in re.finditer(r"^## \d+\. prompt `([\w-]+)`.*?\n````text\n(.*?)\n````", text, re.S | re.M):
-        out.append((m.group(1), m.group(2)))
+    for i, h in enumerate(heads):
+        end = heads[i + 1].start() if i + 1 < len(heads) else len(text)
+        f = _FENCE.search(text, h.end(), end)
+        if f:
+            out.append((h.group(1), f.group(2)))
+        else:
+            print(f"WARNING: no fenced draft under prompt `{h.group(1)}` in {path.name}; it will use synthetic placeholder wording")
     if not out:
         raise SystemExit(f"no recorded drafts found in {path}")
     return out
@@ -55,7 +68,9 @@ class ReplayLlm(Llm):
                 if not self._drafts:  # one full pass done: the next run replays the recording again
                     self._drafts = list(self._all)
                 return draft
-        return super().complete(prompt_name, data, department, system)  # mock fallback for anything not recorded
+        # Anything not recorded falls back to the engine's mock wording. That is synthetic placeholder wording, not a recording.
+        print(f"replay: no recorded draft left for `{prompt_name}`; using synthetic placeholder wording", flush=True)
+        return super().complete(prompt_name, data, department, system)
 
 
 def main():
