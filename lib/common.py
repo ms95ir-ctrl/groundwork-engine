@@ -55,7 +55,12 @@ def parse_iso(s) -> date | None:
         return None
 
 
-_ISO = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b")
+# ISO date, optional time and zone. The time must be consumed: event ts values are
+# '2026-12-05T06:21:04.489Z', and a leftover ':04' was read as NUMBER 4, which then
+# supported 'EUR 4' whenever a timestamp's minute or second was 04.
+_ISO = re.compile(
+    r"\b(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2})?)?\b",
+    re.I)
 # Long English month names, optional dot after the day (as _SHORT already allows):
 # '31 October 2026', '1. October 2026' -> 2026-10-31. Must run before list-marker strip.
 _LONG = re.compile(r"\b(\d{1,2})\.?\s+(%s)\s+(\d{4})\b" % "|".join(MONTHS))
@@ -185,8 +190,9 @@ def _dot_thousands(raw: str) -> str | None:
 def typed_figures(text: str, skip_list_markers: bool = False) -> list[tuple[str, str]]:
     """(kind, value) for every date and number in a text, in order.
 
-    Dates: ISO 2026-10-31, long English 31 October 2026, short EN/DE 31 Oct 2026 / 31. Okt. 2026, German 31.10.2026
-    (day.month.4-digit year, a real date), all as ISO. A number is a PERCENT when followed by %, 'percent',
+    Dates: ISO 2026-10-31 (optional time and zone, e.g. 2026-10-31T06:21:04.489Z or 2026-10-31 06:21:04+01:00,
+    stored as the date only so clock minutes/seconds are not numbers), long English 31 October 2026,
+    short EN/DE 31 Oct 2026 / 31. Okt. 2026, German 31.10.2026 (day.month.4-digit year, a real date), all as ISO. A number is a PERCENT when followed by %, 'percent',
     'per cent' or 'Prozent'; MONEY when preceded by EUR/€/USD/$/GBP/£ or followed by EUR/€/euro(s)/USD/GBP/£, or when
     an integer is followed by 'cent(s)'/'ct' (then converted to euros: 5,989,275 cents -> 59892.75), or when joined
     to k/m/Mio/Mrd next to a currency (2.5m = 2,500,000; k=1e3, m/Mio=1e6, Mrd=1e9; a bare 2.5 is not that amount);
@@ -203,7 +209,10 @@ def typed_figures(text: str, skip_list_markers: bool = False) -> list[tuple[str,
         return " " * (m.end() - m.start())
 
     def iso(m):
-        out.append((m.start(), DATE, m.group(0)))
+        v = _iso(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+        if v is None:
+            return m.group(0)
+        out.append((m.start(), DATE, v))  # date only; do not keep the clock as the value
         return blank(m)
 
     def lng(m):

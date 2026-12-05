@@ -39,7 +39,14 @@ If a spec gives no options the defaults are `Sign off` (continue), `Send back` (
 
 ## 3. Quick start
 
-**Before you start (once).** You need `uv` (it installs Python 3.12, pinned in `.python-version`, and the packages itself, so the first run needs the network) and, for the web UI, Node.js 20.19+ or 22.12+ with npm. No API key, no model calls, nothing is served beyond your own machine. If `uv` is missing, `sh demo.sh` prints "'uv' is not installed" with the install command and exits 127; if node/npm is missing and `ui/dist` is not built, it prints "UI: node/npm not found" and serves the API only (no page at `/`).
+**Clone** the `engine` branch (replace `<owner>` with the repository owner):
+
+```
+git clone -b engine https://github.com/<owner>/groundwork-engine.git
+cd groundwork-engine
+```
+
+**Before you start (once).** You need `uv`. You do not need a system Python 3.12: `uv` installs Python 3.12 (pinned in `.python-version`) and the packages itself, so the first run needs the network. For the web UI, Node.js 20.19+ or 22.12+ with npm. No API key, no model calls, nothing is served beyond your own machine. If `uv` is missing, `sh demo.sh` prints "'uv' is not installed" with the install command and exits 127; if node/npm is missing and `ui/dist` is not built, it prints "UI: node/npm not found" and serves the API only (no page at `/`).
 
 ```
 curl -LsSf https://astral.sh/uv/install.sh | sh     # installs uv to ~/.local/bin, no sudo
@@ -53,7 +60,7 @@ tar -xzf /tmp/node.tar.gz -C ~/.local && ln -sf ~/.local/"${f%.tar.gz}"/bin/node
 Then, from the cloned folder:
 
 ```
-sh demo.sh             # the demo
+sh demo.sh             # the demo at http://127.0.0.1:8000 (if 8000 is in use: PORT=8080 sh demo.sh)
 make demo              # the same thing (the Makefile target just runs ./demo.sh)
 ```
 

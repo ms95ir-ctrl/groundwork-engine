@@ -283,3 +283,48 @@ def test_spaced_capital_M_stays_unscaled_and_bn_billion_are_not_multipliers():
         assert typed_figures(src) == [(M, "2.5")], src
         assert unsupported_figures("Pay EUR 2.5.", src) == set(), src
         assert unsupported_figures("Pay EUR 2,500,000.", src) == {"2500000"}, src
+
+
+def test_iso_datetime_clock_parts_are_not_numbers():
+    """Event timestamps in run data are ISO datetimes (e.g. 2026-12-05T06:21:04.489Z).
+    The date is a DATE; minute and second must not become NUMBERs. Otherwise EUR 4 is
+    wrongly supported whenever a stored ts has minutes or seconds equal to 04
+    (engine/test_chat_c2.py::test_chat_c2_money_needs_money_not_a_count)."""
+    ts = "2026-12-05T06:21:04.489Z"
+    assert typed_figures(ts) == [(D, "2026-12-05")]
+    assert unsupported_figures("The difference is EUR 4.", {"ts": ts}) == {"4"}
+    assert unsupported_figures("The difference is EUR 21.", {"ts": ts}) == {"21"}
+    assert unsupported_figures("Valued 2026-12-05.", {"ts": ts}) == set()
+    # space separator and a timezone offset must not leak clock parts either
+    assert typed_figures("2026-12-05 06:21:04") == [(D, "2026-12-05")]
+    assert typed_figures("2026-12-05T06:21:04+01:00") == [(D, "2026-12-05")]
+    assert unsupported_figures("Pay EUR 4.", "logged at 2026-12-05T06:04:21.001Z") == {"4"}
+
+
+def test_count_four_never_supports_money_across_hash_seeds():
+    """PYTHONHASHSEED is random per process. source_figures/_index use sets, but the
+    money/count decision is by membership (a COUNT never supports money; a NUMBER of
+    the same value does). The result must be the same under every hash seed, including
+    when an event timestamp's seconds are 04."""
+    import json, os, subprocess, sys
+    snippet = (
+        "import json, os, sys; sys.path.insert(0, os.getcwd()); "
+        "from lib.common import unsupported_figures, source_figures, typed_figures; "
+        "src = {'application_no': 4, 'works_rows': 4, "
+        "'events': [{'ts': '2026-12-05T06:25:04.123Z', 'seq': 4}]}; "
+        "print(json.dumps({"
+        "'typed': typed_figures('2026-12-05T06:25:04.123Z'), "
+        "'unsupported': sorted(unsupported_figures('The difference is EUR 4.', src)), "
+        "'kinds_for_4': sorted((k, v) for k, v in source_figures(src) if v == '4')"
+        "}))"
+    )
+    results = []
+    for seed in ("0", "1", "4", "21", "42", "99", "128", "200"):
+        env = {**os.environ, "PYTHONHASHSEED": seed, "PYTHONPATH": os.getcwd()}
+        r = subprocess.run([sys.executable, "-c", snippet], cwd=os.getcwd(),
+                           env=env, capture_output=True, text=True)
+        assert r.returncode == 0, (seed, r.stderr)
+        results.append(json.loads(r.stdout))
+    assert all(x["typed"] == [["date", "2026-12-05"]] for x in results)
+    assert all(x["unsupported"] == ["4"] for x in results)
+    assert all(x["kinds_for_4"] == [["count", "4"]] for x in results)
