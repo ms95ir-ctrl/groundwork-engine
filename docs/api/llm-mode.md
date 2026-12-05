@@ -31,4 +31,4 @@ They appear on:
 - the step object in `GET /api/runs/{id}` (persisted, so a reopen still shows them)
 
 They are omitted on plain mock-mode runs and on agent steps whose calls did not fall back.
-Studio can use them for a “demo text, not a model” badge.
+Studio can use them for a “Synthetic text, not a model” badge.
