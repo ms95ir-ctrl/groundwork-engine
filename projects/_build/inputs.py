@@ -93,9 +93,9 @@ PLANTS: dict[str, list[dict]] = {
         {"tool": "meeting-room.decision-trail", "id": "DT1", "kind": "no_instruction",
          "what": "Access road widening: agreed in principle and the contractor says it will start, but no written instruction exists", "expect": "Missing class the director would expect: Written instruction"},
         {"tool": "meeting-room.minutes-action-tracker", "id": "MA1", "kind": "no_reply",
-         "what": "Action 12.3 (client decision on the disputed change) has no reply", "expect": "Action 12.3 open and overdue 14 days"},
+         "what": "Action 14.3 (client decision on the disputed change) has no reply", "expect": "Action 14.3 open and overdue 14 days"},
         {"tool": "meeting-room.minutes-action-tracker", "id": "MA2", "kind": "reply_not_complete",
-         "what": "Action 12.4: the NCR register still shows the item open", "expect": "Action 12.4 open and overdue 24 days"},
+         "what": "Action 14.4: the NCR register still shows the item open", "expect": "Action 14.4 open and overdue 24 days"},
         {"tool": "meeting-room.handover-pack", "id": "HP1", "kind": "overdue",
          "what": "An RFI 21 days past its due date goes with the package", "expect": "NO-RFI-0088 overdue 21 days"},
         {"tool": "meeting-room.handover-pack", "id": "HP2", "kind": "closed_no_date",
@@ -243,9 +243,9 @@ PLANTS: dict[str, list[dict]] = {
         {"tool": "meeting-room.decision-trail", "id": "DT1", "kind": "no_instruction",
          "what": "UPS topology change: agreed in principle and the contractor says it will start, but no written instruction exists", "expect": "Missing class the director would expect: Written instruction"},
         {"tool": "meeting-room.minutes-action-tracker", "id": "MA1", "kind": "no_reply",
-         "what": "Action 12.3 (client decision on the disputed change) has no reply", "expect": "Action 12.3 open and overdue 14 days"},
+         "what": "Action 21.3 (client decision on the disputed change) has no reply", "expect": "Action 21.3 open and overdue 14 days"},
         {"tool": "meeting-room.minutes-action-tracker", "id": "MA2", "kind": "reply_not_complete",
-         "what": "Action 12.4: the NCR register still shows the item open", "expect": "Action 12.4 open and overdue 24 days"},
+         "what": "Action 21.4: the NCR register still shows the item open", "expect": "Action 21.4 open and overdue 24 days"},
         {"tool": "meeting-room.handover-pack", "id": "HP1", "kind": "overdue",
          "what": "An RFI 21 days past its due date goes with the package", "expect": "MA-RFI-0088 overdue 21 days"},
         {"tool": "meeting-room.handover-pack", "id": "HP2", "kind": "closed_no_date",
@@ -1071,30 +1071,35 @@ def _mr(f):
     return pr, ppl, ip, pend, disp
 
 
+# each project's last progress meeting before the data date (the chair steps follow the actions found in the minutes)
+MEETING = {"nordtor-stormwater": 14, "lindenhof-office": 12, "mainfeld-datacentre": 21}
+
+
 @tool("meeting-room.minutes-action-tracker")
 def minutes(pid, f):
-    """Progress meeting 12 on 2 Nov 2026 (the tool's chair steps are fixed to actions 12.1 and 12.2). 12.1 closed on time,
-    12.2 closed late, 12.3 no reply (plant), 12.4 reply says still open (plant), 12.5 not yet due."""
+    """Progress meeting <m> on 2 Nov 2026 (m from MEETING). <m>.1 closed on time, <m>.2 closed late, <m>.3 no reply
+    (plant), <m>.4 reply says still open (plant), <m>.5 not yet due."""
     pr, ppl, ip, pend, disp = _mr(f)
+    m = MEETING[pid]
     eng, cl = ppl[4], ppl[5]
     a1, a4 = ip[0], ip[-1]
-    acts = [("12.1", "Contractor", "2026-11-09", f"Contractor to issue the revised method statement for {a1['name']} by 2026-11-09."),
-            ("12.2", "Engineer", "2026-11-13", f"Engineer to confirm the instruction for {pend['title'].lower()} by 2026-11-13."),
-            ("12.3", "Client", "2026-11-16", f"Client to give a decision on {disp['title'].lower()} by 2026-11-16."),
-            ("12.4", "Contractor", "2026-11-06", f"Contractor to close out NCR-{pr}-0007 at {a4['name']} by 2026-11-06."),
-            ("12.5", "Contractor", "2026-12-04", "Contractor to issue the next interim payment application by 2026-12-04.")]
-    mid = f"{pr}-MOM-0012"
+    acts = [(f"{m}.1", "Contractor", "2026-11-09", f"Contractor to issue the revised method statement for {a1['name']} by 2026-11-09."),
+            (f"{m}.2", "Engineer", "2026-11-13", f"Engineer to confirm the instruction for {pend['title'].lower()} by 2026-11-13."),
+            (f"{m}.3", "Client", "2026-11-16", f"Client to give a decision on {disp['title'].lower()} by 2026-11-16."),
+            (f"{m}.4", "Contractor", "2026-11-06", f"Contractor to close out NCR-{pr}-0007 at {a4['name']} by 2026-11-06."),
+            (f"{m}.5", "Contractor", "2026-12-04", "Contractor to issue the next interim payment application by 2026-12-04.")]
+    mid = f"{pr}-MOM-{m:04d}"
     text = "\n".join(f"Action {i} \u2014 {q}" for i, _o, _d, q in acts) + \
         "\nItem 6.2 (discussion only, not listed under Actions): The weather outlook for December was discussed."
     docs = [{"id": f"{pr}-LET-0412", "date": "2026-11-06", "kind": "letter",
-             "text": f"Please find attached the revised method statement for {a1['name']}, issued in response to Action 12.1 of Progress Meeting 12."},
+             "text": f"Please find attached the revised method statement for {a1['name']}, issued in response to Action {m}.1 of Progress Meeting {m}."},
             {"id": f"{pr}-LET-0419", "date": "2026-11-18", "kind": "letter",
-             "text": f"We confirm the instruction for {pend['title'].lower()}, in response to Action 12.2."},
+             "text": f"We confirm the instruction for {pend['title'].lower()}, in response to Action {m}.2."},
             {"id": f"{pr}-NCR-0007", "date": "2026-11-30", "kind": "register",
              "text": f"{pr}-NCR-0007 at {a4['name']}, status open, target close 2026-11-06."}]
-    matches = [{"action_id": "12.1", "doc_id": docs[0]["id"], "completes": True, "quote": docs[0]["text"]},
-               {"action_id": "12.2", "doc_id": docs[1]["id"], "completes": True, "quote": docs[1]["text"]},
-               {"action_id": "12.4", "doc_id": docs[2]["id"], "completes": False, "quote": "status open, target close 2026-11-06"}]
+    matches = [{"action_id": f"{m}.1", "doc_id": docs[0]["id"], "completes": True, "quote": docs[0]["text"]},
+               {"action_id": f"{m}.2", "doc_id": docs[1]["id"], "completes": True, "quote": docs[1]["text"]},
+               {"action_id": f"{m}.4", "doc_id": docs[2]["id"], "completes": False, "quote": "status open, target close 2026-11-06"}]
     return {"project": f["project"]["name"], "as_of": f["status_at_data_date"]["data_date"],
             "minutes": {"id": mid, "date": "2026-11-02", "chair": eng["name"], "text": text}, "documents": docs,
             "replay": {"read_minutes": {"actions": [{"id": i, "owner": o, "due": d, "quote": q} for i, o, d, q in acts],
@@ -1153,6 +1158,7 @@ def handover(pid, f):
             documents.append({"id": i, "text": txt})
             quotes[i] = txt
     return {"project": f["project"]["name"], "package": pkg, "outgoing": ppl[1]["name"], "incoming": ppl[3]["name"],
+            "contract_form": f["contract"]["form"],
             "as_of": f["status_at_data_date"]["data_date"], "registers": regs, "documents": documents, "quotes": quotes,
             "expected_deliverables": [{"item": f"As-built survey of {a['name']}", "source": f"{pkg} start-up note", "found_doc_id": None}]}
 

@@ -12,6 +12,7 @@ inputs:
   - registers: RFI, NCR, submittal, variation proposal, early warning rows (CSV/dicts) plus quote text per row
   - expected_deliverables: list with source of the expectation
   - as_of: YYYY-MM-DD (demo 2026-06-15)
+  - contract_form: optional, e.g. "VOB/B unit-price contract"; registers the form does not have (early warning under VOB/B) are not reported missing
 outputs:
   - cover counts; open and overdue table; open without due date; not found; recently closed
 steps:

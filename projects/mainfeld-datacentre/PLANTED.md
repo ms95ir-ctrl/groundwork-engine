@@ -33,8 +33,8 @@ Written from projects/_build/inputs.py (PLANTS) before the tools run. Each tool 
 | contracts.delay-claim-build-up | DC1 | Story: the event holds M004 back for 6 working days | Impacted completion 6 working days after planned |
 | contracts.delay-claim-build-up | DC2 | Standing-plant records exist for only 2 of the 6 days claimed | site records for |
 | meeting-room.decision-trail | DT1 | UPS topology change: agreed in principle and the contractor says it will start, but no written instruction exists | Missing class the director would expect: Written instruction |
-| meeting-room.minutes-action-tracker | MA1 | Action 12.3 (client decision on the disputed change) has no reply | Action 12.3 open and overdue 14 days |
-| meeting-room.minutes-action-tracker | MA2 | Action 12.4: the NCR register still shows the item open | Action 12.4 open and overdue 24 days |
+| meeting-room.minutes-action-tracker | MA1 | Action 21.3 (client decision on the disputed change) has no reply | Action 21.3 open and overdue 14 days |
+| meeting-room.minutes-action-tracker | MA2 | Action 21.4: the NCR register still shows the item open | Action 21.4 open and overdue 24 days |
 | meeting-room.handover-pack | HP1 | An RFI 21 days past its due date goes with the package | MA-RFI-0088 overdue 21 days |
 | meeting-room.handover-pack | HP2 | An NCR is marked closed but has no close date | Closed item MA-NCR-0009 |
 | meeting-room.handover-pack | HP3 | The as-built survey of the package is expected but not in the file | Expected document not found: As-built survey |

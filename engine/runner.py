@@ -40,6 +40,7 @@ class Engine:
         self.step_delay_ms = float(os.environ.get("GW_MOCK_STEP_MS", 0))
         self._locks: dict[str, threading.Lock] = {}
         self._guard = threading.Lock()
+        self._watchers: dict = {}  # run id -> callback(event); a job follows its tool runs (engine/job.py)
 
     def _lock(self, run_id):
         with self._guard:
@@ -69,7 +70,20 @@ class Engine:
         return run_id
 
     def _ev(self, run_id, type_, **data):
-        return self.store.add_event(run_id, type_, data)
+        ev = self.store.add_event(run_id, type_, data)
+        cb = self._watchers.get(run_id)
+        if cb:
+            try:
+                cb(ev)
+            except Exception:  # noqa: BLE001  a watcher never breaks a run
+                pass
+        return ev
+
+    def watch(self, run_id: str, callback) -> None:
+        self._watchers[run_id] = callback
+
+    def unwatch(self, run_id: str) -> None:
+        self._watchers.pop(run_id, None)
 
     def _node(self, run_id, node, status):
         self._ev(run_id, "node.status", node=node, status=status)

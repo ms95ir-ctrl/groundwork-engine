@@ -33,6 +33,8 @@ CREATE TABLE IF NOT EXISTS handover_notes(run_id TEXT, seq INTEGER, src TEXT, ds
 CREATE TABLE IF NOT EXISTS step_checks(run_id TEXT, step_id TEXT, verified INTEGER, unsupported TEXT, retried INTEGER,
   llm_mode TEXT, llm_mode_reason TEXT, PRIMARY KEY(run_id, step_id));
 CREATE TABLE IF NOT EXISTS plans(id TEXT PRIMARY KEY, project_id TEXT, pm_id TEXT, prompt TEXT, plan TEXT, created REAL);
+CREATE TABLE IF NOT EXISTS jobs(id TEXT PRIMARY KEY, plan_id TEXT, project_id TEXT, status TEXT, job TEXT,
+  created REAL, updated REAL);
 CREATE TABLE IF NOT EXISTS schema_version(version INTEGER NOT NULL);
 """
 
@@ -206,6 +208,23 @@ class Store:
     def get_plan(self, plan_id: str):
         r = self._all("SELECT plan FROM plans WHERE id=?", (plan_id,))
         return json.loads(r[0]["plan"]) if r else None
+
+    # jobs (R5): a plan being carried out (engine/job.py); the whole state is one JSON document
+    def save_job(self, job: dict):
+        self._x("INSERT INTO jobs(id, plan_id, project_id, status, job, created, updated) VALUES(?,?,?,?,?,?,?) "
+                "ON CONFLICT(id) DO UPDATE SET status=excluded.status, job=excluded.job, updated=excluded.updated",
+                (job["id"], job["plan_id"], job["project_id"], job["status"], json.dumps(job, default=str),
+                 job["created"], time.time()))
+
+    def get_job(self, job_id: str):
+        r = self._all("SELECT job FROM jobs WHERE id=?", (job_id,))
+        return json.loads(r[0]["job"]) if r else None
+
+    def list_jobs(self, project_id: str | None = None):
+        sql, args = "SELECT id, plan_id, project_id, status, created, updated FROM jobs", ()
+        if project_id:
+            sql, args = sql + " WHERE project_id=?", (project_id,)
+        return self._all(sql + " ORDER BY created", args)
 
     # routes (A1): one Coordinator pick per request; a run can be started from it once
     def save_route(self, route_id, text, tool_id, department, reason, source):

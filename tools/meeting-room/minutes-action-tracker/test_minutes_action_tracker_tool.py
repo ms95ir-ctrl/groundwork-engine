@@ -38,7 +38,8 @@ def test_pauses_before_chair_with_spec_numbers(eng):
     r = eng.execute(rid)
     assert r["status"] == "waiting"
     d = eng.detail(rid)
-    assert [s["step_id"] for s in d["steps"]][-1] == "chair_12_1"
+    assert [s["step_id"] for s in d["steps"]][-1] == "chair_1"
+    assert "Action 12.1" in d["signoffs"][0]["question"]  # the step follows the matched action
     c = res(d, "count_overdue")["counts"]
     assert c["extracted"] == 4 and c["candidates"] == 2 and c["open_overdue"] == 2 and c["overdue_days"] == [21, 14]
     so = d["signoffs"][0]
@@ -93,9 +94,9 @@ def test_invented_model_quote_is_dropped(tmp_path):
     rid = e.start(TID); r = e.execute(rid)
     d = e.detail(rid)
     assert res(d, "check_cited_text")["dropped"][0]["reason"] == "cited text not in RCB-EML-0240"
-    # no candidate -> chair steps just acknowledge; nothing is closed
-    assert d["signoffs"][0]["options"][0].startswith("Acknowledge")
-    e.resume(rid, d["signoffs"][0]["options"][0]); e.resume(rid, e.detail(rid)["signoffs"][1]["options"][0]); 
+    # no candidate -> no chair step is asked (skipped); the chair only sees the agenda; nothing is closed
+    assert [s["step_id"] for s in d["signoffs"]] == ["chair_agenda"]
+    assert {s["step_id"]: s["status"] for s in d["steps"]}["chair_1"] == "skipped"
     rc = res(e.detail(rid), "recalc_after_chair")
     assert rc["counts"]["closed"] == 0 and rc["counts"]["open_overdue"] == 4
 

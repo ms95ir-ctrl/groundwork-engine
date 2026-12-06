@@ -37,3 +37,18 @@ def test_unsupported_closure_finding(tmp_path):
     e.execute(rid)
     assert any(f["severity"] == "high" and "stays closed only if the register date supports it" in f["title"]
                for f in e.detail(rid)["findings"])
+
+
+def test_registers_follow_the_contract_form(eng):
+    """Early warning is an NEC register: missing under NEC (or no form given), not reported under VOB/B."""
+    import json
+    demo = json.loads((pathlib.Path(__file__).parent / "fixtures" / "demo.json").read_text())
+    regs = {k: v for k, v in demo["registers"].items() if k != "Early warning"}
+
+    def missing(form):
+        rid = eng.start(TID, {"registers": regs, **({"contract_form": form} if form else {})})
+        eng.execute(rid)
+        return [f["title"] for f in eng.detail(rid)["findings"] if f["title"].startswith("Register not in the file")]
+    assert missing(None) == ["Register not in the file: Early warning"]
+    assert missing("NEC4 ECC Option A") == ["Register not in the file: Early warning"]
+    assert missing("VOB/B unit-price contract (Einheitspreisvertrag)") == []

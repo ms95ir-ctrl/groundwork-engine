@@ -55,8 +55,15 @@ class MinutesActionTracker(Tool):
     department = "meeting-room"
     signoff_by = "Chair"
 
-    def __init__(self, candidate_ids=("12.1", "12.2")):
-        self.candidate_ids = tuple(candidate_ids)
+    MAX_CHAIR = 4  # chair steps chair_1..chair_4: one per action with candidate evidence, in minutes order
+
+    @staticmethod
+    def candidates(ctx) -> list[str]:
+        """Action ids the chair decides: those with a later document as candidate evidence, in the minutes' order."""
+        rows = {r["id"]: r for r in ctx.results["count_overdue"]["rows"]}
+        order = [a["id"] for a in ctx.results["check_cited_text"]["actions"]]
+        return [aid for aid in order if aid in rows and rows[aid]["evidence_doc"] is not None
+                and rows[aid]["days_vs_due"] is not None]
 
     # ---- inputs -------------------------------------------------------------
     @staticmethod
@@ -98,9 +105,10 @@ class MinutesActionTracker(Tool):
             return {"rows": rows, "counts": c,
                     "count_line": calc.count_line(c, minutes["id"], minutes["date"], as_of)}
 
-        def chair_step(aid):
+        def chair_step(k):
             def run(ctx):
                 minutes, _d, as_of = self._inp(ctx)
+                aid = self.candidates(ctx)[k - 1]
                 row = next((r for r in ctx.results["count_overdue"]["rows"] if r["id"] == aid), None)
                 if row is None or row["evidence_doc"] is None or row["days_vs_due"] is None:
                     return SignOff(f"Action {aid}: no candidate evidence to confirm.",
@@ -122,8 +130,8 @@ class MinutesActionTracker(Tool):
             minutes, _d, as_of = self._inp(ctx)
             chk = ctx.results["check_cited_text"]
             dec = {}
-            for aid in self.candidate_ids:
-                a = ctx.answers.get("chair_" + aid.replace(".", "_"))
+            for k, aid in enumerate(self.candidates(ctx)[:self.MAX_CHAIR], 1):
+                a = ctx.answers.get(f"chair_{k}")
                 if a == CONFIRM:
                     dec[aid] = "confirm"
                 elif a == REJECT:
@@ -162,8 +170,9 @@ class MinutesActionTracker(Tool):
             Step("check_cited_text", "Check cited text (calculated by code)", "code", check_cited_text),
             Step("count_overdue", "Count overdue days (calculated by code)", "code", count_overdue),
         ]
-        for aid in self.candidate_ids:
-            steps.append(Step("chair_" + aid.replace(".", "_"), f"Chair decides action {aid}", "human", chair_step(aid)))
+        for k in range(1, self.MAX_CHAIR + 1):
+            steps.append(Step(f"chair_{k}", f"Chair decides matched action {k}", "human", chair_step(k),
+                              when=lambda ctx, k=k: len(self.candidates(ctx)) >= k))
         steps += [
             Step("recalc_after_chair", "Recount after chair decisions (calculated by code)", "code", recalc_after_chair),
             Step("draft_agenda", "Draft next agenda (ai)", "agent", draft_agenda),

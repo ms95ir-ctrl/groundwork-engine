@@ -25,6 +25,15 @@
                                             sign-off person), organigram, missing agents (engine/plan.py); 404 unknown
                                             project, PM or agent; 400 empty prompt
   GET   /api/plans/:id                      -> the stored plan (404 unknown)
+  POST  /api/jobs {plan_id}                 -> {job_id}  carry out a plan (engine/job.py): tools run on the project's
+                                            data, narration, 3-4 questions with a 30 s countdown, final sign-off;
+                                            404 unknown plan, 409 plan without steps or with agents missing
+  GET   /api/jobs/:id                       -> the job: status (starting|running|asking|signoff|signed_off|sent_back),
+                                            steps, organigram, narration, questions, open_question, final
+  POST  /api/jobs/:id/answer {question_id, choice, note?}   409 no open question / another is open, 400 bad choice
+  POST  /api/jobs/:id/signoff {choice, note?}  the final "Are you happy with the result?"; sending back needs a note
+  GET   /api/jobs/:id/events                SSE: job.started, narration, agent.status, question.asked,
+                                            question.answered, job.step_added, job.signoff_requested, job.finished
 Extras: GET /api/health, /api/cost, /api/runs[?project_id=], /api/runs/:id
 """
 from __future__ import annotations
@@ -42,6 +51,7 @@ from pydantic import BaseModel
 
 from engine import plan as pm_plan
 from engine import projects, team
+from engine.job import JobError, Jobs, public as public_job
 from engine.runner import Engine, RunError
 from engine.store import Store
 from models.llm import Llm
@@ -65,6 +75,21 @@ class PlanBody(BaseModel):
     prompt: str = ""
     pm_id: str | None = None
     agents: list[str] | None = None  # the agents dragged into the run box; None = the whole team
+
+
+class JobBody(BaseModel):
+    plan_id: str
+
+
+class AnswerBody(BaseModel):
+    question_id: str
+    choice: str
+    note: str = ""
+
+
+class FinalBody(BaseModel):
+    choice: str
+    note: str = ""
 
 
 class RouteBody(BaseModel):
@@ -121,6 +146,21 @@ def create_app(engine: Engine | None = None, sync: bool = False) -> FastAPI:
     app.add_middleware(CORSMiddleware, allow_origins=[o for o in origins if o != "*"],  # never a wildcard
                        allow_methods=["*"], allow_headers=["*"])
     app.state.engine = engine
+    jobs = Jobs(engine, timers=not sync)  # served app: a timer takes a question's default when its time is up
+    app.state.jobs = jobs
+
+    def job_call(fn, *a):
+        """Run a job call: inline in tests, in a background thread in the served app (tools take time)."""
+        if sync:
+            return fn(*a)
+        engine.run_async("", lambda: fn(*a))
+        return None
+
+    def need_job(jid):
+        j = jobs.get(jid)
+        if j is None:
+            raise HTTPException(404, "unknown job")
+        return j
 
     def need_run(rid):
         if not engine.store.get_run(rid):
@@ -220,6 +260,81 @@ def create_app(engine: Engine | None = None, sync: bool = False) -> FastAPI:
         if p is None:
             raise HTTPException(404, "unknown plan")
         return p
+
+    # R5: a job carries out a plan; questions with a countdown; the final sign-off (engine/job.py)
+    @app.post("/api/jobs", status_code=201)
+    def start_job(body: JobBody):
+        p = pm_plan.get_plan(engine, body.plan_id)
+        if p is None:
+            raise HTTPException(404, "unknown plan")
+        if not p["steps"]:
+            raise HTTPException(409, "the plan has no steps")
+        if p.get("missing_agents"):
+            raise HTTPException(409, "agents missing from the run box: " + ", ".join(p["missing_agents"]))
+        job_id = jobs.new_id()
+        job_call(jobs.start, body.plan_id, job_id)
+        return {"job_id": job_id}
+
+    @app.get("/api/jobs")
+    def job_list(project_id: str | None = None):
+        return {"jobs": engine.store.list_jobs(project_id)}
+
+    @app.get("/api/jobs/{jid}")
+    def job(jid: str):
+        j = jobs.get(jid)
+        if j is None:
+            if jobs.starting(jid):
+                return {"id": jid, "status": "starting"}
+            raise HTTPException(404, "unknown job")
+        return public_job(j)
+
+    @app.post("/api/jobs/{jid}/answer")
+    def answer(jid: str, body: AnswerBody):
+        j = need_job(jid)
+        q = next((q for q in j["questions"] if q["answer"] is None), None)
+        if j["status"] != "asking" or q is None:
+            raise HTTPException(409, f"job is {j['status']}, no question is open")
+        if body.question_id != q["id"]:
+            raise HTTPException(409, f"the open question is {q['id']}, not {body.question_id}")
+        if body.choice not in q["options"]:
+            raise HTTPException(400, f"choice must be one of {q['options']}")
+        try:
+            job_call(jobs.answer, jid, body.question_id, body.choice, body.note)
+        except JobError as e:  # sync only: the answer raced a timeout
+            raise HTTPException(409, str(e))
+        return {"ok": True}
+
+    @app.post("/api/jobs/{jid}/signoff")
+    def job_signoff(jid: str, body: FinalBody):
+        need_job(jid)
+        try:
+            return public_job(jobs.sign_off(jid, body.choice, body.note))
+        except JobError as e:
+            raise HTTPException(409, str(e))
+        except ValueError as e:
+            raise HTTPException(400, str(e))
+
+    @app.get("/api/jobs/{jid}/events")
+    async def job_events(jid: str, request: Request, after: int = 0, poll: float = 0.1, timeout: float = 900,
+                         last_event_id: str | None = Header(default=None)):
+        """Like a run's stream; closes after job.finished. A job waiting on a question or the sign-off stays open."""
+        if jobs.get(jid) is None and not jobs.starting(jid):
+            raise HTTPException(404, "unknown job")
+        start = int(last_event_id) if last_event_id and last_event_id.isdigit() else after
+
+        async def gen():
+            last, t0 = start, time.time()
+            while time.time() - t0 < timeout:
+                if await request.is_disconnected():
+                    return
+                for ev in engine.store.events(jid, last):
+                    last = ev["seq"]
+                    yield sse(ev)
+                    if ev["type"] == "job.finished":
+                        return
+                await asyncio.sleep(poll)
+        return StreamingResponse(gen(), media_type="text/event-stream",
+                                 headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
 
     @app.get("/api/runs/{rid}")
     def run(rid: str):

@@ -1,12 +1,14 @@
 meeting-room.minutes-action-tracker demo (mode=mock, offline, no key)
 run RUN_ID: done
-Answers supplied for human steps: {'chair_12_1': 'Confirm closure', 'chair_12_2': 'Confirm closure', 'chair_agenda': 'Confirm agenda'}
+Answers supplied for human steps: {'chair_1': 'Confirm closure', 'chair_2': 'Confirm closure', 'chair_agenda': 'Confirm agenda'}
   step read_minutes [agent] done
   step match_replies [agent] done
   step check_cited_text [code ] done
   step count_overdue [code ] done
-  step chair_12_1 [human] done
-  step chair_12_2 [human] done
+  step chair_1    [human] done
+  step chair_2    [human] done
+  step chair_3    [human] skipped
+  step chair_4    [human] skipped
   step recalc_after_chair [code ] done
   step draft_agenda [agent] done
   step chair_agenda [human] done
@@ -68,13 +70,13 @@ Answered 'Confirm agenda' -> options were ['Confirm agenda', 'Edit later']
 
 === RESULTS ===
 {
- "chair_12_1": {
+ "chair_1": {
   "answer": "Confirm closure",
   "note": "",
   "outcome": "continue",
   "payload": null
  },
- "chair_12_2": {
+ "chair_2": {
   "answer": "Confirm closure",
   "note": "",
   "outcome": "continue",

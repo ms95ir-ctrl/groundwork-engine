@@ -13,6 +13,14 @@ DEMO = json.loads((HERE / "fixtures" / "demo.json").read_text())
 
 CONFIRM, HANDED, MISSING = "Confirm pack", "Mark item handed to someone else", "Note missing document"
 USUAL_REGISTERS = ("RFI", "NCR", "Submittal", "Variation proposal", "Early warning")
+# The early-warning register is an NEC term. VOB/B has none (concerns are raised as a Bedenkenanzeige, VOB/B § 4 (3),
+# in the correspondence), so on a VOB/B contract its absence is not reported.
+NOT_IN_FORM = {"VOB/B": ("Early warning",)}
+
+
+def usual_registers(contract_form: str | None) -> tuple[str, ...]:
+    drop = {r for form, regs in NOT_IN_FORM.items() if form.lower() in str(contract_form or "").lower() for r in regs}
+    return tuple(r for r in USUAL_REGISTERS if r not in drop)
 
 
 class HandoverPack(Tool):
@@ -30,7 +38,7 @@ class HandoverPack(Tool):
         def get_data(ctx):
             regs, as_of, pkg, *_ = self._inp(ctx)
             summary = {k: len(v) for k, v in regs.items()}
-            missing = [r for r in USUAL_REGISTERS if r not in regs]
+            missing = [r for r in usual_registers((ctx.input or {}).get("contract_form")) if r not in regs]
             for r in missing:
                 ctx.finding(Finding("low", f"Register not in the file: {r}",
                                     "Outgoing manager decides: continue with 'not found' or exclude."))

@@ -67,4 +67,4 @@ PY
 [ -n "$GATE" ] || fail "no signoff.requested event within 30 s"
 echo "SSE first human gate: event=signoff.requested"
 echo "$GATE" | cut -c1-300
-echo "$GATE" | grep -q '"step_id": "chair_12_1"' || fail "unexpected first gate"
+echo "$GATE" | grep -q '"step_id": "chair_1"' || fail "unexpected first gate"
