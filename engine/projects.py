@@ -77,7 +77,8 @@ def _objectives(f: dict) -> list[dict]:
     out = []
     for o in f.get("objectives", []):
         row = {"id": o["id"], "text": o["text"], "measure": o["measure"], "checked_by": o.get("tool"),
-               "activity": o.get("activity"), "status": None, "on_track": None}
+               "activity": o.get("activity"), "result_only": bool(o.get("result_only")), "status": None,
+               "on_track": None}
         a = by.get(o.get("activity") or "")
         if a and o.get("result_only"):
             row["status"] = "test done; the result is not in the data" if a["status"] == "complete" else \

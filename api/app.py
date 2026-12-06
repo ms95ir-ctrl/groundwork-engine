@@ -19,6 +19,12 @@
   GET   /api/projects/:id                   -> card + parties, people, changes (404 unknown)
   POST  /api/runs {project_id, tool_id|route_id, input?} runs the tool on the project's own data; a given input
                                             overrides single fields; 404 unknown project or no data for that tool
+  GET   /api/team                           -> {project_managers:[...], agents:[... with their tools]}  (config/team.yaml)
+  GET   /api/prompts                        -> {prompts:[{id, text, kind}]}  example prompts (config/prompts.yaml)
+  POST  /api/plans {project_id, prompt, pm_id?, agents?} -> plan: the PM's steps (agent, tool, why, hand-offs,
+                                            sign-off person), organigram, missing agents (engine/plan.py); 404 unknown
+                                            project, PM or agent; 400 empty prompt
+  GET   /api/plans/:id                      -> the stored plan (404 unknown)
 Extras: GET /api/health, /api/cost, /api/runs[?project_id=], /api/runs/:id
 """
 from __future__ import annotations
@@ -34,7 +40,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 
-from engine import projects
+from engine import plan as pm_plan
+from engine import projects, team
 from engine.runner import Engine, RunError
 from engine.store import Store
 from models.llm import Llm
@@ -51,6 +58,13 @@ class StartBody(BaseModel):
     inputs: dict | None = None  # Studio's name; same as input (inputs wins when both are sent)
     route_id: str | None = None
     project_id: str | None = None  # run on this project's data (projects/<id>/inputs/<tool_id>.json)
+
+
+class PlanBody(BaseModel):
+    project_id: str
+    prompt: str = ""
+    pm_id: str | None = None
+    agents: list[str] | None = None  # the agents dragged into the run box; None = the whole team
 
 
 class RouteBody(BaseModel):
@@ -182,6 +196,30 @@ def create_app(engine: Engine | None = None, sync: bool = False) -> FastAPI:
             return projects.get_project(pid)
         except KeyError:
             raise HTTPException(404, "unknown project")
+
+    @app.get("/api/team")
+    def team_list():
+        return {"project_managers": team.pms(), "agents": team.agents()}
+
+    @app.get("/api/prompts")
+    def prompts():
+        return {"prompts": team.example_prompts()}
+
+    @app.post("/api/plans", status_code=201)
+    def make_plan(body: PlanBody):
+        try:
+            return pm_plan.make_plan(engine, body.project_id, body.prompt, body.pm_id, body.agents)
+        except KeyError as e:
+            raise HTTPException(404, str(e).strip("'\""))
+        except ValueError as e:
+            raise HTTPException(400, str(e))
+
+    @app.get("/api/plans/{plan_id}")
+    def get_plan(plan_id: str):
+        p = pm_plan.get_plan(engine, plan_id)
+        if p is None:
+            raise HTTPException(404, "unknown plan")
+        return p
 
     @app.get("/api/runs/{rid}")
     def run(rid: str):

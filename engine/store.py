@@ -32,6 +32,7 @@ CREATE TABLE IF NOT EXISTS handover_notes(run_id TEXT, seq INTEGER, src TEXT, ds
   PRIMARY KEY(run_id, seq));
 CREATE TABLE IF NOT EXISTS step_checks(run_id TEXT, step_id TEXT, verified INTEGER, unsupported TEXT, retried INTEGER,
   llm_mode TEXT, llm_mode_reason TEXT, PRIMARY KEY(run_id, step_id));
+CREATE TABLE IF NOT EXISTS plans(id TEXT PRIMARY KEY, project_id TEXT, pm_id TEXT, prompt TEXT, plan TEXT, created REAL);
 CREATE TABLE IF NOT EXISTS schema_version(version INTEGER NOT NULL);
 """
 
@@ -196,6 +197,15 @@ class Store:
         r = r[0]
         r["input"] = json.loads(r["input"])
         return r
+
+    # plans (R4): the project manager's plan for a prompt on a project (engine/plan.py)
+    def save_plan(self, plan: dict):
+        self._x("INSERT INTO plans(id, project_id, pm_id, prompt, plan, created) VALUES(?,?,?,?,?,?)",
+                (plan["id"], plan["project_id"], plan["pm"]["id"], plan["prompt"], json.dumps(plan), plan["created"]))
+
+    def get_plan(self, plan_id: str):
+        r = self._all("SELECT plan FROM plans WHERE id=?", (plan_id,))
+        return json.loads(r[0]["plan"]) if r else None
 
     # routes (A1): one Coordinator pick per request; a run can be started from it once
     def save_route(self, route_id, text, tool_id, department, reason, source):

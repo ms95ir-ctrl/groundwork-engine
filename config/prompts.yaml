@@ -1,0 +1,55 @@
+# Example prompts for the scrollable bar under the prompt box: real requests an engineer is given.
+# kind: single (one tool answers it) or team (several agents work together, with hand-offs).
+# The plans they produce are checked in engine/test_plan.py.
+prompts:
+  - id: objectives-dashboard
+    kind: team
+    text: Give me a dashboard of where the project stands against its objectives.
+  - id: schedule-delay
+    kind: team
+    text: Review this schedule and assess the delay to completion.
+  - id: delay-claim
+    kind: team
+    text: Build up our delay claim for the hindrance, and check the notices are on file.
+  - id: payment-application
+    kind: team
+    text: Check this month's payment application before we certify it.
+  - id: contracts-risk
+    kind: team
+    text: Analyse the contract changes and notices and show where our entitlement is at risk.
+  - id: client-meeting
+    kind: team
+    text: Prepare me for the client meeting. Where are we on time and cost, and which actions are still open?
+  - id: site-week
+    kind: team
+    text: Summarise this week on site, with labour, plant and progress.
+  - id: disputed-change
+    kind: team
+    text: Who decided on the disputed change, and is it on record?
+  - id: programme-check
+    kind: single
+    text: Check whether the contractor's programme holds together.
+  - id: look-ahead
+    kind: single
+    text: Plan the next three weeks of work with crews and materials.
+  - id: long-leads
+    kind: single
+    text: Which long-lead items must we order now?
+  - id: quotes
+    kind: single
+    text: Level the supplier quotes and tell me who to award.
+  - id: invoices
+    kind: single
+    text: Match the supplier invoices against the order and the delivery notes.
+  - id: daily-report
+    kind: single
+    text: Write today's site report from the foremen's notes.
+  - id: budget
+    kind: single
+    text: Are we within budget? Show me the cost forecast.
+  - id: open-actions
+    kind: single
+    text: Chase the open actions from the last progress meeting.
+  - id: handover
+    kind: single
+    text: A new site manager takes over next week. Prepare the handover pack.

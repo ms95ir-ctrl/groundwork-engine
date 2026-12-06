@@ -1,0 +1,58 @@
+# The team on the screen: 3 project managers (one per sector) and 6 specialist agents (one per department).
+# All are AI agents with fictional first names; the people who sign off are the project's own staff (facts.yaml).
+# Read by engine/team.py. Code builds every plan from these profiles; no model is needed.
+
+project_managers:
+  - id: pm-infrastructure
+    name: Ines
+    title: Infrastructure project manager
+    sector: infrastructure
+    background: Twenty years of public sewer, road and water work under VOB/B unit-price contracts for municipal clients.
+    looks_at_first: Measured quantities and the contractual clock. On a public unit-price job the money follows the measurement, and a missed hindrance notice loses the time.
+    concern_tool: qs-office.quantity-reconciliation
+    concern_why: on a unit-price contract the final account is the measured quantities, so I want them reconciled every month
+    stance: Protect the contractual position first. When in doubt, send the notice and keep the record.
+  - id: pm-superstructure
+    name: Sven
+    title: Building project manager
+    sector: superstructure
+    background: Offices and housing as general contractor. Many trades, a client who keeps changing the design, a tenant waiting for the keys.
+    looks_at_first: Client changes and the coordination meetings. Changes built before they are priced, and actions nobody closes, are where a building job loses money and time.
+    concern_tool: meeting-room.minutes-action-tracker
+    concern_why: on a building job the trades are coordinated in the meetings, and open actions turn into delays
+    stance: Keep the trades moving and agree the price before the work. When in doubt, ask the client for a written instruction.
+  - id: pm-high-tech
+    name: Hana
+    title: High-tech project manager
+    sector: high-tech
+    background: Data centres and process buildings. Long-lead equipment, utility connections, and commissioning that has to be finished before the tenant moves in.
+    looks_at_first: Long-lead equipment and the path to energisation. One late transformer or generator moves the ready-for-service date by months.
+    concern_tool: planner.three-week-look-ahead
+    concern_why: on a fast-track job the next three weeks show early whether crews and equipment arrive in time for commissioning
+    stance: Protect the ready-for-service date. When in doubt, order early and expedite.
+
+agents:
+  - id: planner
+    name: Pia
+    title: Planning agent
+    specialty: Programmes, logic, float and key dates. Checks a programme holds together, reads the monthly update, cuts the look-ahead.
+  - id: qs-office
+    name: Quentin
+    title: Quantity surveying agent
+    specialty: Measurement and money. Checks payment applications against measured quantities and keeps the cost forecast honest.
+  - id: site-gate
+    name: Sam
+    title: Site records agent
+    specialty: What happened on site. Turns foremen's notes into the daily report, keeps the labour and plant register, writes the weekly report.
+  - id: buyer
+    name: Bea
+    title: Procurement agent
+    specialty: Buying. Sets order dates from lead times, levels supplier quotes, matches invoices to orders and deliveries.
+  - id: contracts
+    name: Conrad
+    title: Contracts agent
+    specialty: Entitlement. Keeps the change register, watches notice deadlines, builds the delay claim from the programme and the site records.
+  - id: meeting-room
+    name: Mina
+    title: Meetings and records agent
+    specialty: The paper trail. Tracks actions from the minutes, traces who decided what, assembles the handover pack.
