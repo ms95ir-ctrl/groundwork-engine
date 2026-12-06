@@ -58,7 +58,11 @@ How it works: `projects/_build/<project>.py` → `facts.yaml` (code computes dat
 | contracts.change-register | ✅ | ✅ 6/6 | change letters/instructions/minutes written from the facts' changes; mock uses the project's own replay, never the demo's letters |
 | contracts.notice-deadline-tracking | ✅ | ✅ 3/3 | VOB/B has no day count: the tool now counts calendar days since awareness when no notice is on file (high) |
 | contracts.delay-claim-build-up | ✅ | ✅ 6/6 | milestones (0 days) fixed; new finding when site records cover fewer days than the event window |
-| the other 3 tools | ❌ | | next: meeting-room |
+| meeting-room.minutes-action-tracker | ✅ | ✅ 6/6 | project replay instead of the demo's canned proposal. Limit: the chair steps are fixed to actions 12.1/12.2, so every project's minutes are progress meeting 12 (fix in R5) |
+| meeting-room.decision-trail | ✅ | ✅ 3/3 | trail about each project's disputed change; Lindenhof has the instruction but no minutes |
+| meeting-room.handover-pack | ✅ | ✅ 9/9 | "Early warning" register reported missing: VOB/B has none (NEC term); leave or rename in R5 |
+
+**All 18 tools run on all 3 projects (54 runs) with their plants found.** Still open for R2's "done when": a short sense check written per run.
 
 ## Open questions
 

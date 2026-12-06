@@ -26,6 +26,11 @@ def _classification(ctx, data):
             out = None
     if isinstance(out, dict) and isinstance(out.get("classification"), list):
         return {"source": "model", "draft": text, "classification": out["classification"]}
+    rp = ((ctx.input or {}).get("replay") or {}).get("classification")
+    if rp is not None:  # a project run carries its own code-built classification; the demo's answer is never used on it
+        ctx.finding(Finding("info", "Demo mode: project replay classification",
+                            "No model JSON was returned; the project's code-built classification was used. Code checks it the same way."))
+        return {"source": "replay", "draft": text, "classification": rp}
     ctx.finding(Finding("info", "Demo mode: canned classification",
                         "No model JSON was returned; the canned answer for the synthetic file was used. Code checks it the same way."))
     return {"source": "canned", "draft": text, "classification": DEMO["classification"]}

@@ -1,0 +1,118 @@
+{
+ "project": "Mainfeld Data Centre FRA-M1",
+ "package": "MA-SHELL-AND-CORE",
+ "outgoing": "Stefan Kessler",
+ "incoming": "Emre Yilmaz",
+ "as_of": "2026-11-30",
+ "registers": {
+  "RFI": [
+   {
+    "id": "MA-RFI-0088",
+    "title": "Setting-out detail at Reinforcement to in-situ works",
+    "status": "open",
+    "issued": "2026-10-26",
+    "due": "2026-11-09",
+    "closed_on": null,
+    "owner": "Engineer",
+    "package": "MA-SHELL-AND-CORE"
+   },
+   {
+    "id": "MA-RFI-0071",
+    "title": "Embedded items at Reinforcement to in-situ works",
+    "status": "closed",
+    "issued": "2026-09-14",
+    "due": "2026-09-28",
+    "closed_on": "2026-09-25",
+    "owner": "Engineer",
+    "package": "MA-SHELL-AND-CORE"
+   }
+  ],
+  "NCR": [
+   {
+    "id": "MA-NCR-0009",
+    "title": "Cover to reinforcement below specification at Reinforcement to in-situ works",
+    "status": "closed",
+    "issued": "2026-10-12",
+    "due": "2026-10-30",
+    "closed_on": null,
+    "owner": "Contractor",
+    "package": "MA-SHELL-AND-CORE"
+   },
+   {
+    "id": "MA-NCR-0011",
+    "title": "Damaged edge protection at Reinforcement to in-situ works",
+    "status": "open",
+    "issued": "2026-11-10",
+    "due": "2026-11-20",
+    "closed_on": null,
+    "owner": "Contractor",
+    "package": "MA-SHELL-AND-CORE"
+   }
+  ],
+  "Submittal": [
+   {
+    "id": "MA-SUB-0130",
+    "title": "Method statement for Reinforcement to in-situ works, revision 2",
+    "status": "pending review",
+    "issued": "2026-11-23",
+    "due": "2026-12-07",
+    "closed_on": null,
+    "owner": "Engineer review",
+    "package": "MA-SHELL-AND-CORE"
+   }
+  ],
+  "Variation proposal": [
+   {
+    "id": "MA-VOP-V01",
+    "title": "Temporary power generation while the grid connection is late",
+    "status": "pending",
+    "issued": "2026-10-12",
+    "due": null,
+    "closed_on": null,
+    "owner": "Engineer",
+    "package": "MA-SHELL-AND-CORE"
+   }
+  ]
+ },
+ "documents": [
+  {
+   "id": "MA-RFI-0088",
+   "text": "Setting-out detail at Reinforcement to in-situ works. Status open, issued 2026-10-26, due 2026-11-09."
+  },
+  {
+   "id": "MA-RFI-0071",
+   "text": "Embedded items at Reinforcement to in-situ works. Status closed, issued 2026-09-14, due 2026-09-28, closed 2026-09-25."
+  },
+  {
+   "id": "MA-NCR-0009",
+   "text": "Cover to reinforcement below specification at Reinforcement to in-situ works. Status closed, issued 2026-10-12, due 2026-10-30."
+  },
+  {
+   "id": "MA-NCR-0011",
+   "text": "Damaged edge protection at Reinforcement to in-situ works. Status open, issued 2026-11-10, due 2026-11-20."
+  },
+  {
+   "id": "MA-SUB-0130",
+   "text": "Method statement for Reinforcement to in-situ works, revision 2. Status pending review, issued 2026-11-23, due 2026-12-07."
+  },
+  {
+   "id": "MA-VOP-V01",
+   "text": "Temporary power generation while the grid connection is late. Status pending, issued 2026-10-12."
+  }
+ ],
+ "quotes": {
+  "MA-RFI-0088": "Setting-out detail at Reinforcement to in-situ works. Status open, issued 2026-10-26, due 2026-11-09.",
+  "MA-RFI-0071": "Embedded items at Reinforcement to in-situ works. Status closed, issued 2026-09-14, due 2026-09-28, closed 2026-09-25.",
+  "MA-NCR-0009": "Cover to reinforcement below specification at Reinforcement to in-situ works. Status closed, issued 2026-10-12, due 2026-10-30.",
+  "MA-NCR-0011": "Damaged edge protection at Reinforcement to in-situ works. Status open, issued 2026-11-10, due 2026-11-20.",
+  "MA-SUB-0130": "Method statement for Reinforcement to in-situ works, revision 2. Status pending review, issued 2026-11-23, due 2026-12-07.",
+  "MA-VOP-V01": "Temporary power generation while the grid connection is late. Status pending, issued 2026-10-12."
+ },
+ "expected_deliverables": [
+  {
+   "item": "As-built survey of Reinforcement to in-situ works",
+   "source": "MA-SHELL-AND-CORE start-up note",
+   "found_doc_id": null
+  }
+ ]
+}

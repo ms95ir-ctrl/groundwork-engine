@@ -1,0 +1,118 @@
+{
+ "project": "Lindenhof Office Building",
+ "package": "LI-EXTERNAL",
+ "outgoing": "Lea Brückner",
+ "incoming": "Mira Okafor",
+ "as_of": "2026-11-30",
+ "registers": {
+  "RFI": [
+   {
+    "id": "LI-RFI-0088",
+    "title": "Setting-out detail at External works and landscaping",
+    "status": "open",
+    "issued": "2026-10-26",
+    "due": "2026-11-09",
+    "closed_on": null,
+    "owner": "Engineer",
+    "package": "LI-EXTERNAL"
+   },
+   {
+    "id": "LI-RFI-0071",
+    "title": "Embedded items at External works and landscaping",
+    "status": "closed",
+    "issued": "2026-09-14",
+    "due": "2026-09-28",
+    "closed_on": "2026-09-25",
+    "owner": "Engineer",
+    "package": "LI-EXTERNAL"
+   }
+  ],
+  "NCR": [
+   {
+    "id": "LI-NCR-0009",
+    "title": "Cover to reinforcement below specification at External works and landscaping",
+    "status": "closed",
+    "issued": "2026-10-12",
+    "due": "2026-10-30",
+    "closed_on": null,
+    "owner": "Contractor",
+    "package": "LI-EXTERNAL"
+   },
+   {
+    "id": "LI-NCR-0011",
+    "title": "Damaged edge protection at External works and landscaping",
+    "status": "open",
+    "issued": "2026-11-10",
+    "due": "2026-11-20",
+    "closed_on": null,
+    "owner": "Contractor",
+    "package": "LI-EXTERNAL"
+   }
+  ],
+  "Submittal": [
+   {
+    "id": "LI-SUB-0130",
+    "title": "Method statement for External works and landscaping, revision 2",
+    "status": "pending review",
+    "issued": "2026-11-23",
+    "due": "2026-12-07",
+    "closed_on": null,
+    "owner": "Engineer review",
+    "package": "LI-EXTERNAL"
+   }
+  ],
+  "Variation proposal": [
+   {
+    "id": "LI-VOP-V04",
+    "title": "Lobby flooring upgraded to natural stone",
+    "status": "pending",
+    "issued": "2026-10-19",
+    "due": null,
+    "closed_on": null,
+    "owner": "Engineer",
+    "package": "LI-EXTERNAL"
+   }
+  ]
+ },
+ "documents": [
+  {
+   "id": "LI-RFI-0088",
+   "text": "Setting-out detail at External works and landscaping. Status open, issued 2026-10-26, due 2026-11-09."
+  },
+  {
+   "id": "LI-RFI-0071",
+   "text": "Embedded items at External works and landscaping. Status closed, issued 2026-09-14, due 2026-09-28, closed 2026-09-25."
+  },
+  {
+   "id": "LI-NCR-0009",
+   "text": "Cover to reinforcement below specification at External works and landscaping. Status closed, issued 2026-10-12, due 2026-10-30."
+  },
+  {
+   "id": "LI-NCR-0011",
+   "text": "Damaged edge protection at External works and landscaping. Status open, issued 2026-11-10, due 2026-11-20."
+  },
+  {
+   "id": "LI-SUB-0130",
+   "text": "Method statement for External works and landscaping, revision 2. Status pending review, issued 2026-11-23, due 2026-12-07."
+  },
+  {
+   "id": "LI-VOP-V04",
+   "text": "Lobby flooring upgraded to natural stone. Status pending, issued 2026-10-19."
+  }
+ ],
+ "quotes": {
+  "LI-RFI-0088": "Setting-out detail at External works and landscaping. Status open, issued 2026-10-26, due 2026-11-09.",
+  "LI-RFI-0071": "Embedded items at External works and landscaping. Status closed, issued 2026-09-14, due 2026-09-28, closed 2026-09-25.",
+  "LI-NCR-0009": "Cover to reinforcement below specification at External works and landscaping. Status closed, issued 2026-10-12, due 2026-10-30.",
+  "LI-NCR-0011": "Damaged edge protection at External works and landscaping. Status open, issued 2026-11-10, due 2026-11-20.",
+  "LI-SUB-0130": "Method statement for External works and landscaping, revision 2. Status pending review, issued 2026-11-23, due 2026-12-07.",
+  "LI-VOP-V04": "Lobby flooring upgraded to natural stone. Status pending, issued 2026-10-19."
+ },
+ "expected_deliverables": [
+  {
+   "item": "As-built survey of External works and landscaping",
+   "source": "LI-EXTERNAL start-up note",
+   "found_doc_id": null
+  }
+ ]
+}

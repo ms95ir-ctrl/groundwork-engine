@@ -1,0 +1,55 @@
+{
+ "project": "Nordtor Stormwater Upgrade",
+ "topic": "What was agreed about the client-requested widening of the access road?",
+ "as_of": "2026-11-30",
+ "documents": [
+  {
+   "id": "NO-LET-0301",
+   "date": "2026-07-20",
+   "kind": "letter",
+   "text": "We propose to carry out the client-requested widening of the access road and ask for the Engineer's instruction. Our price follows."
+  },
+  {
+   "id": "NO-MOM-0009",
+   "date": "2026-07-27",
+   "kind": "minutes",
+   "text": "Agreed in principle: the client-requested widening of the access road goes ahead, subject to the Engineer's written instruction and a priced offer under VOB/B § 2 (6)."
+  },
+  {
+   "id": "NO-EML-0233",
+   "date": "2026-07-29",
+   "kind": "email",
+   "text": "Please send the priced offer for the client-requested widening of the access road. No instruction is given until we have reviewed it."
+  },
+  {
+   "id": "NO-EML-0251",
+   "date": "2026-08-05",
+   "kind": "email",
+   "text": "We will start the client-requested widening of the access road on Monday, as agreed at Progress Meeting 9."
+  }
+ ],
+ "replay": {
+  "classification": [
+   {
+    "id": "NO-LET-0301",
+    "class": "proposal",
+    "quote": "We propose to carry out the client-requested widening of the access road and ask for the Engineer's instruction."
+   },
+   {
+    "id": "NO-MOM-0009",
+    "class": "in_principle",
+    "quote": "Agreed in principle: the client-requested widening of the access road goes ahead, subject to the Engineer's written instruction and a priced offer under VOB/B § 2 (6)."
+   },
+   {
+    "id": "NO-EML-0233",
+    "class": "qualification",
+    "quote": "Please send the priced offer for the client-requested widening of the access road."
+   },
+   {
+    "id": "NO-EML-0251",
+    "class": "statement_of_intent",
+    "quote": "We will start the client-requested widening of the access road on Monday, as agreed at Progress Meeting 9."
+   }
+  ]
+ }
+}

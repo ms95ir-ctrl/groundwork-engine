@@ -40,6 +40,11 @@ def _proposal(ctx: RunContext, name: str, data) -> dict:
             out = None
     if isinstance(out, dict) and isinstance(out.get(key), list):
         return {"source": "model", "draft": text, **out}
+    rp = ((ctx.input or {}).get("replay") or {}).get(name)
+    if rp is not None:  # a project run carries its own code-built proposal; the demo's answer is never used on it
+        ctx.finding(Finding("info", f"Demo mode: project replay proposal for {name}",
+                            "No model JSON was returned; the project's code-built proposal was used. Code checks it the same way."))
+        return {"source": "replay", "draft": text, **rp}
     ctx.finding(Finding("info", f"Demo mode: canned proposal for {name}",
                         "No model JSON was returned; the canned answer for the synthetic minutes was used. Code checks it the same way."))
     return {"source": "canned", "draft": text, **CANNED[name]}

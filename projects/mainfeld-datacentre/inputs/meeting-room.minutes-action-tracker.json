@@ -1,0 +1,94 @@
+{
+ "project": "Mainfeld Data Centre FRA-M1",
+ "as_of": "2026-11-30",
+ "minutes": {
+  "id": "MA-MOM-0012",
+  "date": "2026-11-02",
+  "chair": "Frauke Thalberg",
+  "text": "Action 12.1 — Contractor to issue the revised method statement for Precast frame erection by 2026-11-09.\nAction 12.2 — Engineer to confirm the instruction for temporary power generation while the grid connection is late by 2026-11-13.\nAction 12.3 — Client to give a decision on client change to the ups topology (distributed redundant) by 2026-11-16.\nAction 12.4 — Contractor to close out NCR-MA-0007 at Reinforcement to in-situ works by 2026-11-06.\nAction 12.5 — Contractor to issue the next interim payment application by 2026-12-04.\nItem 6.2 (discussion only, not listed under Actions): The weather outlook for December was discussed."
+ },
+ "documents": [
+  {
+   "id": "MA-LET-0412",
+   "date": "2026-11-06",
+   "kind": "letter",
+   "text": "Please find attached the revised method statement for Precast frame erection, issued in response to Action 12.1 of Progress Meeting 12."
+  },
+  {
+   "id": "MA-LET-0419",
+   "date": "2026-11-18",
+   "kind": "letter",
+   "text": "We confirm the instruction for temporary power generation while the grid connection is late, in response to Action 12.2."
+  },
+  {
+   "id": "MA-NCR-0007",
+   "date": "2026-11-30",
+   "kind": "register",
+   "text": "MA-NCR-0007 at Reinforcement to in-situ works, status open, target close 2026-11-06."
+  }
+ ],
+ "replay": {
+  "read_minutes": {
+   "actions": [
+    {
+     "id": "12.1",
+     "owner": "Contractor",
+     "due": "2026-11-09",
+     "quote": "Contractor to issue the revised method statement for Precast frame erection by 2026-11-09."
+    },
+    {
+     "id": "12.2",
+     "owner": "Engineer",
+     "due": "2026-11-13",
+     "quote": "Engineer to confirm the instruction for temporary power generation while the grid connection is late by 2026-11-13."
+    },
+    {
+     "id": "12.3",
+     "owner": "Client",
+     "due": "2026-11-16",
+     "quote": "Client to give a decision on client change to the ups topology (distributed redundant) by 2026-11-16."
+    },
+    {
+     "id": "12.4",
+     "owner": "Contractor",
+     "due": "2026-11-06",
+     "quote": "Contractor to close out NCR-MA-0007 at Reinforcement to in-situ works by 2026-11-06."
+    },
+    {
+     "id": "12.5",
+     "owner": "Contractor",
+     "due": "2026-12-04",
+     "quote": "Contractor to issue the next interim payment application by 2026-12-04."
+    }
+   ],
+   "skipped": [
+    {
+     "item": "6.2",
+     "reason": "discussion only: no owner, no due date"
+    }
+   ]
+  },
+  "match_replies": {
+   "matches": [
+    {
+     "action_id": "12.1",
+     "doc_id": "MA-LET-0412",
+     "completes": true,
+     "quote": "Please find attached the revised method statement for Precast frame erection, issued in response to Action 12.1 of Progress Meeting 12."
+    },
+    {
+     "action_id": "12.2",
+     "doc_id": "MA-LET-0419",
+     "completes": true,
+     "quote": "We confirm the instruction for temporary power generation while the grid connection is late, in response to Action 12.2."
+    },
+    {
+     "action_id": "12.4",
+     "doc_id": "MA-NCR-0007",
+     "completes": false,
+     "quote": "status open, target close 2026-11-06"
+    }
+   ]
+  }
+ }
+}

@@ -90,6 +90,18 @@ PLANTS: dict[str, list[dict]] = {
          "what": "Story: the event holds N012 back for 18 working days", "expect": "Impacted completion 18 working days after planned"},
         {"tool": "contracts.delay-claim-build-up", "id": "DC2", "kind": "records_short", "days": 5,
          "what": "Standing-plant records exist for only 5 of the 18 days claimed", "expect": "site records for"},
+        {"tool": "meeting-room.decision-trail", "id": "DT1", "kind": "no_instruction",
+         "what": "Access road widening: agreed in principle and the contractor says it will start, but no written instruction exists", "expect": "Missing class the director would expect: Written instruction"},
+        {"tool": "meeting-room.minutes-action-tracker", "id": "MA1", "kind": "no_reply",
+         "what": "Action 12.3 (client decision on the disputed change) has no reply", "expect": "Action 12.3 open and overdue 14 days"},
+        {"tool": "meeting-room.minutes-action-tracker", "id": "MA2", "kind": "reply_not_complete",
+         "what": "Action 12.4: the NCR register still shows the item open", "expect": "Action 12.4 open and overdue 24 days"},
+        {"tool": "meeting-room.handover-pack", "id": "HP1", "kind": "overdue",
+         "what": "An RFI 21 days past its due date goes with the package", "expect": "NO-RFI-0088 overdue 21 days"},
+        {"tool": "meeting-room.handover-pack", "id": "HP2", "kind": "closed_no_date",
+         "what": "An NCR is marked closed but has no close date", "expect": "Closed item NO-NCR-0009"},
+        {"tool": "meeting-room.handover-pack", "id": "HP3", "kind": "deliverable_missing",
+         "what": "The as-built survey of the package is expected but not in the file", "expect": "Expected document not found: As-built survey"},
         {"tool": "planner.monthly-update-review", "id": "MU1", "kind": "out_of_sequence", "act": "N018",
          "what": "Waterproofing N018 reported as started before roof slab N017 has finished", "expect": "N018 progress is out of sequence"},
         {"tool": "planner.monthly-update-review", "id": "MU2", "kind": "key_date_slip", "act": "N063",
@@ -153,6 +165,18 @@ PLANTS: dict[str, list[dict]] = {
          "what": "Story: the event holds L040 back for 12 working days", "expect": "Impacted completion 12 working days after planned"},
         {"tool": "contracts.delay-claim-build-up", "id": "DC2", "kind": "records_short", "days": 4,
          "what": "Standing-plant records exist for only 4 of the 12 days claimed", "expect": "site records for"},
+        {"tool": "meeting-room.decision-trail", "id": "DT1", "kind": "no_minutes",
+         "what": "Layout change: the instruction is on file, but the minutes that discussed it are not in the set", "expect": "No minutes in the set"},
+        {"tool": "meeting-room.minutes-action-tracker", "id": "MA1", "kind": "no_reply",
+         "what": "Action 12.3 (client decision on the disputed change) has no reply", "expect": "Action 12.3 open and overdue 14 days"},
+        {"tool": "meeting-room.minutes-action-tracker", "id": "MA2", "kind": "reply_not_complete",
+         "what": "Action 12.4: the NCR register still shows the item open", "expect": "Action 12.4 open and overdue 24 days"},
+        {"tool": "meeting-room.handover-pack", "id": "HP1", "kind": "overdue",
+         "what": "An RFI 21 days past its due date goes with the package", "expect": "LI-RFI-0088 overdue 21 days"},
+        {"tool": "meeting-room.handover-pack", "id": "HP2", "kind": "closed_no_date",
+         "what": "An NCR is marked closed but has no close date", "expect": "Closed item LI-NCR-0009"},
+        {"tool": "meeting-room.handover-pack", "id": "HP3", "kind": "deliverable_missing",
+         "what": "The as-built survey of the package is expected but not in the file", "expect": "Expected document not found: As-built survey"},
         {"tool": "planner.monthly-update-review", "id": "MU1", "kind": "out_of_sequence", "act": "L045",
          "what": "Floor finishes L045 reported as started before raised floor L042 has finished", "expect": "L045 progress is out of sequence"},
         {"tool": "planner.monthly-update-review", "id": "MU2", "kind": "key_date_slip", "act": "L062",
@@ -216,6 +240,18 @@ PLANTS: dict[str, list[dict]] = {
          "what": "Story: the event holds M004 back for 6 working days", "expect": "Impacted completion 6 working days after planned"},
         {"tool": "contracts.delay-claim-build-up", "id": "DC2", "kind": "records_short", "days": 2,
          "what": "Standing-plant records exist for only 2 of the 6 days claimed", "expect": "site records for"},
+        {"tool": "meeting-room.decision-trail", "id": "DT1", "kind": "no_instruction",
+         "what": "UPS topology change: agreed in principle and the contractor says it will start, but no written instruction exists", "expect": "Missing class the director would expect: Written instruction"},
+        {"tool": "meeting-room.minutes-action-tracker", "id": "MA1", "kind": "no_reply",
+         "what": "Action 12.3 (client decision on the disputed change) has no reply", "expect": "Action 12.3 open and overdue 14 days"},
+        {"tool": "meeting-room.minutes-action-tracker", "id": "MA2", "kind": "reply_not_complete",
+         "what": "Action 12.4: the NCR register still shows the item open", "expect": "Action 12.4 open and overdue 24 days"},
+        {"tool": "meeting-room.handover-pack", "id": "HP1", "kind": "overdue",
+         "what": "An RFI 21 days past its due date goes with the package", "expect": "MA-RFI-0088 overdue 21 days"},
+        {"tool": "meeting-room.handover-pack", "id": "HP2", "kind": "closed_no_date",
+         "what": "An NCR is marked closed but has no close date", "expect": "Closed item MA-NCR-0009"},
+        {"tool": "meeting-room.handover-pack", "id": "HP3", "kind": "deliverable_missing",
+         "what": "The as-built survey of the package is expected but not in the file", "expect": "Expected document not found: As-built survey"},
         {"tool": "planner.monthly-update-review", "id": "MU1", "kind": "out_of_sequence", "act": "M009",
          "what": "Internal walls M009 reported as started before roof and cladding M008 has finished", "expect": "M009 progress is out of sequence"},
         {"tool": "planner.monthly-update-review", "id": "MU2", "kind": "late_start", "act": "M020",
@@ -1020,6 +1056,104 @@ def delay_claim(pid, f):
                        "normalise": case,
                        "study": {"method": "TIA-single-event-lab-v1", "affected_activities": [{"activity": act, "record": f"SITE-{act}"}],
                                  "questions": ["Is a head-office overhead rate available?", "Are disruption records available?"]}}}
+
+
+# ---- meeting room ---------------------------------------------------------------------------------
+def _mr(f):
+    """Shared bits: prefix, people, the activity in progress (not prelims), a pending and a disputed change."""
+    pr = f["project"]["id"][:2].upper()
+    ppl = f["people"]
+    ip = [a for a in f["activities"] if a["status"] == "in_progress" and a["wbs"] != "Prelims"]
+    ch = f.get("changes", [])
+    pend = next(c for c in ch if c["status"] == "pending")
+    disp = next(c for c in ch if c["status"] == "disputed")
+    return pr, ppl, ip, pend, disp
+
+
+@tool("meeting-room.minutes-action-tracker")
+def minutes(pid, f):
+    """Progress meeting 12 on 2 Nov 2026 (the tool's chair steps are fixed to actions 12.1 and 12.2). 12.1 closed on time,
+    12.2 closed late, 12.3 no reply (plant), 12.4 reply says still open (plant), 12.5 not yet due."""
+    pr, ppl, ip, pend, disp = _mr(f)
+    eng, cl = ppl[4], ppl[5]
+    a1, a4 = ip[0], ip[-1]
+    acts = [("12.1", "Contractor", "2026-11-09", f"Contractor to issue the revised method statement for {a1['name']} by 2026-11-09."),
+            ("12.2", "Engineer", "2026-11-13", f"Engineer to confirm the instruction for {pend['title'].lower()} by 2026-11-13."),
+            ("12.3", "Client", "2026-11-16", f"Client to give a decision on {disp['title'].lower()} by 2026-11-16."),
+            ("12.4", "Contractor", "2026-11-06", f"Contractor to close out NCR-{pr}-0007 at {a4['name']} by 2026-11-06."),
+            ("12.5", "Contractor", "2026-12-04", "Contractor to issue the next interim payment application by 2026-12-04.")]
+    mid = f"{pr}-MOM-0012"
+    text = "\n".join(f"Action {i} \u2014 {q}" for i, _o, _d, q in acts) + \
+        "\nItem 6.2 (discussion only, not listed under Actions): The weather outlook for December was discussed."
+    docs = [{"id": f"{pr}-LET-0412", "date": "2026-11-06", "kind": "letter",
+             "text": f"Please find attached the revised method statement for {a1['name']}, issued in response to Action 12.1 of Progress Meeting 12."},
+            {"id": f"{pr}-LET-0419", "date": "2026-11-18", "kind": "letter",
+             "text": f"We confirm the instruction for {pend['title'].lower()}, in response to Action 12.2."},
+            {"id": f"{pr}-NCR-0007", "date": "2026-11-30", "kind": "register",
+             "text": f"{pr}-NCR-0007 at {a4['name']}, status open, target close 2026-11-06."}]
+    matches = [{"action_id": "12.1", "doc_id": docs[0]["id"], "completes": True, "quote": docs[0]["text"]},
+               {"action_id": "12.2", "doc_id": docs[1]["id"], "completes": True, "quote": docs[1]["text"]},
+               {"action_id": "12.4", "doc_id": docs[2]["id"], "completes": False, "quote": "status open, target close 2026-11-06"}]
+    return {"project": f["project"]["name"], "as_of": f["status_at_data_date"]["data_date"],
+            "minutes": {"id": mid, "date": "2026-11-02", "chair": eng["name"], "text": text}, "documents": docs,
+            "replay": {"read_minutes": {"actions": [{"id": i, "owner": o, "due": d, "quote": q} for i, o, d, q in acts],
+                                        "skipped": [{"item": "6.2", "reason": "discussion only: no owner, no due date"}]},
+                       "match_replies": {"matches": matches}}}
+
+
+@tool("meeting-room.decision-trail")
+def trail(pid, f):
+    """What was agreed about the disputed change? Nordtor and Mainfeld: in-principle agreement plus the contractor's
+    statement of intent, no written instruction (plant). Lindenhof: instruction on file but no minutes in the set (plant)."""
+    pr, ppl, ip, pend, disp = _mr(f)
+    t = disp["title"].lower()
+    p = plants(pid, "meeting-room.decision-trail")[0]
+    d0 = D(disp["instructed"])
+    day = lambda n: add_wd(d0, n).isoformat()
+    docs, cls = [], []
+
+    def add(i, date, kind, text, c, quote=None):
+        docs.append({"id": i, "date": date, "kind": kind, "text": text})
+        cls.append({"id": i, "class": c, "quote": quote or text.split(". ")[0] + ("" if text.split(". ")[0].endswith(".") else ".")})
+    add(f"{pr}-LET-0{300 + 1}", day(-10), "letter", f"We propose to carry out the {t} and ask for the Engineer's instruction. Our price follows.", "proposal")
+    if p["kind"] == "no_instruction":
+        add(f"{pr}-MOM-0009", day(-5), "minutes", f"Agreed in principle: the {t} goes ahead, subject to the Engineer's written instruction and a priced offer under VOB/B \u00a7 2 (6).", "in_principle",
+            f"Agreed in principle: the {t} goes ahead, subject to the Engineer's written instruction and a priced offer under VOB/B \u00a7 2 (6).")
+        add(f"{pr}-EML-0233", day(-3), "email", f"Please send the priced offer for the {t}. No instruction is given until we have reviewed it.", "qualification")
+        add(f"{pr}-EML-0251", day(2), "email", f"We will start the {t} on Monday, as agreed at Progress Meeting 9.", "statement_of_intent")
+    else:
+        add(f"{pr}-INS-0014", day(-4), "instruction", f"You are instructed to carry out the {t} under VOB/B \u00a7 1 (4). The price is to be agreed under \u00a7 2 (6).", "instruction")
+        add(f"{pr}-EML-0240", day(-2), "email", f"We confirm receipt of instruction {pr}-INS-0014 for the {t}. Work starts on Monday.", "confirmation")
+    return {"project": f["project"]["name"], "topic": f"What was agreed about the {t}?", "as_of": f["status_at_data_date"]["data_date"],
+            "documents": docs, "replay": {"classification": cls}}
+
+
+@tool("meeting-room.handover-pack")
+def handover(pid, f):
+    """The site manager hands one package to the planner. Plants: an RFI 21+ days overdue, an NCR marked closed with no
+    close date, and an as-built record that is expected but not in the file."""
+    pr, ppl, ip, pend, disp = _mr(f)
+    a = ip[-1]
+    pkg = f"{pr}-{a['wbs'].upper().replace(' ', '-')}"
+    rows = {
+        "RFI": [(f"{pr}-RFI-0088", f"Setting-out detail at {a['name']}", "open", "2026-10-26", "2026-11-09", None, "Engineer"),
+                (f"{pr}-RFI-0071", f"Embedded items at {a['name']}", "closed", "2026-09-14", "2026-09-28", "2026-09-25", "Engineer")],
+        "NCR": [(f"{pr}-NCR-0009", f"Cover to reinforcement below specification at {a['name']}", "closed", "2026-10-12", "2026-10-30", None, "Contractor"),
+                (f"{pr}-NCR-0011", f"Damaged edge protection at {a['name']}", "open", "2026-11-10", "2026-11-20", None, "Contractor")],
+        "Submittal": [(f"{pr}-SUB-0130", f"Method statement for {a['name']}, revision 2", "pending review", "2026-11-23", "2026-12-07", None, "Engineer review")],
+        "Variation proposal": [(f"{pr}-VOP-{pend['id']}", pend["title"], "pending", pend["instructed"], None, None, "Engineer")],
+    }
+    regs, documents, quotes = {}, [], {}
+    for reg, rs in rows.items():
+        regs[reg] = []
+        for i, title, st, iss, due, clo, own in rs:
+            regs[reg].append({"id": i, "title": title, "status": st, "issued": iss, "due": due, "closed_on": clo, "owner": own, "package": pkg})
+            txt = f"{title}. Status {st}, issued {iss}" + (f", due {due}" if due else "") + (f", closed {clo}" if clo else "") + "."
+            documents.append({"id": i, "text": txt})
+            quotes[i] = txt
+    return {"project": f["project"]["name"], "package": pkg, "outgoing": ppl[1]["name"], "incoming": ppl[3]["name"],
+            "as_of": f["status_at_data_date"]["data_date"], "registers": regs, "documents": documents, "quotes": quotes,
+            "expected_deliverables": [{"item": f"As-built survey of {a['name']}", "source": f"{pkg} start-up note", "found_doc_id": None}]}
 
 
 # ---- write --------------------------------------------------------------------------------------

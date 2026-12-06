@@ -32,5 +32,11 @@ Written from projects/_build/inputs.py (PLANTS) before the tools run. Each tool 
 | contracts.notice-deadline-tracking | NT1 | Late layout drawings from the client: no notice of hindrance sent | EV-01: no notice on file |
 | contracts.delay-claim-build-up | DC1 | Story: the event holds L040 back for 12 working days | Impacted completion 12 working days after planned |
 | contracts.delay-claim-build-up | DC2 | Standing-plant records exist for only 4 of the 12 days claimed | site records for |
+| meeting-room.decision-trail | DT1 | Layout change: the instruction is on file, but the minutes that discussed it are not in the set | No minutes in the set |
+| meeting-room.minutes-action-tracker | MA1 | Action 12.3 (client decision on the disputed change) has no reply | Action 12.3 open and overdue 14 days |
+| meeting-room.minutes-action-tracker | MA2 | Action 12.4: the NCR register still shows the item open | Action 12.4 open and overdue 24 days |
+| meeting-room.handover-pack | HP1 | An RFI 21 days past its due date goes with the package | LI-RFI-0088 overdue 21 days |
+| meeting-room.handover-pack | HP2 | An NCR is marked closed but has no close date | Closed item LI-NCR-0009 |
+| meeting-room.handover-pack | HP3 | The as-built survey of the package is expected but not in the file | Expected document not found: As-built survey |
 | planner.monthly-update-review | MU1 | Floor finishes L045 reported as started before raised floor L042 has finished | L045 progress is out of sequence |
 | planner.monthly-update-review | MU2 | Story: facade supplier late, drywall slowed by layout change | completion L062 forecast after the key date |
