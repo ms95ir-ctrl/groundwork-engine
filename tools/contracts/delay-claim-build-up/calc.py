@@ -122,7 +122,9 @@ def schedule(acts: list[dict], withheld: str | None = None, release: date | None
         if aid in out:
             return out[aid]
         a = byid[aid]
-        if a["preds"]:
+        if a["preds"] and a["dur"] == 0:  # a finish milestone falls on the day its last predecessor ends (as P6 reads it)
+            s = max(go(p)[1] for p in a["preds"])
+        elif a["preds"]:
             s = max(day_after_wd(go(p)[1]) for p in a["preds"])
         else:
             s = next_wd(a["planned_start"])

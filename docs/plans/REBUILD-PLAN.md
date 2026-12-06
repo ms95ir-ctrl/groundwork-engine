@@ -62,7 +62,7 @@ How it works: `projects/_build/<project>.py` → `facts.yaml` (code computes dat
 | meeting-room.decision-trail | ✅ | ✅ 3/3 | trail about each project's disputed change; Lindenhof has the instruction but no minutes |
 | meeting-room.handover-pack | ✅ | ✅ 9/9 | "Early warning" register reported missing: VOB/B has none (NEC term); leave or rename in R5 |
 
-**All 18 tools run on all 3 projects (54 runs) with their plants found.** Still open for R2's "done when": a short sense check written per run.
+**All 18 tools run on all 3 projects (54 runs) with their plants found.** Sense check: `projects/SENSE-CHECK.md` (per-run lists in `projects/<id>/RUNS.md`). R2 is done except open item 1 there: the Mainfeld programme must carry the transformer delivery so the planner tools see the slip.
 
 ## Open questions
 

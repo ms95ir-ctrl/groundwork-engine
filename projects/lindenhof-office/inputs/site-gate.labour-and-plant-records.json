@@ -1,12 +1,42 @@
 {
  "project": "Lindenhof Office Building",
- "labour_csv": "date,party,trade,activity,people,hours_each\n2026-11-23,Asmus Hochbau GmbH,General operatives,Screed,4,8\n2026-11-23,Grünbau Hollmann GmbH,Landscapers,External works and landscaping,4,8\n2026-11-24,Dachbau Liebig GmbH,Roofers,Roofing and green roof,5,8\n2026-11-24,Asmus Hochbau GmbH,General operatives,Screed,4,8\n2026-11-24,Grünbau Hollmann GmbH,Landscapers,External works and landscaping,4,8\n2026-11-25,Dachbau Liebig GmbH,Roofers,Roofing and green roof,5,8\n2026-11-25,Asmus Hochbau GmbH,General operatives,Screed,4,8\n2026-11-25,Grünbau Hollmann GmbH,Landscapers,External works and landscaping,4,\n2026-11-26,Dachbau Liebig GmbH,Roofers,Roofing and green roof,5,8\n2026-11-26,Asmus Hochbau GmbH,General operatives,Screed,4,8\n2026-11-26,Grünbau Hollmann GmbH,Landscapers,External works and landscaping,4,8\n2026-11-27,Dachbau Liebig GmbH,Roofers,Roofing and green roof,5,8\n2026-11-27,Asmus Hochbau GmbH,General operatives,Screed,4,8\n2026-11-27,Grünbau Hollmann GmbH,Landscapers,External works and landscaping,4,8\n",
+ "labour_csv": "date,party,trade,activity,people,hours_each\n2026-11-23,Dachbau Liebig GmbH,Roofers,Roofing and green roof,5,8\n2026-11-23,Asmus Hochbau GmbH,General operatives,Screed,4,8\n2026-11-23,Grünbau Hollmann GmbH,Landscapers,External works and landscaping,4,8\n2026-11-24,Dachbau Liebig GmbH,Roofers,Roofing and green roof,5,8\n2026-11-24,Asmus Hochbau GmbH,General operatives,Screed,4,8\n2026-11-24,Grünbau Hollmann GmbH,Landscapers,External works and landscaping,4,8\n2026-11-25,Dachbau Liebig GmbH,Roofers,Roofing and green roof,5,8\n2026-11-25,Asmus Hochbau GmbH,General operatives,Screed,4,8\n2026-11-25,Grünbau Hollmann GmbH,Landscapers,External works and landscaping,4,\n2026-11-26,Dachbau Liebig GmbH,Roofers,Roofing and green roof,5,8\n2026-11-26,Asmus Hochbau GmbH,General operatives,Screed,4,8\n2026-11-26,Grünbau Hollmann GmbH,Landscapers,External works and landscaping,4,8\n2026-11-27,Dachbau Liebig GmbH,Roofers,Roofing and green roof,5,8\n2026-11-27,Asmus Hochbau GmbH,General operatives,Screed,4,8\n2026-11-27,Grünbau Hollmann GmbH,Landscapers,External works and landscaping,4,8\n",
  "plant_csv": "date,party,plant,activity,operating_h,idle_h,idle_reason\n2026-11-23,Grünbau Hollmann GmbH,Mini excavator,External works and landscaping,8,0,\n2026-11-24,Grünbau Hollmann GmbH,Mini excavator,External works and landscaping,8,0,\n2026-11-25,Grünbau Hollmann GmbH,Mini excavator,External works and landscaping,8,0,\n2026-11-26,Grünbau Hollmann GmbH,Mini excavator,External works and landscaping,8,0,\n2026-11-27,Grünbau Hollmann GmbH,Mini excavator,External works and landscaping,6,2,rain\n",
- "quantities_csv": "activity,actual_qty,unit\nScreed,1300.0,m2\nExternal works and landscaping,308.8,m2\nRoofing and green roof,315.0,m2\n",
- "dailies_csv": "date,signed,people,labour_h,plant_op_h,plant_idle_h,delay_h,delay_notes\n2026-11-23,yes,8,64,8,0,0,\"\"\n2026-11-24,yes,19,152,8,0,0,\"\"\n2026-11-25,yes,13,104,8,0,0,\"\"\n2026-11-26,yes,13,104,8,0,0,\"\"\n2026-11-27,yes,13,104,6,2,2,\"Mini excavator idle 2 h rain\"\n",
- "plan_csv": "period_start,period_end,activity,zone,planned_qty,unit\n2026-11-23,2026-11-27,Screed,Fit-out,1300.0,m2\n2026-11-23,2026-11-27,External works and landscaping,External,325.0,m2\n2026-11-23,2026-11-27,Roofing and green roof,Envelope,420.0,m2\n",
- "photos_csv": "date,photo_id,named_in,caption_as_filed\n2026-11-23,PHOTO-112301,DSR-2026-11-23,Screed\n2026-11-23,PHOTO-112302,DSR-2026-11-23,External works and landscaping\n2026-11-24,PHOTO-112401,DSR-2026-11-24,Roofing and green roof\n2026-11-24,PHOTO-112402,DSR-2026-11-24,Screed\n2026-11-25,PHOTO-112501,DSR-2026-11-25,Roofing and green roof\n2026-11-25,PHOTO-112502,DSR-2026-11-25,Screed\n2026-11-26,PHOTO-112601,DSR-2026-11-26,Roofing and green roof\n2026-11-26,PHOTO-112602,DSR-2026-11-26,Screed\n2026-11-27,PHOTO-112701,DSR-2026-11-27,Roofing and green roof\n2026-11-27,PHOTO-112702,DSR-2026-11-27,Screed\n",
+ "quantities_csv": "activity,actual_qty,unit\nRoofing and green roof,399.0,m2\nScreed,1300.0,m2\nExternal works and landscaping,308.8,m2\n",
+ "dailies_csv": "date,signed,people,labour_h,plant_op_h,plant_idle_h,delay_h,delay_notes\n2026-11-23,yes,13,104,8,0,0,\"\"\n2026-11-24,yes,19,152,8,0,0,\"\"\n2026-11-25,yes,13,104,8,0,0,\"\"\n2026-11-26,yes,13,104,8,0,0,\"\"\n2026-11-27,yes,13,104,6,2,2,\"Mini excavator idle 2 h rain\"\n",
+ "plan_csv": "period_start,period_end,activity,zone,planned_qty,unit\n2026-11-23,2026-11-27,Roofing and green roof,Envelope,420.0,m2\n2026-11-23,2026-11-27,Screed,Fit-out,1300.0,m2\n2026-11-23,2026-11-27,External works and landscaping,External,325.0,m2\n",
+ "photos_csv": "date,photo_id,named_in,caption_as_filed\n2026-11-23,PHOTO-112301,DSR-2026-11-23,Roofing and green roof\n2026-11-23,PHOTO-112302,DSR-2026-11-23,Screed\n2026-11-24,PHOTO-112401,DSR-2026-11-24,Roofing and green roof\n2026-11-24,PHOTO-112402,DSR-2026-11-24,Screed\n2026-11-25,PHOTO-112501,DSR-2026-11-25,Roofing and green roof\n2026-11-25,PHOTO-112502,DSR-2026-11-25,Screed\n2026-11-26,PHOTO-112601,DSR-2026-11-26,Roofing and green roof\n2026-11-26,PHOTO-112602,DSR-2026-11-26,Screed\n2026-11-27,PHOTO-112701,DSR-2026-11-27,Roofing and green roof\n2026-11-27,PHOTO-112702,DSR-2026-11-27,Screed\n",
  "quantities": [
+  {
+   "date": "2026-11-23",
+   "activity": "Roofing and green roof",
+   "qty": "84.0",
+   "unit": "m2"
+  },
+  {
+   "date": "2026-11-24",
+   "activity": "Roofing and green roof",
+   "qty": "84.0",
+   "unit": "m2"
+  },
+  {
+   "date": "2026-11-25",
+   "activity": "Roofing and green roof",
+   "qty": "84.0",
+   "unit": "m2"
+  },
+  {
+   "date": "2026-11-26",
+   "activity": "Roofing and green roof",
+   "qty": "84.0",
+   "unit": "m2"
+  },
+  {
+   "date": "2026-11-27",
+   "activity": "Roofing and green roof",
+   "qty": "63.0",
+   "unit": "m2"
+  },
   {
    "date": "2026-11-23",
    "activity": "Screed",
@@ -65,30 +95,6 @@
    "date": "2026-11-27",
    "activity": "External works and landscaping",
    "qty": "48.8",
-   "unit": "m2"
-  },
-  {
-   "date": "2026-11-24",
-   "activity": "Roofing and green roof",
-   "qty": "84.0",
-   "unit": "m2"
-  },
-  {
-   "date": "2026-11-25",
-   "activity": "Roofing and green roof",
-   "qty": "84.0",
-   "unit": "m2"
-  },
-  {
-   "date": "2026-11-26",
-   "activity": "Roofing and green roof",
-   "qty": "84.0",
-   "unit": "m2"
-  },
-  {
-   "date": "2026-11-27",
-   "activity": "Roofing and green roof",
-   "qty": "63.0",
    "unit": "m2"
   }
  ],

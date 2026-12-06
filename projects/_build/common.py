@@ -114,7 +114,9 @@ def _forward(acts: list[Act], start: dt.date, actual: bool) -> dict[str, tuple[d
                 es = add_wd(es, a.late_start)
             dur = a.dur + (a.overrun if actual else 0)
             ef = es if dur <= 1 else add_wd(es, dur - 1)
-            if a.milestone:
+            if a.milestone and a.preds:  # a finish milestone falls on the day its last predecessor ends (as P6 and the tools read it)
+                es = ef = max(out[p][1] for p in a.preds)
+            elif a.milestone:
                 ef = es
             out[a.id] = (es, ef)
             done.add(a.id)

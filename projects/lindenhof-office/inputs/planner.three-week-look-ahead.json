@@ -2,7 +2,7 @@
  "project": "Lindenhof Office Building (fictional)",
  "data_date": "2026-11-30",
  "lookahead_weeks": 3,
- "key_date": "2027-08-02",
+ "key_date": "2027-07-30",
  "capacity_crew_days_per_week": {
   "Site management": 5,
   "Logistics": 5,
@@ -37,7 +37,7 @@
    "remaining_wd": 139,
    "early_start": "2025-09-22",
    "early_finish": "2027-06-11",
-   "total_float_wd": 21,
+   "total_float_wd": 20,
    "crew": "Site management",
    "material": "As per method statement"
   },
@@ -46,9 +46,9 @@
    "name": "Roofing and green roof",
    "status": "in_progress",
    "milestone": false,
-   "remaining_wd": 20,
-   "early_start": "2026-11-24",
-   "early_finish": "2026-12-28",
+   "remaining_wd": 19,
+   "early_start": "2026-11-23",
+   "early_finish": "2026-12-25",
    "total_float_wd": 120,
    "crew": "Roofing",
    "material": "As per method statement"
@@ -61,7 +61,7 @@
    "remaining_wd": 35,
    "early_start": "2027-04-07",
    "early_finish": "2027-05-25",
-   "total_float_wd": -11,
+   "total_float_wd": -12,
    "crew": "HVAC",
    "material": "Ducts, units"
   },
@@ -73,7 +73,7 @@
    "remaining_wd": 35,
    "early_start": "2027-04-07",
    "early_finish": "2027-05-25",
-   "total_float_wd": -11,
+   "total_float_wd": -12,
    "crew": "Electrical",
    "material": "As per method statement"
   },
@@ -85,7 +85,7 @@
    "remaining_wd": 25,
    "early_start": "2027-05-26",
    "early_finish": "2027-06-29",
-   "total_float_wd": -11,
+   "total_float_wd": -12,
    "crew": "Controls",
    "material": "As per method statement"
   },
@@ -97,7 +97,7 @@
    "remaining_wd": 56,
    "early_start": "2026-11-30",
    "early_finish": "2027-02-09",
-   "total_float_wd": -11,
+   "total_float_wd": -12,
    "crew": "Drywall",
    "material": "Metal studs, plasterboard"
   },
@@ -109,7 +109,7 @@
    "remaining_wd": 39,
    "early_start": "2026-11-30",
    "early_finish": "2027-01-22",
-   "total_float_wd": 66,
+   "total_float_wd": 65,
    "crew": "Flooring",
    "material": null
   },
@@ -121,7 +121,7 @@
    "remaining_wd": 35,
    "early_start": "2027-02-17",
    "early_finish": "2027-04-06",
-   "total_float_wd": -11,
+   "total_float_wd": -12,
    "crew": "Ceilings",
    "material": "Ceiling grid and tiles"
   },
@@ -133,7 +133,7 @@
    "remaining_wd": 30,
    "early_start": "2027-02-17",
    "early_finish": "2027-03-30",
-   "total_float_wd": 54,
+   "total_float_wd": 53,
    "crew": "Joinery",
    "material": "As per method statement"
   },
@@ -145,7 +145,7 @@
    "remaining_wd": 35,
    "early_start": "2027-01-25",
    "early_finish": "2027-03-12",
-   "total_float_wd": 66,
+   "total_float_wd": 65,
    "crew": "Flooring",
    "material": "Floor panels / finishes"
   },
@@ -157,7 +157,7 @@
    "remaining_wd": 35,
    "early_start": "2027-04-07",
    "early_finish": "2027-05-25",
-   "total_float_wd": 14,
+   "total_float_wd": 13,
    "crew": "Painting",
    "material": "As per method statement"
   },
@@ -169,7 +169,7 @@
    "remaining_wd": 25,
    "early_start": "2027-02-17",
    "early_finish": "2027-03-23",
-   "total_float_wd": 59,
+   "total_float_wd": 58,
    "crew": "Plumbing",
    "material": "As per method statement"
   },
@@ -181,7 +181,7 @@
    "remaining_wd": 29,
    "early_start": "2026-11-16",
    "early_finish": "2027-01-08",
-   "total_float_wd": 131,
+   "total_float_wd": 130,
    "crew": "Landscaping",
    "material": "As per method statement"
   },
@@ -193,7 +193,7 @@
    "remaining_wd": 20,
    "early_start": "2027-06-30",
    "early_finish": "2027-07-27",
-   "total_float_wd": -11,
+   "total_float_wd": -12,
    "crew": "Commissioning",
    "material": "As per method statement"
   },
@@ -205,7 +205,7 @@
    "remaining_wd": 15,
    "early_start": "2027-07-28",
    "early_finish": "2027-08-17",
-   "total_float_wd": -11,
+   "total_float_wd": -12,
    "crew": "Site management",
    "material": "As per method statement"
   },
@@ -217,7 +217,7 @@
    "remaining_wd": 0,
    "early_start": "2027-08-17",
    "early_finish": "2027-08-17",
-   "total_float_wd": -11,
+   "total_float_wd": -12,
    "crew": null,
    "material": null
   }
@@ -400,8 +400,8 @@
     "rem": 0,
     "crew": null,
     "material": null,
-    "as": "2026-11-23",
-    "af": "2026-11-23",
+    "as": "2026-11-20",
+    "af": "2026-11-20",
     "kind": "ms",
     "finMs": true
    },
@@ -432,10 +432,10 @@
     "name": "Roofing and green roof",
     "dur": 25,
     "status": "ip",
-    "rem": 20,
+    "rem": 19,
     "crew": "Roofing",
     "material": "As per method statement",
-    "as": "2026-11-24",
+    "as": "2026-11-23",
     "material_on_site": true
    },
    {
@@ -628,7 +628,7 @@
     "finMs": true,
     "cstr": {
      "k": "FB",
-     "d": "2027-08-02",
+     "d": "2027-07-30",
      "hard": true,
      "code": "FNLT"
     }

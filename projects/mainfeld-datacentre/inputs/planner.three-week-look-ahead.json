@@ -2,7 +2,7 @@
  "project": "Mainfeld Data Centre FRA-M1 (fictional)",
  "data_date": "2026-11-30",
  "lookahead_weeks": 3,
- "key_date": "2028-03-22",
+ "key_date": "2028-03-21",
  "capacity_crew_days_per_week": {
   "Site management": 5,
   "Earthworks": 5,
@@ -770,7 +770,7 @@
     "finMs": true,
     "cstr": {
      "k": "FB",
-     "d": "2028-03-22",
+     "d": "2028-03-21",
      "hard": true,
      "code": "FNLT"
     }
