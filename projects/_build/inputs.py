@@ -68,6 +68,18 @@ PLANTS: dict[str, list[dict]] = {
          "what": "Thursday's daily report was never signed", "expect": "no signed daily"},
         {"tool": "site-gate.weekly-progress-report", "id": "WP2", "kind": "unit_mismatch", "act": "N040", "day": 0, "unit": "m2",
          "what": "Monday's quantity for N040 entered in m2 instead of m", "expect": "unit mismatch"},
+        {"tool": "buyer.procurement-schedule", "id": "PS1", "kind": "order_overdue", "package": "PKG-ME-01",
+         "what": "Penstocks not yet ordered although the order-by date has passed", "expect": "PKG-ME-01: order-by date passed"},
+        {"tool": "buyer.procurement-schedule", "id": "PS2", "kind": "leads_assumed", "package": "PKG-VX-01",
+         "what": "Vortex valve lead times not confirmed by the supplier", "expect": "PKG-VX-01: lead times assumed"},
+        {"tool": "buyer.quote-levelling", "id": "QL1", "kind": "excluded", "quoter": "Fertigteile Brandau", "item": "PM-05",
+         "what": "The cheapest quoter excludes the chamber design", "expect": "PM-05"},
+        {"tool": "buyer.quote-levelling", "id": "QL2", "kind": "qty_short", "quoter": "Schachtbau Lindner", "item": "PM-01", "qty": 22,
+         "what": "One quoter priced 22 DN 1000 manholes instead of 26", "expect": "PM-01"},
+        {"tool": "buyer.po-invoice-matching", "id": "PO1", "kind": "price_up", "delivery": 2, "line": "L1", "rate": 212.0,
+         "what": "Second invoice charges ready-mix at 212.00 instead of the ordered 198.00", "expect": "price differs from PO on L1"},
+        {"tool": "buyer.po-invoice-matching", "id": "PO2", "kind": "qty_over", "delivery": 4, "line": "L1", "extra": 18.0,
+         "what": "Last invoice bills 18 m3 more concrete than was delivered", "expect": "invoiced quantity above remaining on L1"},
         {"tool": "planner.monthly-update-review", "id": "MU1", "kind": "out_of_sequence", "act": "N018",
          "what": "Waterproofing N018 reported as started before roof slab N017 has finished", "expect": "N018 progress is out of sequence"},
         {"tool": "planner.monthly-update-review", "id": "MU2", "kind": "key_date_slip", "act": "N063",
@@ -109,6 +121,18 @@ PLANTS: dict[str, list[dict]] = {
          "what": "Thursday's daily report was never signed", "expect": "no signed daily"},
         {"tool": "site-gate.weekly-progress-report", "id": "WP2", "kind": "unit_mismatch", "act": "L050", "day": 0, "unit": "m3",
          "what": "Monday's quantity for L050 entered in m3 instead of m2", "expect": "unit mismatch"},
+        {"tool": "buyer.procurement-schedule", "id": "PS1", "kind": "order_overdue", "package": "PKG-LF-01",
+         "what": "Lifts not yet ordered although the order-by date has passed", "expect": "PKG-LF-01: order-by date passed"},
+        {"tool": "buyer.procurement-schedule", "id": "PS2", "kind": "leads_assumed", "package": "PKG-DR-01",
+         "what": "Door set lead times not confirmed by the supplier", "expect": "PKG-DR-01: lead times assumed"},
+        {"tool": "buyer.quote-levelling", "id": "QL1", "kind": "silent", "quoter": "Innenwand Kühn", "item": "DW-03",
+         "what": "The cheapest quoter is silent on fire stopping", "expect": "DW-03"},
+        {"tool": "buyer.quote-levelling", "id": "QL2", "kind": "qty_short", "quoter": "Ausbau Sörensen", "item": "DW-01", "qty": 9100,
+         "what": "One quoter priced 9,100 m2 of partitions instead of 9,800", "expect": "DW-01"},
+        {"tool": "buyer.po-invoice-matching", "id": "PO1", "kind": "price_up", "delivery": 2, "line": "L1", "rate": 15.4,
+         "what": "Second invoice charges screed at 15.40 instead of 14.20 per m2", "expect": "price differs from PO on L1"},
+        {"tool": "buyer.po-invoice-matching", "id": "PO2", "kind": "duplicate",
+         "what": "The first invoice was sent twice", "expect": "duplicate invoice"},
         {"tool": "planner.monthly-update-review", "id": "MU1", "kind": "out_of_sequence", "act": "L045",
          "what": "Floor finishes L045 reported as started before raised floor L042 has finished", "expect": "L045 progress is out of sequence"},
         {"tool": "planner.monthly-update-review", "id": "MU2", "kind": "key_date_slip", "act": "L062",
@@ -150,6 +174,18 @@ PLANTS: dict[str, list[dict]] = {
          "what": "Thursday's daily report was never signed", "expect": "no signed daily"},
         {"tool": "site-gate.weekly-progress-report", "id": "WP2", "kind": "unit_mismatch", "act": "M007", "day": 0, "unit": "kg",
          "what": "Monday's quantity for M007 entered in kg instead of t", "expect": "unit mismatch"},
+        {"tool": "buyer.procurement-schedule", "id": "PS1", "kind": "order_overdue", "package": "PKG-TX-01",
+         "what": "Power transformers (about 128 weeks to make) not yet ordered: far too late for energisation", "expect": "PKG-TX-01: order-by date passed"},
+        {"tool": "buyer.procurement-schedule", "id": "PS2", "kind": "order_overdue", "package": "PKG-GN-01",
+         "what": "Generators not yet ordered, lead times only assumed", "expect": "PKG-GN-01: order-by date passed"},
+        {"tool": "buyer.quote-levelling", "id": "QL1", "kind": "excluded", "quoter": "PowerGen Werke Süd", "item": "GN-05",
+         "what": "The cheapest quoter excludes the five-year warranty", "expect": "GN-05"},
+        {"tool": "buyer.quote-levelling", "id": "QL2", "kind": "excluded", "quoter": "PowerGen Werke Süd", "item": "GN-04",
+         "what": "The same quoter also excludes the exhaust stacks", "expect": "GN-04"},
+        {"tool": "buyer.po-invoice-matching", "id": "PO1", "kind": "qty_over", "delivery": 4, "line": "L1", "extra": 12.0,
+         "what": "Last invoice bills 12 t more steel than was delivered", "expect": "invoiced quantity above remaining on L1"},
+        {"tool": "buyer.po-invoice-matching", "id": "PO2", "kind": "duplicate",
+         "what": "The first invoice was sent twice", "expect": "duplicate invoice"},
         {"tool": "planner.monthly-update-review", "id": "MU1", "kind": "out_of_sequence", "act": "M009",
          "what": "Internal walls M009 reported as started before roof and cladding M008 has finished", "expect": "M009 progress is out of sequence"},
         {"tool": "planner.monthly-update-review", "id": "MU2", "kind": "late_start", "act": "M020",
@@ -650,6 +686,154 @@ def labour_plant(pid, f):
 def weekly_report(pid, f):
     w = site_week(pid, f, "site-gate.weekly-progress-report")
     return {"project": f["project"]["name"], **{k: w[k] for k in ("plan_csv", "dailies_csv", "photos_csv", "quantities")}}
+
+
+# ---- buyer ----------------------------------------------------------------------------------------
+# package -> (activity it feeds, design, submittal, fabrication, delivery days, float days, leads confirmed)
+# Data-centre lead times from SOURCES.md: switchgear 52-84 weeks, large transformers about 128 weeks, generators over 18 months.
+PACKAGES = {
+    "nordtor-stormwater": [
+        ("PKG-ME-01", "Penstocks and screens", "N019", 10, 15, 70, 7, 5, "yes"),
+        ("PKG-PC-01", "Precast manholes DN 1500", "N041", 5, 10, 28, 5, 5, "yes"),
+        ("PKG-VX-01", "Vortex flow-control valve", "N050", 15, 15, 56, 7, 5, "no"),
+        ("PKG-AC-01", "Access covers and vents", "N020", 5, 10, 35, 5, 5, "yes"),
+    ],
+    "lindenhof-office": [
+        ("PKG-LF-01", "Passenger lifts", "L033", 20, 20, 120, 10, 10, "yes"),
+        ("PKG-BM-01", "Building management system", "L034", 15, 15, 40, 5, 5, "yes"),
+        ("PKG-SN-01", "Sanitary ware", "L047", 5, 10, 21, 5, 5, "yes"),
+        ("PKG-DR-01", "Door sets and ironmongery", "L044", 10, 15, 35, 5, 5, "no"),
+        ("PKG-CL-01", "Suspended ceiling system", "L043", 5, 10, 28, 5, 5, "yes"),
+    ],
+    "mainfeld-datacentre": [
+        ("PKG-TX-01", "Power transformers 110/20 kV", "M020", 30, 30, 896, 21, 10, "yes"),
+        ("PKG-GN-01", "Standby generators 2.5 MVA", "M024", 20, 20, 550, 14, 10, "no"),
+        ("PKG-CR-01", "Computer-room air handlers", "M031", 10, 15, 120, 10, 10, "yes"),
+        ("PKG-FS-01", "Gas suppression system", "M040", 10, 15, 60, 7, 10, "yes"),
+        ("PKG-BM-01", "Building and power management controls", "M041", 15, 15, 60, 7, 10, "yes"),
+    ],
+}
+
+
+# Only packages still to be ordered are on the schedule (orders already placed are tracked elsewhere).
+
+
+@tool("buyer.procurement-schedule")
+def procurement(pid, f):
+    by = {a["id"]: a for a in f["activities"]}
+    pk = []
+    for pkg, name, act, de, su, fa, dl, fl, conf in PACKAGES[pid]:
+        a = by[act]
+        pk.append({"package_id": pkg, "name": name, "activity": f'{act} {a["name"]}', "need_by": a["forecast_start"],
+                   "design_days": de, "submittal_days": su, "fabrication_days": fa, "delivery_days": dl, "float_days": fl,
+                   "leads_confirmed": conf})
+    return {"project": f["project"]["name"], "as_of": f["status_at_data_date"]["data_date"], "long_lead_days": 84, "packages": pk}
+
+
+# package, scope rows (item, description, qty, unit, short, base rate), allowances for gaps, three quoters with price factors
+QUOTES = {
+    "nordtor-stormwater": ("precast manholes and chambers (route A and B)", [
+        ("PM-01", "Precast manhole DN 1000, supply", 26, "nr", "DN 1000 manholes", 2300.0),
+        ("PM-02", "Precast manhole DN 1500, supply", 12, "nr", "DN 1500 manholes", 3700.0),
+        ("PM-03", "Covers and frames class D400", 38, "nr", "covers", 420.0),
+        ("PM-04", "Delivery to site and crane offloading", 1, "ls", "delivery", 9500.0),
+        ("PM-05", "Design of chamber reinforcement", 1, "ls", "design", 6000.0)],
+        {"PM-04": "9500.00", "PM-05": "6000.00"},
+        [("Betonwerk Ostheim", 1.00), ("Fertigteile Brandau", 0.94), ("Schachtbau Lindner", 1.07)]),
+    "lindenhof-office": ("drywall partitions package", [
+        ("DW-01", "Metal stud partitions, double-boarded", 9800, "m2", "partitions", 58.0),
+        ("DW-02", "Acoustic upgrade to meeting rooms", 420, "m2", "acoustic upgrade", 34.0),
+        ("DW-03", "Fire stopping at penetrations", 1, "ls", "fire stopping", 24000.0),
+        ("DW-04", "Access towers and working platforms", 1, "ls", "access", 11000.0),
+        ("DW-05", "Mobilisation and welfare share", 1, "ls", "mobilisation", 6500.0)],
+        {"DW-03": "24000.00", "DW-04": "11000.00", "DW-05": "6500.00"},
+        [("Trockenbau Petersen", 1.00), ("Innenwand Kühn", 0.93), ("Ausbau Sörensen", 1.05)]),
+    "mainfeld-datacentre": ("standby generator package", [
+        ("GN-01", "Generator set 2.5 MVA, containerised", 6, "nr", "generator sets", 1050000.0),
+        ("GN-02", "Load-bank testing and commissioning", 1, "ls", "load-bank test", 85000.0),
+        ("GN-03", "Delivery, offloading and setting in place", 1, "ls", "delivery", 60000.0),
+        ("GN-04", "Exhaust stacks and silencers", 6, "nr", "exhaust stacks", 38000.0),
+        ("GN-05", "Five-year maintenance and warranty", 1, "ls", "warranty", 240000.0)],
+        {"GN-02": "85000.00", "GN-04": "228000.00", "GN-05": "240000.00"},
+        [("Aggregatebau Hessen", 1.00), ("PowerGen Werke Süd", 0.95), ("Notstrom Rheinmain", 1.04)]),
+}
+
+
+@tool("buyer.quote-levelling")
+def quote_levelling(pid, f):
+    package, scope, allowances, quoters = QUOTES[pid]
+    pl = plants(pid, "buyer.quote-levelling")
+    quotes = []
+    for qi, (name, factor) in enumerate(quoters):
+        for item, desc, qty, unit, short, rate in scope:
+            p = next((x for x in pl if x["quoter"] == name and x["item"] == item), None)
+            r = round(rate * factor, 2)
+            row = {"quoter": name, "item": item, "status": "included", "qty": str(qty), "rate": f"{r:.2f}", "amount": f"{qty * r:.2f}"}
+            if p and p["kind"] == "excluded":
+                row.update(status="excluded", qty=None, rate=None, amount="0.00")
+            elif p and p["kind"] == "silent":
+                row.update(status="silent", qty=None, rate=None, amount="0.00")
+            elif p and p["kind"] == "qty_short":
+                row.update(qty=str(p["qty"]), amount=f'{p["qty"] * r:.2f}')
+            elif p and p["kind"] == "arithmetic":
+                row.update(amount=f'{qty * r + p["add"]:.2f}')
+            quotes.append(row)
+    return {"project": f["project"]["name"], "package": package, "currency": "EUR",
+            "scope": [{"item": i, "description": d, "qty": str(q_), "unit": u, "short": sh} for i, d, q_, u, sh, _ in scope],
+            "allowances": allowances, "quotes": quotes}
+
+
+# supply order per project: supplier, activity whose quantities it feeds, lines (line, description, unit, rate, qty per activity unit)
+POS = {
+    "nordtor-stormwater": ("PO-NT-2214", "Transportbeton Eschenau GmbH", "N016", [
+        ("L1", "Ready-mix C30/37 XC4 XF1", "m3", 198.0, 1.0), ("L2", "Superplasticiser additive", "m3", 5.5, 1.0),
+        ("L3", "Concrete pump hire per pour", "ls", 950.0, None)]),
+    "lindenhof-office": ("PO-LH-3108", "Estrichwerk Wieland KG", "L041", [
+        ("L1", "Cement screed CT-C25-F4, pumped", "m2", 14.2, 1.0), ("L2", "Edge insulation strip", "m", 0.9, 0.6),
+        ("L3", "Screed pump per day", "ls", 480.0, None)]),
+    "mainfeld-datacentre": ("PO-MF-0457", "Stahlhandel Taunus GmbH", "M007", [
+        ("L1", "Reinforcing steel B500B, cut and bent", "t", 865.0, 1.0), ("L2", "Couplers M20", "nr", 7.8, 12.0),
+        ("L3", "Delivery per load", "ls", 420.0, None)]),
+}
+
+
+@tool("buyer.po-invoice-matching")
+def po_matching(pid, f):
+    po_id, supplier, act, lines = POS[pid]
+    a = next(x for x in f["activities"] if x["id"] == act)
+    pl = {p["kind"]: p for p in plants(pid, "buyer.po-invoice-matching")}
+    days = working_days(f["status_at_data_date"]["data_date"], 20)
+    rows = [r for r in diary(pid, f, days) if r["activity_id"] == act]
+    weeks: dict[str, float] = {}
+    as_of = D(f["status_at_data_date"]["data_date"])
+    for r in rows:  # one delivery per week: the week's quantity, delivered on the Monday; invoiced by the Thursday
+        d = D(r["date"]); mon = (d - _dt.timedelta(days=d.weekday())).isoformat()
+        if D(mon) + _dt.timedelta(days=3) > as_of:
+            continue
+        weeks[mon] = round(weeks.get(mon, 0) + (r["qty"] or a["quantity"] / max(1, a["duration_wd"])), 1)
+    po_lines = [{"line": ln, "description": desc, "unit": unit, "qty": q(round(a["quantity"] * per, 1)) if per else str(len(weeks) + 2),
+                 "rate": f"{rate:.2f}"} for ln, desc, unit, rate, per in lines]
+    dns, invs = [], []
+    for k, (mon, wq) in enumerate(sorted(weeks.items()), 1):
+        dn = f"DN-{po_id[3:5]}{k:03d}"
+        inv = f"RE-{po_id[3:5]}-{k:04d}"
+        inv_date = (D(mon) + _dt.timedelta(days=3)).isoformat()
+        for ln, desc, unit, rate, per in lines:
+            qty = round(wq * per, 1) if per else 1
+            dns.append({"dn": dn, "date": mon, "line": ln, "qty": q(float(qty))})
+            iq, ir = qty, rate
+            if "price_up" in pl and k == pl["price_up"]["delivery"] and ln == pl["price_up"]["line"]:
+                ir = pl["price_up"]["rate"]
+            if "qty_over" in pl and k == pl["qty_over"]["delivery"] and ln == pl["qty_over"]["line"]:
+                iq = round(qty + pl["qty_over"]["extra"], 1)
+            invs.append({"invoice": inv, "date": inv_date, "line": ln, "qty": q(float(iq)), "rate": f"{ir:.2f}",
+                         "amount": f"{iq * ir:.2f}"})
+    if "duplicate" in pl:  # the same invoice sent again a day later
+        first = [x for x in invs if x["invoice"] == invs[0]["invoice"]]
+        invs += [{**x, "date": (D(x["date"]) + _dt.timedelta(days=1)).isoformat()} for x in first]
+    return {"project": f["project"]["name"], "as_of": f["status_at_data_date"]["data_date"],
+            "po": {"po": po_id, "supplier": supplier, "currency": "EUR", "price_tolerance": "0.01", "lines": po_lines},
+            "delivery_notes": dns, "invoices": invs}
 
 
 # ---- write --------------------------------------------------------------------------------------

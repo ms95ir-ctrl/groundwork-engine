@@ -1,0 +1,169 @@
+{
+ "project": "Lindenhof Office Building",
+ "package": "drywall partitions package",
+ "currency": "EUR",
+ "scope": [
+  {
+   "item": "DW-01",
+   "description": "Metal stud partitions, double-boarded",
+   "qty": "9800",
+   "unit": "m2",
+   "short": "partitions"
+  },
+  {
+   "item": "DW-02",
+   "description": "Acoustic upgrade to meeting rooms",
+   "qty": "420",
+   "unit": "m2",
+   "short": "acoustic upgrade"
+  },
+  {
+   "item": "DW-03",
+   "description": "Fire stopping at penetrations",
+   "qty": "1",
+   "unit": "ls",
+   "short": "fire stopping"
+  },
+  {
+   "item": "DW-04",
+   "description": "Access towers and working platforms",
+   "qty": "1",
+   "unit": "ls",
+   "short": "access"
+  },
+  {
+   "item": "DW-05",
+   "description": "Mobilisation and welfare share",
+   "qty": "1",
+   "unit": "ls",
+   "short": "mobilisation"
+  }
+ ],
+ "allowances": {
+  "DW-03": "24000.00",
+  "DW-04": "11000.00",
+  "DW-05": "6500.00"
+ },
+ "quotes": [
+  {
+   "quoter": "Trockenbau Petersen",
+   "item": "DW-01",
+   "status": "included",
+   "qty": "9800",
+   "rate": "58.00",
+   "amount": "568400.00"
+  },
+  {
+   "quoter": "Trockenbau Petersen",
+   "item": "DW-02",
+   "status": "included",
+   "qty": "420",
+   "rate": "34.00",
+   "amount": "14280.00"
+  },
+  {
+   "quoter": "Trockenbau Petersen",
+   "item": "DW-03",
+   "status": "included",
+   "qty": "1",
+   "rate": "24000.00",
+   "amount": "24000.00"
+  },
+  {
+   "quoter": "Trockenbau Petersen",
+   "item": "DW-04",
+   "status": "included",
+   "qty": "1",
+   "rate": "11000.00",
+   "amount": "11000.00"
+  },
+  {
+   "quoter": "Trockenbau Petersen",
+   "item": "DW-05",
+   "status": "included",
+   "qty": "1",
+   "rate": "6500.00",
+   "amount": "6500.00"
+  },
+  {
+   "quoter": "Innenwand Kühn",
+   "item": "DW-01",
+   "status": "included",
+   "qty": "9800",
+   "rate": "53.94",
+   "amount": "528612.00"
+  },
+  {
+   "quoter": "Innenwand Kühn",
+   "item": "DW-02",
+   "status": "included",
+   "qty": "420",
+   "rate": "31.62",
+   "amount": "13280.40"
+  },
+  {
+   "quoter": "Innenwand Kühn",
+   "item": "DW-03",
+   "status": "silent",
+   "qty": null,
+   "rate": null,
+   "amount": "0.00"
+  },
+  {
+   "quoter": "Innenwand Kühn",
+   "item": "DW-04",
+   "status": "included",
+   "qty": "1",
+   "rate": "10230.00",
+   "amount": "10230.00"
+  },
+  {
+   "quoter": "Innenwand Kühn",
+   "item": "DW-05",
+   "status": "included",
+   "qty": "1",
+   "rate": "6045.00",
+   "amount": "6045.00"
+  },
+  {
+   "quoter": "Ausbau Sörensen",
+   "item": "DW-01",
+   "status": "included",
+   "qty": "9100",
+   "rate": "60.90",
+   "amount": "554190.00"
+  },
+  {
+   "quoter": "Ausbau Sörensen",
+   "item": "DW-02",
+   "status": "included",
+   "qty": "420",
+   "rate": "35.70",
+   "amount": "14994.00"
+  },
+  {
+   "quoter": "Ausbau Sörensen",
+   "item": "DW-03",
+   "status": "included",
+   "qty": "1",
+   "rate": "25200.00",
+   "amount": "25200.00"
+  },
+  {
+   "quoter": "Ausbau Sörensen",
+   "item": "DW-04",
+   "status": "included",
+   "qty": "1",
+   "rate": "11550.00",
+   "amount": "11550.00"
+  },
+  {
+   "quoter": "Ausbau Sörensen",
+   "item": "DW-05",
+   "status": "included",
+   "qty": "1",
+   "rate": "6825.00",
+   "amount": "6825.00"
+  }
+ ]
+}

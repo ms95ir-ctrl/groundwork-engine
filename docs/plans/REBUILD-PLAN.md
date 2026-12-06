@@ -52,7 +52,10 @@ How it works: `projects/_build/<project>.py` → `facts.yaml` (code computes dat
 | site-gate.daily-site-report | ✅ | ✅ 6/6 | one weather reading per day (main contractor's note); report letters past b fixed |
 | site-gate.labour-and-plant-records | ✅ | ✅ 6/6 | known trades/plants from input; project name in the report header; missing party-day = 0 |
 | site-gate.weekly-progress-report | ✅ | ✅ 6/6 | quantities as a list (any activity), not only the demo's 3 columns |
-| the other 9 tools | ❌ | | next: buyer, contracts, meeting-room |
+| buyer.procurement-schedule | ✅ | ✅ 6/6 | only packages still to order; data-centre lead times from SOURCES.md |
+| buyer.quote-levelling | ✅ | ✅ 6/6 | one package per project, three fictional quoters |
+| buyer.po-invoice-matching | ✅ | ✅ 6/6 | weekly deliveries from the site diary; an over-billed line also shows "no delivery record" |
+| the other 6 tools | ❌ | | next: contracts, meeting-room |
 
 ## Open questions
 

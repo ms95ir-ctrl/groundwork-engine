@@ -1,0 +1,67 @@
+{
+ "project": "Lindenhof Office Building",
+ "as_of": "2026-11-30",
+ "long_lead_days": 84,
+ "packages": [
+  {
+   "package_id": "PKG-LF-01",
+   "name": "Passenger lifts",
+   "activity": "L033 Lifts, supply and install",
+   "need_by": "2026-09-07",
+   "design_days": 20,
+   "submittal_days": 20,
+   "fabrication_days": 120,
+   "delivery_days": 10,
+   "float_days": 10,
+   "leads_confirmed": "yes"
+  },
+  {
+   "package_id": "PKG-BM-01",
+   "name": "Building management system",
+   "activity": "L034 Building management system and controls",
+   "need_by": "2027-05-26",
+   "design_days": 15,
+   "submittal_days": 15,
+   "fabrication_days": 40,
+   "delivery_days": 5,
+   "float_days": 5,
+   "leads_confirmed": "yes"
+  },
+  {
+   "package_id": "PKG-SN-01",
+   "name": "Sanitary ware",
+   "activity": "L047 Sanitary fit-out",
+   "need_by": "2027-02-17",
+   "design_days": 5,
+   "submittal_days": 10,
+   "fabrication_days": 21,
+   "delivery_days": 5,
+   "float_days": 5,
+   "leads_confirmed": "yes"
+  },
+  {
+   "package_id": "PKG-DR-01",
+   "name": "Door sets and ironmongery",
+   "activity": "L044 Doors and joinery",
+   "need_by": "2027-02-17",
+   "design_days": 10,
+   "submittal_days": 15,
+   "fabrication_days": 35,
+   "delivery_days": 5,
+   "float_days": 5,
+   "leads_confirmed": "no"
+  },
+  {
+   "package_id": "PKG-CL-01",
+   "name": "Suspended ceiling system",
+   "activity": "L043 Suspended ceilings",
+   "need_by": "2027-02-17",
+   "design_days": 5,
+   "submittal_days": 10,
+   "fabrication_days": 28,
+   "delivery_days": 5,
+   "float_days": 5,
+   "leads_confirmed": "yes"
+  }
+ ]
+}

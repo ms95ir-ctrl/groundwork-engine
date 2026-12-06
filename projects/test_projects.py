@@ -132,3 +132,14 @@ def test_weekly_site_tools_find_plants(runs, pid, tid):
     t = _titles(_run(runs, pid, tid))
     for p in inputs.plants(pid, tid):
         assert any(p["expect"] in x for x in t), p
+
+
+@pytest.mark.parametrize("pid", inputs.PROJECTS)
+def test_buyer_tools_find_plants(runs, pid):
+    for tid in ("buyer.procurement-schedule", "buyer.po-invoice-matching"):
+        t = _titles(_run(runs, pid, tid))
+        for p in inputs.plants(pid, tid):
+            assert any(p["expect"] in x for x in t), p
+    t = _titles(_run(runs, pid, "buyer.quote-levelling"))
+    for p in inputs.plants(pid, "buyer.quote-levelling"):
+        assert any(x.startswith(p["quoter"]) and x.endswith(p["item"]) for x in t), p

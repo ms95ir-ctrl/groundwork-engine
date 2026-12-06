@@ -21,5 +21,11 @@ Written from projects/_build/inputs.py (PLANTS) before the tools run. Each tool 
 | site-gate.labour-and-plant-records | LP2 | Tuesday's signed daily states 6 more people than the labour rows | Register disagrees with weekly progress totals |
 | site-gate.weekly-progress-report | WP1 | Thursday's daily report was never signed | no signed daily |
 | site-gate.weekly-progress-report | WP2 | Monday's quantity for N040 entered in m2 instead of m | unit mismatch |
+| buyer.procurement-schedule | PS1 | Penstocks not yet ordered although the order-by date has passed | PKG-ME-01: order-by date passed |
+| buyer.procurement-schedule | PS2 | Vortex valve lead times not confirmed by the supplier | PKG-VX-01: lead times assumed |
+| buyer.quote-levelling | QL1 | The cheapest quoter excludes the chamber design | PM-05 |
+| buyer.quote-levelling | QL2 | One quoter priced 22 DN 1000 manholes instead of 26 | PM-01 |
+| buyer.po-invoice-matching | PO1 | Second invoice charges ready-mix at 212.00 instead of the ordered 198.00 | price differs from PO on L1 |
+| buyer.po-invoice-matching | PO2 | Last invoice bills 18 m3 more concrete than was delivered | invoiced quantity above remaining on L1 |
 | planner.monthly-update-review | MU1 | Waterproofing N018 reported as started before roof slab N017 has finished | N018 progress is out of sequence |
 | planner.monthly-update-review | MU2 | Story: groundwater in the tank excavation | completion N063 forecast after the key date |

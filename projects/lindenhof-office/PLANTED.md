@@ -21,5 +21,11 @@ Written from projects/_build/inputs.py (PLANTS) before the tools run. Each tool 
 | site-gate.labour-and-plant-records | LP2 | Tuesday's signed daily states 6 more people than the labour rows | Register disagrees with weekly progress totals |
 | site-gate.weekly-progress-report | WP1 | Thursday's daily report was never signed | no signed daily |
 | site-gate.weekly-progress-report | WP2 | Monday's quantity for L050 entered in m3 instead of m2 | unit mismatch |
+| buyer.procurement-schedule | PS1 | Lifts not yet ordered although the order-by date has passed | PKG-LF-01: order-by date passed |
+| buyer.procurement-schedule | PS2 | Door set lead times not confirmed by the supplier | PKG-DR-01: lead times assumed |
+| buyer.quote-levelling | QL1 | The cheapest quoter is silent on fire stopping | DW-03 |
+| buyer.quote-levelling | QL2 | One quoter priced 9,100 m2 of partitions instead of 9,800 | DW-01 |
+| buyer.po-invoice-matching | PO1 | Second invoice charges screed at 15.40 instead of 14.20 per m2 | price differs from PO on L1 |
+| buyer.po-invoice-matching | PO2 | The first invoice was sent twice | duplicate invoice |
 | planner.monthly-update-review | MU1 | Floor finishes L045 reported as started before raised floor L042 has finished | L045 progress is out of sequence |
 | planner.monthly-update-review | MU2 | Story: facade supplier late, drywall slowed by layout change | completion L062 forecast after the key date |
