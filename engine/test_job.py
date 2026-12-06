@@ -104,6 +104,16 @@ def test_narration_reads_for_an_engineer(e, jobs, clock):
         assert word not in text
 
 
+def test_a_default_taken_at_once_is_narrated_in_the_plain_question(e, jobs, clock):
+    j = _wait_out(jobs, clock, _start(e, jobs, "nordtor-stormwater", CLAIM))
+    said = [n["text"] for n in j["narration"] if n["phase"] == "default"]
+    assert said, "the smaller decisions take their default at once and say so"
+    # the tool's own sign-off wording ("Planner: sign off, send back or annotate ...") stays out of the narration
+    assert not [t for t in said if "send back or annotate" in t]
+    ack = next(t for t in said if "Acknowledge the signed update?" in t)
+    assert ack.startswith("Pia takes the recommended answer to \"Acknowledge the signed update?\": Acknowledge, because ")
+
+
 def test_user_answer_is_used(e, jobs, clock):
     j = _start(e, jobs, "nordtor-stormwater", CLAIM)
     q = j["questions"][0]

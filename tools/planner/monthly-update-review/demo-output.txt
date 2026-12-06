@@ -1093,10 +1093,10 @@ Answered 'Acknowledge' -> options were ['Acknowledge']
  }
 }
 findings:
-  [low] Missing input: no separate baseline file: the rev 02 logic file is the comparison baseline
-  [low] Missing input: no cost loading: earned schedule is duration-weighted
+  [low] Missing input: No separate baseline file: no separate baseline file: the rev 02 logic file is the comparison baseline
+  [low] Missing input: No cost loading: no cost loading: earned schedule is duration-weighted
   [high] Forecast finish is 10 calendar days after the key date: MS12 forecast 2026-06-08 against key date 2026-05-29 (recalculated, example dates).
-  [medium] Finish moved 7 calendar days / 5 working days since last month: 2026-06-01 to 2026-06-08.
+  [medium] Finish moved 7 calendar days / 5 working days later since last month: 2026-06-01 to 2026-06-08.
   [info] Driving path: A005 → A007 → A010 → A011 → MS12
   [high] Rule failed: Forecast finish movement: The forecast finish of MS12 moved 5 working days (7 calendar days) since last month, from 2026-06-01 to 2026-06-08; flagged at 5 working days or more. (rule monthly.finish_movement)
   [medium] Rule failed: Duration grew: 3 activities grew by more than 1 working day against the planned duration (worked days to the data date plus remaining for in-progress work, actual days for work completed since last month): A003 10 to 17 wd (+7); A004 6 to 8 wd (+2); A005 12 to 14 wd (+2). (rule monthly.duration_grew)

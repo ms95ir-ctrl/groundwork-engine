@@ -45,6 +45,25 @@ def test_demo_stops_at_planner_signoff_with_labels():
     assert ctx.results["logic_choice"] is None  # no out-of-sequence progress: spec sign-off 1 is skipped
     sev = {(f.severity, f.title) for f in ctx.findings}
     assert ("high", "Forecast finish is 10 calendar days after the key date") in sev
+    assert ("medium", "Finish moved 7 calendar days / 5 working days later since last month") in sev
+    assert ("low", "Missing input: No cost loading") in sev  # says what is missing, not only that something is
+
+
+def test_finish_that_did_not_move_is_not_a_medium_finding(tmp_path):
+    """A month with no movement is information, not a medium finding (seen on Nordtor: "Finish moved 0 days")."""
+    from engine.runner import Engine
+    from engine.store import Store
+    from models.llm import Llm
+    e = Engine(Store(tmp_path / "e.db"), Llm(mode="mock", cost_log=tmp_path / "c.jsonl"))
+    from engine import projects
+    rid = e.start("planner.monthly-update-review", projects.tool_input("nordtor-stormwater", "planner.monthly-update-review"))
+    r = e.execute(rid)
+    while r["status"] == "waiting":  # take the first option at each sign-off
+        so = next(s for s in e.detail(rid)["signoffs"] if s["answer"] is None)
+        r = e.resume(rid, so["options"][0])
+    fs = {f["title"]: f["severity"] for f in e.detail(rid)["findings"]}
+    assert fs.get("Finish unchanged since last month") == "info"
+    assert not [t for t in fs if t.startswith("Finish moved 0 ")]
 
 
 def test_pm_acknowledgement_is_second_stop():

@@ -73,7 +73,8 @@ class MonthlyUpdateReview(Tool):
                                         "no cost loading: earned schedule is duration-weighted"]})
         out = C.json_from(ask(ctx, "gather", {"files": ["rev02 logic", "rev03 progress", "rev04 progress"], "data_dates": dd}, built))
         for m in out.get("missing", []):
-            ctx.finding(Finding("low", "Missing input", m))
+            what = str(m).split(":")[0].strip()  # "no cost loading: earned schedule is ..." -> "No cost loading"
+            ctx.finding(Finding("low", f"Missing input: {what[:1].upper()}{what[1:]}", m))
         return out
 
     def normalise(self, ctx: RunContext):
@@ -132,8 +133,14 @@ class MonthlyUpdateReview(Tool):
         if f["margin_to_key_date_cal"] < 0:
             ctx.finding(Finding("high", f"Forecast finish is {-f['margin_to_key_date_cal']} calendar days after the key date",
                                 f"{res['key_milestone']} forecast {f['forecast_finish']} against key date {res['key_date']} (recalculated, example dates)."))
-        ctx.finding(Finding("medium", f"Finish moved {res['rev04_vs_rev03']['cal']} calendar days / {res['rev04_vs_rev03']['wd']} working days since last month",
-                            f"{res['files']['rev03']['forecast_finish']} to {f['forecast_finish']}."))
+        mv = res["rev04_vs_rev03"]
+        moved = f"{res['files']['rev03']['forecast_finish']} to {f['forecast_finish']}."
+        if mv["cal"] > 0:  # later than last month: worth a look
+            ctx.finding(Finding("medium", f"Finish moved {mv['cal']} calendar days / {mv['wd']} working days later since last month", moved))
+        elif mv["cal"] < 0:
+            ctx.finding(Finding("info", f"Finish moved {-mv['cal']} calendar days / {-mv['wd']} working days earlier since last month", moved))
+        else:
+            ctx.finding(Finding("info", "Finish unchanged since last month", moved))
         ctx.finding(Finding("info", "Driving path", " → ".join(p["id"] for p in res["driving_path"])))
         for tag, ids in (("Newly critical", res["newly_critical"]), ("Dropped off the critical set while incomplete", res["dropped_critical"])):
             if ids:

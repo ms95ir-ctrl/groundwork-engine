@@ -1,140 +1,138 @@
-import React, { useEffect, useReducer, useRef, useState, useCallback } from 'react';
-import { getHealth, getTools, startRun, openEvents, sendChat, getRun } from './api.js';
-import { reduce, initial } from './state.js';
-import { text } from './copy.js';
-import ToolPicker from './components/ToolPicker.jsx';
-import Graph from './components/Graph.jsx';
-import Feed from './components/Feed.jsx';
-import SignOff from './components/SignOff.jsx';
-import Findings from './components/Findings.jsx';
-import Chat from './components/Chat.jsx';
-import RequestBox from './components/RequestBox.jsx';
-import MockBadge from './components/MockBadge.jsx';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { getHealth, getProjects, getTeam, getPrompts, getPlan, makePlan, startJob, answer, signOff } from './api.js';
+import { useJob, LIVE } from './useJob.js';
+import Projects from './components/Projects.jsx';
+import { PmStrip, Prompts, RequestBox } from './components/Request.jsx';
+import { TeamPicker, Organigram } from './components/Team.jsx';
+import Display from './components/Display.jsx';
+import ToolList from './components/ToolList.jsx';
 
-// Faint drawing grid, 24 px squares, behind the run column only.
-const GRID = { backgroundColor: '#F7F5F0', backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M24 0H0V24' fill='none' stroke='%23ECE8E0'/%3E%3C/svg%3E\")", backgroundSize: '24px 24px' };
-const MODE = { mock: 'DEMO MODE', live: 'LIVE MODEL' };
-
-function Cell({ label, children, testid, className = '' }) {
-  return (
-    <div data-testid={testid} className={`px-3 py-1.5 sm:py-2 border-ink border-r last:border-r-0 min-w-0 truncate ${className}`}>
-      {label && <span className="text-ink-2 mr-1">{label}</span>}{children}
-    </div>
-  );
-}
+const MODE = { mock: 'Demo mode: synthetic drafts, no model', live: 'Live model' };
+const url = () => new URLSearchParams(window.location.search);
+const setUrl = (k, v) => {
+  const q = url(); if (v) q.set(k, v); else q.delete(k);
+  window.history.replaceState(null, '', `${window.location.pathname}${q.toString() ? `?${q}` : ''}`);
+};
 
 export default function App() {
-  const [tools, setTools] = useState([]);
-  const [err, setErr] = useState('');
-  const [sel, setSel] = useState(null);
-  const [conn, setConn] = useState('');
-  const [chatErr, setChatErr] = useState('');
-  const [tab, setTab] = useState('activity');
+  const [projects, setProjects] = useState([]);
+  const [team, setTeam] = useState({ project_managers: [], agents: [] });
+  const [prompts, setPrompts] = useState([]);
   const [mode, setMode] = useState('');
-  const [s, dispatch] = useReducer(reduce, initial);
-  const close = useRef(null);
-  const lastSeq = useRef(0);
-  const connRef = useRef('');
-  const runRef = useRef(null);
+  const [projectId, setProjectId] = useState(url().get('project') || '');
+  const [pmId, setPmId] = useState('');
+  const [pmChosen, setPmChosen] = useState(false);
+  const [text, setText] = useState('');
+  const [box, setBox] = useState([]);
+  const [plan, setPlan] = useState(null);
+  const [planning, setPlanning] = useState(false);
+  const [starting, setStarting] = useState(false);
+  const [jobId, setJobId] = useState(url().get('job') || '');
+  const [error, setError] = useState('');
+  const { job, error: jobError, refresh } = useJob(jobId);
 
-  useEffect(() => { getHealth().then((h) => setMode(h.llm_mode || '')).catch(() => {}); }, []);
-  useEffect(() => { getTools().then(setTools).catch((e) => setErr(`Cannot reach the engine API: ${e.message}`)); }, []);
-  const preset = useRef(false);
-  useEffect(() => () => close.current && close.current(), []);
-
-  const start = useCallback(async (tool, routeId) => {
-    if (close.current) close.current();
-    dispatch({ type: 'reset' }); setChatErr('');
-    setErr('');
-    try {
-      const raw = new URLSearchParams(window.location.search).get('fallback');
-      const allow = { 'no key': 'no key', 'no-key': 'no key', 'cap reached': 'cap reached', 'cap-reached': 'cap reached',
-        'phase cap reached': 'phase cap reached', 'phase-cap-reached': 'phase cap reached' };
-      const fallback = allow[String(raw || '').replace(/\+/g, ' ').trim().toLowerCase()];
-      const { run_id } = await startRun(tool.id, {}, routeId, fallback ? { llm_fallback: fallback } : {});
-      lastSeq.current = 0; runRef.current = run_id;
-      getRun(run_id).then((d) => dispatch({ type: 'hydrate.steps', steps: d.steps })).catch(() => {});
-      close.current = openEvents(run_id, (e) => { lastSeq.current = Math.max(lastSeq.current, e.seq || 0); dispatch(e); }, (c) => { connRef.current = c; setConn(c); });
-    } catch (e) { setErr(`Could not start the run: ${e.message}`); }
-  }, []);
-
-  // ?run_id=<id> reopens an existing run (stream replays from the start; step verdicts also hydrate from GET /api/runs/:id).
   useEffect(() => {
-    const id = new URLSearchParams(window.location.search).get('run_id');
-    if (!id || runRef.current) return;
-    runRef.current = id; lastSeq.current = 0;
-    getRun(id).then((d) => dispatch({ type: 'hydrate.steps', steps: d.steps })).catch(() => {});
-    close.current = openEvents(id, (e) => { lastSeq.current = Math.max(lastSeq.current, e.seq || 0); dispatch(e); }, (c) => { connRef.current = c; setConn(c); });
+    Promise.all([getProjects(), getTeam(), getPrompts()])
+      .then(([p, t, pr]) => { setProjects(p); setTeam(t); setPrompts(pr); })
+      .catch((e) => setError(`Cannot reach the engine: ${e.message}`));
+    getHealth().then((h) => setMode(h.llm_mode || '')).catch(() => {});
   }, []);
 
-  // ?tool=<tool_id> preselects a tool; ?run=1 also starts it (once, when the tool list has loaded).
+  const project = projects.find((p) => p.id === projectId) || null;
+  // The project's own sector PM, unless the user picked another one.
   useEffect(() => {
-    if (preset.current || tools.length === 0) return;
-    const q = new URLSearchParams(window.location.search);
-    const t = tools.find((x) => x.id === q.get('tool'));
-    if (!t) return;
-    preset.current = true;
-    setSel(t.id);
-    if (q.get('run') === '1') start(t);
-  }, [tools, start]);
+    if (!pmChosen && project) { const own = team.project_managers.find((m) => m.sector === project.sector); if (own) setPmId(own.id); }
+  }, [project, team, pmChosen]);
+  const pm = team.project_managers.find((m) => m.id === pmId) || null;
 
-  // Chat, re-run and explain answers arrive after the run's stream has closed (the API closes it at
-  // run.finished / run.failed), so reopen the stream after the last seen event once a message is sent.
-  const ask = useCallback(async (text, extra) => {
-    const run = runRef.current;
-    setChatErr(''); setTab('chat');
-    try { await sendChat(run, text, extra); } catch (e) { setChatErr(e.message); return; }
-    if (connRef.current === 'ended' && run === runRef.current) {
-      if (close.current) close.current();
-      close.current = openEvents(run, (e) => { lastSeq.current = Math.max(lastSeq.current, e.seq || 0); dispatch(e); }, (c) => { connRef.current = c; setConn(c); }, lastSeq.current);
-    }
-  }, []);
+  // A reopened job (?job=…) brings its project and plan back.
+  useEffect(() => {
+    if (!job || job.status === 'starting') return;
+    if (job.project_id && job.project_id !== projectId) setProjectId(job.project_id);
+    if (job.pm?.id && job.pm.id !== pmId) { setPmId(job.pm.id); setPmChosen(true); }
+    if (!plan || plan.id !== job.plan_id) getPlan(job.plan_id).then(setPlan).catch(() => {});
+    if (!text) setText(job.prompt);
+  }, [job]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const busy = s.status === 'running' || s.status === 'waiting';
-  const runTool = s.run ? tools.find((t) => t.id === s.toolId) || tools.find((t) => t.id === sel) : null;
-  const signoff = <SignOff key="signoff" state={s} />;
-  const findings = <Findings key="findings" ask={ask} state={s} />;
+  const live = !!job && LIVE.has(job.status);
+  const busy = !!job && job.status !== 'signed_off' && job.status !== 'sent_back';
+
+  const planSeq = useRef(0);
+  const plan_ = useCallback(async (agents = box) => {
+    if (!project || !text.trim()) return;
+    const mine = ++planSeq.current;  // only the latest request's plan is shown
+    setPlanning(true); setError('');
+    try { const p = await makePlan(project.id, text.trim(), pm?.id, agents); if (mine === planSeq.current) setPlan(p); } catch (e) { if (mine === planSeq.current) setError(`No plan: ${e.message}`); }
+    setPlanning(false);
+  }, [project, text, pm, box]);
+
+  // The plan follows the run box, the PM and the project while it is still a plan.
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) { first.current = false; return; }
+    if (plan && !job) plan_(box);
+  }, [box, pmId, projectId]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const start = async () => {
+    setStarting(true); setError('');
+    try { const { job_id } = await startJob(plan.id); setJobId(job_id); setUrl('job', job_id); } catch (e) { setError(`Could not start: ${e.message}`); }
+    setStarting(false);
+  };
+  const onAnswer = async (q, choice) => {
+    try { await answer(job.id, q.id, choice); } catch (e) { setError(e.message); await refresh(); throw e; }
+    await refresh();
+  };
+  const onSignOff = async (choice, note) => { await signOff(job.id, choice, note); await refresh(); };
+  const onNew = () => { setJobId(''); setUrl('job', ''); setPlan(null); setText(''); setError(''); };
+  // A new request after a finished run starts from the team picker again.
+  const leaveJob = () => { if (jobId && !busy) { setJobId(''); setUrl('job', ''); } };
+
+  const people = useMemo(() => {
+    const m = {};
+    team.project_managers.forEach((p) => { m[p.id] = { name: p.name, role: p.title }; });
+    team.agents.forEach((a) => { m[a.id] = { name: a.name, role: a.title }; });
+    return m;
+  }, [team]);
+  const who = (id) => people[id] || { name: 'Team', role: '' };
+  const agentName = (id) => people[id]?.name || id;
+  const toolName = (id) => team.agents.flatMap((a) => a.tools).find((t) => t.id === id)?.name || id;
+  const shownPm = (job && job.pm) ? (team.project_managers.find((m) => m.id === job.pm.id) || job.pm) : pm;
+
   return (
-    <div className={`min-h-screen flex flex-col ${s.signoff ? 'max-sm:pb-[72vh]' : ''}`}>
-      <header data-testid="title-block" aria-label="Title block" className="mx-3 mt-3 border border-ink bg-sheet flex flex-wrap text-xs uppercase tracking-wide">
-        <Cell className="grow sm:grow-0 font-semibold text-ink text-sm tracking-widest"><h1>GROUNDWORK</h1></Cell>
-        {/* Phone: project, tool and run share the second line; from 640 px up they are cells of one row. */}
-        <div className="order-3 sm:order-none basis-full sm:basis-auto sm:grow flex sm:contents border-t border-ink sm:border-t-0 min-w-0">
-          <Cell label="PROJECT:" testid="tb-project" className="shrink-0"><span className="font-mono">{s.project || '—'}</span></Cell>
-          <Cell label="TOOL:" testid="tb-tool" className="flex-1"><span>{s.run && runTool ? text(runTool.name).toUpperCase() : '—'}</span></Cell>
-          <Cell label="RUN" testid="tb-run" className="shrink-0 sm:!border-r"><span className="font-mono" title={s.run || undefined}>{s.run ? String(s.run).slice(0, 8) : '—'}</span>
-            <span className="ml-2 text-ink-2" role="status" data-testid="run-status" data-status={s.status}>{s.status === 'idle' ? '' : s.status.toUpperCase()}</span></Cell>
+    <div className="min-h-screen flex flex-col">
+      <header data-testid="title-block" className="mx-3 mt-3 border border-ink bg-sheet flex flex-wrap items-stretch text-xs uppercase tracking-wide">
+        <h1 className="px-3 py-2 border-r border-ink font-semibold text-sm tracking-widest">Groundwork</h1>
+        <div className="px-3 py-2 flex-1 min-w-0 truncate normal-case tracking-normal text-sm">
+          {project ? <><span className="text-ink-2">Project:</span> {project.name}</> : <span className="text-ink-2">Choose a project to start</span>}
         </div>
-        <Cell testid="mode-label" className="order-2 sm:order-none font-semibold"><span data-mode={mode || 'unknown'}>{MODE[mode] || '—'}</span></Cell>
+        <div className="px-3 py-2 border-l border-ink font-semibold max-sm:basis-full max-sm:border-l-0 max-sm:border-t" data-testid="mode-label" data-mode={mode || 'unknown'}>{MODE[mode] || '—'}</div>
       </header>
-      {err && <div role="alert" className="mx-3 mt-2 px-3 py-2 text-sm bg-sheet text-sev-high border border-sev-high rounded">{err}</div>}
-      <div className="px-3 pt-3">
-        <RequestBox tools={tools} running={busy}
-          onConfirm={(t, rid) => { setSel(t.id); start(t, rid); }}
-          onChange={() => { const b = document.querySelector('[data-testid=tool-picker] button:not([disabled])'); if (b) { b.scrollIntoView({ block: 'center' }); b.focus(); } }} />
-      </div>
-      <main className="flex-1 grid grid-cols-[minmax(0,1fr)] gap-3 p-3 lg:grid-cols-[240px_minmax(0,1fr)_360px] items-start">
-        <ToolPicker tools={tools} selected={sel} onSelect={setSel} onRun={start} running={busy} mode={mode} />
-        <div className="min-w-0 grid gap-3 p-3 border border-line rounded" style={GRID} data-testid="run-column">
-          {s.runLlm && <div><MockBadge reason={s.runLlm.reason} /></div>}
-          <Graph ask={ask} state={s} tool={tools.find((t) => t.id === sel)} />
+      <main className="flex-1 grid gap-3 p-3 grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_minmax(420px,40%)] items-start">
+        <div className="grid gap-4 min-w-0 grid-cols-[minmax(0,1fr)] [&>*]:min-w-0">
+          {/* Phone, during a run: the setup folds away so the organigram and the display window come first. */}
+          <div className={`grid gap-4 grid-cols-[minmax(0,1fr)] [&>*]:min-w-0 ${busy ? 'max-lg:hidden' : ''}`}>
+          <Projects projects={projects} selected={projectId} disabled={busy}
+            onSelect={(id) => { if (busy) return; setProjectId(id); setUrl('project', id); }} />
+          <PmStrip pms={team.project_managers} selected={shownPm?.id} project={project} disabled={busy}
+            onSelect={(id) => { setPmId(id); setPmChosen(true); }} />
+          <section className="grid gap-2" aria-label="Request">
+            <Prompts prompts={prompts} disabled={busy} onPick={(t) => { leaveJob(); setText(t); setPlan(null); planSeq.current++; }} />
+            <RequestBox value={text} onChange={(t) => { leaveJob(); setText(t); setPlan(null); planSeq.current++; }} onPlan={() => { leaveJob(); plan_(); }} pm={shownPm} project={project}
+              disabled={busy} busy={planning} />
+          </section>
+          </div>
+          {busy && <p className="lg:hidden text-xs text-ink-2" data-testid="run-summary">{project?.name} · {shownPm?.name} · “{job.prompt}”</p>}
+          {!job && <TeamPicker agents={team.agents} box={box} setBox={setBox} missing={plan?.missing_agents || []} />}
+          {plan && shownPm && <Organigram pm={shownPm} plan={plan} job={job && job.status !== 'starting' ? job : null} />}
+          <ToolList agents={team.agents} />
         </div>
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-3 min-w-0">
-          {s.signoff ? [signoff, findings] : [findings, signoff]}
-        </div>
+        <Display project={project} pm={shownPm} plan={plan} job={job} jobError={live ? jobError : ''} error={error} who={who}
+          agentName={agentName} toolName={toolName} onStart={start} starting={starting}
+          onAddMissing={() => setBox([...box, ...(plan?.missing_agents || []).filter((a) => !box.includes(a))])}
+          onAnswer={onAnswer} onSignOff={onSignOff} onNew={onNew} />
       </main>
-      <section className="px-3 pb-3" aria-label="Activity and chat">
-        <div role="tablist" aria-label="Activity and chat" className="flex gap-1 border-b border-line mb-3">
-          {[['activity', 'Activity'], ['chat', 'Chat']].map(([k, l]) => (
-            <button key={k} role="tab" data-testid={`tab-${k}`} aria-selected={tab === k} onClick={() => setTab(k)}
-              className={`px-4 py-2 text-sm -mb-px border-b-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus ${tab === k ? 'border-ink text-ink font-semibold' : 'border-transparent text-ink-2 hover:text-ink'}`}>{l}</button>
-          ))}
-        </div>
-        <div hidden={tab !== 'activity'}><Feed feed={s.feed} state={s} /></div>
-        <div hidden={tab !== 'chat'}><Chat ask={ask} state={s} error={chatErr} /></div>
-      </section>
       <footer className="px-4 py-2 text-xs text-ink-2 border-t border-line">
-        Synthetic data only. Not deployed. Engine architecture based on Peon by Salto7.
+        Synthetic projects and data only. Code calculates every figure, agents draft, a person signs off.
       </footer>
     </div>
   );

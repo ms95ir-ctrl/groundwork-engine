@@ -1,41 +1,99 @@
-// Screenshots with system Chrome via playwright-core. Needs `npm run build`, a running API
-// (real: `uv run uvicorn api.app:app --port 8000`, or fake: `npm run mock`) and `npm run preview`
-// with the matching VITE_API_TARGET. Env: LABEL (file prefix), TOOL (button text regexp source).
-// Synthetic data only.
+// Screenshots of the whole flow, and a browser check of it, against the real engine in mock-LLM mode.
+// Needs `npm run build` and the engine serving ui/dist, e.g. from the repo root:
+//   GW_MOCK_STEP_MS=300 uv run uvicorn api.app:app --port 8031
+// Env: UI_URL (default http://127.0.0.1:8031), CHROME (a Chrome/Chromium binary), WIDTHS (e.g. "1440,390").
+// Desktop: drags an agent into the run box, answers one question, lets one run out its 30 s, signs off.
+// Phone: taps instead of dragging. Exits 1 on a failed step or a console error. Synthetic data only.
 import { chromium } from 'playwright-core';
-const URL_ = process.env.UI_URL || 'http://localhost:4173';
-const LABEL = process.env.LABEL || 'mock';
-const TOOL = new RegExp(process.env.TOOL || 'Monthly valuation check');
-const out = (n, w) => `docs/shots/${LABEL}-${n}-${w}.png`;
-const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+
+const URL_ = process.env.UI_URL || 'http://127.0.0.1:8031';
+const CHROME = process.env.CHROME || '/usr/bin/google-chrome';
+const WIDTHS = (process.env.WIDTHS || '1440,390').split(',').map(Number);
+const SIZE = { 1440: 900, 390: 844 };
+const out = (n, w) => `docs/shots/${n}-${w}.png`;
 const errors = [];
-for (const [w, h] of [[1440, 900], [390, 844]]) {
-  const page = await browser.newPage({ viewport: { width: w, height: h } });
-  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
-  page.on('pageerror', (e) => errors.push(String(e)));
-  const signoff = (name) => page.getByRole('button', { name, exact: true });
+const log = (...a) => console.log(...a);
+
+async function flow(browser, w) {
+  const page = await browser.newPage({ viewport: { width: w, height: SIZE[w] || 900 } });
+  page.on('console', (m) => m.type() === 'error' && errors.push(`${w}: ${m.text()}`));
+  page.on('pageerror', (e) => errors.push(`${w}: ${e}`));
+  const desk = w >= 1024;
+  const t = (id) => page.getByTestId(id);
   await page.goto(URL_);
-  await page.getByRole('button', { name: TOOL }).click();
-  await page.screenshot({ path: out('1-picker', w), fullPage: true });
-  await page.getByRole('button', { name: /^Run:/ }).click();
-  await page.locator('[data-testid=signoff-option]').first().waitFor({ timeout: 30000 });
-  await page.getByPlaceholder('Message the Coordinator').fill('Where does the total come from?');
-  await page.getByRole('button', { name: 'Send', exact: true }).click();
-  await page.waitForTimeout(900);
-  await page.screenshot({ path: out('2-signoff-waiting', w), fullPage: true });
-  await page.getByRole('button', { name: 'Confirmed' }).first().click();
-  await page.locator('[data-testid=signoff-option]').first().click();
-  await page.getByText('run: finished').waitFor({ timeout: 30000 });
-  await page.waitForTimeout(500);
-  await page.screenshot({ path: out('3-finished-findings', w), fullPage: true });
-  // second run, sent back: Errors tab
-  await page.getByRole('button', { name: /^Run:/ }).click();
-  await signoff('Send back').waitFor({ timeout: 30000 });
-  await signoff('Send back').click();
-  await page.getByText('run: failed').waitFor({ timeout: 30000 });
-  await page.getByRole('tab', { name: /Errors/ }).click();
-  await page.screenshot({ path: out('4-errors-tab', w), fullPage: true });
+  await t('project-nordtor-stormwater').waitFor();
+  await page.screenshot({ path: out('1-start', w), fullPage: !desk });
+
+  if (desk) {
+    await t('project-nordtor-stormwater').hover();
+    await t('project-card-nordtor-stormwater').waitFor();
+    await page.screenshot({ path: out('2-project-hover', w) });
+  }
+  await t('project-nordtor-stormwater').click();
+  await t('prompt-delay-claim').click();
+  await t('plan').click();
+  await t('missing').waitFor();
+  await page.screenshot({ path: out('3-plan-agents-missing', w), fullPage: !desk });
+
+  if (desk) {
+    await t('agent-planner').dragTo(t('run-box'));
+    await page.locator('[data-testid=run-box] [data-testid=agent-planner]').waitFor();
+    log(w, 'drag into the run box: ok');
+  } else {
+    await t('agent-planner').click();
+  }
+  await t('add-missing').click();
+  await t('start').waitFor();
+  await page.screenshot({ path: out('4-plan-ready', w), fullPage: !desk });
+
+  await t('start').click();
+  let answered = 0; let timedOut = 0; let shotQ = false;
+  for (let i = 0; i < 12; i++) {
+    const q = t('question'); const fin = t('final-signoff');
+    await Promise.race([q.waitFor({ timeout: 120000 }), fin.waitFor({ timeout: 120000 })]);
+    if (await fin.isVisible()) break;
+    const qid = await q.getAttribute('data-question');
+    if (!shotQ) {
+      await page.waitForTimeout(1200);
+      await page.screenshot({ path: out('5-question', w), fullPage: !desk });
+      shotQ = true;
+    }
+    if (desk && timedOut === 0 && answered === 1) {
+      // let this one run out: the team must take the recommended answer and carry on
+      await page.locator(`[data-testid=question][data-question=${qid}]`).waitFor({ state: 'detached', timeout: 40000 });
+      timedOut++;
+      const txt = await t('display').innerText();
+      if (!/No answer in 30 seconds/.test(txt)) throw new Error('timeout narration missing');
+      log(w, `question ${qid} ran out; default taken and narrated`);
+      await page.screenshot({ path: out('6-after-timeout', w) });
+      continue;
+    }
+    const opts = page.locator(`[data-testid=question][data-question=${qid}] [data-testid=answer]`);
+    const pick = answered === 0 ? opts.last() : opts.first();
+    await pick.click();
+    answered++;
+    await page.locator(`[data-testid=question][data-question=${qid}]`).waitFor({ state: 'detached', timeout: 20000 });
+  }
+  await t('final-signoff').waitFor();
+  log(w, `answered ${answered}, timed out ${timedOut}`);
+  await page.screenshot({ path: out('7-final-signoff', w), fullPage: !desk });
+  const org = await page.locator('[data-testid^=org-][data-state]').evaluateAll((els) => els.map((e) => `${e.dataset.testid}=${e.dataset.state}`));
+  log(w, 'organigram at the end:', org.join(' '));
+  await page.locator('[data-testid=final-option]').first().click();
+  await t('finished').waitFor();
+  await page.screenshot({ path: out('8-signed-off', w), fullPage: !desk });
+  // a new request after the sign-off starts from the agents again
+  await t('prompt-programme-check').click();
+  await t('team').waitFor();
+  if (await t('finished').count()) throw new Error('the finished run is still shown after a new request');
   await page.close();
 }
+
+const browser = await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox'] });
+let failed = false;
+for (const w of WIDTHS) {
+  try { await flow(browser, w); } catch (e) { failed = true; console.error(`${w}: ${e.message}`); }
+}
 await browser.close();
-console.log(errors.length ? 'console errors:\n' + errors.join('\n') : 'no console errors');
+if (errors.length) { console.error('console errors:\n' + errors.join('\n')); failed = true; } else log('no console errors');
+process.exit(failed ? 1 : 0);

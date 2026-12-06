@@ -463,8 +463,9 @@ class Jobs:
         agent = s["agent"]["name"]
         job["defaults_taken"].append({"n": s["n"], "step_id": so["step_id"], "answer": opt, "why": why,
                                       "question": (q or {}).get("ask") or so["question"]})
-        self._say(job, f"To \"{so['question'].split('?')[0]}?\" {agent} takes the recommended answer, "
-                  f"{label(opt)}: {why}. It is held for your sign-off at the end.",
+        ask = (q or {}).get("ask") or so["question"]
+        self._say(job, f"{agent} takes the recommended answer to \"{ask}\": {label(opt)}, because {why}. "
+                  "It is held for your sign-off at the end.",
                   "default", n=s["n"], agent=s["agent"]["id"])
         self._resume(job, s, opt, "Recommended answer taken by the team; held for the final sign-off.")
 
