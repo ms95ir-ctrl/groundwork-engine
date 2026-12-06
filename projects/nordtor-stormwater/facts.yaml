@@ -63,15 +63,21 @@ objectives:
 - id: O1
   text: Complete by the contract completion date
   measure: forecast completion vs baseline completion
+  activity: N063
+  tool: planner.monthly-update-review
 - id: O2
   text: Stay within the contract sum plus 5 % contingency
   measure: forecast final account vs contract sum
+  tool: qs-office.budget-against-forecast
 - id: O3
   text: No notice or payment deadline missed
   measure: open notices past their deadline
+  tool: contracts.notice-deadline-tracking
 - id: O4
   text: Tank watertight at the first test
   measure: watertightness test result
+  activity: N021
+  result_only: true
 activities:
 - id: N001
   name: Mobilisation and site compound

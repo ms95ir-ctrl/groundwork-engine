@@ -14,7 +14,12 @@
                                             400 if choice is not one of the offered options
   POST  /api/runs/:id/chat {text, action?, step_id?, finding_id?, detail?}  reply on SSE chat.message; detail=true also returns it (docs/api/chat.md)
   PATCH /api/runs/:id/findings/:fid {status}
-Extras: GET /api/health, /api/cost, /api/runs, /api/runs/:id
+  GET   /api/projects                       -> {projects:[card]}  the demo projects (box + hover: key facts, objectives,
+                                            data sets, maturity); planted problems are never served
+  GET   /api/projects/:id                   -> card + parties, people, changes (404 unknown)
+  POST  /api/runs {project_id, tool_id|route_id, input?} runs the tool on the project's own data; a given input
+                                            overrides single fields; 404 unknown project or no data for that tool
+Extras: GET /api/health, /api/cost, /api/runs[?project_id=], /api/runs/:id
 """
 from __future__ import annotations
 
@@ -29,6 +34,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 
+from engine import projects
 from engine.runner import Engine, RunError
 from engine.store import Store
 from models.llm import Llm
@@ -44,6 +50,7 @@ class StartBody(BaseModel):
     input: dict = {}
     inputs: dict | None = None  # Studio's name; same as input (inputs wins when both are sent)
     route_id: str | None = None
+    project_id: str | None = None  # run on this project's data (projects/<id>/inputs/<tool_id>.json)
 
 
 class RouteBody(BaseModel):
@@ -145,16 +152,36 @@ def create_app(engine: Engine | None = None, sync: bool = False) -> FastAPI:
             tool_id = r["tool_id"]
         if not tool_id:
             raise HTTPException(400, "tool_id or route_id is required")
+        given = body.inputs if body.inputs is not None else body.input
+        if body.project_id:
+            try:
+                given = {**projects.tool_input(body.project_id, tool_id), **(given or {}), "project_id": body.project_id}
+            except KeyError as e:
+                raise HTTPException(404, str(e).strip("'"))
         try:
-            rid = engine.start(tool_id, body.inputs if body.inputs is not None else body.input, route_id=route_id)
+            rid = engine.start(tool_id, given, route_id=route_id)
         except RunError as e:
             raise HTTPException(404, str(e))
         engine.execute(rid) if sync else engine.run_async(rid)
         return {"run_id": rid}
 
     @app.get("/api/runs")
-    def runs():
-        return engine.store.list_runs()
+    def runs(project_id: str | None = None):
+        rs = engine.store.list_runs()
+        if project_id is None:
+            return rs
+        return [r for r in rs if (engine.store.get_run(r["id"])["input"] or {}).get("project_id") == project_id]
+
+    @app.get("/api/projects")
+    def project_list():
+        return {"projects": projects.list_projects()}
+
+    @app.get("/api/projects/{pid}")
+    def project(pid: str):
+        try:
+            return projects.get_project(pid)
+        except KeyError:
+            raise HTTPException(404, "unknown project")
 
     @app.get("/api/runs/{rid}")
     def run(rid: str):

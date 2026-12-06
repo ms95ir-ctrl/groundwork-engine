@@ -81,10 +81,10 @@ SPEC = Spec(
     data_date=dt.date(2026, 11, 30),
     maturity_word="Shell and core",
     objectives=[
-        {"id": "O1", "text": "Ready for service on the date promised to the tenant", "measure": "forecast ready-for-service vs baseline"},
-        {"id": "O2", "text": "Energise the building in time for commissioning", "measure": "forecast energisation vs integrated test start"},
-        {"id": "O3", "text": "Every long-lead item ordered in time", "measure": "packages whose order date + lead time is after the need date"},
-        {"id": "O4", "text": "Stay within budget", "measure": "forecast final account vs contract sum"},
+        {"id": "O1", "text": "Ready for service on the date promised to the tenant", "measure": "forecast ready-for-service vs baseline", "activity": "M052", "tool": "planner.monthly-update-review"},
+        {"id": "O2", "text": "Energise the building in time for commissioning", "measure": "forecast energisation vs integrated test start", "activity": "M027"},
+        {"id": "O3", "text": "Every long-lead item ordered in time", "measure": "packages whose order date + lead time is after the need date", "tool": "buyer.procurement-schedule"},
+        {"id": "O4", "text": "Stay within budget", "measure": "forecast final account vs contract sum", "tool": "qs-office.budget-against-forecast"},
     ],
     acts=acts,
     extra={

@@ -76,10 +76,10 @@ SPEC = Spec(
     data_date=dt.date(2026, 11, 30),
     maturity_word="Fit-out",
     objectives=[
-        {"id": "O1", "text": "Practical completion before the tenant's move-in date", "measure": "forecast completion vs baseline completion"},
-        {"id": "O2", "text": "Building cost within budget", "measure": "forecast final account vs contract sum"},
-        {"id": "O3", "text": "Client changes priced and agreed before they are built", "measure": "changes built without an agreed price"},
-        {"id": "O4", "text": "Facade watertight before winter fit-out", "measure": "facade finish date vs 2026-11-30"},
+        {"id": "O1", "text": "Practical completion before the tenant's move-in date", "measure": "forecast completion vs baseline completion", "activity": "L062", "tool": "planner.monthly-update-review"},
+        {"id": "O2", "text": "Building cost within budget", "measure": "forecast final account vs contract sum", "tool": "qs-office.budget-against-forecast"},
+        {"id": "O3", "text": "Client changes priced and agreed before they are built", "measure": "changes built without an agreed price", "tool": "contracts.change-register"},
+        {"id": "O4", "text": "Facade watertight before winter fit-out", "measure": "facade finish date vs 2026-11-30", "activity": "L021", "target": "2026-11-30"},
     ],
     acts=acts,
     extra={

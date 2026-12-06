@@ -35,6 +35,7 @@ Builder: Claude, working directly in this repo. State lives in this file, so any
 
 ## Status
 
+- 6 Dec: R3 done. `engine/projects.py` + `GET /api/projects`, `GET /api/projects/{id}`, `POST /api/runs {project_id, tool_id}` (runs on the project's own data; a given input overrides single fields), `GET /api/runs?project_id=`. Each objective names the activity or tool that measures it; code states a status only where the facts give one (completion, energisation, facade). Planted problems are never served (test). Tests: `api/test_projects_api.py`. Next: R4, PM and agents (prompt → plan).
 - 6 Dec: R2 done. 18 tools x 3 projects run on project data with every plant found; sense check in `projects/SENSE-CHECK.md`. Next: R3, the project layer in the engine.
 - 5 Dec, R1 first pass: `projects/SOURCES.md` (sources) and `projects/PROJECTS.md` (sizing of the 3 projects). Waiting for the owner's OK. Three figures are still open: BKI office cost, sewer price per metre, productivity rates.
 
