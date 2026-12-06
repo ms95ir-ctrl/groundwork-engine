@@ -76,7 +76,11 @@ def r2(x: D) -> D:
     return x.quantize(D("0.01"), rounding=ROUND_HALF_UP)
 
 
-def compute_register(labour, plant, quantities, delay_hours: int | None = None, delay_by_day: dict | None = None) -> dict:
+def compute_register(labour, plant, quantities, delay_hours: int | None = None, delay_by_day: dict | None = None,
+                     known_trades=None, known_plants=None) -> dict:
+    """known_trades / known_plants: the project's own trade and plant lists (default: the demo's)."""
+    trades_ok = set(known_trades) if known_trades else KNOWN_TRADES
+    plants_ok = set(known_plants) if known_plants else KNOWN_PLANTS
     labour, midnight_shifts = expand_labour_rows(labour)
     missing = []
     unknown_trades, unknown_plants = [], []
@@ -90,7 +94,7 @@ def compute_register(labour, plant, quantities, delay_hours: int | None = None, 
             missing.append(r)          # flagged, left empty, never defaulted to 8 h
             continue
         n, h = int(r["people"]), hours_from(r["hours_each"], r.get("hours_unit"))
-        if r["trade"] not in KNOWN_TRADES:
+        if r["trade"] not in trades_ok:
             unknown_trades.append(r)
         k = (r["trade"], r["party"], r["activity"])
         t = by_trade.setdefault(k, {"trade": r["trade"], "party": r["party"], "activity": r["activity"],
@@ -115,7 +119,7 @@ def compute_register(labour, plant, quantities, delay_hours: int | None = None, 
     by_pact: "OrderedDict[str, dict]" = OrderedDict()
     for r in plant:
         op, idle = hours_from(r["operating_h"], r.get("operating_unit")), hours_from(r["idle_h"], r.get("idle_unit"))
-        if r["plant"] not in KNOWN_PLANTS:
+        if r["plant"] not in plants_ok:
             unknown_plants.append(r)
         k = (r["plant"], r["party"], r["activity"])
         p = by_plant.setdefault(k, {"plant": r["plant"], "party": r["party"], "activity": r["activity"],
@@ -351,7 +355,7 @@ def render_register(reg: dict, project: str = "Kronenbach Culvert", flags: list[
     hdr = "            " + "".join(f"{_day_hdr(d):<7}" for d in days) + "  Week"
     L += ["", "3. Labour by party and by day (hours)", "", hdr]
     for party, v in reg["by_party_day"].items():
-        L.append(f"   {_party_short(party):<9}" + "".join(f"{int(v[d]):>5}  " for d in days) + f"{int(reg['party_hours'][party]):>6}")
+        L.append(f"   {_party_short(party):<9}" + "".join(f"{int(v.get(d, 0)):>5}  " for d in days) + f"{int(reg['party_hours'][party]):>6}")
     L.append(f"   {'DAY TOTAL':<9}" + "".join(f"{int(reg['day_hours'][d]):>5}  " for d in days) + f"{week_h:>6,}")
     L += ["",
           f"   {'People':<9}{reg['people_by_day'][days[0]]:>4} " + "".join(f"{reg['people_by_day'][d]:>6} " for d in days[1:]) + f"{reg['people_days']:>7} people-days"]
@@ -455,7 +459,7 @@ def render_register(reg: dict, project: str = "Kronenbach Culvert", flags: list[
 
     L += ["", "7. Hours per unit this window (computed, not a contract rate)", ""]
     for r in reg["rates"]:
-        u = UNIT[r["unit"]]
+        u = UNIT.get(r["unit"], r["unit"])  # any other unit (t, nr, ...) prints as given
         # 'Rebar soffit     400 labour h / 60.4 m²  = 6.62 h/m²'
         name = _rate_name(r["activity"])
         unit_pad = u + " " * max(0, 2 - len(u))

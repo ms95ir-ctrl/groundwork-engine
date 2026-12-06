@@ -15,5 +15,11 @@ Written from projects/_build/inputs.py (PLANTS) before the tools run. Each tool 
 | qs-office.quantity-reconciliation | QR2 | Cable containment M028: design gives 7,100 m, the bill 6,200 m | M028 design and bill differ |
 | qs-office.budget-against-forecast | BF1 | Electrical package committed 9 % above budget (expedited switchgear) | Electrical package forecast above budget |
 | qs-office.budget-against-forecast | BF2 | Shell and core invoiced at 90 % of its commitment at about half progress | Shell and core invoiced ahead of progress |
+| site-gate.daily-site-report | DR1 | Headcount sheet gives 11 erectors, the note 8 | Headcount sheet does not match the notes |
+| site-gate.daily-site-report | DR2 | Note reports 4 h lost to wind on the precast frame, the crane shows no idle time | Delay hours differ from idle plant hours |
+| site-gate.labour-and-plant-records | LP1 | Labour row for M006 on Wednesday has no hours | hours missing |
+| site-gate.labour-and-plant-records | LP2 | Tuesday's signed daily states 6 more people than the labour rows | Register disagrees with weekly progress totals |
+| site-gate.weekly-progress-report | WP1 | Thursday's daily report was never signed | no signed daily |
+| site-gate.weekly-progress-report | WP2 | Monday's quantity for M007 entered in kg instead of t | unit mismatch |
 | planner.monthly-update-review | MU1 | Internal walls M009 reported as started before roof and cladding M008 has finished | M009 progress is out of sequence |
 | planner.monthly-update-review | MU2 | Story: the HV substation M020 cannot start, the transformers are not delivered | M020 should have started by the data date but has no actual start |

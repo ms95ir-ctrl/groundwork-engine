@@ -15,5 +15,11 @@ Written from projects/_build/inputs.py (PLANTS) before the tools run. Each tool 
 | qs-office.quantity-reconciliation | QR2 | Plumbing and sprinklers L032: design gives 12,950 m2, the bill 12,000 m2 | L032 design and bill differ |
 | qs-office.budget-against-forecast | BF1 | Facade package committed 12 % above budget (late-delivery acceleration) | Envelope package forecast above budget |
 | qs-office.budget-against-forecast | BF2 | Fit-out invoiced at 35 % of its commitment while it has barely started | Fit-out invoiced ahead of progress |
+| site-gate.daily-site-report | DR1 | Headcount sheet gives 15 drywall fitters, the note 12 | Headcount sheet does not match the notes |
+| site-gate.daily-site-report | DR2 | Note reports a 2 h wait on external works, the excavator shows no idle time | Delay hours differ from idle plant hours |
+| site-gate.labour-and-plant-records | LP1 | Labour row for L050 on Wednesday has no hours | hours missing |
+| site-gate.labour-and-plant-records | LP2 | Tuesday's signed daily states 6 more people than the labour rows | Register disagrees with weekly progress totals |
+| site-gate.weekly-progress-report | WP1 | Thursday's daily report was never signed | no signed daily |
+| site-gate.weekly-progress-report | WP2 | Monday's quantity for L050 entered in m3 instead of m2 | unit mismatch |
 | planner.monthly-update-review | MU1 | Floor finishes L045 reported as started before raised floor L042 has finished | L045 progress is out of sequence |
 | planner.monthly-update-review | MU2 | Story: facade supplier late, drywall slowed by layout change | completion L062 forecast after the key date |

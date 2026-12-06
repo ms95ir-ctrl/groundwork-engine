@@ -1,0 +1,144 @@
+{
+ "project": "Nordtor Stormwater Upgrade",
+ "extracted": {
+  "project": "Nordtor Stormwater Upgrade",
+  "work_date": "2026-11-30",
+  "notes": [
+   {
+    "id": "N-NO-1130-01",
+    "sent": "2026-11-30 16:30",
+    "author": "Polier, Brenner und Vogt Tiefbau GmbH",
+    "party": "Brenner und Vogt Tiefbau GmbH",
+    "zone": "Tank walls concrete incl. formwork",
+    "labour": [
+     {
+      "trade": "Concrete operatives",
+      "people": "7",
+      "hours_each": "8",
+      "activity": "Tank walls concrete incl. formwork"
+     }
+    ],
+    "plant": [
+     {
+      "plant": "Concrete pump",
+      "operating_h": "8",
+      "idle_h": "0",
+      "idle_reason": ""
+     }
+    ],
+    "work": [
+     {
+      "activity": "Tank walls concrete incl. formwork",
+      "qty_raw": "15,9",
+      "unit": "m³"
+     }
+    ],
+    "deliveries": [],
+    "delays": [
+     {
+      "hours_raw": "3",
+      "reason": "late concrete mixer",
+      "plant": "Concrete pump",
+      "place": "Tank walls concrete incl. formwork"
+     }
+    ],
+    "weather": {
+     "place": "site station",
+     "time": "14:00",
+     "sky": "dry, cloudy",
+     "temp_raw": "4",
+     "unit": "°C",
+     "source": "labelled site logger",
+     "labelled": true
+    },
+    "safety": "Toolbox 07:00, no injuries",
+    "instructions": [],
+    "photos": [
+     {
+      "id": "PHOTO-113001",
+      "caption": "Tank walls concrete incl. formwork"
+     }
+    ],
+    "text": "30.11.2026, Tank walls concrete incl. formwork. Wetter laut Baustellenstation 14:00: dry, cloudy, 4 °C.\n7 Concrete operatives je 8 Stunden (Tank walls concrete incl. formwork).\nConcrete pump 8 Betriebsstunden, 0 Stillstand.\nLeistung: 15,9 m³ Tank walls concrete incl. formwork.\nBehinderung 3 h: late concrete mixer."
+   },
+   {
+    "id": "N-NO-1130-02",
+    "sent": "2026-11-30 16:30",
+    "author": "Polier, Eisenflechterei Moll GmbH",
+    "party": "Eisenflechterei Moll GmbH",
+    "zone": "Reinforcement to tank supply and fix",
+    "labour": [
+     {
+      "trade": "Steel fixers",
+      "people": "6",
+      "hours_each": "8",
+      "activity": "Reinforcement to tank supply and fix"
+     }
+    ],
+    "plant": [],
+    "work": [
+     {
+      "activity": "Reinforcement to tank supply and fix",
+      "qty_raw": "3,5",
+      "unit": "t"
+     }
+    ],
+    "deliveries": [],
+    "delays": [],
+    "weather": null,
+    "safety": "Toolbox 07:00, no injuries",
+    "instructions": [],
+    "photos": [
+     {
+      "id": "PHOTO-113002",
+      "caption": "Reinforcement to tank supply and fix"
+     }
+    ],
+    "text": "30.11.2026, Reinforcement to tank supply and fix.\n6 Steel fixers je 8 Stunden (Reinforcement to tank supply and fix).\nLeistung: 3,5 t Reinforcement to tank supply and fix."
+   },
+   {
+    "id": "N-NO-1130-03",
+    "sent": "2026-11-30 16:30",
+    "author": "Polier, Rohrbau Seidel GmbH",
+    "party": "Rohrbau Seidel GmbH",
+    "zone": "Route A DN 1000 ch 0-650 trench and pipe",
+    "labour": [
+     {
+      "trade": "Pipe layers",
+      "people": "5",
+      "hours_each": "8",
+      "activity": "Route A DN 1000 ch 0-650 trench and pipe"
+     }
+    ],
+    "plant": [
+     {
+      "plant": "Excavator 14 t",
+      "operating_h": "8",
+      "idle_h": "0",
+      "idle_reason": ""
+     }
+    ],
+    "work": [
+     {
+      "activity": "Route A DN 1000 ch 0-650 trench and pipe",
+      "qty_raw": "8,7",
+      "unit": "m"
+     }
+    ],
+    "deliveries": [],
+    "delays": [],
+    "weather": null,
+    "safety": "Toolbox 07:00, no injuries",
+    "instructions": [],
+    "photos": [
+     {
+      "id": "PHOTO-113003",
+      "caption": "Route A DN 1000 ch 0-650 trench and pipe"
+     }
+    ],
+    "text": "30.11.2026, Route A DN 1000 ch 0-650 trench and pipe.\n5 Pipe layers je 8 Stunden (Route A DN 1000 ch 0-650 trench and pipe).\nExcavator 14 t 8 Betriebsstunden, 0 Stillstand.\nLeistung: 8,7 m Route A DN 1000 ch 0-650 trench and pipe."
+   }
+  ]
+ },
+ "headcount_csv": "date,party,trade,headcount,hours_each\n2026-11-30,Brenner und Vogt Tiefbau GmbH,Concrete operatives,7,8\n2026-11-30,Eisenflechterei Moll GmbH,Steel fixers,6,8\n2026-11-30,Rohrbau Seidel GmbH,Pipe layers,7,8\n"
+}

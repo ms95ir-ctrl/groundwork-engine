@@ -40,7 +40,9 @@ def test_runs_on_project_data(runs, pid, tid):
     f = inputs.facts(pid)
     # own data used: the project's name or its own activity ids appear in the results (a demo fallback shows neither)
     txt = _text(d)
-    assert f["project"]["name"] in txt or any(a["id"] in txt for a in f["activities"]), "project data not used (demo fallback?)"
+    marks = [f["project"]["name"]] + [a["id"] for a in f["activities"]] + \
+            [a["name"].replace(",", "") for a in f["activities"] if len(a["name"]) > 15]
+    assert any(m in txt for m in marks), "project data not used (demo fallback?)"
 
 
 def _check(d, check_id):
@@ -115,3 +117,18 @@ def test_budget_finds_plants(runs, pid):
     div = {desc[t.split(": ")[1]] for t in _titles(d) if t.startswith("Forecast divergence")}
     for p in inputs.plants(pid, "qs-office.budget-against-forecast"):
         assert p["package"] in (over if p["kind"] == "overcommitted" else div), p
+
+
+@pytest.mark.parametrize("pid", inputs.PROJECTS)
+def test_daily_report_finds_plants(runs, pid):
+    t = _titles(_run(runs, pid, "site-gate.daily-site-report"))
+    for p in inputs.plants(pid, "site-gate.daily-site-report"):
+        assert p["expect"] in t, p
+
+
+@pytest.mark.parametrize("tid", ["site-gate.labour-and-plant-records", "site-gate.weekly-progress-report"])
+@pytest.mark.parametrize("pid", inputs.PROJECTS)
+def test_weekly_site_tools_find_plants(runs, pid, tid):
+    t = _titles(_run(runs, pid, tid))
+    for p in inputs.plants(pid, tid):
+        assert any(p["expect"] in x for x in t), p

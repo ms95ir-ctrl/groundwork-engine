@@ -369,7 +369,7 @@ def render_report(day: dict) -> str:
     a("")
     a("1. Weather (as stated; not combined, not invented)")
     for i, w in enumerate(day["weather"]):
-        a(f"   {'ab'[i]}. {w['place']}, {w['time']}, source: {w['source']}. Sky: {w['sky']}. Temperature: {_n(w['temp'])} {w['unit']}.")
+        a(f"   {'abcdefghijklmnopqrstuvwxyz'[i]}. {w['place']}, {w['time']}, source: {w['source']}. Sky: {w['sky']}. Temperature: {_n(w['temp'])} {w['unit']}.")
     if len(day["weather"]) > 1:
         w0, w1 = day["weather"][0], day["weather"][1]
         a(f"   Flag: two readings, different places and times ({_n(w0['temp'])} {w0['unit']} at {w0['time']}; "

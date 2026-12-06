@@ -56,6 +56,18 @@ PLANTS: dict[str, list[dict]] = {
          "what": "Tank package committed 14 % above its budget (dewatering and extra concrete orders)", "expect": "Tank package forecast above budget"},
         {"tool": "qs-office.budget-against-forecast", "id": "BF2", "kind": "invoiced_ahead", "package": "Sewer A", "invoiced_share": 0.85,
          "what": "Sewer A invoiced at 85 % of its commitment while the work is about 60 % done", "expect": "Sewer A invoiced ahead of progress"},
+        {"tool": "site-gate.daily-site-report", "id": "DR1", "kind": "headcount_differs", "act": "N040", "sheet_people": 7,
+         "what": "Headcount sheet gives 7 pipe layers on route A, the foreman's note 5", "expect": "Headcount sheet does not match the notes"},
+        {"tool": "site-gate.daily-site-report", "id": "DR2", "kind": "delay_mismatch", "act": "N016", "hours": 3, "reason": "late concrete mixer",
+         "what": "Note reports a 3 h wait for concrete on the tank walls, the pump shows no idle time", "expect": "Delay hours differ from idle plant hours"},
+        {"tool": "site-gate.labour-and-plant-records", "id": "LP1", "kind": "missing_hours", "act": "N016", "day": 2,
+         "what": "Labour row for N016 on Wednesday has no hours", "expect": "hours missing"},
+        {"tool": "site-gate.labour-and-plant-records", "id": "LP2", "kind": "daily_total_differs", "day": 1, "extra_people": 6,
+         "what": "Tuesday's signed daily states 6 more people than the labour rows", "expect": "Register disagrees with weekly progress totals"},
+        {"tool": "site-gate.weekly-progress-report", "id": "WP1", "kind": "unsigned_day", "day": 3,
+         "what": "Thursday's daily report was never signed", "expect": "no signed daily"},
+        {"tool": "site-gate.weekly-progress-report", "id": "WP2", "kind": "unit_mismatch", "act": "N040", "day": 0, "unit": "m2",
+         "what": "Monday's quantity for N040 entered in m2 instead of m", "expect": "unit mismatch"},
         {"tool": "planner.monthly-update-review", "id": "MU1", "kind": "out_of_sequence", "act": "N018",
          "what": "Waterproofing N018 reported as started before roof slab N017 has finished", "expect": "N018 progress is out of sequence"},
         {"tool": "planner.monthly-update-review", "id": "MU2", "kind": "key_date_slip", "act": "N063",
@@ -85,6 +97,18 @@ PLANTS: dict[str, list[dict]] = {
          "what": "Facade package committed 12 % above budget (late-delivery acceleration)", "expect": "Envelope package forecast above budget"},
         {"tool": "qs-office.budget-against-forecast", "id": "BF2", "kind": "invoiced_ahead", "package": "Fit-out", "invoiced_share": 0.35,
          "what": "Fit-out invoiced at 35 % of its commitment while it has barely started", "expect": "Fit-out invoiced ahead of progress"},
+        {"tool": "site-gate.daily-site-report", "id": "DR1", "kind": "headcount_differs", "act": "L040", "sheet_people": 15,
+         "what": "Headcount sheet gives 15 drywall fitters, the note 12", "expect": "Headcount sheet does not match the notes"},
+        {"tool": "site-gate.daily-site-report", "id": "DR2", "kind": "delay_mismatch", "act": "L050", "hours": 2, "reason": "waiting for paving delivery",
+         "what": "Note reports a 2 h wait on external works, the excavator shows no idle time", "expect": "Delay hours differ from idle plant hours"},
+        {"tool": "site-gate.labour-and-plant-records", "id": "LP1", "kind": "missing_hours", "act": "L050", "day": 2,
+         "what": "Labour row for L050 on Wednesday has no hours", "expect": "hours missing"},
+        {"tool": "site-gate.labour-and-plant-records", "id": "LP2", "kind": "daily_total_differs", "day": 1, "extra_people": 6,
+         "what": "Tuesday's signed daily states 6 more people than the labour rows", "expect": "Register disagrees with weekly progress totals"},
+        {"tool": "site-gate.weekly-progress-report", "id": "WP1", "kind": "unsigned_day", "day": 3,
+         "what": "Thursday's daily report was never signed", "expect": "no signed daily"},
+        {"tool": "site-gate.weekly-progress-report", "id": "WP2", "kind": "unit_mismatch", "act": "L050", "day": 0, "unit": "m3",
+         "what": "Monday's quantity for L050 entered in m3 instead of m2", "expect": "unit mismatch"},
         {"tool": "planner.monthly-update-review", "id": "MU1", "kind": "out_of_sequence", "act": "L045",
          "what": "Floor finishes L045 reported as started before raised floor L042 has finished", "expect": "L045 progress is out of sequence"},
         {"tool": "planner.monthly-update-review", "id": "MU2", "kind": "key_date_slip", "act": "L062",
@@ -114,6 +138,18 @@ PLANTS: dict[str, list[dict]] = {
          "what": "Electrical package committed 9 % above budget (expedited switchgear)", "expect": "Electrical package forecast above budget"},
         {"tool": "qs-office.budget-against-forecast", "id": "BF2", "kind": "invoiced_ahead", "package": "Shell and core", "invoiced_share": 0.9,
          "what": "Shell and core invoiced at 90 % of its commitment at about half progress", "expect": "Shell and core invoiced ahead of progress"},
+        {"tool": "site-gate.daily-site-report", "id": "DR1", "kind": "headcount_differs", "act": "M006", "sheet_people": 11,
+         "what": "Headcount sheet gives 11 erectors, the note 8", "expect": "Headcount sheet does not match the notes"},
+        {"tool": "site-gate.daily-site-report", "id": "DR2", "kind": "delay_mismatch", "act": "M006", "hours": 4, "reason": "wind above crane limit",
+         "what": "Note reports 4 h lost to wind on the precast frame, the crane shows no idle time", "expect": "Delay hours differ from idle plant hours"},
+        {"tool": "site-gate.labour-and-plant-records", "id": "LP1", "kind": "missing_hours", "act": "M006", "day": 2,
+         "what": "Labour row for M006 on Wednesday has no hours", "expect": "hours missing"},
+        {"tool": "site-gate.labour-and-plant-records", "id": "LP2", "kind": "daily_total_differs", "day": 1, "extra_people": 6,
+         "what": "Tuesday's signed daily states 6 more people than the labour rows", "expect": "Register disagrees with weekly progress totals"},
+        {"tool": "site-gate.weekly-progress-report", "id": "WP1", "kind": "unsigned_day", "day": 3,
+         "what": "Thursday's daily report was never signed", "expect": "no signed daily"},
+        {"tool": "site-gate.weekly-progress-report", "id": "WP2", "kind": "unit_mismatch", "act": "M007", "day": 0, "unit": "kg",
+         "what": "Monday's quantity for M007 entered in kg instead of t", "expect": "unit mismatch"},
         {"tool": "planner.monthly-update-review", "id": "MU1", "kind": "out_of_sequence", "act": "M009",
          "what": "Internal walls M009 reported as started before roof and cladding M008 has finished", "expect": "M009 progress is out of sequence"},
         {"tool": "planner.monthly-update-review", "id": "MU2", "kind": "late_start", "act": "M020",
@@ -413,6 +449,207 @@ def budget(pid, f):
     return {"project": f["project"]["name"], "bundle": {"packages": pk, "risks": risks, "project": {
         "project": f'{f["project"]["name"]} (fictional)', "cutoff_date": f["status_at_data_date"]["data_date"],
         "currency": "EUR, exclusive of VAT/USt", "divergence_flag_threshold": "0.10"}}}
+
+
+# ---- site gate: one shared site diary per project ------------------------------------------------
+# crew -> (party, trade, people, plant or None). Fictional subcontractors.
+CREWS = {
+    "nordtor-stormwater": {"_main": "Brenner und Vogt Tiefbau GmbH",
+        "Site management": ("Brenner und Vogt Tiefbau GmbH", "Site staff", 3, None),
+        "Earthworks": ("Erdbau Kranich GmbH", "Groundworkers", 4, "Excavator 25 t"),
+        "Steel fixers": ("Eisenflechterei Moll GmbH", "Steel fixers", 6, None),
+        "Concrete gang 1": ("Brenner und Vogt Tiefbau GmbH", "Concrete operatives", 7, "Concrete pump"),
+        "Concrete gang 2": ("Brenner und Vogt Tiefbau GmbH", "Concrete operatives", 5, "Mobile crane"),
+        "Pipe gang B": ("Rohrbau Seidel GmbH", "Pipe layers", 5, "Excavator 14 t"),
+        "_default": ("Brenner und Vogt Tiefbau GmbH", "General operatives", 4, None)},
+    "lindenhof-office": {"_main": "Asmus Hochbau GmbH",
+        "Site management": ("Asmus Hochbau GmbH", "Site staff", 4, "Tower crane"),
+        "Drywall": ("Trockenbau Petersen GmbH", "Drywall fitters", 12, None),
+        "Flooring": ("Bodentechnik Arndt GmbH", "Floor layers", 6, None),
+        "Roofing": ("Dachbau Liebig GmbH", "Roofers", 5, None),
+        "Landscaping": ("Grünbau Hollmann GmbH", "Landscapers", 4, "Mini excavator"),
+        "Facade": ("Fassadentechnik Rhein GmbH", "Facade fitters", 8, "Mobile crane"),
+        "_default": ("Asmus Hochbau GmbH", "General operatives", 4, None)},
+    "mainfeld-datacentre": {"_main": "Kessler Rao Bau GmbH",
+        "Site management": ("Kessler Rao Bau GmbH", "Site staff", 6, None),
+        "Precast erection": ("Fertigteilbau Nordhessen GmbH", "Erectors", 8, "Crawler crane 300 t"),
+        "Steel fixers": ("Eisenflechterei Moll GmbH", "Steel fixers", 10, None),
+        "Envelope": ("Hüllbau Krämer GmbH", "Cladding fitters", 8, "Mobile elevating work platform"),
+        "Fit-out": ("Innenausbau Tessmer GmbH", "Fit-out operatives", 6, None),
+        "HV": ("Netzbau Albrecht GmbH", "HV fitters", 4, None),
+        "_default": ("Kessler Rao Bau GmbH", "General operatives", 4, None)},
+}
+
+
+def crew_of(pid, crew):
+    c = CREWS[pid]
+    return c.get(crew) or c["_default"]
+
+
+def weather(day: _dt.date) -> dict:
+    """Deterministic late-autumn weather for the demo (Germany, November): code-made, not a forecast."""
+    k = day.toordinal()
+    rain = k % 5 == 2
+    return {"sky": "rain" if rain else ("overcast" if k % 3 else "dry, cloudy"), "temp": 2 + (k * 7) % 8, "rain": rain}
+
+
+def working_days(end: str, n: int) -> list[_dt.date]:
+    out, d = [], D(end)
+    while len(out) < n:
+        if d.weekday() < 5:
+            out.append(d)
+        d -= _dt.timedelta(days=1)
+    return sorted(out)
+
+
+def diary(pid: str, f: dict, days: list[_dt.date]) -> list[dict]:
+    """One row per (day, activity at work): party, trade, people, hours, plant, quantity done that day, delay."""
+    rows = []
+    for day in days:
+        w = weather(day)
+        for a in f["activities"]:
+            if a["milestone"] or a["unit"] == "month":
+                continue
+            s0, f0 = D(a["forecast_start"]), D(a["forecast_finish"])
+            if not (s0 <= day <= f0):
+                continue
+            party, trade, people, plant = crew_of(pid, a["crew"])
+            real = wd_between(s0, f0)
+            outdoor = a["wbs"] in ("Enabling", "Tank", "Sewer A", "Sewer B", "Outfall", "Substructure", "External", "Envelope", "Shell and core")
+            delay = 2 if (w["rain"] and outdoor) else 0
+            qty = None if a["unit"] == "ls" else round(a["quantity"] / max(1, real) * (8 - delay) / 8, 1)
+            rows.append({"date": day.isoformat(), "party": party, "trade": trade, "people": people, "hours": 8,
+                         "plant": plant, "op_h": 8 - delay if plant else 0, "idle_h": delay if plant else 0,
+                         "idle_reason": "rain" if delay and plant else "", "activity_id": a["id"],
+                         "activity": a["name"].replace(",", ""), "unit": a["unit"], "qty": qty, "delay_h": delay,
+                         "delay_reason": "rain stopped outdoor work" if delay else "", "weather": w})
+    return rows
+
+
+def de_num(x) -> str:
+    return f"{x:,.1f}".replace(",", "X").replace(".", ",").replace("X", ".") if isinstance(x, float) else str(x)
+
+
+UNIT_SHOW = {"m2": "m²", "m3": "m³"}
+
+
+@tool("site-gate.daily-site-report")
+def daily_report(pid, f):
+    day = D(f["status_at_data_date"]["data_date"])
+    rows = diary(pid, f, [day])
+    pl = {p["kind"]: p for p in plants(pid, "site-gate.daily-site-report")}
+    w = weather(day)
+    notes, head = [], ["date,party,trade,headcount,hours_each"]
+    main = CREWS[pid]["_main"]
+    parties = sorted({r["party"] for r in rows}, key=lambda x: (x != main, x))  # the main contractor's note first
+    for k, party in enumerate(parties, 1):
+        mine = [r for r in rows if r["party"] == party]
+        nid = f"N-{f['project']['id'][:2].upper()}-{day.strftime('%m%d')}-{k:02d}"
+        labour = [{"trade": r["trade"], "people": str(r["people"]), "hours_each": str(r["hours"]), "activity": r["activity"]} for r in mine]
+        plant = [{"plant": r["plant"], "operating_h": str(r["op_h"]), "idle_h": str(r["idle_h"]), "idle_reason": r["idle_reason"]}
+                 for r in mine if r["plant"]]
+        work = [{"activity": r["activity"], "qty_raw": de_num(r["qty"]), "unit": UNIT_SHOW.get(r["unit"], r["unit"])}
+                for r in mine if r["qty"] is not None]
+        delays = [{"hours_raw": str(r["delay_h"]), "reason": r["delay_reason"], "plant": r["plant"] or "", "place": r["activity"]}
+                  for r in mine if r["delay_h"]]
+        dm = pl.get("delay_mismatch")
+        if dm and any(r["activity_id"] == dm["act"] for r in mine):  # planted: a delay reported, the plant shows no idle time
+            r = next(r for r in mine if r["activity_id"] == dm["act"])
+            delays.append({"hours_raw": str(dm["hours"]), "reason": dm["reason"], "plant": r["plant"] or "", "place": r["activity"]})
+        text = [f"{day.strftime('%d.%m.%Y')}, {mine[0]['activity']}."]
+        if k == 1:  # one weather reading per site: the main contractor's note carries the site station reading
+            text[0] += f" Wetter laut Baustellenstation 14:00: {w['sky']}, {w['temp']} °C."
+        text += [f"{x['people']} {x['trade']} je {x['hours_each']} Stunden ({x['activity']})." for x in labour]
+        text += [f"{x['plant']} {x['operating_h']} Betriebsstunden, {x['idle_h']} Stillstand." for x in plant]
+        text += [f"Leistung: {x['qty_raw']} {x['unit']} {x['activity']}." for x in work]
+        text += [f"Behinderung {x['hours_raw']} h: {x['reason']}." for x in delays]
+        notes.append({"id": nid, "sent": f"{day.isoformat()} 16:30", "author": f"Polier, {party}", "party": party,
+                      "zone": mine[0]["activity"], "labour": labour, "plant": plant, "work": work, "deliveries": [], "delays": delays,
+                      "weather": {"place": "site station", "time": "14:00", "sky": w["sky"], "temp_raw": str(w["temp"]), "unit": "°C",
+                                  "source": "labelled site logger", "labelled": True} if k == 1 else None,
+                      "safety": "Toolbox 07:00, no injuries", "instructions": [],
+                      "photos": [{"id": f"PHOTO-{day.strftime('%m%d')}{k:02d}", "caption": mine[0]["activity"]}],
+                      "text": "\n".join(text)})
+        for r in mine:
+            n = r["people"]
+            if "headcount_differs" in pl and r["activity_id"] == pl["headcount_differs"]["act"]:
+                n = pl["headcount_differs"]["sheet_people"]
+            head.append(f'{day.isoformat()},{party},{r["trade"]},{n},{r["hours"]}')
+    return {"project": f["project"]["name"], "extracted": {"project": f["project"]["name"], "work_date": day.isoformat(), "notes": notes},
+            "headcount_csv": "\n".join(head) + "\n"}
+
+
+def site_week(pid: str, f: dict, tid: str) -> dict:
+    """The last full week before the data date, as the site files of that week (shared by the two weekly tools)."""
+    dd = D(f["status_at_data_date"]["data_date"])
+    mon = dd - _dt.timedelta(days=dd.weekday() + 7)
+    days = [mon + _dt.timedelta(days=i) for i in range(5)]
+    rows = diary(pid, f, days)
+    pl = {p["kind"]: p for p in plants(pid, tid)}
+    lab = ["date,party,trade,activity,people,hours_each"]
+    pla = ["date,party,plant,activity,operating_h,idle_h,idle_reason"]
+    for r in rows:
+        mh = pl.get("missing_hours")
+        hours = "" if mh and r["activity_id"] == mh["act"] and r["date"] == days[mh["day"]].isoformat() else r["hours"]
+        lab.append(f'{r["date"]},{r["party"]},{r["trade"]},{r["activity"]},{r["people"]},{hours}')
+        if r["plant"]:
+            reason = r["idle_reason"]
+            if "idle_no_reason" in pl and r["activity_id"] == pl["idle_no_reason"]["act"] and r["date"] == days[pl["idle_no_reason"]["day"]].isoformat():
+                pla.append(f'{r["date"]},{r["party"]},{r["plant"]},{r["activity"]},{8 - pl["idle_no_reason"]["idle"]},{pl["idle_no_reason"]["idle"]},')
+                continue
+            pla.append(f'{r["date"]},{r["party"]},{r["plant"]},{r["activity"]},{r["op_h"]},{r["idle_h"]},{reason}')
+    qty, units = {}, {}
+    for r in rows:
+        if r["qty"] is not None:
+            qty[r["activity"]] = round(qty.get(r["activity"], 0) + r["qty"], 1)
+            units[r["activity"]] = r["unit"]
+    dl = ["date,signed,people,labour_h,plant_op_h,plant_idle_h,delay_h,delay_notes"]
+    for d in days:
+        rr = [r for r in rows if r["date"] == d.isoformat()]
+        people = sum(r["people"] for r in rr)
+        hours = sum(r["people"] * r["hours"] for r in rr)
+        if "daily_total_differs" in pl and d == days[pl["daily_total_differs"]["day"]]:
+            people += pl["daily_total_differs"]["extra_people"]
+            hours += 8 * pl["daily_total_differs"]["extra_people"]
+        signed = "no" if "unsigned_day" in pl and d == days[pl["unsigned_day"]["day"]] else "yes"
+        notes = "; ".join(sorted({f'{r["plant"]} idle {r["idle_h"]} h {r["idle_reason"]}' for r in rr if r["idle_h"]}))
+        dl.append(f'{d.isoformat()},{signed},{people},{hours},'
+                  f'{sum(r["op_h"] for r in rr)},{sum(r["idle_h"] for r in rr)},{sum(r["idle_h"] for r in rr)},"{notes}"')
+    plan = ["period_start,period_end,activity,zone,planned_qty,unit"]
+    quantities = []
+    for act, total in qty.items():
+        a = next(x for x in f["activities"] if x["name"].replace(",", "") == act)
+        planned = round(a["quantity"] / max(1, a["duration_wd"]) * 5, 1)
+        plan.append(f'{days[0].isoformat()},{days[-1].isoformat()},{act},{a["wbs"]},{planned},{a["unit"]}')
+        for r in rows:
+            if r["activity"] == act and r["qty"] is not None:
+                unit = r["unit"]
+                if "unit_mismatch" in pl and a["id"] == pl["unit_mismatch"]["act"] and r["date"] == days[pl["unit_mismatch"]["day"]].isoformat():
+                    unit = pl["unit_mismatch"]["unit"]
+                quantities.append({"date": r["date"], "activity": act, "qty": str(r["qty"]), "unit": unit})
+    photos = ["date,photo_id,named_in,caption_as_filed"]
+    for d in days:
+        for k, r in enumerate([r for r in rows if r["date"] == d.isoformat()][:2], 1):
+            photos.append(f'{d.isoformat()},PHOTO-{d.strftime("%m%d")}{k:02d},DSR-{d.isoformat()},{r["activity"]}')
+    return {"days": days, "labour_csv": "\n".join(lab) + "\n", "plant_csv": "\n".join(pla) + "\n",
+            "quantities_csv": "activity,actual_qty,unit\n" + "".join(f"{a},{v},{units[a]}\n" for a, v in qty.items()),
+            "dailies_csv": "\n".join(dl) + "\n", "plan_csv": "\n".join(plan) + "\n", "photos_csv": "\n".join(photos) + "\n",
+            "quantities": quantities}
+
+
+@tool("site-gate.labour-and-plant-records")
+def labour_plant(pid, f):
+    w = site_week(pid, f, "site-gate.labour-and-plant-records")
+    crews = [c for k, c in CREWS[pid].items() if not k.startswith("_")] + [CREWS[pid]["_default"]]
+    return {"project": f["project"]["name"], **{k: w[k] for k in ("labour_csv", "plant_csv", "quantities_csv", "dailies_csv",
+                                                                   "plan_csv", "photos_csv", "quantities")},
+            "known_trades": sorted({c[1] for c in crews}), "known_plants": sorted({c[3] for c in crews if c[3]})}
+
+
+@tool("site-gate.weekly-progress-report")
+def weekly_report(pid, f):
+    w = site_week(pid, f, "site-gate.weekly-progress-report")
+    return {"project": f["project"]["name"], **{k: w[k] for k in ("plan_csv", "dailies_csv", "photos_csv", "quantities")}}
 
 
 # ---- write --------------------------------------------------------------------------------------

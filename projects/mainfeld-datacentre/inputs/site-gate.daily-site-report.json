@@ -1,0 +1,96 @@
+{
+ "project": "Mainfeld Data Centre FRA-M1",
+ "extracted": {
+  "project": "Mainfeld Data Centre FRA-M1",
+  "work_date": "2026-11-30",
+  "notes": [
+   {
+    "id": "N-MA-1130-01",
+    "sent": "2026-11-30 16:30",
+    "author": "Polier, Eisenflechterei Moll GmbH",
+    "party": "Eisenflechterei Moll GmbH",
+    "zone": "Reinforcement to in-situ works",
+    "labour": [
+     {
+      "trade": "Steel fixers",
+      "people": "10",
+      "hours_each": "8",
+      "activity": "Reinforcement to in-situ works"
+     }
+    ],
+    "plant": [],
+    "work": [
+     {
+      "activity": "Reinforcement to in-situ works",
+      "qty_raw": "10,8",
+      "unit": "t"
+     }
+    ],
+    "deliveries": [],
+    "delays": [],
+    "weather": {
+     "place": "site station",
+     "time": "14:00",
+     "sky": "dry, cloudy",
+     "temp_raw": "4",
+     "unit": "°C",
+     "source": "labelled site logger",
+     "labelled": true
+    },
+    "safety": "Toolbox 07:00, no injuries",
+    "instructions": [],
+    "photos": [
+     {
+      "id": "PHOTO-113001",
+      "caption": "Reinforcement to in-situ works"
+     }
+    ],
+    "text": "30.11.2026, Reinforcement to in-situ works. Wetter laut Baustellenstation 14:00: dry, cloudy, 4 °C.\n10 Steel fixers je 8 Stunden (Reinforcement to in-situ works).\nLeistung: 10,8 t Reinforcement to in-situ works."
+   },
+   {
+    "id": "N-MA-1130-02",
+    "sent": "2026-11-30 16:30",
+    "author": "Polier, Fertigteilbau Nordhessen GmbH",
+    "party": "Fertigteilbau Nordhessen GmbH",
+    "zone": "Precast frame erection",
+    "labour": [
+     {
+      "trade": "Erectors",
+      "people": "8",
+      "hours_each": "8",
+      "activity": "Precast frame erection"
+     }
+    ],
+    "plant": [
+     {
+      "plant": "Crawler crane 300 t",
+      "operating_h": "8",
+      "idle_h": "0",
+      "idle_reason": ""
+     }
+    ],
+    "work": [],
+    "deliveries": [],
+    "delays": [
+     {
+      "hours_raw": "4",
+      "reason": "wind above crane limit",
+      "plant": "Crawler crane 300 t",
+      "place": "Precast frame erection"
+     }
+    ],
+    "weather": null,
+    "safety": "Toolbox 07:00, no injuries",
+    "instructions": [],
+    "photos": [
+     {
+      "id": "PHOTO-113002",
+      "caption": "Precast frame erection"
+     }
+    ],
+    "text": "30.11.2026, Precast frame erection.\n8 Erectors je 8 Stunden (Precast frame erection).\nCrawler crane 300 t 8 Betriebsstunden, 0 Stillstand.\nBehinderung 4 h: wind above crane limit."
+   }
+  ]
+ },
+ "headcount_csv": "date,party,trade,headcount,hours_each\n2026-11-30,Eisenflechterei Moll GmbH,Steel fixers,10,8\n2026-11-30,Fertigteilbau Nordhessen GmbH,Erectors,11,8\n"
+}

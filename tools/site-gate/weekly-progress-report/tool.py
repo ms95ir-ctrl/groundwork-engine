@@ -36,8 +36,9 @@ class WeeklyProgressReport(Tool):
         def calculate(ctx: RunContext):
             g = ctx.results["gather"]
             stated = ctx.input.get("stated_totals") or ctx.input.get("cached_totals")
+            # quantities: the demo's wide daily columns, or a list of {date, activity, qty, unit} (any project)
             w = calc.compute_week(calc.rows(g["plan_csv"]), calc.rows(g["dailies_csv"]), calc.rows(g["photos_csv"]),
-                                 stated_totals=stated)
+                                 extra_quantities=ctx.input.get("quantities"), stated_totals=stated)
             flags = calc.check_week(w)
             w2 = {k: v for k, v in w.items() if k != "daily_rows"}
             return {"week": jsonable(w2), "report": calc.render_report(w), "flags": jsonable(flags)}

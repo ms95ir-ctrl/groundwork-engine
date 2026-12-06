@@ -15,5 +15,11 @@ Written from projects/_build/inputs.py (PLANTS) before the tools run. Each tool 
 | qs-office.quantity-reconciliation | QR2 | Waterproofing N018: design drawings give 3,420 m2, the bill 3,100 m2 | N018 design and bill differ |
 | qs-office.budget-against-forecast | BF1 | Tank package committed 14 % above its budget (dewatering and extra concrete orders) | Tank package forecast above budget |
 | qs-office.budget-against-forecast | BF2 | Sewer A invoiced at 85 % of its commitment while the work is about 60 % done | Sewer A invoiced ahead of progress |
+| site-gate.daily-site-report | DR1 | Headcount sheet gives 7 pipe layers on route A, the foreman's note 5 | Headcount sheet does not match the notes |
+| site-gate.daily-site-report | DR2 | Note reports a 3 h wait for concrete on the tank walls, the pump shows no idle time | Delay hours differ from idle plant hours |
+| site-gate.labour-and-plant-records | LP1 | Labour row for N016 on Wednesday has no hours | hours missing |
+| site-gate.labour-and-plant-records | LP2 | Tuesday's signed daily states 6 more people than the labour rows | Register disagrees with weekly progress totals |
+| site-gate.weekly-progress-report | WP1 | Thursday's daily report was never signed | no signed daily |
+| site-gate.weekly-progress-report | WP2 | Monday's quantity for N040 entered in m2 instead of m | unit mismatch |
 | planner.monthly-update-review | MU1 | Waterproofing N018 reported as started before roof slab N017 has finished | N018 progress is out of sequence |
 | planner.monthly-update-review | MU2 | Story: groundwater in the tank excavation | completion N063 forecast after the key date |

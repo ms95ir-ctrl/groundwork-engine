@@ -40,11 +40,14 @@ class LabourAndPlantRecords(Tool):
             dailies = calc.rows(g["dailies_csv"])
             delay_by_day = {r["date"]: int(r["delay_h"]) for r in dailies}
             delay = sum(delay_by_day.values())
-            reg = calc.compute_register(calc.rows(g["labour_csv"]), calc.rows(g["plant_csv"]), calc.rows(g["quantities_csv"]), delay, delay_by_day=delay_by_day)
-            wk = weekly.compute_week(weekly.rows((weekly.FIXTURES / "week-plan-2027-W24.csv").read_text()), dailies,
-                                     weekly.rows((weekly.FIXTURES / "photo-refs-2027-W24.csv").read_text()))["totals"]
+            reg = calc.compute_register(calc.rows(g["labour_csv"]), calc.rows(g["plant_csv"]), calc.rows(g["quantities_csv"]), delay, delay_by_day=delay_by_day,
+                                       known_trades=ctx.input.get("known_trades"), known_plants=ctx.input.get("known_plants"))
+            plan_txt = ctx.input.get("plan_csv") or (weekly.FIXTURES / "week-plan-2027-W24.csv").read_text()
+            photo_txt = ctx.input.get("photos_csv") or (weekly.FIXTURES / "photo-refs-2027-W24.csv").read_text()
+            wk = weekly.compute_week(weekly.rows(plan_txt), dailies, weekly.rows(photo_txt),
+                                     extra_quantities=ctx.input.get("quantities"))["totals"]
             flags = calc.check_register(reg, wk)
-            return {"register": jsonable(reg), "report": calc.render_register(reg, flags=flags), "flags": jsonable(flags)}
+            return {"register": jsonable(reg), "report": calc.render_register(reg, project=ctx.input.get("project") or "Kronenbach Culvert", flags=flags), "flags": jsonable(flags)}
 
         def check(ctx: RunContext):
             flags = ctx.results["calculate"]["flags"]

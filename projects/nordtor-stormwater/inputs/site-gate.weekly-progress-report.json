@@ -1,0 +1,116 @@
+{
+ "project": "Nordtor Stormwater Upgrade",
+ "plan_csv": "period_start,period_end,activity,zone,planned_qty,unit\n2026-11-23,2026-11-27,Reinforcement to tank supply and fix,Tank,17.3,t\n2026-11-23,2026-11-27,Tank walls concrete incl. formwork,Tank,87.5,m3\n2026-11-23,2026-11-27,Route B CCTV survey,Sewer B,1100.0,m\n2026-11-23,2026-11-27,Route A DN 1000 ch 0-650 trench and pipe,Sewer A,43.3,m\n",
+ "dailies_csv": "date,signed,people,labour_h,plant_op_h,plant_idle_h,delay_h,delay_notes\n2026-11-23,yes,22,176,16,0,0,\"\"\n2026-11-24,yes,22,176,16,0,0,\"\"\n2026-11-25,yes,22,176,16,0,0,\"\"\n2026-11-26,no,18,144,16,0,0,\"\"\n2026-11-27,yes,18,144,12,4,4,\"Concrete pump idle 2 h rain; Excavator 14 t idle 2 h rain\"\n",
+ "photos_csv": "date,photo_id,named_in,caption_as_filed\n2026-11-23,PHOTO-112301,DSR-2026-11-23,Reinforcement to tank supply and fix\n2026-11-23,PHOTO-112302,DSR-2026-11-23,Tank walls concrete incl. formwork\n2026-11-24,PHOTO-112401,DSR-2026-11-24,Reinforcement to tank supply and fix\n2026-11-24,PHOTO-112402,DSR-2026-11-24,Tank walls concrete incl. formwork\n2026-11-25,PHOTO-112501,DSR-2026-11-25,Reinforcement to tank supply and fix\n2026-11-25,PHOTO-112502,DSR-2026-11-25,Tank walls concrete incl. formwork\n2026-11-26,PHOTO-112601,DSR-2026-11-26,Reinforcement to tank supply and fix\n2026-11-26,PHOTO-112602,DSR-2026-11-26,Tank walls concrete incl. formwork\n2026-11-27,PHOTO-112701,DSR-2026-11-27,Reinforcement to tank supply and fix\n2026-11-27,PHOTO-112702,DSR-2026-11-27,Tank walls concrete incl. formwork\n",
+ "quantities": [
+  {
+   "date": "2026-11-23",
+   "activity": "Reinforcement to tank supply and fix",
+   "qty": "3.5",
+   "unit": "t"
+  },
+  {
+   "date": "2026-11-24",
+   "activity": "Reinforcement to tank supply and fix",
+   "qty": "3.5",
+   "unit": "t"
+  },
+  {
+   "date": "2026-11-25",
+   "activity": "Reinforcement to tank supply and fix",
+   "qty": "3.5",
+   "unit": "t"
+  },
+  {
+   "date": "2026-11-26",
+   "activity": "Reinforcement to tank supply and fix",
+   "qty": "3.5",
+   "unit": "t"
+  },
+  {
+   "date": "2026-11-27",
+   "activity": "Reinforcement to tank supply and fix",
+   "qty": "2.6",
+   "unit": "t"
+  },
+  {
+   "date": "2026-11-23",
+   "activity": "Tank walls concrete incl. formwork",
+   "qty": "15.9",
+   "unit": "m3"
+  },
+  {
+   "date": "2026-11-24",
+   "activity": "Tank walls concrete incl. formwork",
+   "qty": "15.9",
+   "unit": "m3"
+  },
+  {
+   "date": "2026-11-25",
+   "activity": "Tank walls concrete incl. formwork",
+   "qty": "15.9",
+   "unit": "m3"
+  },
+  {
+   "date": "2026-11-26",
+   "activity": "Tank walls concrete incl. formwork",
+   "qty": "15.9",
+   "unit": "m3"
+  },
+  {
+   "date": "2026-11-27",
+   "activity": "Tank walls concrete incl. formwork",
+   "qty": "11.9",
+   "unit": "m3"
+  },
+  {
+   "date": "2026-11-23",
+   "activity": "Route B CCTV survey",
+   "qty": "220.0",
+   "unit": "m"
+  },
+  {
+   "date": "2026-11-24",
+   "activity": "Route B CCTV survey",
+   "qty": "220.0",
+   "unit": "m"
+  },
+  {
+   "date": "2026-11-25",
+   "activity": "Route B CCTV survey",
+   "qty": "220.0",
+   "unit": "m"
+  },
+  {
+   "date": "2026-11-23",
+   "activity": "Route A DN 1000 ch 0-650 trench and pipe",
+   "qty": "8.7",
+   "unit": "m2"
+  },
+  {
+   "date": "2026-11-24",
+   "activity": "Route A DN 1000 ch 0-650 trench and pipe",
+   "qty": "8.7",
+   "unit": "m"
+  },
+  {
+   "date": "2026-11-25",
+   "activity": "Route A DN 1000 ch 0-650 trench and pipe",
+   "qty": "8.7",
+   "unit": "m"
+  },
+  {
+   "date": "2026-11-26",
+   "activity": "Route A DN 1000 ch 0-650 trench and pipe",
+   "qty": "8.7",
+   "unit": "m"
+  },
+  {
+   "date": "2026-11-27",
+   "activity": "Route A DN 1000 ch 0-650 trench and pipe",
+   "qty": "6.5",
+   "unit": "m"
+  }
+ ]
+}

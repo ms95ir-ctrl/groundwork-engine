@@ -49,7 +49,10 @@ How it works: `projects/_build/<project>.py` → `facts.yaml` (code computes dat
 | qs-office.monthly-valuation-check | ✅ | ✅ 6/6 | variations and materials on site from facts (changes, materials_on_site) |
 | qs-office.quantity-reconciliation | ✅ | ✅ 6/6 | many "remaining work" info findings (noise for the UI, R5) |
 | qs-office.budget-against-forecast | ✅ | ✅ 6/6 | packages = WBS groups; budget = value less 8 % (assumption) |
-| the other 12 tools | ❌ | | next: site-gate, buyer, contracts, meeting-room |
+| site-gate.daily-site-report | ✅ | ✅ 6/6 | one weather reading per day (main contractor's note); report letters past b fixed |
+| site-gate.labour-and-plant-records | ✅ | ✅ 6/6 | known trades/plants from input; project name in the report header; missing party-day = 0 |
+| site-gate.weekly-progress-report | ✅ | ✅ 6/6 | quantities as a list (any activity), not only the demo's 3 columns |
+| the other 9 tools | ❌ | | next: buyer, contracts, meeting-room |
 
 ## Open questions
 
