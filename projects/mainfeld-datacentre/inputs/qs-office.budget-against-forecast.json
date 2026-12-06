@@ -1,0 +1,110 @@
+{
+ "project": "Mainfeld Data Centre FRA-M1",
+ "bundle": {
+  "packages": [
+   {
+    "package": "P01-PRELIM",
+    "description": "Prelims",
+    "budget_eur": "7718800.00",
+    "committed_eur": "7487236.00",
+    "invoiced_eur": "2917248.46",
+    "qty_budget": "",
+    "qty_installed": "",
+    "unit": "",
+    "progress_basis": "stated_0.41"
+   },
+   {
+    "package": "P02-SHELLA",
+    "description": "Shell and core",
+    "budget_eur": "18284080.00",
+    "committed_eur": "17735557.60",
+    "invoiced_eur": "15962001.84",
+    "qty_budget": "",
+    "qty_installed": "",
+    "unit": "",
+    "progress_basis": "stated_0.57"
+   },
+   {
+    "package": "P03-ELECTR",
+    "description": "Electrical",
+    "budget_eur": "42254680.00",
+    "committed_eur": "46057601.20",
+    "invoiced_eur": "805301.76",
+    "qty_budget": "",
+    "qty_installed": "",
+    "unit": "",
+    "progress_basis": "stated_0.02"
+   },
+   {
+    "package": "P04-MECHAN",
+    "description": "Mechanical",
+    "budget_eur": "19198560.00",
+    "committed_eur": "18622603.20",
+    "invoiced_eur": "0.00",
+    "qty_budget": "",
+    "qty_installed": "",
+    "unit": "",
+    "progress_basis": "stated_0.00"
+   },
+   {
+    "package": "P05-EXTERN",
+    "description": "External",
+    "budget_eur": "2230080.00",
+    "committed_eur": "2163177.60",
+    "invoiced_eur": "0.00",
+    "qty_budget": "",
+    "qty_installed": "",
+    "unit": "",
+    "progress_basis": "stated_0.00"
+   },
+   {
+    "package": "P06-SYSTEM",
+    "description": "Systems",
+    "budget_eur": "6624000.00",
+    "committed_eur": "6425280.00",
+    "invoiced_eur": "0.00",
+    "qty_budget": "",
+    "qty_installed": "",
+    "unit": "",
+    "progress_basis": "stated_0.00"
+   },
+   {
+    "package": "P07-COMMIS",
+    "description": "Commissioning",
+    "budget_eur": "2530000.00",
+    "committed_eur": "2454100.00",
+    "invoiced_eur": "0.00",
+    "qty_budget": "",
+    "qty_installed": "",
+    "unit": "",
+    "progress_basis": "stated_0.00"
+   }
+  ],
+  "risks": [
+   {
+    "risk_id": "R-V01",
+    "description": "Temporary power generation while the grid connection is late (pending)",
+    "allowance_eur": "232000.00",
+    "status": "unaccepted"
+   },
+   {
+    "risk_id": "R-V03",
+    "description": "Client change to the UPS topology (distributed redundant) (disputed)",
+    "allowance_eur": "420000.00",
+    "status": "unaccepted"
+   },
+   {
+    "risk_id": "R-V05",
+    "description": "Larger chillers for liquid-cooling readiness (pending)",
+    "allowance_eur": "1380000.00",
+    "status": "unaccepted"
+   }
+  ],
+  "project": {
+   "project": "Mainfeld Data Centre FRA-M1 (fictional)",
+   "cutoff_date": "2026-11-30",
+   "currency": "EUR, exclusive of VAT/USt",
+   "divergence_flag_threshold": "0.10"
+  }
+ }
+}

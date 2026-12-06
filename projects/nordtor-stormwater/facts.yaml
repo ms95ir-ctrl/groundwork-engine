@@ -925,3 +925,63 @@ activities:
   actual_finish: null
   forecast_start: '2027-07-19'
   forecast_finish: '2027-07-19'
+changes:
+- id: V01
+  title: Additional dewatering for high groundwater in the tank excavation
+  activity: N012
+  unit: wk
+  qty: 9
+  rate_eur: 6800
+  instructed: '2026-06-22'
+  status: agreed
+- id: V02
+  title: Extra excavation of soft spots under the tank base
+  activity: N012
+  unit: m3
+  qty: 420
+  rate_eur: 31
+  instructed: '2026-07-06'
+  status: agreed
+- id: V03
+  title: Relocate telecom duct not shown on the drawings
+  activity: N006
+  unit: ls
+  qty: 1
+  rate_eur: 18500
+  instructed: '2026-04-20'
+  status: pending
+- id: V04
+  title: Additional manhole MH-B27 on route B
+  activity: N032
+  unit: nr
+  qty: 1
+  rate_eur: 5600
+  instructed: '2026-09-14'
+  status: agreed
+- id: V05
+  title: Client-requested widening of the access road
+  activity: N005
+  unit: m2
+  qty: 380
+  rate_eur: 46
+  instructed: '2026-08-03'
+  status: disputed
+- id: V06
+  title: Disposal of contaminated soil (class Z2)
+  activity: N012
+  unit: t
+  qty: 260
+  rate_eur: 58
+  instructed: '2026-07-20'
+  status: pending
+materials_on_site:
+- id: MOS-1
+  description: DN 1000 concrete pipes delivered for route A
+  unit: m
+  qty: 120
+  rate_eur: 310
+- id: MOS-2
+  description: Penstocks delivered, stored in the compound
+  unit: nr
+  qty: 3
+  rate_eur: 24000

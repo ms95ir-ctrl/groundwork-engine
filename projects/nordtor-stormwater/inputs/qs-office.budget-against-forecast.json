@@ -1,0 +1,121 @@
+{
+ "project": "Nordtor Stormwater Upgrade",
+ "bundle": {
+  "packages": [
+   {
+    "package": "P01-PRELIM",
+    "description": "Prelims",
+    "budget_eur": "722200.00",
+    "committed_eur": "700534.00",
+    "invoiced_eur": "515221.79",
+    "qty_budget": "",
+    "qty_installed": "",
+    "unit": "",
+    "progress_basis": "stated_0.77"
+   },
+   {
+    "package": "P02-ENABLI",
+    "description": "Enabling",
+    "budget_eur": "163980.80",
+    "committed_eur": "159061.38",
+    "invoiced_eur": "152698.92",
+    "qty_budget": "",
+    "qty_installed": "",
+    "unit": "",
+    "progress_basis": "stated_1.00"
+   },
+   {
+    "package": "P03-TANK",
+    "description": "Tank",
+    "budget_eur": "3466560.00",
+    "committed_eur": "3951878.40",
+    "invoiced_eur": "1798067.49",
+    "qty_budget": "",
+    "qty_installed": "",
+    "unit": "",
+    "progress_basis": "stated_0.56"
+   },
+   {
+    "package": "P04-SEWERB",
+    "description": "Sewer B",
+    "budget_eur": "1053860.00",
+    "committed_eur": "1022244.20",
+    "invoiced_eur": "981354.43",
+    "qty_budget": "",
+    "qty_installed": "",
+    "unit": "",
+    "progress_basis": "stated_1.00"
+   },
+   {
+    "package": "P05-SEWERA",
+    "description": "Sewer A",
+    "budget_eur": "930120.00",
+    "committed_eur": "902216.40",
+    "invoiced_eur": "766883.94",
+    "qty_budget": "",
+    "qty_installed": "",
+    "unit": "",
+    "progress_basis": "stated_0.44"
+   },
+   {
+    "package": "P06-CHAMBE",
+    "description": "Chambers",
+    "budget_eur": "321080.00",
+    "committed_eur": "311447.60",
+    "invoiced_eur": "244160.64",
+    "qty_budget": "",
+    "qty_installed": "",
+    "unit": "",
+    "progress_basis": "stated_0.82"
+   },
+   {
+    "package": "P07-OUTFAL",
+    "description": "Outfall",
+    "budget_eur": "89608.00",
+    "committed_eur": "86919.76",
+    "invoiced_eur": "83442.97",
+    "qty_budget": "",
+    "qty_installed": "",
+    "unit": "",
+    "progress_basis": "stated_1.00"
+   },
+   {
+    "package": "P08-FINISH",
+    "description": "Finishing",
+    "budget_eur": "140944.00",
+    "committed_eur": "136715.68",
+    "invoiced_eur": "0.00",
+    "qty_budget": "",
+    "qty_installed": "",
+    "unit": "",
+    "progress_basis": "stated_0.00"
+   }
+  ],
+  "risks": [
+   {
+    "risk_id": "R-V03",
+    "description": "Relocate telecom duct not shown on the drawings (pending)",
+    "allowance_eur": "18500.00",
+    "status": "unaccepted"
+   },
+   {
+    "risk_id": "R-V05",
+    "description": "Client-requested widening of the access road (disputed)",
+    "allowance_eur": "17480.00",
+    "status": "unaccepted"
+   },
+   {
+    "risk_id": "R-V06",
+    "description": "Disposal of contaminated soil (class Z2) (pending)",
+    "allowance_eur": "15080.00",
+    "status": "unaccepted"
+   }
+  ],
+  "project": {
+   "project": "Nordtor Stormwater Upgrade (fictional)",
+   "cutoff_date": "2026-11-30",
+   "currency": "EUR, exclusive of VAT/USt",
+   "divergence_flag_threshold": "0.10"
+  }
+ }
+}

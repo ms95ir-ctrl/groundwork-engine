@@ -1,0 +1,353 @@
+{
+ "project": "Lindenhof Office Building",
+ "bundle": {
+  "works": [
+   {
+    "item": "L001",
+    "description": "Mobilisation  site setup and tower crane",
+    "unit": "ls",
+    "rate_eur": "420000.00",
+    "bill_qty": "1",
+    "prev_certified_qty": "1",
+    "claimed_qty": "1",
+    "measured_qty": "1"
+   },
+   {
+    "item": "L002",
+    "description": "Site overheads  time-related",
+    "unit": "month",
+    "rate_eur": "95000.00",
+    "bill_qty": "21",
+    "prev_certified_qty": "13.65",
+    "claimed_qty": "14.49",
+    "measured_qty": "14.49"
+   },
+   {
+    "item": "L003",
+    "description": "Hoarding and site logistics",
+    "unit": "ls",
+    "rate_eur": "85000.00",
+    "bill_qty": "1",
+    "prev_certified_qty": "1",
+    "claimed_qty": "1",
+    "measured_qty": "1"
+   },
+   {
+    "item": "L005",
+    "description": "Bored pile retaining wall",
+    "unit": "m2",
+    "rate_eur": "310.00",
+    "bill_qty": "1900",
+    "prev_certified_qty": "1900",
+    "claimed_qty": "1900",
+    "measured_qty": "1900"
+   },
+   {
+    "item": "L004",
+    "description": "Basement excavation",
+    "unit": "m3",
+    "rate_eur": "24.00",
+    "bill_qty": "14500",
+    "prev_certified_qty": "14500",
+    "claimed_qty": "14500",
+    "measured_qty": "14500"
+   },
+   {
+    "item": "L006",
+    "description": "Raft foundation incl. formwork",
+    "unit": "m3",
+    "rate_eur": "360.00",
+    "bill_qty": "1650",
+    "prev_certified_qty": "1650",
+    "claimed_qty": "1650",
+    "measured_qty": "1650"
+   },
+   {
+    "item": "L007",
+    "description": "Basement walls incl. formwork",
+    "unit": "m3",
+    "rate_eur": "690.00",
+    "bill_qty": "620",
+    "prev_certified_qty": "620",
+    "claimed_qty": "620",
+    "measured_qty": "620"
+   },
+   {
+    "item": "L008",
+    "description": "Basement joint sealing (white tank)",
+    "unit": "ls",
+    "rate_eur": "145000.00",
+    "bill_qty": "1",
+    "prev_certified_qty": "1",
+    "claimed_qty": "1",
+    "measured_qty": "1"
+   },
+   {
+    "item": "L009",
+    "description": "Reinforcement  supply and fix",
+    "unit": "t",
+    "rate_eur": "1450.00",
+    "bill_qty": "1420",
+    "prev_certified_qty": "1334.8",
+    "claimed_qty": "1420",
+    "measured_qty": "1420"
+   },
+   {
+    "item": "L010",
+    "description": "Ground floor slab and columns",
+    "unit": "m3",
+    "rate_eur": "520.00",
+    "bill_qty": "540",
+    "prev_certified_qty": "540",
+    "claimed_qty": "540",
+    "measured_qty": "540"
+   },
+   {
+    "item": "L011",
+    "description": "Frame levels 1-2",
+    "unit": "m3",
+    "rate_eur": "560.00",
+    "bill_qty": "1050",
+    "prev_certified_qty": "1050",
+    "claimed_qty": "1050",
+    "measured_qty": "1050"
+   },
+   {
+    "item": "L012",
+    "description": "Frame levels 3-4",
+    "unit": "m3",
+    "rate_eur": "560.00",
+    "bill_qty": "1050",
+    "prev_certified_qty": "1050",
+    "claimed_qty": "1050",
+    "measured_qty": "1050"
+   },
+   {
+    "item": "L013",
+    "description": "Frame levels 5-6",
+    "unit": "m3",
+    "rate_eur": "560.00",
+    "bill_qty": "1050",
+    "prev_certified_qty": "1050",
+    "claimed_qty": "1050",
+    "measured_qty": "1050"
+   },
+   {
+    "item": "L014",
+    "description": "Roof slab and plant deck",
+    "unit": "m3",
+    "rate_eur": "560.00",
+    "bill_qty": "380",
+    "prev_certified_qty": "380",
+    "claimed_qty": "380",
+    "measured_qty": "380"
+   },
+   {
+    "item": "L015",
+    "description": "Cores and stairs",
+    "unit": "ls",
+    "rate_eur": "465000.00",
+    "bill_qty": "1",
+    "prev_certified_qty": "1",
+    "claimed_qty": "1",
+    "measured_qty": "1"
+   },
+   {
+    "item": "L020",
+    "description": "Unitised facade north and east  supply and install",
+    "unit": "m2",
+    "rate_eur": "900.00",
+    "bill_qty": "3300",
+    "prev_certified_qty": "3300",
+    "claimed_qty": "3300",
+    "measured_qty": "3300"
+   },
+   {
+    "item": "L021",
+    "description": "Unitised facade south and west  supply and install",
+    "unit": "m2",
+    "rate_eur": "900.00",
+    "bill_qty": "3300",
+    "prev_certified_qty": "2640",
+    "claimed_qty": "3300",
+    "measured_qty": "3300"
+   },
+   {
+    "item": "L022",
+    "description": "Roofing and green roof",
+    "unit": "m2",
+    "rate_eur": "165.00",
+    "bill_qty": "2100",
+    "prev_certified_qty": "0",
+    "claimed_qty": "420",
+    "measured_qty": "420"
+   },
+   {
+    "item": "L030",
+    "description": "HVAC first fix",
+    "unit": "m2",
+    "rate_eur": "210.00",
+    "bill_qty": "12000",
+    "prev_certified_qty": "12000",
+    "claimed_qty": "12000",
+    "measured_qty": "12000"
+   },
+   {
+    "item": "L031",
+    "description": "Electrical first fix",
+    "unit": "m2",
+    "rate_eur": "145.00",
+    "bill_qty": "12000",
+    "prev_certified_qty": "12000",
+    "claimed_qty": "12000",
+    "measured_qty": "12000"
+   },
+   {
+    "item": "L032",
+    "description": "Plumbing and sprinklers",
+    "unit": "m2",
+    "rate_eur": "85.00",
+    "bill_qty": "12000",
+    "prev_certified_qty": "12000",
+    "claimed_qty": "12000",
+    "measured_qty": "12000"
+   },
+   {
+    "item": "L033",
+    "description": "Lifts  supply and install",
+    "unit": "nr",
+    "rate_eur": "165000.00",
+    "bill_qty": "4",
+    "prev_certified_qty": "4",
+    "claimed_qty": "4",
+    "measured_qty": "4"
+   },
+   {
+    "item": "L041",
+    "description": "Screed",
+    "unit": "m2",
+    "rate_eur": "32.00",
+    "bill_qty": "10400",
+    "prev_certified_qty": "5408",
+    "claimed_qty": "10400",
+    "measured_qty": "10400"
+   },
+   {
+    "item": "L040",
+    "description": "Drywall partitions",
+    "unit": "m2",
+    "rate_eur": "68.00",
+    "bill_qty": "9800",
+    "prev_certified_qty": "0",
+    "claimed_qty": "196",
+    "measured_qty": "196"
+   },
+   {
+    "item": "L042",
+    "description": "Raised access floor",
+    "unit": "m2",
+    "rate_eur": "75.00",
+    "bill_qty": "7800",
+    "prev_certified_qty": "0",
+    "claimed_qty": "156",
+    "measured_qty": "156"
+   },
+   {
+    "item": "L050",
+    "description": "External works and landscaping",
+    "unit": "m2",
+    "rate_eur": "115.00",
+    "bill_qty": "2600",
+    "prev_certified_qty": "0",
+    "claimed_qty": "1560",
+    "measured_qty": "728"
+   }
+  ],
+  "variations": [
+   {
+    "vo_id": "V01",
+    "description": "Client layout change on floors 3 and 4 (partitions moved)",
+    "unit": "m2",
+    "agreed_rate_or_lump_eur": "74.00",
+    "prev_certified_qty": "0",
+    "claimed_qty": "1150",
+    "measured_or_agreed_qty": "0"
+   },
+   {
+    "vo_id": "V02",
+    "description": "Additional floor boxes for the tenant's IT",
+    "unit": "nr",
+    "agreed_rate_or_lump_eur": "145.00",
+    "prev_certified_qty": "240",
+    "claimed_qty": "240",
+    "measured_or_agreed_qty": "240"
+   },
+   {
+    "vo_id": "V03",
+    "description": "Facade panel colour change after sample approval",
+    "unit": "ls",
+    "agreed_rate_or_lump_eur": "28000.00",
+    "prev_certified_qty": "1",
+    "claimed_qty": "1",
+    "measured_or_agreed_qty": "1"
+   },
+   {
+    "vo_id": "V04",
+    "description": "Lobby flooring upgraded to natural stone",
+    "unit": "m2",
+    "agreed_rate_or_lump_eur": "165.00",
+    "prev_certified_qty": "0",
+    "claimed_qty": "320",
+    "measured_or_agreed_qty": "0"
+   },
+   {
+    "vo_id": "V05",
+    "description": "Extra sprinkler heads for the changed layout",
+    "unit": "nr",
+    "agreed_rate_or_lump_eur": "210.00",
+    "prev_certified_qty": "0",
+    "claimed_qty": "85",
+    "measured_or_agreed_qty": "0"
+   },
+   {
+    "vo_id": "V06",
+    "description": "Acoustic upgrade to meeting rooms",
+    "unit": "m2",
+    "agreed_rate_or_lump_eur": "38.00",
+    "prev_certified_qty": "420",
+    "claimed_qty": "420",
+    "measured_or_agreed_qty": "420"
+   }
+  ],
+  "materials": [
+   {
+    "mos_id": "MOS-1",
+    "description": "Unitised facade units stored on site",
+    "unit": "nr",
+    "rate_eur": "9500.00",
+    "prev_certified_qty": "0",
+    "claimed_qty": "24",
+    "inspected_qty": "18"
+   },
+   {
+    "mos_id": "MOS-2",
+    "description": "Raised floor panels delivered",
+    "unit": "m2",
+    "rate_eur": "42.00",
+    "prev_certified_qty": "0",
+    "claimed_qty": "1800",
+    "inspected_qty": "1800"
+   }
+  ],
+  "project": {
+   "project": "Lindenhof Office Building (fictional)",
+   "employer": "Lindenhof Projektgesellschaft mbH (fictional)",
+   "contractor": "Asmus Hochbau GmbH (fictional)",
+   "application_no": 15,
+   "valuation_date": "2026-11-30",
+   "previous_certificate_no": 14,
+   "currency": "EUR, exclusive of VAT/USt",
+   "retention_rate": "0.05"
+  }
+ }
+}

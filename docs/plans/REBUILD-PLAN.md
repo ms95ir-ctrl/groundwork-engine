@@ -46,7 +46,10 @@ How it works: `projects/_build/<project>.py` → `facts.yaml` (code computes dat
 | planner.programme-quality-check | ✅ | ✅ 9/9 | CSV input now takes `plan_start` |
 | planner.monthly-update-review | ✅ | ✅ 6/6 | mock replays the demo's canned answers only for the demo |
 | planner.three-week-look-ahead | ✅ | ✅ 6/6 | opt-in: per-crew capacity, `material_on_site` |
-| the other 15 tools | ❌ | | next: qs-office, site-gate, buyer, contracts, meeting-room |
+| qs-office.monthly-valuation-check | ✅ | ✅ 6/6 | variations and materials on site from facts (changes, materials_on_site) |
+| qs-office.quantity-reconciliation | ✅ | ✅ 6/6 | many "remaining work" info findings (noise for the UI, R5) |
+| qs-office.budget-against-forecast | ✅ | ✅ 6/6 | packages = WBS groups; budget = value less 8 % (assumption) |
+| the other 12 tools | ❌ | | next: site-gate, buyer, contracts, meeting-room |
 
 ## Open questions
 

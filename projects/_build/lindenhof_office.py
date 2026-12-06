@@ -82,6 +82,20 @@ SPEC = Spec(
         {"id": "O4", "text": "Facade watertight before winter fit-out", "measure": "facade finish date vs 2026-11-30"},
     ],
     acts=acts,
+    extra={
+        "changes": [
+            {"id": "V01", "title": "Client layout change on floors 3 and 4 (partitions moved)", "activity": "L040", "unit": "m2", "qty": 1150, "rate_eur": 74, "instructed": "2026-09-28", "status": "disputed"},
+            {"id": "V02", "title": "Additional floor boxes for the tenant's IT", "activity": "L042", "unit": "nr", "qty": 240, "rate_eur": 145, "instructed": "2026-08-17", "status": "agreed"},
+            {"id": "V03", "title": "Facade panel colour change after sample approval", "activity": "L020", "unit": "ls", "qty": 1, "rate_eur": 28000, "instructed": "2026-05-11", "status": "agreed"},
+            {"id": "V04", "title": "Lobby flooring upgraded to natural stone", "activity": "L045", "unit": "m2", "qty": 320, "rate_eur": 165, "instructed": "2026-10-19", "status": "pending"},
+            {"id": "V05", "title": "Extra sprinkler heads for the changed layout", "activity": "L032", "unit": "nr", "qty": 85, "rate_eur": 210, "instructed": "2026-10-05", "status": "pending"},
+            {"id": "V06", "title": "Acoustic upgrade to meeting rooms", "activity": "L040", "unit": "m2", "qty": 420, "rate_eur": 38, "instructed": "2026-07-13", "status": "agreed"},
+        ],
+        "materials_on_site": [
+            {"id": "MOS-1", "description": "Unitised facade units stored on site", "unit": "nr", "qty": 24, "rate_eur": 9500},
+            {"id": "MOS-2", "description": "Raised floor panels delivered", "unit": "m2", "qty": 1800, "rate_eur": 42},
+        ],
+    },
 )
 
 if __name__ == "__main__":

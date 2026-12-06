@@ -9,5 +9,11 @@ Written from projects/_build/inputs.py (PLANTS) before the tools run. Each tool 
 | planner.programme-quality-check | QC3 | Reinforcement N014 typed as 1100 working days instead of 110 | N014 duration is too long |
 | planner.three-week-look-ahead | LA1 | No material assigned to N040 in the side table | N040: crew or material missing |
 | planner.three-week-look-ahead | LA2 | The exported schedule states N016 finishing 5 working days earlier than its logic gives | N016: recomputed early finish differs from the input schedule |
+| qs-office.monthly-valuation-check | VC1 | Tank walls N016 claimed at 85 % although 71 % is measured | N016 claimed above measured |
+| qs-office.monthly-valuation-check | VC2 | 3 penstocks claimed as materials on site, only 2 found at inspection | MOS-2 claimed above inspected |
+| qs-office.quantity-reconciliation | QR1 | Tank excavation N012 measured at 12,950 m3 against a bill of 11,500 m3 (soft spots dug out) | N012 installed above bill, outside the band |
+| qs-office.quantity-reconciliation | QR2 | Waterproofing N018: design drawings give 3,420 m2, the bill 3,100 m2 | N018 design and bill differ |
+| qs-office.budget-against-forecast | BF1 | Tank package committed 14 % above its budget (dewatering and extra concrete orders) | Tank package forecast above budget |
+| qs-office.budget-against-forecast | BF2 | Sewer A invoiced at 85 % of its commitment while the work is about 60 % done | Sewer A invoiced ahead of progress |
 | planner.monthly-update-review | MU1 | Waterproofing N018 reported as started before roof slab N017 has finished | N018 progress is out of sequence |
 | planner.monthly-update-review | MU2 | Story: groundwater in the tank excavation | completion N063 forecast after the key date |

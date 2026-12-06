@@ -1,0 +1,260 @@
+{
+ "project": "Nordtor Stormwater Upgrade",
+ "bundle": {
+  "items": [
+   {
+    "item": "N005",
+    "description": "Topsoil strip and stockpile",
+    "unit": "m2",
+    "design_qty": "7200",
+    "bill_qty": "7200",
+    "installed_qty": "7200",
+    "status": "complete",
+    "method": "none"
+   },
+   {
+    "item": "N010",
+    "description": "Sheet piling to tank excavation",
+    "unit": "m2",
+    "design_qty": "2400",
+    "bill_qty": "2400",
+    "installed_qty": "2400",
+    "status": "complete",
+    "method": "none"
+   },
+   {
+    "item": "N012",
+    "description": "Bulk excavation, tank",
+    "unit": "m3",
+    "design_qty": "11500",
+    "bill_qty": "11500",
+    "installed_qty": "12950",
+    "status": "complete",
+    "method": "none"
+   },
+   {
+    "item": "N013",
+    "description": "Blinding concrete",
+    "unit": "m2",
+    "design_qty": "1250",
+    "bill_qty": "1250",
+    "installed_qty": "1250",
+    "status": "complete",
+    "method": "none"
+   },
+   {
+    "item": "N014",
+    "description": "Reinforcement to tank, supply and fix",
+    "unit": "t",
+    "design_qty": "380",
+    "bill_qty": "380",
+    "installed_qty": "266",
+    "status": "in_progress",
+    "method": "none"
+   },
+   {
+    "item": "N015",
+    "description": "Base slab concrete incl. formwork",
+    "unit": "m3",
+    "design_qty": "1150",
+    "bill_qty": "1150",
+    "installed_qty": "1150",
+    "status": "complete",
+    "method": "none"
+   },
+   {
+    "item": "N016",
+    "description": "Tank walls concrete incl. formwork",
+    "unit": "m3",
+    "design_qty": "1050",
+    "bill_qty": "1050",
+    "installed_qty": "745.5",
+    "status": "in_progress",
+    "method": "none"
+   },
+   {
+    "item": "N017",
+    "description": "Roof slab concrete incl. formwork",
+    "unit": "m3",
+    "design_qty": "620",
+    "bill_qty": "620",
+    "installed_qty": "0",
+    "status": "not_started",
+    "method": "none"
+   },
+   {
+    "item": "N018",
+    "description": "Waterproofing and protection board",
+    "unit": "m2",
+    "design_qty": "3420",
+    "bill_qty": "3100",
+    "installed_qty": "0",
+    "status": "not_started",
+    "method": "none"
+   },
+   {
+    "item": "N022",
+    "description": "Backfill around tank",
+    "unit": "m3",
+    "design_qty": "6800",
+    "bill_qty": "6800",
+    "installed_qty": "0",
+    "status": "not_started",
+    "method": "none"
+   },
+   {
+    "item": "N023",
+    "description": "Tank benching concrete",
+    "unit": "m3",
+    "design_qty": "140",
+    "bill_qty": "140",
+    "installed_qty": "0",
+    "status": "not_started",
+    "method": "none"
+   },
+   {
+    "item": "N030",
+    "description": "Route B DN 600, ch 0-550, trench and pipe",
+    "unit": "m",
+    "design_qty": "550",
+    "bill_qty": "550",
+    "installed_qty": "550",
+    "status": "complete",
+    "method": "none"
+   },
+   {
+    "item": "N031",
+    "description": "Route B DN 600, ch 550-1100, trench and pipe",
+    "unit": "m",
+    "design_qty": "550",
+    "bill_qty": "550",
+    "installed_qty": "550",
+    "status": "complete",
+    "method": "none"
+   },
+   {
+    "item": "N032",
+    "description": "Route B manholes DN 1000",
+    "unit": "nr",
+    "design_qty": "26",
+    "bill_qty": "26",
+    "installed_qty": "26",
+    "status": "complete",
+    "method": "none"
+   },
+   {
+    "item": "N033",
+    "description": "Route B road reinstatement",
+    "unit": "m",
+    "design_qty": "1100",
+    "bill_qty": "1100",
+    "installed_qty": "1100",
+    "status": "complete",
+    "method": "none"
+   },
+   {
+    "item": "N034",
+    "description": "Route B CCTV survey",
+    "unit": "m",
+    "design_qty": "1100",
+    "bill_qty": "1100",
+    "installed_qty": "1100",
+    "status": "complete",
+    "method": "none"
+   },
+   {
+    "item": "N035",
+    "description": "Route B house connections",
+    "unit": "nr",
+    "design_qty": "18",
+    "bill_qty": "18",
+    "installed_qty": "18",
+    "status": "complete",
+    "method": "none"
+   },
+   {
+    "item": "N040",
+    "description": "Route A DN 1000, ch 0-650, trench and pipe",
+    "unit": "m",
+    "design_qty": "650",
+    "bill_qty": "650",
+    "installed_qty": "396.5",
+    "status": "in_progress",
+    "method": "none"
+   },
+   {
+    "item": "N041",
+    "description": "Route A manholes DN 1500",
+    "unit": "nr",
+    "design_qty": "12",
+    "bill_qty": "12",
+    "installed_qty": "0",
+    "status": "not_started",
+    "method": "none"
+   },
+   {
+    "item": "N042",
+    "description": "Route A road reinstatement",
+    "unit": "m",
+    "design_qty": "650",
+    "bill_qty": "650",
+    "installed_qty": "0",
+    "status": "not_started",
+    "method": "none"
+   },
+   {
+    "item": "N043",
+    "description": "Route A CCTV survey",
+    "unit": "m",
+    "design_qty": "650",
+    "bill_qty": "650",
+    "installed_qty": "0",
+    "status": "not_started",
+    "method": "none"
+   },
+   {
+    "item": "N051",
+    "description": "Outfall headwall concrete",
+    "unit": "m3",
+    "design_qty": "85",
+    "bill_qty": "85",
+    "installed_qty": "85",
+    "status": "complete",
+    "method": "none"
+   },
+   {
+    "item": "N052",
+    "description": "Outfall erosion protection",
+    "unit": "m2",
+    "design_qty": "220",
+    "bill_qty": "220",
+    "installed_qty": "220",
+    "status": "complete",
+    "method": "none"
+   },
+   {
+    "item": "N060",
+    "description": "Landscaping and seeding",
+    "unit": "m2",
+    "design_qty": "5800",
+    "bill_qty": "5800",
+    "installed_qty": "0",
+    "status": "not_started",
+    "method": "none"
+   }
+  ],
+  "project": {
+   "project": "Nordtor Stormwater Upgrade (fictional)",
+   "bands": {
+    "m": "0.005",
+    "m2": "0.005",
+    "m3": "0.005",
+    "t": "0.015",
+    "nr": "exact",
+    "wk": "exact"
+   },
+   "price_band": "0.10",
+   "price_band_label": "VOB/B § 2 (3) style price conversation, not a measurement verdict"
+  }
+ }
+}

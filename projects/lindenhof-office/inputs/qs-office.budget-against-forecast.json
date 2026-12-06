@@ -1,0 +1,121 @@
+{
+ "project": "Lindenhof Office Building",
+ "bundle": {
+  "packages": [
+   {
+    "package": "P01-PRELIM",
+    "description": "Prelims",
+    "budget_eur": "2300000.00",
+    "committed_eur": "2231000.00",
+    "invoiced_eur": "1611931.41",
+    "qty_budget": "",
+    "qty_installed": "",
+    "unit": "",
+    "progress_basis": "stated_0.75"
+   },
+   {
+    "package": "P02-SUBSTR",
+    "description": "Substructure",
+    "budget_eur": "1935496.00",
+    "committed_eur": "1877431.12",
+    "invoiced_eur": "1802333.88",
+    "qty_budget": "",
+    "qty_installed": "",
+    "unit": "",
+    "progress_basis": "stated_1.00"
+   },
+   {
+    "package": "P03-FRAME",
+    "description": "Frame",
+    "budget_eur": "4399072.00",
+    "committed_eur": "4267099.84",
+    "invoiced_eur": "4096415.85",
+    "qty_budget": "",
+    "qty_installed": "",
+    "unit": "",
+    "progress_basis": "stated_1.00"
+   },
+   {
+    "package": "P04-ENVELO",
+    "description": "Envelope",
+    "budget_eur": "5783580.00",
+    "committed_eur": "6477609.60",
+    "invoiced_eur": "5148191.35",
+    "qty_budget": "",
+    "qty_installed": "",
+    "unit": "",
+    "progress_basis": "stated_0.96"
+   },
+   {
+    "package": "P05-SERVIC",
+    "description": "Services",
+    "budget_eur": "7378400.00",
+    "committed_eur": "7157048.00",
+    "invoiced_eur": "5088821.76",
+    "qty_budget": "",
+    "qty_installed": "",
+    "unit": "",
+    "progress_basis": "stated_0.74"
+   },
+   {
+    "package": "P06-FIT-OU",
+    "description": "Fit-out",
+    "budget_eur": "3431324.00",
+    "committed_eur": "3328384.28",
+    "invoiced_eur": "1164934.50",
+    "qty_budget": "",
+    "qty_installed": "",
+    "unit": "",
+    "progress_basis": "stated_0.10"
+   },
+   {
+    "package": "P07-EXTERN",
+    "description": "External",
+    "budget_eur": "275080.00",
+    "committed_eur": "266827.60",
+    "invoiced_eur": "71723.26",
+    "qty_budget": "",
+    "qty_installed": "",
+    "unit": "",
+    "progress_basis": "stated_0.28"
+   },
+   {
+    "package": "P08-COMPLE",
+    "description": "Completion",
+    "budget_eur": "331200.00",
+    "committed_eur": "321264.00",
+    "invoiced_eur": "0.00",
+    "qty_budget": "",
+    "qty_installed": "",
+    "unit": "",
+    "progress_basis": "stated_0.00"
+   }
+  ],
+  "risks": [
+   {
+    "risk_id": "R-V01",
+    "description": "Client layout change on floors 3 and 4 (partitions moved) (disputed)",
+    "allowance_eur": "85100.00",
+    "status": "unaccepted"
+   },
+   {
+    "risk_id": "R-V04",
+    "description": "Lobby flooring upgraded to natural stone (pending)",
+    "allowance_eur": "52800.00",
+    "status": "unaccepted"
+   },
+   {
+    "risk_id": "R-V05",
+    "description": "Extra sprinkler heads for the changed layout (pending)",
+    "allowance_eur": "17850.00",
+    "status": "unaccepted"
+   }
+  ],
+  "project": {
+   "project": "Lindenhof Office Building (fictional)",
+   "cutoff_date": "2026-11-30",
+   "currency": "EUR, exclusive of VAT/USt",
+   "divergence_flag_threshold": "0.10"
+  }
+ }
+}

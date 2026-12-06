@@ -83,6 +83,20 @@ SPEC = Spec(
         {"id": "O4", "text": "Stay within budget", "measure": "forecast final account vs contract sum"},
     ],
     acts=acts,
+    extra={
+        "changes": [
+            {"id": "V01", "title": "Temporary power generation while the grid connection is late", "activity": "M020", "unit": "wk", "qty": 16, "rate_eur": 14500, "instructed": "2026-10-12", "status": "pending"},
+            {"id": "V02", "title": "Extra piles in unsuitable ground", "activity": "M004", "unit": "nr", "qty": 18, "rate_eur": 6800, "instructed": "2026-06-08", "status": "agreed"},
+            {"id": "V03", "title": "Client change to the UPS topology (distributed redundant)", "activity": "M023", "unit": "ls", "qty": 1, "rate_eur": 420000, "instructed": "2026-09-21", "status": "disputed"},
+            {"id": "V04", "title": "Additional cable trays for the client's fibre", "activity": "M028", "unit": "m", "qty": 900, "rate_eur": 95, "instructed": "2026-10-26", "status": "agreed"},
+            {"id": "V05", "title": "Larger chillers for liquid-cooling readiness", "activity": "M030", "unit": "nr", "qty": 1, "rate_eur": 1380000, "instructed": "2026-11-09", "status": "pending"},
+            {"id": "V06", "title": "Storage of client-supplied switchgear", "activity": "M021", "unit": "wk", "qty": 10, "rate_eur": 3200, "instructed": "2026-08-24", "status": "agreed"},
+        ],
+        "materials_on_site": [
+            {"id": "MOS-1", "description": "LV switchboard sections delivered", "unit": "nr", "qty": 6, "rate_eur": 180000},
+            {"id": "MOS-2", "description": "Computer-room air handlers delivered", "unit": "nr", "qty": 12, "rate_eur": 52000},
+        ],
+    },
 )
 
 if __name__ == "__main__":

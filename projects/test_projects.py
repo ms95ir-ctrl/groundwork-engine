@@ -38,8 +38,9 @@ def test_runs_on_project_data(runs, pid, tid):
     d = _run(runs, pid, tid)
     assert d["status"] == "done", d["status"]
     f = inputs.facts(pid)
-    # own data used: the project's own activity ids appear in the results, the demo's do not
-    assert any(a["id"] in _text(d) for a in f["activities"]), "project data not used (demo fallback?)"
+    # own data used: the project's name or its own activity ids appear in the results (a demo fallback shows neither)
+    txt = _text(d)
+    assert f["project"]["name"] in txt or any(a["id"] in txt for a in f["activities"]), "project data not used (demo fallback?)"
 
 
 def _check(d, check_id):
@@ -85,3 +86,32 @@ def test_look_ahead_finds_plants_and_no_false_alarms(runs, pid):
         assert any(f["title"].startswith(p["act"]) and LA_FINDING[p["kind"]] in f["title"] for f in d["findings"]), p
     # the crews run at their planned level and started work has its material: no capacity or need-by alarms
     assert not [f for f in d["findings"] if "over capacity" in f["title"] or "need-by" in f["title"]]
+
+
+def _titles(d):
+    return [f["title"] for f in d["findings"]]
+
+
+@pytest.mark.parametrize("pid", inputs.PROJECTS)
+def test_valuation_finds_plants(runs, pid):
+    t = _titles(_run(runs, pid, "qs-office.monthly-valuation-check"))
+    for p in inputs.plants(pid, "qs-office.monthly-valuation-check"):
+        assert f"Claimed above measured: {p.get('act') or p['id_']}" in t, p
+
+
+@pytest.mark.parametrize("pid", inputs.PROJECTS)
+def test_quantity_recon_finds_plants_only(runs, pid):
+    d = _run(runs, pid, "qs-office.quantity-reconciliation")
+    flagged = {f["title"].split(": ")[1].split()[0] for f in d["findings"] if f["title"].startswith("Surveyor decision needed")}
+    assert flagged == {p["act"] for p in inputs.plants(pid, "qs-office.quantity-reconciliation")}
+
+
+@pytest.mark.parametrize("pid", inputs.PROJECTS)
+def test_budget_finds_plants(runs, pid):
+    d = _run(runs, pid, "qs-office.budget-against-forecast")
+    desc = {r["package"]: r["description"] for r in json.loads(
+        (HERE / pid / "inputs" / "qs-office.budget-against-forecast.json").read_text())["bundle"]["packages"]}
+    over = {desc[t.split(": ")[1]] for t in _titles(d) if t.startswith("Commitment-based overrun")}
+    div = {desc[t.split(": ")[1]] for t in _titles(d) if t.startswith("Forecast divergence")}
+    for p in inputs.plants(pid, "qs-office.budget-against-forecast"):
+        assert p["package"] in (over if p["kind"] == "overcommitted" else div), p
