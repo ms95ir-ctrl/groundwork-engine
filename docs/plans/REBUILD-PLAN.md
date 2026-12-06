@@ -1,0 +1,42 @@
+# Rebuild plan: from tool runner to project organisation (owner's picture, 5 Dec 2026)
+
+Builder: Claude, working directly in this repo. State lives in this file, so any Claude session (or a second Pro account) can continue. Tick a step only when its "done when" is true and pushed.
+
+## The picture (owner's words, condensed)
+
+- **Start screen:** project boxes. Hovering a box shows its key facts, what data it contains, and its maturity as a word plus a percentage bar. The tools are listed small, not taking half the page.
+- **Project managers:** 3 of them, in a scrollable strip: infrastructure, superstructure, high-tech.
+- **Agents:** 6 specialist agents (the departments). You drag them into the run box.
+- **Example prompts:** a scrollable bar under the prompt box with real requests an engineer gets ("review this programme and assess…", "give me a dashboard of…", "analyse these contracts and show…"). They show single tools and tools working together.
+- **The run starts from the prompt.** The project manager decides which tools the agents use. Agents and tools drop into an organigram: PM on top, agents below, and each agent's box shows the tool step running now.
+- **Display window:** plain explanations of what is being done, written for an engineer, then the results.
+- **Mid-run questions:** 3–4 per run, placed once the user is curious. Each has a 30 s countdown, then the default (an assumption or recommendation) is taken and the run carries on.
+- **End:** "Are you happy with the result?", then the user signs off.
+- **Projects:** one per sector, each built from public data, rules and benchmarks, with enough consistent data that all 18 tools give sensible results.
+
+## Rules that still hold
+
+- Code calculates, the agent drafts, a person signs off. No figure or date comes from a model.
+- Fictional project and party names, even when the project is modelled on public data.
+- Demo mode works without a key. The explanations and mid-run questions come from code templates, so they work in demo mode too. In live mode a model may polish the wording only.
+- Standalone. Never weaken a test.
+
+## Steps
+
+| # | Step | Done when |
+|---|---|---|
+| R1 | **Research the public basis** for the 3 projects: cost benchmarks, typical programmes, contract and technical rules, with sources. | `projects/SOURCES.md` lists every source and what was taken from it. |
+| R2 | **Build the 3 projects** (`projects/<id>/`): facts, objectives, data sets for all 18 tools, maturity. | Each of the 18 tools runs on each project (54 runs) with no demo fallback. A sense check is written per run. Tests pass. |
+| R3 | **Project layer in the engine:** project list and hover-summary API; tools read the project's data. | API tests; the old tool-only path still works. |
+| R4 | **PM and agents:** the prompt becomes a plan (agents, tools, order, hand-offs between tools); 3 PM profiles; 6 agent profiles. Works in demo mode. | Every example prompt produces a sensible plan; tests. |
+| R5 | **Run flow:** engineer-readable narration per step; 3–4 mid-run questions with defaults and a 30 s timeout; "happy?" question, then sign-off. | Test: an unanswered question takes the default and the run continues. |
+| R6 | **New screen:** project boxes with hover, PM strip, draggable agents, organigram, display window, example prompts, small tool list. Desktop first, then phone. | Screenshots; the owner looks at it. |
+| R7 | **Showcase:** README, recording, evals rerun on the new projects. | The owner signs off. |
+
+## Status
+
+- 5 Dec, R1 first pass: `projects/SOURCES.md` (sources) and `projects/PROJECTS.md` (sizing of the 3 projects). Waiting for the owner's OK. Three figures are still open: BKI office cost, sewer price per metre, productivity rates.
+
+## Open questions
+
+- Owner OK on the three projects (names, size, stories).
