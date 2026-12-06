@@ -645,5 +645,13 @@ def ask(ctx, tool_dir: str, prompt_name: str, data):
     used (demo mode, no model). A live answer is returned as is. Either way code re-checks every figure."""
     out = ctx.llm(prompt_name, data)
     if isinstance(out, str) and out.lstrip().startswith(MOCK_PREFIX):
+        # a project run may carry its own replay answers (built by code from that project's facts), so demo mode
+        # never shows the demo project's letters on another project; otherwise the demo's canned answer
+        replay = (getattr(ctx, "input", None) or {}).get("replay") or {}
+        if prompt_name in replay:
+            r = replay[prompt_name]
+            return r if isinstance(r, str) else json.dumps(r)
+        if replay:  # a project run with no replay for this (text) prompt: a plain note, never the demo's letter
+            return "Demo mode: no model draft for this project. The coded result is the content; a person decides."
         return canned_llm(tool_dir)(prompt_name, data)
     return out

@@ -27,5 +27,10 @@ Written from projects/_build/inputs.py (PLANTS) before the tools run. Each tool 
 | buyer.quote-levelling | QL2 | The same quoter also excludes the exhaust stacks | GN-04 |
 | buyer.po-invoice-matching | PO1 | Last invoice bills 12 t more steel than was delivered | invoiced quantity above remaining on L1 |
 | buyer.po-invoice-matching | PO2 | The first invoice was sent twice | duplicate invoice |
+| contracts.change-register | CR1 | The disputed UPS topology change has no quantity that can be priced | CR-003 has no coded estimate |
+| contracts.change-register | CR2 | Temporary power claimed in days while the rate is per week | Unit mismatch |
+| contracts.notice-deadline-tracking | NT1 | Grid connection date moved by the operator: no notice of hindrance sent | EV-01: no notice on file |
+| contracts.delay-claim-build-up | DC1 | Story: the event holds M004 back for 6 working days | Impacted completion 6 working days after planned |
+| contracts.delay-claim-build-up | DC2 | Standing-plant records exist for only 2 of the 6 days claimed | site records for |
 | planner.monthly-update-review | MU1 | Internal walls M009 reported as started before roof and cladding M008 has finished | M009 progress is out of sequence |
 | planner.monthly-update-review | MU2 | Story: the HV substation M020 cannot start, the transformers are not delivered | M020 should have started by the data date but has no actual start |

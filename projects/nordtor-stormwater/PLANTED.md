@@ -27,5 +27,10 @@ Written from projects/_build/inputs.py (PLANTS) before the tools run. Each tool 
 | buyer.quote-levelling | QL2 | One quoter priced 22 DN 1000 manholes instead of 26 | PM-01 |
 | buyer.po-invoice-matching | PO1 | Second invoice charges ready-mix at 212.00 instead of the ordered 198.00 | price differs from PO on L1 |
 | buyer.po-invoice-matching | PO2 | Last invoice bills 18 m3 more concrete than was delivered | invoiced quantity above remaining on L1 |
+| contracts.change-register | CR1 | The telecom duct letter gives no quantity that can be priced | CR-003 has no coded estimate |
+| contracts.change-register | CR2 | Contaminated soil claimed in m3 while the rate is per tonne | Unit mismatch |
+| contracts.notice-deadline-tracking | NT1 | Contaminated soil found in July: no notice of hindrance sent | EV-03: no notice on file |
+| contracts.delay-claim-build-up | DC1 | Story: the event holds N012 back for 18 working days | Impacted completion 18 working days after planned |
+| contracts.delay-claim-build-up | DC2 | Standing-plant records exist for only 5 of the 18 days claimed | site records for |
 | planner.monthly-update-review | MU1 | Waterproofing N018 reported as started before roof slab N017 has finished | N018 progress is out of sequence |
 | planner.monthly-update-review | MU2 | Story: groundwater in the tank excavation | completion N063 forecast after the key date |

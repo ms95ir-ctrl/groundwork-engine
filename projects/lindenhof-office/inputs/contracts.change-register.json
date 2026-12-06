@@ -1,0 +1,184 @@
+{
+ "project": "Lindenhof Office Building",
+ "source_texts": {
+  "MOM-LI01": "Progress meeting minutes MOM-LI01  |  28 September 2026\nLindenhof Office Building  [fictional]\n\nItem 1.1: Client layout change on floors 3 and 4 (partitions moved) (activity L040). The contractor claims 1 150 m² as a change; the client's representative does not accept that this is a change. Not agreed.\n",
+  "ENG-LI02": "Pfeiffer Lorenz Architekten und Ingenieure  |  instruction ENG-LI02  |  17 August 2026\nLindenhof Office Building  [fictional]\n\nYou are instructed to carry out the following: Additional floor boxes for the tenant's IT (activity L042), quantity 240 nr, to be valued at the agreed rate.\n",
+  "ENG-LI03": "Pfeiffer Lorenz Architekten und Ingenieure  |  instruction ENG-LI03  |  11 May 2026\nLindenhof Office Building  [fictional]\n\nYou are instructed to carry out the following: Facade panel colour change after sample approval (activity L020), quantity one lump sum ls, to be valued at the agreed rate.\n",
+  "C-LI04": "Asmus Hochbau GmbH  |  letter C-LI04  |  19 October 2026\nLindenhof Office Building  [fictional]\n\nWe record a change: Lobby flooring upgraded to natural stone (activity L045), estimated quantity 320 m². We ask for the Engineer's instruction.\n",
+  "C-LI05": "Asmus Hochbau GmbH  |  letter C-LI05  |  05 October 2026\nLindenhof Office Building  [fictional]\n\nWe record a change: Extra sprinkler heads for the changed layout (activity L032), estimated quantity 85 nr. We ask for the Engineer's instruction.\n",
+  "ENG-LI06": "Pfeiffer Lorenz Architekten und Ingenieure  |  instruction ENG-LI06  |  13 July 2026\nLindenhof Office Building  [fictional]\n\nYou are instructed to carry out the following: Acoustic upgrade to meeting rooms (activity L040), quantity 420 m², to be valued at the agreed rate.\n"
+ },
+ "rates_csv": "item_code,description,unit,rate_eur\nV01-M2,Client layout change on floors 3 and 4 (partitions moved),m2,74.00\nV02-NR,Additional floor boxes for the tenant's IT,nr,145.00\nV03-LS,Facade panel colour change after sample approval,ls,28000.00\nV04-M2,Lobby flooring upgraded to natural stone,m2,165.00\nV05-NR,Extra sprinkler heads for the changed layout,nr,210.00\nV06-M2,Acoustic upgrade to meeting rooms,m2,38.00\n",
+ "productivity_csv": "item_code,unit,units_per_working_day\nV01-M2,m2,217.78\nV02-NR,nr,1\nV03-LS,ls,1\nV04-M2,m2,297.14\nV05-NR,nr,1\nV06-M2,m2,217.78\n",
+ "desk_date": "2026-11-30",
+ "timezone": "Europe/Berlin",
+ "example_dates": true,
+ "replay": {
+  "gather": {
+   "files": [
+    {
+     "source_id": "MOM-LI01",
+     "date": "2026-09-28",
+     "type": "minutes",
+     "file": "MOM-LI01.txt"
+    },
+    {
+     "source_id": "ENG-LI02",
+     "date": "2026-08-17",
+     "type": "instruction",
+     "file": "ENG-LI02.txt"
+    },
+    {
+     "source_id": "ENG-LI03",
+     "date": "2026-05-11",
+     "type": "instruction",
+     "file": "ENG-LI03.txt"
+    },
+    {
+     "source_id": "C-LI04",
+     "date": "2026-10-19",
+     "type": "letter",
+     "file": "C-LI04.txt"
+    },
+    {
+     "source_id": "C-LI05",
+     "date": "2026-10-05",
+     "type": "letter",
+     "file": "C-LI05.txt"
+    },
+    {
+     "source_id": "ENG-LI06",
+     "date": "2026-07-13",
+     "type": "instruction",
+     "file": "ENG-LI06.txt"
+    }
+   ],
+   "missing": []
+  },
+  "normalise": {
+   "desk_date": "2026-11-30",
+   "timezone": "Europe/Berlin",
+   "example_dates": true,
+   "candidates": [
+    {
+     "change_id": "CR-001",
+     "description": "Client layout change on floors 3 and 4 (partitions moved)",
+     "sources": [
+      {
+       "id": "MOM-LI01",
+       "date": "2026-09-28",
+       "ref": ""
+      }
+     ],
+     "quantity": null,
+     "unit": "m2",
+     "item_code": "V01-M2",
+     "clause_label": "VOB/B § 2 (6)"
+    },
+    {
+     "change_id": "CR-002",
+     "description": "Additional floor boxes for the tenant's IT",
+     "sources": [
+      {
+       "id": "ENG-LI02",
+       "date": "2026-08-17",
+       "ref": ""
+      }
+     ],
+     "quantity": "240",
+     "unit": "nr",
+     "item_code": "V02-NR",
+     "clause_label": "VOB/B § 2 (5)"
+    },
+    {
+     "change_id": "CR-003",
+     "description": "Facade panel colour change after sample approval",
+     "sources": [
+      {
+       "id": "ENG-LI03",
+       "date": "2026-05-11",
+       "ref": ""
+      }
+     ],
+     "quantity": "1",
+     "unit": "ls",
+     "item_code": "V03-LS",
+     "clause_label": "VOB/B § 2 (5)"
+    },
+    {
+     "change_id": "CR-004",
+     "description": "Lobby flooring upgraded to natural stone",
+     "sources": [
+      {
+       "id": "C-LI04",
+       "date": "2026-10-19",
+       "ref": ""
+      }
+     ],
+     "quantity": "320",
+     "unit": "m2",
+     "item_code": "V04-M2",
+     "clause_label": "VOB/B § 2 (6)"
+    },
+    {
+     "change_id": "CR-005",
+     "description": "Extra sprinkler heads for the changed layout",
+     "sources": [
+      {
+       "id": "C-LI05",
+       "date": "2026-10-05",
+       "ref": ""
+      }
+     ],
+     "quantity": "85",
+     "unit": "m2",
+     "item_code": "V05-NR",
+     "clause_label": "VOB/B § 2 (6)"
+    },
+    {
+     "change_id": "CR-006",
+     "description": "Acoustic upgrade to meeting rooms",
+     "sources": [
+      {
+       "id": "ENG-LI06",
+       "date": "2026-07-13",
+       "ref": ""
+      }
+     ],
+     "quantity": "420",
+     "unit": "m2",
+     "item_code": "V06-M2",
+     "clause_label": "VOB/B § 2 (5)"
+    }
+   ]
+  },
+  "study": {
+   "rows": [
+    {
+     "change_id": "CR-001",
+     "action": "new"
+    },
+    {
+     "change_id": "CR-002",
+     "action": "new"
+    },
+    {
+     "change_id": "CR-003",
+     "action": "new"
+    },
+    {
+     "change_id": "CR-004",
+     "action": "new"
+    },
+    {
+     "change_id": "CR-005",
+     "action": "new"
+    },
+    {
+     "change_id": "CR-006",
+     "action": "new"
+    }
+   ]
+  }
+ }
+}

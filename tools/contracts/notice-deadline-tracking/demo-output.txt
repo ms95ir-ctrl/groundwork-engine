@@ -550,5 +550,7 @@ findings:
   [medium] EV-01 Notice, 28 calendar days: 11 calendar days remaining: coded deadline 2026-03-31
   [info] EV-01 Fully detailed claim, 84 calendar days: 67 calendar days remaining: coded deadline 2026-05-26
   [high] EV-02 Compensation-event notice, 8 weeks: the coded clock is after the desk date: 17 calendar days after the coded deadline (coded deadline 2026-03-03). Not a finding that anything is lost; take advice.
+  [high] EV-03: no notice on file, 2 calendar days since awareness: unverzueglich_written_notice: the rule pack has no fixed day count, so no deadline is calculated. The elapsed days are counted by code; whether a notice now is still in time is for a person (and advice) to decide.
+  [high] EV-04: no notice on file, 10 calendar days since awareness: forthwith_when_delay_reasonably_apparent: the rule pack has no fixed day count, so no deadline is calculated. The elapsed days are counted by code; whether a notice now is still in time is for a person (and advice) to decide.
 cost log total: USD 0.00
 DEMO OK

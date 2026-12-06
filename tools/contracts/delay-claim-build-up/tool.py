@@ -51,6 +51,9 @@ class DelayClaimBuildUp(Tool):
         for l in r["cost_lines"]:
             if l["amount_eur"] == calc.NC:
                 ctx.finding(Finding("medium", f"{l['line']}: not calculated", l["basis"]))
+            elif l.get("record_days") is not None and l["record_days"] < l["window_days"]:
+                ctx.finding(Finding("medium", f"{l['line']}: site records for {l['record_days']} of {l['window_days']} event days",
+                                    "Only recorded days are priced. The other days need records before they can be claimed."))
         ctx.finding(Finding("info", "Concurrent delay not assessed", "The pack applies no concurrency rule."))
         ctx.finding(Finding("info", "Notice status", ctx.input["case_input"].get("notice_status", "not given")))
         return r

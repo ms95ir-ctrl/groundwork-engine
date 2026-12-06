@@ -42,7 +42,8 @@ def test_runs_on_project_data(runs, pid, tid):
     txt = _text(d)
     marks = [f["project"]["name"]] + [a["id"] for a in f["activities"]] + \
             [a["name"].replace(",", "") for a in f["activities"] if len(a["name"]) > 15] + \
-            [q_[0] for q_ in inputs.QUOTES[pid][3]] + [inputs.POS[pid][1]]  # the project's own quoters and supplier
+            [q_[0] for q_ in inputs.QUOTES[pid][3]] + [inputs.POS[pid][1]] + \
+            [c["title"] for c in f.get("changes", [])] + [e[1] for e in inputs.EVENTS[pid]]  # own quoters, supplier, changes, events
     assert any(m in txt for m in marks), "project data not used (demo fallback?)"
 
 
@@ -146,3 +147,13 @@ def test_buyer_tools_find_plants(runs, pid):
     t = _titles(_run(runs, pid, "buyer.quote-levelling"))
     for p in inputs.plants(pid, "buyer.quote-levelling"):
         assert any(x.startswith(p["quoter"]) and x.endswith(p["item"]) for x in t), p
+
+
+@pytest.mark.parametrize("pid", inputs.PROJECTS)
+@pytest.mark.parametrize("tid", ["contracts.change-register", "contracts.notice-deadline-tracking", "contracts.delay-claim-build-up"])
+def test_contracts_tools_find_plants(runs, pid, tid):
+    t = _titles(_run(runs, pid, tid))
+    ps = inputs.plants(pid, tid)
+    assert ps, "every contracts tool has plants on every project"
+    for p in ps:
+        assert any(p["expect"] in x for x in t), p

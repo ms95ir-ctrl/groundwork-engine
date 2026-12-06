@@ -55,7 +55,10 @@ How it works: `projects/_build/<project>.py` → `facts.yaml` (code computes dat
 | buyer.procurement-schedule | ✅ | ✅ 6/6 | only packages still to order; data-centre lead times from SOURCES.md |
 | buyer.quote-levelling | ✅ | ✅ 6/6 | one package per project, three fictional quoters |
 | buyer.po-invoice-matching | ✅ | ✅ 6/6 | weekly deliveries from the site diary; an over-billed line also shows "no delivery record" |
-| the other 6 tools | ❌ | | next: contracts, meeting-room |
+| contracts.change-register | ✅ | ✅ 6/6 | change letters/instructions/minutes written from the facts' changes; mock uses the project's own replay, never the demo's letters |
+| contracts.notice-deadline-tracking | ✅ | ✅ 3/3 | VOB/B has no day count: the tool now counts calendar days since awareness when no notice is on file (high) |
+| contracts.delay-claim-build-up | ✅ | ✅ 6/6 | milestones (0 days) fixed; new finding when site records cover fewer days than the event window |
+| the other 3 tools | ❌ | | next: meeting-room |
 
 ## Open questions
 

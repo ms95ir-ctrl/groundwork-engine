@@ -27,5 +27,10 @@ Written from projects/_build/inputs.py (PLANTS) before the tools run. Each tool 
 | buyer.quote-levelling | QL2 | One quoter priced 9,100 m2 of partitions instead of 9,800 | DW-01 |
 | buyer.po-invoice-matching | PO1 | Second invoice charges screed at 15.40 instead of 14.20 per m2 | price differs from PO on L1 |
 | buyer.po-invoice-matching | PO2 | The first invoice was sent twice | duplicate invoice |
+| contracts.change-register | CR1 | The disputed layout change has no agreed quantity | CR-001 has no coded estimate |
+| contracts.change-register | CR2 | Sprinkler heads claimed in m2 while the rate is per head | Unit mismatch |
+| contracts.notice-deadline-tracking | NT1 | Late layout drawings from the client: no notice of hindrance sent | EV-01: no notice on file |
+| contracts.delay-claim-build-up | DC1 | Story: the event holds L040 back for 12 working days | Impacted completion 12 working days after planned |
+| contracts.delay-claim-build-up | DC2 | Standing-plant records exist for only 4 of the 12 days claimed | site records for |
 | planner.monthly-update-review | MU1 | Floor finishes L045 reported as started before raised floor L042 has finished | L045 progress is out of sequence |
 | planner.monthly-update-review | MU2 | Story: facade supplier late, drywall slowed by layout change | completion L062 forecast after the key date |

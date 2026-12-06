@@ -80,6 +80,16 @@ PLANTS: dict[str, list[dict]] = {
          "what": "Second invoice charges ready-mix at 212.00 instead of the ordered 198.00", "expect": "price differs from PO on L1"},
         {"tool": "buyer.po-invoice-matching", "id": "PO2", "kind": "qty_over", "delivery": 4, "line": "L1", "extra": 18.0,
          "what": "Last invoice bills 18 m3 more concrete than was delivered", "expect": "invoiced quantity above remaining on L1"},
+        {"tool": "contracts.change-register", "id": "CR1", "kind": "no_quantity", "change": "V03",
+         "what": "The telecom duct letter gives no quantity that can be priced", "expect": "CR-003 has no coded estimate"},
+        {"tool": "contracts.change-register", "id": "CR2", "kind": "unit_mismatch", "change": "V06", "unit": "m3",
+         "what": "Contaminated soil claimed in m3 while the rate is per tonne", "expect": "Unit mismatch"},
+        {"tool": "contracts.notice-deadline-tracking", "id": "NT1", "kind": "no_notice", "event": "EV-03",
+         "what": "Contaminated soil found in July: no notice of hindrance sent", "expect": "EV-03: no notice on file"},
+        {"tool": "contracts.delay-claim-build-up", "id": "DC1", "kind": "story", "act": "N012",
+         "what": "Story: the event holds N012 back for 18 working days", "expect": "Impacted completion 18 working days after planned"},
+        {"tool": "contracts.delay-claim-build-up", "id": "DC2", "kind": "records_short", "days": 5,
+         "what": "Standing-plant records exist for only 5 of the 18 days claimed", "expect": "site records for"},
         {"tool": "planner.monthly-update-review", "id": "MU1", "kind": "out_of_sequence", "act": "N018",
          "what": "Waterproofing N018 reported as started before roof slab N017 has finished", "expect": "N018 progress is out of sequence"},
         {"tool": "planner.monthly-update-review", "id": "MU2", "kind": "key_date_slip", "act": "N063",
@@ -133,6 +143,16 @@ PLANTS: dict[str, list[dict]] = {
          "what": "Second invoice charges screed at 15.40 instead of 14.20 per m2", "expect": "price differs from PO on L1"},
         {"tool": "buyer.po-invoice-matching", "id": "PO2", "kind": "duplicate",
          "what": "The first invoice was sent twice", "expect": "duplicate invoice"},
+        {"tool": "contracts.change-register", "id": "CR1", "kind": "no_quantity", "change": "V01",
+         "what": "The disputed layout change has no agreed quantity", "expect": "CR-001 has no coded estimate"},
+        {"tool": "contracts.change-register", "id": "CR2", "kind": "unit_mismatch", "change": "V05", "unit": "m2",
+         "what": "Sprinkler heads claimed in m2 while the rate is per head", "expect": "Unit mismatch"},
+        {"tool": "contracts.notice-deadline-tracking", "id": "NT1", "kind": "no_notice", "event": "EV-01",
+         "what": "Late layout drawings from the client: no notice of hindrance sent", "expect": "EV-01: no notice on file"},
+        {"tool": "contracts.delay-claim-build-up", "id": "DC1", "kind": "story", "act": "L040",
+         "what": "Story: the event holds L040 back for 12 working days", "expect": "Impacted completion 12 working days after planned"},
+        {"tool": "contracts.delay-claim-build-up", "id": "DC2", "kind": "records_short", "days": 4,
+         "what": "Standing-plant records exist for only 4 of the 12 days claimed", "expect": "site records for"},
         {"tool": "planner.monthly-update-review", "id": "MU1", "kind": "out_of_sequence", "act": "L045",
          "what": "Floor finishes L045 reported as started before raised floor L042 has finished", "expect": "L045 progress is out of sequence"},
         {"tool": "planner.monthly-update-review", "id": "MU2", "kind": "key_date_slip", "act": "L062",
@@ -186,6 +206,16 @@ PLANTS: dict[str, list[dict]] = {
          "what": "Last invoice bills 12 t more steel than was delivered", "expect": "invoiced quantity above remaining on L1"},
         {"tool": "buyer.po-invoice-matching", "id": "PO2", "kind": "duplicate",
          "what": "The first invoice was sent twice", "expect": "duplicate invoice"},
+        {"tool": "contracts.change-register", "id": "CR1", "kind": "no_quantity", "change": "V03",
+         "what": "The disputed UPS topology change has no quantity that can be priced", "expect": "CR-003 has no coded estimate"},
+        {"tool": "contracts.change-register", "id": "CR2", "kind": "unit_mismatch", "change": "V01", "unit": "day",
+         "what": "Temporary power claimed in days while the rate is per week", "expect": "Unit mismatch"},
+        {"tool": "contracts.notice-deadline-tracking", "id": "NT1", "kind": "no_notice", "event": "EV-01",
+         "what": "Grid connection date moved by the operator: no notice of hindrance sent", "expect": "EV-01: no notice on file"},
+        {"tool": "contracts.delay-claim-build-up", "id": "DC1", "kind": "story", "act": "M004",
+         "what": "Story: the event holds M004 back for 6 working days", "expect": "Impacted completion 6 working days after planned"},
+        {"tool": "contracts.delay-claim-build-up", "id": "DC2", "kind": "records_short", "days": 2,
+         "what": "Standing-plant records exist for only 2 of the 6 days claimed", "expect": "site records for"},
         {"tool": "planner.monthly-update-review", "id": "MU1", "kind": "out_of_sequence", "act": "M009",
          "what": "Internal walls M009 reported as started before roof and cladding M008 has finished", "expect": "M009 progress is out of sequence"},
         {"tool": "planner.monthly-update-review", "id": "MU2", "kind": "late_start", "act": "M020",
@@ -834,6 +864,162 @@ def po_matching(pid, f):
     return {"project": f["project"]["name"], "as_of": f["status_at_data_date"]["data_date"],
             "po": {"po": po_id, "supplier": supplier, "currency": "EUR", "price_tolerance": "0.01", "lines": po_lines},
             "delivery_notes": dns, "invoices": invs}
+
+
+# ---- contracts ------------------------------------------------------------------------------------
+def person(f, role_word):
+    return next(p for p in f["people"] if role_word.lower() in p["role"].lower())
+
+
+def change_sources(f: dict) -> dict:
+    """One source document per change, written from the facts: agreed = engineer's instruction, pending = contractor's
+    letter, disputed = progress-meeting minutes. Returns {change id: (source id, type, text)}."""
+    out, pr = {}, f["project"]["id"][:2].upper()
+    par = f["parties"]
+    for k, c in enumerate(f.get("changes", []), 1):
+        d = D(c["instructed"]).strftime("%d %B %Y")
+        unit = {"m2": "m²", "m3": "m³"}.get(c["unit"], c["unit"])
+        qty = f'{c["qty"]:,}'.replace(",", " ") if c["unit"] != "ls" else "one lump sum"
+        if c["status"] == "agreed":
+            sid = f"ENG-{pr}{k:02d}"
+            txt = (f'{par["engineer"]}  |  instruction {sid}  |  {d}\n{f["project"]["name"]}  [fictional]\n\n'
+                   f'You are instructed to carry out the following: {c["title"]} (activity {c["activity"]}), '
+                   f'quantity {qty} {unit}, to be valued at the agreed rate.\n')
+            out[c["id"]] = (sid, "instruction", txt)
+        elif c["status"] == "pending":
+            sid = f"C-{pr}{k:02d}"
+            txt = (f'{par["contractor"]}  |  letter {sid}  |  {d}\n{f["project"]["name"]}  [fictional]\n\n'
+                   f'We record a change: {c["title"]} (activity {c["activity"]}), estimated quantity {qty} {unit}. '
+                   f'We ask for the Engineer\'s instruction.\n')
+            out[c["id"]] = (sid, "letter", txt)
+        else:
+            sid = f"MOM-{pr}{k:02d}"
+            txt = (f'Progress meeting minutes {sid}  |  {d}\n{f["project"]["name"]}  [fictional]\n\n'
+                   f'Item {k}.1: {c["title"]} (activity {c["activity"]}). The contractor claims {qty} {unit} as a change; '
+                   f'the client\'s representative does not accept that this is a change. Not agreed.\n')
+            out[c["id"]] = (sid, "minutes", txt)
+    return out
+
+
+@tool("contracts.change-register")
+def change_register(pid, f):
+    pl = {p["change"]: p for p in plants(pid, "contracts.change-register")}
+    src = change_sources(f)
+    by = {a["id"]: a for a in f["activities"]}
+    rates, prod, cands, files = ["item_code,description,unit,rate_eur"], ["item_code,unit,units_per_working_day"], [], []
+    for k, c in enumerate(f.get("changes", []), 1):
+        sid, typ, _ = src[c["id"]]
+        code = f'{c["id"]}-{c["unit"].upper()}'
+        rates.append(f'{code},{c["title"].replace(",", " ")},{c["unit"]},{c["rate_eur"]:.2f}')
+        a = by[c["activity"]]
+        per_day = round(a["quantity"] / max(1, a["duration_wd"]), 2) if a["unit"] == c["unit"] else (1 if c["unit"] in ("ls", "nr", "wk") else 50)
+        prod.append(f'{code},{c["unit"]},{per_day}')
+        cand = {"change_id": f"CR-{k:03d}", "description": c["title"], "sources": [{"id": sid, "date": c["instructed"], "ref": ""}],
+                "quantity": str(c["qty"]), "unit": c["unit"], "item_code": code,
+                "clause_label": "VOB/B § 2 (5)" if c["status"] == "agreed" else "VOB/B § 2 (6)"}
+        p = pl.get(c["id"])
+        if p and p["kind"] == "no_quantity":
+            cand.update(quantity=None)
+        if p and p["kind"] == "unit_mismatch":
+            cand.update(unit=p["unit"])
+        cands.append(cand)
+        files.append({"source_id": sid, "date": c["instructed"], "type": typ, "file": f"{sid}.txt"})
+    dd = f["status_at_data_date"]["data_date"]
+    return {"project": f["project"]["name"], "source_texts": {v[0]: v[2] for v in src.values()},
+            "rates_csv": "\n".join(rates) + "\n", "productivity_csv": "\n".join(prod) + "\n",
+            "desk_date": dd, "timezone": "Europe/Berlin", "example_dates": True,
+            "replay": {"gather": {"files": files, "missing": []},
+                       "normalise": {"desk_date": dd, "timezone": "Europe/Berlin", "example_dates": True, "candidates": cands},
+                       "study": {"rows": [{"change_id": c["change_id"], "action": "new"} for c in cands]}}}
+
+
+# hindrance events per project: (event id, description, awareness date, stated in (doc id), notice already sent)
+EVENTS = {
+    "nordtor-stormwater": [
+        ("EV-01", "Groundwater above the design level in the tank excavation", "2026-06-15", "SITE-NT-0615", "yes"),
+        ("EV-02", "Telecom duct not shown on the utility drawings", "2026-04-14", "C-NT03", "yes"),
+        ("EV-03", "Contaminated soil (class Z2) found in the tank excavation", "2026-07-16", "SITE-NT-0716", "no"),
+        ("EV-04", "Client instruction to widen the access road", "2026-08-03", "MOM-NT05", "yes")],
+    "lindenhof-office": [
+        ("EV-01", "Late layout drawings for floors 3 and 4 from the client", "2026-09-21", "SITE-LH-0921", "no"),
+        ("EV-02", "Late approval of the facade colour sample", "2026-05-04", "C-LH03", "yes"),
+        ("EV-03", "Client request for extra floor boxes", "2026-08-17", "ENG-LH02", "yes")],
+    "mainfeld-datacentre": [
+        ("EV-01", "Grid operator moves the connection date for the 110 kV supply", "2026-10-05", "C-MF01", "no"),
+        ("EV-02", "Unsuitable ground at the piling area", "2026-06-03", "SITE-MF-0603", "yes"),
+        ("EV-03", "Client change to the UPS topology", "2026-09-21", "MOM-MF03", "yes")],
+}
+
+
+@tool("contracts.notice-deadline-tracking")
+def notices(pid, f):
+    rp = json.loads((ROOT.parent / "tools" / "contracts" / "notice-deadline-tracking" / "fixtures" / "rule-packs.json").read_text())
+    pack = f["contract"]["notice_rule_pack"]
+    dd = f["status_at_data_date"]["data_date"]
+    rows, ev, texts = ["event_id,description,awareness_date,awareness_stated_in,rule_pack,notice_already_sent"], [], {}
+    for eid, desc, aw, doc, sent in EVENTS[pid]:
+        stated = f"{doc} ({aw})"
+        rows.append(f"{eid},{desc},{aw},{stated},{pack},{sent}")
+        ev.append({"event_id": eid, "description": desc, "awareness_date": aw, "awareness_stated_in": stated, "rule_pack": pack,
+                   "notice_already_sent": sent})
+        texts[doc] = (f'{doc}  |  {D(aw).strftime("%d %B %Y")}\n{f["project"]["name"]}  [fictional]\n\n'
+                      f'On {D(aw).strftime("%d %B %Y")}: {desc}. The work is hindered.\n')
+    return {"project": f["project"]["name"], "events_csv": "\n".join(rows) + "\n", "rule_packs": rp, "source_texts": texts,
+            "desk_date": dd, "timezone": "Europe/Berlin", "example_dates": True,
+            "replay": {"gather": {"files": [{"source_id": d, "file": f"{d}.txt"} for d in texts], "rule_packs_loaded": sorted(rp),
+                                  "notices_already_sent": [e["event_id"] for e in ev if e["notice_already_sent"] == "yes"],
+                                  "desk_date": dd, "timezone": "Europe/Berlin"},
+                       "normalise": {"desk_date": dd, "timezone": "Europe/Berlin", "example_dates": True, "events": ev},
+                       "study": {"clocks_to_run": [{"event_id": e["event_id"], "clocks": ["no_fixed_day_count"]} for e in ev]}}}
+
+
+# delay event per project: (event id, name, withheld activity, window = working days at the start of its real run, plant standing)
+DELAY = {
+    "nordtor-stormwater": ("EV-01", "Groundwater above the design level in the tank excavation", "N012", 18, "Excavator 25 t", 1450.0),
+    "lindenhof-office": ("EV-01", "Late layout drawings for floors 3 and 4 from the client", "L040", 12, "Tower crane", 1250.0),
+    "mainfeld-datacentre": ("EV-02", "Unsuitable ground at the piling area", "M004", 6, "Piling rig", 3900.0),
+}
+
+
+@tool("contracts.delay-claim-build-up")
+def delay_claim(pid, f):
+    eid, name, act, wd, plant, plant_rate = DELAY[pid]
+    pl = {p["kind"]: p for p in plants(pid, "contracts.delay-claim-build-up")}
+    by = {a["id"]: a for a in f["activities"]}
+    a = by[act]
+    start = D(a["forecast_start"])
+    w0, w1 = start, add_wd(start, wd - 1)
+    prog = ["activity_id,name,duration_wd,planned_start,planned_finish,predecessor"]
+    for x in f["activities"]:
+        prog.append(f'{x["id"]},{x["name"].replace(",", " ")},{x["duration_wd"]},{x["baseline_start"]},{x["baseline_finish"]},'
+                    f'"{",".join(x["predecessors"])}"')
+    prelim = next(x for x in f["activities"] if x["unit"] == "month")
+    day_rate = round(prelim["rate_eur"] / 21.7, 2)
+    rates = ["item,unit,rate_eur,source", f"Site preliminaries (time-related),working_day,{day_rate:.2f},{prelim['id']} monthly rate / 21.7",
+             f"{plant} standing,working_day,{plant_rate:.2f},plant-hire-sheet", "Head-office overhead,working_day,,not in file"]
+    days = [w0]
+    while days[-1] < w1:
+        days.append(add_wd(days[-1], 1))
+    rec_days = days[: pl["records_short"]["days"]] if "records_short" in pl else days
+    site = ["date,resource,status"] + [f"{d.isoformat()},{plant},standing - {name.lower()}" for d in rec_days]
+    doc = next((e[3] for e in EVENTS[pid] if e[0] == eid), f"C-{eid}")
+    aw = next((e[2] for e in EVENTS[pid] if e[0] == eid), w0.isoformat())
+    dd = f["status_at_data_date"]["data_date"]
+    case = {"desk_date": dd, "timezone": "Europe/Berlin", "example_dates": True,
+            "programme_ref": f'{f["project"]["id"]} baseline ({f["contract"]["start_date"]})', "calendar": "lab-weekdays-no-holidays-v1",
+            "method": "TIA-single-event-lab-v1", "notice_status": "sent" if any(e[0] == eid and e[4] == "yes" for e in EVENTS[pid]) else "not sent",
+            "letters": [f"{doc} ({aw})"], "calendar_notes": []}
+    event = {"event_id": eid, "name": name, "withholds_activity": act, "window_start": w0.isoformat(), "window_finish": w1.isoformat(),
+             "unit": "working_day", "stated_in": [f"{doc} ({aw})", f"SITE-{act} ({w0.isoformat()})"],
+             "site_record_id": f"SITE-{act}"}
+    return {"project": f["project"]["name"], "programme_csv": "\n".join(prog) + "\n", "event": event,
+            "cost_rates_csv": "\n".join(rates) + "\n", "site_records_csv": "\n".join(site) + "\n", "case_input": case,
+            "desk_date": dd, "timezone": "Europe/Berlin", "example_dates": True,
+            "replay": {"gather": {"files": ["programme.csv", "event.json", "cost-rates.csv", f"SITE-{act}.csv"],
+                                  "missing": ["head-office overhead rate", "disruption records"]},
+                       "normalise": case,
+                       "study": {"method": "TIA-single-event-lab-v1", "affected_activities": [{"activity": act, "record": f"SITE-{act}"}],
+                                 "questions": ["Is a head-office overhead rate available?", "Are disruption records available?"]}}}
 
 
 # ---- write --------------------------------------------------------------------------------------

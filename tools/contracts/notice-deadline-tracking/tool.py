@@ -95,9 +95,18 @@ class NoticeDeadlineTracking(Tool):
                                     f"{c['slack_text']} (coded deadline {c['deadline']}). Not a finding that anything is lost; take advice."))
             elif c["status"] == "calculated":
                 ctx.finding(Finding("medium" if c["slack_days"] <= 14 else "info", f"{tag}: {c['slack_text']}", f"coded deadline {c['deadline']}"))
+        packs = ctx.input["rule_packs"]
         for e in events:
             if str(e.get("notice_already_sent", "")).lower() == "yes":
                 ctx.finding(Finding("medium", f"{e['event_id']}: a notice is already on file", "Director to check before sending anything."))
+            elif e["event_id"] in confirmed and "obligation" in (packs.get(e["rule_pack"]) or {}):
+                # no day count to calculate a deadline from, but the elapsed time without a notice is a fact code can count
+                import datetime as _dt
+                n = (_dt.date.fromisoformat(ctx.input["desk_date"]) - _dt.date.fromisoformat(e["awareness_date"])).days
+                ctx.finding(Finding("high" if n > 0 else "medium", f"{e['event_id']}: no notice on file, {n} calendar days since awareness",
+                                    f"{packs[e['rule_pack']]['obligation']}: the rule pack has no fixed day count, so no deadline is "
+                                    "calculated. The elapsed days are counted by code; whether a notice now is still in time is for "
+                                    "a person (and advice) to decide."))
         return sheet
 
     def check(self, ctx: RunContext):

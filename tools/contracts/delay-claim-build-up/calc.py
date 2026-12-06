@@ -128,7 +128,7 @@ def schedule(acts: list[dict], withheld: str | None = None, release: date | None
             s = next_wd(a["planned_start"])
         if aid == withheld and release and s < release:
             s = release
-        out[aid] = (s, finish_after(s, a["dur"]))
+        out[aid] = (s, s) if a["dur"] == 0 else (s, finish_after(s, a["dur"]))  # a milestone takes no time
         return out[aid]
     for a in acts:
         go(a["id"])
@@ -185,11 +185,13 @@ def calculate_case(programme_csv: str, event: dict, cost_rates_csv: str, site_re
         key = next((k for k in rates if k.startswith(res_name) and "standing" in k.lower()), None)
         if key and rates[key]["rate_eur"].strip():
             amt = Decimal(rates[key]["rate_eur"]) * len(days)
-            ds = [str(x.day) for x in sorted(days)]
-            dd = ", ".join(ds[:-1]) + (" and " if len(ds) > 1 else "") + ds[-1]
+            months: dict[str, list[str]] = {}
+            for x in sorted(days):  # '26, 27 and 29 May, 1 June': each day under its own month
+                months.setdefault(x.strftime("%B"), []).append(str(x.day))
+            dd = ", ".join((", ".join(v[:-1]) + " and " + v[-1] if len(v) > 1 else v[0]) + f" {m}" for m, v in months.items())
             lines.append({"line": key, "qty": f"{len(days)} wd", "rate": f"{money(Decimal(rates[key]['rate_eur']))} /wd",
-                          "amount_eur": money(amt), "_amt": amt,
-                          "basis": f"{event.get('site_record_id', 'SITE-044')}, {dd} June × {rates[key]['source']}".replace(" June", f" {sorted(days)[0].strftime('%B')}")})
+                          "amount_eur": money(amt), "_amt": amt, "record_days": len(days), "window_days": count_wd(ws, wf),
+                          "basis": f"{event.get('site_record_id', 'SITE-044')}, {dd} × {rates[key]['source']}"})
         else:
             lines.append({"line": f"{res_name} standing", "amount_eur": NC, "basis": "missing rate", "_amt": None})
     ho = rates.get("Head-office overhead")
@@ -249,7 +251,7 @@ def check_case(res: dict, programme_csv: str) -> dict:
         if _d(r["impacted_finish"]) < _d(r["impacted_start"]) or _d(r["planned_finish"]) < _d(r["planned_start"]):
             bad.append(f"{r['activity_id']} finish precedes start")
         s, f = _d(r["impacted_start"]), _d(r["impacted_finish"])
-        if count_wd(s, f) != r["duration_wd"]:
+        if count_wd(s, f) != r["duration_wd"] and not (r["duration_wd"] == 0 and s == f):  # a milestone: one date, no time
             bad.append(f"{r['activity_id']} working-day count does not replay")
     eot_replay = count_wd(_d(ti["planned_completion"]) + timedelta(days=1), _d(ti["impacted_completion"]))
     total_replay = sum((Decimal(l["amount_eur"].replace(",", "")) for l in res["cost_lines"] if l["amount_eur"] != NC), Decimal("0"))

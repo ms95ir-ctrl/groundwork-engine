@@ -106,7 +106,9 @@ Answered 'needs_more_records' -> options were ['ready_to_issue', 'needs_more_rec
     "basis": "SITE-044, 3 and 4 June × plant-hire-005",
     "line": "80t crane standing",
     "qty": "2 wd",
-    "rate": "1,800.00 /wd"
+    "rate": "1,800.00 /wd",
+    "record_days": 2,
+    "window_days": 10
    },
    {
     "amount_eur": "not calculated",
@@ -264,7 +266,9 @@ Answered 'needs_more_records' -> options were ['ready_to_issue', 'needs_more_rec
      "basis": "SITE-044, 3 and 4 June × plant-hire-005",
      "line": "80t crane standing",
      "qty": "2 wd",
-     "rate": "1,800.00 /wd"
+     "rate": "1,800.00 /wd",
+     "record_days": 2,
+     "window_days": 10
     },
     {
      "amount_eur": "not calculated",
@@ -392,6 +396,7 @@ findings:
   [low] Missing: head-office overhead rate: Not filled in; the matching line is 'not calculated'.
   [low] Missing: disruption records: Not filled in; the matching line is 'not calculated'.
   [high] Impacted completion 10 working days after planned: planned 2026-07-03, impacted 2026-07-17 (coded, example dates).
+  [medium] 80t crane standing: site records for 2 of 10 event days: Only recorded days are priced. The other days need records before they can be claimed.
   [medium] Head-office overhead: not calculated: missing rate
   [medium] Disruption: not calculated: missing records
   [info] Concurrent delay not assessed: The pack applies no concurrency rule.
