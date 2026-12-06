@@ -1,0 +1,970 @@
+{
+ "project": "Lindenhof Office Building (fictional)",
+ "data_date": "2026-11-30",
+ "lookahead_weeks": 3,
+ "key_date": "2027-08-02",
+ "capacity_crew_days_per_week": {
+  "Site management": 5,
+  "Logistics": 5,
+  "Piling": 5,
+  "Earthworks": 5,
+  "Concrete gang": 25,
+  "Waterproofing": 5,
+  "Steel fixers": 5,
+  "-": 5,
+  "Facade": 5,
+  "Roofing": 5,
+  "HVAC": 5,
+  "Electrical": 5,
+  "Plumbing": 5,
+  "Lifts": 5,
+  "Controls": 5,
+  "Screed": 5,
+  "Drywall": 5,
+  "Flooring": 5,
+  "Ceilings": 5,
+  "Joinery": 5,
+  "Painting": 5,
+  "Landscaping": 5,
+  "Commissioning": 5
+ },
+ "activities": [
+  {
+   "id": "L002",
+   "name": "Site overheads, time-related",
+   "status": "in_progress",
+   "milestone": false,
+   "remaining_wd": 139,
+   "early_start": "2025-09-22",
+   "early_finish": "2027-06-11",
+   "total_float_wd": 21,
+   "crew": "Site management",
+   "material": "As per method statement"
+  },
+  {
+   "id": "L022",
+   "name": "Roofing and green roof",
+   "status": "in_progress",
+   "milestone": false,
+   "remaining_wd": 20,
+   "early_start": "2026-11-24",
+   "early_finish": "2026-12-28",
+   "total_float_wd": 120,
+   "crew": "Roofing",
+   "material": "As per method statement"
+  },
+  {
+   "id": "L035",
+   "name": "HVAC second fix and plant",
+   "status": "not_started",
+   "milestone": false,
+   "remaining_wd": 35,
+   "early_start": "2027-04-07",
+   "early_finish": "2027-05-25",
+   "total_float_wd": -11,
+   "crew": "HVAC",
+   "material": "Ducts, units"
+  },
+  {
+   "id": "L036",
+   "name": "Electrical second fix and lighting",
+   "status": "not_started",
+   "milestone": false,
+   "remaining_wd": 35,
+   "early_start": "2027-04-07",
+   "early_finish": "2027-05-25",
+   "total_float_wd": -11,
+   "crew": "Electrical",
+   "material": "As per method statement"
+  },
+  {
+   "id": "L034",
+   "name": "Building management system and controls",
+   "status": "not_started",
+   "milestone": false,
+   "remaining_wd": 25,
+   "early_start": "2027-05-26",
+   "early_finish": "2027-06-29",
+   "total_float_wd": -11,
+   "crew": "Controls",
+   "material": "As per method statement"
+  },
+  {
+   "id": "L040",
+   "name": "Drywall partitions",
+   "status": "in_progress",
+   "milestone": false,
+   "remaining_wd": 56,
+   "early_start": "2026-11-30",
+   "early_finish": "2027-02-09",
+   "total_float_wd": -11,
+   "crew": "Drywall",
+   "material": "Metal studs, plasterboard"
+  },
+  {
+   "id": "L042",
+   "name": "Raised access floor",
+   "status": "in_progress",
+   "milestone": false,
+   "remaining_wd": 39,
+   "early_start": "2026-11-30",
+   "early_finish": "2027-01-22",
+   "total_float_wd": 66,
+   "crew": "Flooring",
+   "material": null
+  },
+  {
+   "id": "L043",
+   "name": "Suspended ceilings",
+   "status": "not_started",
+   "milestone": false,
+   "remaining_wd": 35,
+   "early_start": "2027-02-17",
+   "early_finish": "2027-04-06",
+   "total_float_wd": -11,
+   "crew": "Ceilings",
+   "material": "Ceiling grid and tiles"
+  },
+  {
+   "id": "L044",
+   "name": "Doors and joinery",
+   "status": "not_started",
+   "milestone": false,
+   "remaining_wd": 30,
+   "early_start": "2027-02-17",
+   "early_finish": "2027-03-30",
+   "total_float_wd": 54,
+   "crew": "Joinery",
+   "material": "As per method statement"
+  },
+  {
+   "id": "L045",
+   "name": "Floor finishes",
+   "status": "not_started",
+   "milestone": false,
+   "remaining_wd": 35,
+   "early_start": "2027-01-25",
+   "early_finish": "2027-03-12",
+   "total_float_wd": 66,
+   "crew": "Flooring",
+   "material": "Floor panels / finishes"
+  },
+  {
+   "id": "L046",
+   "name": "Painting",
+   "status": "not_started",
+   "milestone": false,
+   "remaining_wd": 35,
+   "early_start": "2027-04-07",
+   "early_finish": "2027-05-25",
+   "total_float_wd": 14,
+   "crew": "Painting",
+   "material": "As per method statement"
+  },
+  {
+   "id": "L047",
+   "name": "Sanitary fit-out",
+   "status": "not_started",
+   "milestone": false,
+   "remaining_wd": 25,
+   "early_start": "2027-02-17",
+   "early_finish": "2027-03-23",
+   "total_float_wd": 59,
+   "crew": "Plumbing",
+   "material": "As per method statement"
+  },
+  {
+   "id": "L050",
+   "name": "External works and landscaping",
+   "status": "in_progress",
+   "milestone": false,
+   "remaining_wd": 29,
+   "early_start": "2026-11-16",
+   "early_finish": "2027-01-08",
+   "total_float_wd": 131,
+   "crew": "Landscaping",
+   "material": "As per method statement"
+  },
+  {
+   "id": "L060",
+   "name": "Testing and commissioning",
+   "status": "not_started",
+   "milestone": false,
+   "remaining_wd": 20,
+   "early_start": "2027-06-30",
+   "early_finish": "2027-07-27",
+   "total_float_wd": -11,
+   "crew": "Commissioning",
+   "material": "As per method statement"
+  },
+  {
+   "id": "L061",
+   "name": "Snagging and handover",
+   "status": "not_started",
+   "milestone": false,
+   "remaining_wd": 15,
+   "early_start": "2027-07-28",
+   "early_finish": "2027-08-17",
+   "total_float_wd": -11,
+   "crew": "Site management",
+   "material": "As per method statement"
+  },
+  {
+   "id": "L062",
+   "name": "Practical completion",
+   "status": "not_started",
+   "milestone": true,
+   "remaining_wd": 0,
+   "early_start": "2027-08-17",
+   "early_finish": "2027-08-17",
+   "total_float_wd": -11,
+   "crew": null,
+   "material": null
+  }
+ ],
+ "network": {
+  "plan_start": "2025-09-01",
+  "data_date": "2026-11-30",
+  "dd_next": true,
+  "activities": [
+   {
+    "id": "L001",
+    "name": "Mobilisation, site setup and tower crane",
+    "dur": 15,
+    "status": "cp",
+    "rem": 0,
+    "crew": "Site management",
+    "material": "As per method statement",
+    "as": "2025-09-01",
+    "af": "2025-09-19"
+   },
+   {
+    "id": "L002",
+    "name": "Site overheads, time-related",
+    "dur": 450,
+    "status": "ip",
+    "rem": 139,
+    "crew": "Site management",
+    "material": "As per method statement",
+    "as": "2025-09-22",
+    "material_on_site": true
+   },
+   {
+    "id": "L003",
+    "name": "Hoarding and site logistics",
+    "dur": 5,
+    "status": "cp",
+    "rem": 0,
+    "crew": "Logistics",
+    "material": "As per method statement",
+    "as": "2025-09-22",
+    "af": "2025-09-26"
+   },
+   {
+    "id": "L005",
+    "name": "Bored pile retaining wall",
+    "dur": 30,
+    "status": "cp",
+    "rem": 0,
+    "crew": "Piling",
+    "material": "Pile cages, concrete",
+    "as": "2025-09-22",
+    "af": "2025-10-31"
+   },
+   {
+    "id": "L004",
+    "name": "Basement excavation",
+    "dur": 25,
+    "status": "cp",
+    "rem": 0,
+    "crew": "Earthworks",
+    "material": "—",
+    "as": "2025-11-03",
+    "af": "2025-12-05"
+   },
+   {
+    "id": "L006",
+    "name": "Raft foundation incl. formwork",
+    "dur": 30,
+    "status": "cp",
+    "rem": 0,
+    "crew": "Concrete gang",
+    "material": "As per method statement",
+    "as": "2025-12-08",
+    "af": "2026-01-16"
+   },
+   {
+    "id": "L007",
+    "name": "Basement walls incl. formwork",
+    "dur": 30,
+    "status": "cp",
+    "rem": 0,
+    "crew": "Concrete gang",
+    "material": "As per method statement",
+    "as": "2026-01-19",
+    "af": "2026-02-27"
+   },
+   {
+    "id": "L008",
+    "name": "Basement joint sealing (white tank)",
+    "dur": 15,
+    "status": "cp",
+    "rem": 0,
+    "crew": "Waterproofing",
+    "material": "As per method statement",
+    "as": "2026-03-02",
+    "af": "2026-03-20"
+   },
+   {
+    "id": "L009",
+    "name": "Reinforcement, supply and fix",
+    "dur": 220,
+    "status": "cp",
+    "rem": 0,
+    "crew": "Steel fixers",
+    "material": "B500B bars, cut and bent",
+    "as": "2026-01-19",
+    "af": "2026-11-20"
+   },
+   {
+    "id": "L010",
+    "name": "Ground floor slab and columns",
+    "dur": 25,
+    "status": "cp",
+    "rem": 0,
+    "crew": "Concrete gang",
+    "material": "Floor panels / finishes",
+    "as": "2026-01-19",
+    "af": "2026-02-20"
+   },
+   {
+    "id": "L011",
+    "name": "Frame levels 1-2",
+    "dur": 40,
+    "status": "cp",
+    "rem": 0,
+    "crew": "Concrete gang",
+    "material": "As per method statement",
+    "as": "2026-02-23",
+    "af": "2026-04-17"
+   },
+   {
+    "id": "L012",
+    "name": "Frame levels 3-4",
+    "dur": 40,
+    "status": "cp",
+    "rem": 0,
+    "crew": "Concrete gang",
+    "material": "As per method statement",
+    "as": "2026-04-20",
+    "af": "2026-06-12"
+   },
+   {
+    "id": "L013",
+    "name": "Frame levels 5-6",
+    "dur": 40,
+    "status": "cp",
+    "rem": 0,
+    "crew": "Concrete gang",
+    "material": "As per method statement",
+    "as": "2026-06-15",
+    "af": "2026-08-07"
+   },
+   {
+    "id": "L014",
+    "name": "Roof slab and plant deck",
+    "dur": 20,
+    "status": "cp",
+    "rem": 0,
+    "crew": "Concrete gang",
+    "material": "As per method statement",
+    "as": "2026-08-10",
+    "af": "2026-09-04"
+   },
+   {
+    "id": "L015",
+    "name": "Cores and stairs",
+    "dur": 120,
+    "status": "cp",
+    "rem": 0,
+    "crew": "Concrete gang",
+    "material": "As per method statement",
+    "as": "2026-02-23",
+    "af": "2026-08-07"
+   },
+   {
+    "id": "L016",
+    "name": "Topping out",
+    "dur": 0,
+    "status": "cp",
+    "rem": 0,
+    "crew": null,
+    "material": null,
+    "as": "2026-11-23",
+    "af": "2026-11-23",
+    "kind": "ms",
+    "finMs": true
+   },
+   {
+    "id": "L020",
+    "name": "Unitised facade north and east, supply and install",
+    "dur": 45,
+    "status": "cp",
+    "rem": 0,
+    "crew": "Facade",
+    "material": "Unitised facade units",
+    "as": "2026-07-13",
+    "af": "2026-09-11"
+   },
+   {
+    "id": "L021",
+    "name": "Unitised facade south and west, supply and install",
+    "dur": 45,
+    "status": "cp",
+    "rem": 0,
+    "crew": "Facade",
+    "material": "Unitised facade units",
+    "as": "2026-09-14",
+    "af": "2026-11-13"
+   },
+   {
+    "id": "L022",
+    "name": "Roofing and green roof",
+    "dur": 25,
+    "status": "ip",
+    "rem": 20,
+    "crew": "Roofing",
+    "material": "As per method statement",
+    "as": "2026-11-24",
+    "material_on_site": true
+   },
+   {
+    "id": "L030",
+    "name": "HVAC first fix",
+    "dur": 80,
+    "status": "cp",
+    "rem": 0,
+    "crew": "HVAC",
+    "material": "Ducts, units",
+    "as": "2026-06-15",
+    "af": "2026-10-02"
+   },
+   {
+    "id": "L031",
+    "name": "Electrical first fix",
+    "dur": 80,
+    "status": "cp",
+    "rem": 0,
+    "crew": "Electrical",
+    "material": "As per method statement",
+    "as": "2026-06-15",
+    "af": "2026-10-02"
+   },
+   {
+    "id": "L032",
+    "name": "Plumbing and sprinklers",
+    "dur": 70,
+    "status": "cp",
+    "rem": 0,
+    "crew": "Plumbing",
+    "material": "As per method statement",
+    "as": "2026-06-15",
+    "af": "2026-09-18"
+   },
+   {
+    "id": "L033",
+    "name": "Lifts, supply and install",
+    "dur": 40,
+    "status": "cp",
+    "rem": 0,
+    "crew": "Lifts",
+    "material": "As per method statement",
+    "as": "2026-09-07",
+    "af": "2026-10-30"
+   },
+   {
+    "id": "L035",
+    "name": "HVAC second fix and plant",
+    "dur": 35,
+    "status": "ns",
+    "rem": 35,
+    "crew": "HVAC",
+    "material": "Ducts, units"
+   },
+   {
+    "id": "L036",
+    "name": "Electrical second fix and lighting",
+    "dur": 35,
+    "status": "ns",
+    "rem": 35,
+    "crew": "Electrical",
+    "material": "As per method statement"
+   },
+   {
+    "id": "L034",
+    "name": "Building management system and controls",
+    "dur": 25,
+    "status": "ns",
+    "rem": 25,
+    "crew": "Controls",
+    "material": "As per method statement"
+   },
+   {
+    "id": "L041",
+    "name": "Screed",
+    "dur": 40,
+    "status": "cp",
+    "rem": 0,
+    "crew": "Screed",
+    "material": "Screed mix",
+    "as": "2026-10-05",
+    "af": "2026-11-27"
+   },
+   {
+    "id": "L040",
+    "name": "Drywall partitions",
+    "dur": 45,
+    "status": "ip",
+    "rem": 56,
+    "crew": "Drywall",
+    "material": "Metal studs, plasterboard",
+    "as": "2026-11-30",
+    "material_on_site": true
+   },
+   {
+    "id": "L042",
+    "name": "Raised access floor",
+    "dur": 40,
+    "status": "ip",
+    "rem": 39,
+    "crew": "Flooring",
+    "material": null,
+    "as": "2026-11-30",
+    "material_on_site": true
+   },
+   {
+    "id": "L043",
+    "name": "Suspended ceilings",
+    "dur": 35,
+    "status": "ns",
+    "rem": 35,
+    "crew": "Ceilings",
+    "material": "Ceiling grid and tiles"
+   },
+   {
+    "id": "L044",
+    "name": "Doors and joinery",
+    "dur": 30,
+    "status": "ns",
+    "rem": 30,
+    "crew": "Joinery",
+    "material": "As per method statement"
+   },
+   {
+    "id": "L045",
+    "name": "Floor finishes",
+    "dur": 35,
+    "status": "ns",
+    "rem": 35,
+    "crew": "Flooring",
+    "material": "Floor panels / finishes"
+   },
+   {
+    "id": "L046",
+    "name": "Painting",
+    "dur": 35,
+    "status": "ns",
+    "rem": 35,
+    "crew": "Painting",
+    "material": "As per method statement"
+   },
+   {
+    "id": "L047",
+    "name": "Sanitary fit-out",
+    "dur": 25,
+    "status": "ns",
+    "rem": 25,
+    "crew": "Plumbing",
+    "material": "As per method statement"
+   },
+   {
+    "id": "L050",
+    "name": "External works and landscaping",
+    "dur": 40,
+    "status": "ip",
+    "rem": 29,
+    "crew": "Landscaping",
+    "material": "As per method statement",
+    "as": "2026-11-16",
+    "material_on_site": true
+   },
+   {
+    "id": "L060",
+    "name": "Testing and commissioning",
+    "dur": 20,
+    "status": "ns",
+    "rem": 20,
+    "crew": "Commissioning",
+    "material": "As per method statement"
+   },
+   {
+    "id": "L061",
+    "name": "Snagging and handover",
+    "dur": 15,
+    "status": "ns",
+    "rem": 15,
+    "crew": "Site management",
+    "material": "As per method statement"
+   },
+   {
+    "id": "L062",
+    "name": "Practical completion",
+    "dur": 0,
+    "status": "ns",
+    "rem": 0,
+    "crew": null,
+    "material": null,
+    "kind": "ms",
+    "finMs": true,
+    "cstr": {
+     "k": "FB",
+     "d": "2027-08-02",
+     "hard": true,
+     "code": "FNLT"
+    }
+   }
+  ],
+  "relationships": [
+   {
+    "from": "L001",
+    "to": "L002",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L001",
+    "to": "L003",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L001",
+    "to": "L005",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L005",
+    "to": "L004",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L003",
+    "to": "L004",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L004",
+    "to": "L006",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L006",
+    "to": "L007",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L007",
+    "to": "L008",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L006",
+    "to": "L009",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L006",
+    "to": "L010",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L010",
+    "to": "L011",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L011",
+    "to": "L012",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L012",
+    "to": "L013",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L013",
+    "to": "L014",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L010",
+    "to": "L015",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L014",
+    "to": "L016",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L015",
+    "to": "L016",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L009",
+    "to": "L016",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L012",
+    "to": "L020",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L020",
+    "to": "L021",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L014",
+    "to": "L022",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L016",
+    "to": "L022",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L012",
+    "to": "L030",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L012",
+    "to": "L031",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L012",
+    "to": "L032",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L014",
+    "to": "L033",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L015",
+    "to": "L033",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L043",
+    "to": "L035",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L043",
+    "to": "L036",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L035",
+    "to": "L034",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L036",
+    "to": "L034",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L030",
+    "to": "L041",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L031",
+    "to": "L041",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L032",
+    "to": "L041",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L021",
+    "to": "L040",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L041",
+    "to": "L040",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L041",
+    "to": "L042",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L040",
+    "to": "L043",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L040",
+    "to": "L044",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L042",
+    "to": "L045",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L043",
+    "to": "L046",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L040",
+    "to": "L047",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L021",
+    "to": "L050",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L034",
+    "to": "L060",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L033",
+    "to": "L060",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L044",
+    "to": "L060",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L045",
+    "to": "L060",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L046",
+    "to": "L060",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L047",
+    "to": "L060",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L008",
+    "to": "L060",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L022",
+    "to": "L060",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L060",
+    "to": "L061",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L050",
+    "to": "L061",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L002",
+    "to": "L061",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "L061",
+    "to": "L062",
+    "type": "FS",
+    "lag": 0
+   }
+  ]
+ }
+}

@@ -37,6 +37,17 @@ Builder: Claude, working directly in this repo. State lives in this file, so any
 
 - 5 Dec, R1 first pass: `projects/SOURCES.md` (sources) and `projects/PROJECTS.md` (sizing of the 3 projects). Waiting for the owner's OK. Three figures are still open: BKI office cost, sewer price per metre, productivity rates.
 
+### R2 progress (tool by tool)
+
+How it works: `projects/_build/<project>.py` → `facts.yaml` (code computes dates, values, maturity). `projects/_build/inputs.py` builds each tool's run input from the facts and declares the planted problems (PLANTS) first. `projects/_build/try_tool.py <project> <tool>` runs one tool in mock mode. `projects/test_projects.py` checks every tool runs on project data and finds its plants.
+
+| Tool | Inputs | Plants found | Notes |
+|---|---|---|---|
+| planner.programme-quality-check | ✅ | ✅ 9/9 | CSV input now takes `plan_start` |
+| planner.monthly-update-review | ✅ | ✅ 6/6 | mock replays the demo's canned answers only for the demo |
+| planner.three-week-look-ahead | ✅ | ✅ 6/6 | opt-in: per-crew capacity, `material_on_site` |
+| the other 15 tools | ❌ | | next: qs-office, site-gate, buyer, contracts, meeting-room |
+
 ## Open questions
 
 - Owner OK on the three projects (names, size, stories).

@@ -73,3 +73,15 @@ def test_monthly_update_finds_plants(runs, pid):
         assert hits, p
         if p["kind"] != "key_date_slip":
             assert any(p["act"] in (f["title"] + f["detail"]) for f in hits), p
+
+
+LA_FINDING = {"missing_material": "crew or material missing", "stale_date": "differs from the input schedule"}
+
+
+@pytest.mark.parametrize("pid", inputs.PROJECTS)
+def test_look_ahead_finds_plants_and_no_false_alarms(runs, pid):
+    d = _run(runs, pid, "planner.three-week-look-ahead")
+    for p in inputs.plants(pid, "planner.three-week-look-ahead"):
+        assert any(f["title"].startswith(p["act"]) and LA_FINDING[p["kind"]] in f["title"] for f in d["findings"]), p
+    # the crews run at their planned level and started work has its material: no capacity or need-by alarms
+    assert not [f for f in d["findings"] if "over capacity" in f["title"] or "need-by" in f["title"]]

@@ -39,6 +39,11 @@ PLANTS: dict[str, list[dict]] = {
          "what": "A finish-no-later-than constraint on tank walls N016", "expect": "N016 carries a hard constraint"},
         {"tool": "planner.programme-quality-check", "id": "QC3", "kind": "duration", "act": "N014", "dur": 1100,
          "what": "Reinforcement N014 typed as 1100 working days instead of 110", "expect": "N014 duration is too long"},
+        {"tool": "planner.three-week-look-ahead", "id": "LA1", "kind": "missing_material", "act": "N040",
+         "what": "No material assigned to N040 in the side table", "expect": "N040: crew or material missing"},
+        {"tool": "planner.three-week-look-ahead", "id": "LA2", "kind": "stale_date", "act": "N016", "shift": 5,
+         "what": "The exported schedule states N016 finishing 5 working days earlier than its logic gives",
+         "expect": "N016: recomputed early finish differs from the input schedule"},
         {"tool": "planner.monthly-update-review", "id": "MU1", "kind": "out_of_sequence", "act": "N018",
          "what": "Waterproofing N018 reported as started before roof slab N017 has finished", "expect": "N018 progress is out of sequence"},
         {"tool": "planner.monthly-update-review", "id": "MU2", "kind": "key_date_slip", "act": "N063",
@@ -51,6 +56,11 @@ PLANTS: dict[str, list[dict]] = {
          "what": "A finish-no-later-than constraint on drywall L040", "expect": "L040 carries a hard constraint"},
         {"tool": "planner.programme-quality-check", "id": "QC3", "kind": "open_end", "act": "L047",
          "what": "Sanitary fit-out L047 lost its link to testing L060", "expect": "L047 has no successor (open end)"},
+        {"tool": "planner.three-week-look-ahead", "id": "LA1", "kind": "missing_material", "act": "L042",
+         "what": "No material assigned to L042 in the side table", "expect": "L042: crew or material missing"},
+        {"tool": "planner.three-week-look-ahead", "id": "LA2", "kind": "stale_date", "act": "L040", "shift": 5,
+         "what": "The exported schedule states L040 finishing 5 working days earlier than its logic gives",
+         "expect": "L040: recomputed early finish differs from the input schedule"},
         {"tool": "planner.monthly-update-review", "id": "MU1", "kind": "out_of_sequence", "act": "L045",
          "what": "Floor finishes L045 reported as started before raised floor L042 has finished", "expect": "L045 progress is out of sequence"},
         {"tool": "planner.monthly-update-review", "id": "MU2", "kind": "key_date_slip", "act": "L062",
@@ -63,6 +73,11 @@ PLANTS: dict[str, list[dict]] = {
          "what": "Generators M024 lost their predecessor M005", "expect": "M024 has no predecessor (missing logic)"},
         {"tool": "planner.programme-quality-check", "id": "QC3", "kind": "hard_constraint", "act": "M020", "date": "2027-09-30",
          "what": "A finish-no-later-than constraint on the HV substation M020", "expect": "M020 carries a hard constraint"},
+        {"tool": "planner.three-week-look-ahead", "id": "LA1", "kind": "missing_material", "act": "M011",
+         "what": "No material assigned to M011 in the side table", "expect": "M011: crew or material missing"},
+        {"tool": "planner.three-week-look-ahead", "id": "LA2", "kind": "stale_date", "act": "M006", "shift": 5,
+         "what": "The exported schedule states M006 finishing 5 working days earlier than its logic gives",
+         "expect": "M006: recomputed early finish differs from the input schedule"},
         {"tool": "planner.monthly-update-review", "id": "MU1", "kind": "out_of_sequence", "act": "M009",
          "what": "Internal walls M009 reported as started before roof and cladding M008 has finished", "expect": "M009 progress is out of sequence"},
         {"tool": "planner.monthly-update-review", "id": "MU2", "kind": "late_start", "act": "M020",
@@ -185,6 +200,74 @@ def monthly_update(pid, f):
                       "rev03_data_date": prev, "rev04_data_date": now},
             "file_names": [f"{pr}-programme-logic.csv", f"{pr}-progress-{prev}.csv", f"{pr}-progress-{now}.csv"],
             "logic_mode": "ask", "float_threshold": 0, "example_dates": True, "timezone": "Europe/Berlin"}
+
+
+import importlib.util as _ilu  # noqa: E402
+
+
+def tool_module(rel: str, name: str):
+    spec = _ilu.spec_from_file_location(name, ROOT.parent / "tools" / rel)
+    mod = _ilu.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+MATERIAL = [("concrete", "Ready-mix C30/37, formwork"), ("reinforcement", "B500B bars, cut and bent"),
+            ("pipe", "Concrete pipes, bedding gravel"), ("manhole", "Precast manhole rings"), ("facade", "Unitised facade units"),
+            ("drywall", "Metal studs, plasterboard"), ("screed", "Screed mix"), ("floor", "Floor panels / finishes"),
+            ("ceiling", "Ceiling grid and tiles"), ("cabl", "Cable drums, trays"), ("hvac", "Ducts, units"),
+            ("switch", "Switchgear panels"), ("transformer", "Power transformers"), ("generator", "Generator sets"),
+            ("ups", "UPS modules, batteries"), ("chiller", "Chillers"), ("reinstatement", "Asphalt, sub-base"),
+            ("backfill", "Selected fill"), ("waterproof", "Membrane, protection board"), ("excavation", "—"),
+            ("pil", "Pile cages, concrete")]
+
+
+def material_for(name: str) -> str:
+    n = name.lower()
+    return next((m for k, m in MATERIAL if k in n), "As per method statement")
+
+
+@tool("planner.three-week-look-ahead")
+def look_ahead(pid, f):
+    la = tool_module("planner/three-week-look-ahead/calc.py", "la_calc_inputs")
+    dd = f["status_at_data_date"]["data_date"]
+    key = f["contract"]["baseline_completion_date"]
+    pl = {p["kind"]: p for p in plants(pid, "planner.three-week-look-ahead")}
+    nacts, rels = [], []
+    for a in f["activities"]:
+        p = progress_at(a, D(dd))
+        x = {"id": a["id"], "name": a["name"], "dur": a["duration_wd"], "status": p["status"], "rem": p["rem"],
+             "crew": None if a["milestone"] else a["crew"], "material": None if a["milestone"] else material_for(a["name"])}
+        if p["as"]:
+            x["as"] = p["as"]
+        if p["af"]:
+            x["af"] = p["af"]
+        if p["status"] == "ip" and x["material"]:
+            x["material_on_site"] = True  # work under way has its material delivered
+        if a["milestone"]:
+            x.update(kind="ms", finMs=True)
+        if a["id"] == f["activities"][-1]["id"]:
+            x["cstr"] = {"k": "FB", "d": key, "hard": True, "code": "FNLT"}
+        if "missing_material" in pl and a["id"] == pl["missing_material"]["act"]:
+            x["material"] = None
+        nacts.append(x)
+        rels += [{"from": q, "to": a["id"], "type": "FS", "lag": 0} for q in a["predecessors"]]
+    net = {"plan_start": f["contract"]["start_date"], "data_date": dd, "dd_next": True, "activities": nacts, "relationships": rels}
+    rows = la.recompute(net)
+    stated = [r for r in rows if r["status"] != "complete"]
+    if "stale_date" in pl:  # planted: the exported schedule states an early finish that the network does not give
+        for r in stated:
+            if r["id"] == pl["stale_date"]["act"]:
+                r["early_finish"] = add_wd(D(r["early_finish"]), -pl["stale_date"]["shift"]).isoformat()
+    keep = ("id", "name", "status", "milestone", "remaining_wd", "early_start", "early_finish", "total_float_wd", "crew", "material")
+    # capacity per crew = the most gangs of that crew the baseline ever runs at once, x 5 days (the planned resource level)
+    cap = {}
+    for a in f["activities"]:
+        s0, f0 = D(a["baseline_start"]), D(a["baseline_finish"])
+        same = [b for b in f["activities"] if b["crew"] == a["crew"] and D(b["baseline_start"]) <= f0 and D(b["baseline_finish"]) >= s0]
+        cap[a["crew"]] = max(cap.get(a["crew"], 0), 5 * len(same))
+    return {"project": f'{f["project"]["name"]} (fictional)', "data_date": dd, "lookahead_weeks": 3, "key_date": key,
+            "capacity_crew_days_per_week": cap, "activities": [{k: r[k] for k in keep} for r in stated], "network": net}
 
 
 # ---- write --------------------------------------------------------------------------------------

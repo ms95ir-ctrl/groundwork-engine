@@ -31,10 +31,11 @@ def next_wd(d: dt.date) -> dt.date:
 def add_wd(d: dt.date, n: int) -> dt.date:
     """The date n working days after d (n=0 -> d itself, moved to a working day)."""
     d = next_wd(d)
-    while n > 0:
-        d += dt.timedelta(days=1)
+    step = 1 if n >= 0 else -1
+    while n != 0:
+        d += dt.timedelta(days=step)
         if is_wd(d):
-            n -= 1
+            n -= step
     return d
 
 

@@ -86,7 +86,8 @@ def build_lookahead(activities, data_date, weeks=3, capacity=None, key_date=None
                "critical": tf is not None and tf <= 0, "crew": a.get("crew"), "material": a.get("material"),
                "weeks": list(per_week), "crew_days_by_week": per_week, "crew_days_in_window": sum(per_week.values()),
                "need_by": a["early_start"] if a.get("material") else None,
-               "need_by_past": bool(a.get("material")) and es < dd,
+               # a row may state material_on_site: true (delivered): then a past need-by is no longer an open question
+               "need_by_past": bool(a.get("material")) and es < dd and not a.get("material_on_site"),
                "no_crew": not a.get("crew"),
                "constraint_type": a.get("constraint_type"), "stated_constraint_date": a.get("stated_constraint_date")}
         rows.append(row)
@@ -104,8 +105,14 @@ def build_lookahead(activities, data_date, weeks=3, capacity=None, key_date=None
         for k, v in loading.items():
             if lbl in v["by_week"]:
                 n = v["by_week"][lbl]
+                cap = capacity.get(k, capacity.get("*")) if isinstance(capacity, dict) else capacity  # one number, or per crew
+                days = len(workdays(s, e))
+                # per-crew capacity (a dict) is per 5-day week, so a longer last week (to the window end) gets more;
+                # a single number keeps the spec's original meaning (the demo's figures)
+                if isinstance(capacity, dict) and cap is not None and days != 5:
+                    cap = round(cap * days / 5, 1)
                 weekly.append({"week": lbl, "span": f"{s.isoformat()}\u2013{e.isoformat()}", "crew": k, "crew_days": n,
-                               "capacity": capacity, "flag": ("OVER" if capacity is not None and n > capacity else "ok")})
+                               "capacity": cap, "flag": ("OVER" if cap is not None and n > cap else "ok")})
     order = {lbl: i for i, (lbl, _, _) in enumerate(wb)}
     weekly.sort(key=lambda w: (order[w["week"]], -w["crew_days"], w["crew"]))
     flags = {
@@ -152,7 +159,7 @@ def recompute(network):
     Float is NaN in cpm for completed activities; it becomes None here, as do their dates.
     Total float is in working days (late finish minus early finish).
     """
-    acts = [{k: v for k, v in a.items() if k not in ("crew", "material")} for a in network["activities"]]
+    acts = [{k: v for k, v in a.items() if k not in ("crew", "material", "material_on_site")} for a in network["activities"]]
     model = cpm.build_model(acts, network["relationships"], network["plan_start"], network["data_date"],
                             dd_next=network.get("dd_next", True))
     res = cpm.run(model)
@@ -169,7 +176,7 @@ def recompute(network):
                      "early_start": None if done else cpm.to_iso(res["es"][i]),
                      "early_finish": None if done else cpm.to_iso(res["ef"][i]),
                      "total_float_wd": int(tf) if has_tf else None,
-                     "crew": a.get("crew"), "material": a.get("material"),
+                     "crew": a.get("crew"), "material": a.get("material"), "material_on_site": a.get("material_on_site"),
                      # the stated constraint stays its own field beside the computed dates (never overwritten)
                      "constraint_type": (a.get("cstr") or {}).get("code") or (a.get("cstr") or {}).get("k"),
                      "constraint_kind": (a.get("cstr") or {}).get("k"),
