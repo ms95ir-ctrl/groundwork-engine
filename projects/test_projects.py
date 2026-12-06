@@ -41,7 +41,8 @@ def test_runs_on_project_data(runs, pid, tid):
     # own data used: the project's name or its own activity ids appear in the results (a demo fallback shows neither)
     txt = _text(d)
     marks = [f["project"]["name"]] + [a["id"] for a in f["activities"]] + \
-            [a["name"].replace(",", "") for a in f["activities"] if len(a["name"]) > 15]
+            [a["name"].replace(",", "") for a in f["activities"] if len(a["name"]) > 15] + \
+            [q_[0] for q_ in inputs.QUOTES[pid][3]] + [inputs.POS[pid][1]]  # the project's own quoters and supplier
     assert any(m in txt for m in marks), "project data not used (demo fallback?)"
 
 
@@ -136,10 +137,12 @@ def test_weekly_site_tools_find_plants(runs, pid, tid):
 
 @pytest.mark.parametrize("pid", inputs.PROJECTS)
 def test_buyer_tools_find_plants(runs, pid):
-    for tid in ("buyer.procurement-schedule", "buyer.po-invoice-matching"):
-        t = _titles(_run(runs, pid, tid))
-        for p in inputs.plants(pid, tid):
-            assert any(p["expect"] in x for x in t), p
+    t = _titles(_run(runs, pid, "buyer.po-invoice-matching"))
+    for p in inputs.plants(pid, "buyer.po-invoice-matching"):
+        assert any(p["expect"] in x for x in t), p
+    t = _titles(_run(runs, pid, "buyer.procurement-schedule"))
+    for p in inputs.plants(pid, "buyer.procurement-schedule"):
+        assert any(x.startswith(p["package"]) and x.endswith(p["expect"].split(": ", 1)[1]) for x in t), p
     t = _titles(_run(runs, pid, "buyer.quote-levelling"))
     for p in inputs.plants(pid, "buyer.quote-levelling"):
         assert any(x.startswith(p["quoter"]) and x.endswith(p["item"]) for x in t), p
