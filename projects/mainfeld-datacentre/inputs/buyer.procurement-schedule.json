@@ -4,22 +4,10 @@
  "long_lead_days": 84,
  "packages": [
   {
-   "package_id": "PKG-TX-01",
-   "name": "Power transformers 110/20 kV",
-   "activity": "M020 HV substation 110/20 kV with 2 transformers, install",
-   "need_by": "2027-12-22",
-   "design_days": 30,
-   "submittal_days": 30,
-   "fabrication_days": 896,
-   "delivery_days": 21,
-   "float_days": 10,
-   "leads_confirmed": "yes"
-  },
-  {
    "package_id": "PKG-GN-01",
    "name": "Standby generators 2.5 MVA",
    "activity": "M024 Standby generators 2.5 MVA",
-   "need_by": "2027-06-23",
+   "need_by": "2026-09-16",
    "design_days": 20,
    "submittal_days": 20,
    "fabrication_days": 550,

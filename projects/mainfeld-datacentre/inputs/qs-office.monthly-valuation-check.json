@@ -81,6 +81,16 @@
     "prev_certified_qty": "1",
     "claimed_qty": "1",
     "measured_qty": "1"
+   },
+   {
+    "item": "M024",
+    "description": "Standby generators 2.5 MVA",
+    "unit": "nr",
+    "rate_eur": "1150000.00",
+    "bill_qty": "6",
+    "prev_certified_qty": "6",
+    "claimed_qty": "6",
+    "measured_qty": "6"
    }
   ],
   "variations": [

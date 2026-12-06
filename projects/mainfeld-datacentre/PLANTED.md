@@ -21,7 +21,7 @@ Written from projects/_build/inputs.py (PLANTS) before the tools run. Each tool 
 | site-gate.labour-and-plant-records | LP2 | Tuesday's signed daily states 6 more people than the labour rows | Register disagrees with weekly progress totals |
 | site-gate.weekly-progress-report | WP1 | Thursday's daily report was never signed | no signed daily |
 | site-gate.weekly-progress-report | WP2 | Monday's quantity for M007 entered in kg instead of t | unit mismatch |
-| buyer.procurement-schedule | PS1 | Power transformers (about 128 weeks to make) not yet ordered: far too late for energisation | PKG-TX-01: order-by date passed |
+| buyer.procurement-schedule | PS1 | Generator lead times are only assumed, not confirmed by a supplier | PKG-GN-01: lead times assumed |
 | buyer.procurement-schedule | PS2 | Generators not yet ordered, lead times only assumed | PKG-GN-01: order-by date passed |
 | buyer.quote-levelling | QL1 | The cheapest quoter excludes the five-year warranty | GN-05 |
 | buyer.quote-levelling | QL2 | The same quoter also excludes the exhaust stacks | GN-04 |
@@ -39,4 +39,4 @@ Written from projects/_build/inputs.py (PLANTS) before the tools run. Each tool 
 | meeting-room.handover-pack | HP2 | An NCR is marked closed but has no close date | Closed item MA-NCR-0009 |
 | meeting-room.handover-pack | HP3 | The as-built survey of the package is expected but not in the file | Expected document not found: As-built survey |
 | planner.monthly-update-review | MU1 | Internal walls M009 reported as started before roof and cladding M008 has finished | M009 progress is out of sequence |
-| planner.monthly-update-review | MU2 | Story: the HV substation M020 cannot start, the transformers are not delivered | M020 should have started by the data date but has no actual start |
+| planner.monthly-update-review | MU2 | Story: the supplier moved the transformer delivery to December 2027; completion moves past the key date | after the key date |

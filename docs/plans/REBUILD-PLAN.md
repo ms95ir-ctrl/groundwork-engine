@@ -35,6 +35,7 @@ Builder: Claude, working directly in this repo. State lives in this file, so any
 
 ## Status
 
+- 6 Dec: R2 done. 18 tools x 3 projects run on project data with every plant found; sense check in `projects/SENSE-CHECK.md`. Next: R3, the project layer in the engine.
 - 5 Dec, R1 first pass: `projects/SOURCES.md` (sources) and `projects/PROJECTS.md` (sizing of the 3 projects). Waiting for the owner's OK. Three figures are still open: BKI office cost, sewer price per metre, productivity rates.
 
 ### R2 progress (tool by tool)
@@ -62,7 +63,7 @@ How it works: `projects/_build/<project>.py` → `facts.yaml` (code computes dat
 | meeting-room.decision-trail | ✅ | ✅ 3/3 | trail about each project's disputed change; Lindenhof has the instruction but no minutes |
 | meeting-room.handover-pack | ✅ | ✅ 9/9 | "Early warning" register reported missing: VOB/B has none (NEC term); leave or rename in R5 |
 
-**All 18 tools run on all 3 projects (54 runs) with their plants found.** Sense check: `projects/SENSE-CHECK.md` (per-run lists in `projects/<id>/RUNS.md`). R2 is done except open item 1 there: the Mainfeld programme must carry the transformer delivery so the planner tools see the slip.
+**All 18 tools run on all 3 projects (54 runs) with their plants found.** Sense check: `projects/SENSE-CHECK.md` (per-run lists in `projects/<id>/RUNS.md`). **R2 done (6 Dec).** The open items in the sense check belong to R5/R6 (wording per contract, grouping noise, chair steps).
 
 ## Open questions
 

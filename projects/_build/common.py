@@ -70,6 +70,7 @@ class Act:
     late_start: int = 0           # working days the real start was late beyond its logic
     valuation_line: bool = True
     milestone: bool = False
+    overrun_known_from: str = ""   # date the overrun became known (e.g. the supplier's revised date); earlier reports show the plan
 
 
 @dataclass
@@ -149,6 +150,7 @@ def build(spec: Spec) -> dict:
             "id": a.id, "name": a.name, "wbs": a.wbs, "duration_wd": a.dur, "predecessors": a.preds,
             "quantity": a.qty, "unit": a.unit, "rate_eur": a.rate, "value_eur": float(value), "crew": a.crew,
             "milestone": a.milestone, "valuation_line": a.valuation_line,
+            **({"overrun_known_from": a.overrun_known_from} if a.overrun_known_from else {}),
             "baseline_start": bs.isoformat(), "baseline_finish": bf.isoformat(),
             "status": status, "percent_complete": pct,
             "actual_start": a_s.isoformat() if a_s else None, "actual_finish": a_f.isoformat() if a_f else None,

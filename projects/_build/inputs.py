@@ -218,8 +218,8 @@ PLANTS: dict[str, list[dict]] = {
          "what": "Thursday's daily report was never signed", "expect": "no signed daily"},
         {"tool": "site-gate.weekly-progress-report", "id": "WP2", "kind": "unit_mismatch", "act": "M007", "day": 0, "unit": "kg",
          "what": "Monday's quantity for M007 entered in kg instead of t", "expect": "unit mismatch"},
-        {"tool": "buyer.procurement-schedule", "id": "PS1", "kind": "order_overdue", "package": "PKG-TX-01",
-         "what": "Power transformers (about 128 weeks to make) not yet ordered: far too late for energisation", "expect": "PKG-TX-01: order-by date passed"},
+        {"tool": "buyer.procurement-schedule", "id": "PS1", "kind": "leads_assumed", "package": "PKG-GN-01",
+         "what": "Generator lead times are only assumed, not confirmed by a supplier", "expect": "PKG-GN-01: lead times assumed"},
         {"tool": "buyer.procurement-schedule", "id": "PS2", "kind": "order_overdue", "package": "PKG-GN-01",
          "what": "Generators not yet ordered, lead times only assumed", "expect": "PKG-GN-01: order-by date passed"},
         {"tool": "buyer.quote-levelling", "id": "QL1", "kind": "excluded", "quoter": "PowerGen Werke Süd", "item": "GN-05",
@@ -254,9 +254,9 @@ PLANTS: dict[str, list[dict]] = {
          "what": "The as-built survey of the package is expected but not in the file", "expect": "Expected document not found: As-built survey"},
         {"tool": "planner.monthly-update-review", "id": "MU1", "kind": "out_of_sequence", "act": "M009",
          "what": "Internal walls M009 reported as started before roof and cladding M008 has finished", "expect": "M009 progress is out of sequence"},
-        {"tool": "planner.monthly-update-review", "id": "MU2", "kind": "late_start", "act": "M020",
-         "what": "Story: the HV substation M020 cannot start, the transformers are not delivered",
-         "expect": "M020 should have started by the data date but has no actual start"},
+        {"tool": "planner.monthly-update-review", "id": "MU2", "kind": "key_date_slip", "act": "M019",
+         "what": "Story: the supplier moved the transformer delivery to December 2027; completion moves past the key date",
+         "expect": "after the key date"},
     ],
 }
 
@@ -283,6 +283,8 @@ def progress_at(a: dict, day: _dt.date) -> dict:
         return {"status": "cp", "pct": 100, "as": s.isoformat(), "af": f.isoformat(), "rem": 0}
     if s <= day:
         done = wd_between(s, day)
+        if a.get("overrun_known_from") and day < D(a["overrun_known_from"]):
+            real = a["duration_wd"]  # before the slip was known, the report still showed the planned duration
         return {"status": "ip", "pct": min(95, round(100 * done / max(1, real))), "as": s.isoformat(), "af": "",
                 "rem": max(1, real - done)}
     return {"status": "ns", "pct": 0, "as": "", "af": "", "rem": a["duration_wd"]}
@@ -610,7 +612,7 @@ def diary(pid: str, f: dict, days: list[_dt.date]) -> list[dict]:
     for day in days:
         w = weather(day)
         for a in f["activities"]:
-            if a["milestone"] or a["unit"] == "month":
+            if a["milestone"] or a["unit"] == "month" or a["crew"] == "-":  # "-": off-site (e.g. a supplier's delivery)
                 continue
             s0, f0 = D(a["forecast_start"]), D(a["forecast_finish"])
             if not (s0 <= day <= f0):
@@ -772,7 +774,6 @@ PACKAGES = {
         ("PKG-CL-01", "Suspended ceiling system", "L043", 5, 10, 28, 5, 5, "yes"),
     ],
     "mainfeld-datacentre": [
-        ("PKG-TX-01", "Power transformers 110/20 kV", "M020", 30, 30, 896, 21, 10, "yes"),
         ("PKG-GN-01", "Standby generators 2.5 MVA", "M024", 20, 20, 550, 14, 10, "no"),
         ("PKG-CR-01", "Computer-room air handlers", "M031", 10, 15, 120, 10, 10, "yes"),
         ("PKG-FS-01", "Gas suppression system", "M040", 10, 15, 60, 7, 10, "yes"),

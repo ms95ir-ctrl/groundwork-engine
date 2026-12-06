@@ -2,6 +2,16 @@
 
 All names are invented. Figures come from `SOURCES.md` (sourced, derived, or a marked assumption). Prices are net of VAT. Data date for all three: **30 Nov 2026**.
 
+## As built by code (6 Dec 2026)
+
+The figures below come from `facts.yaml` (computed by `projects/_build/`) and replace the sizing estimates further down where they differ.
+
+| Project | Activities | Contract sum | Start | Planned completion | Forecast completion | Maturity |
+|---|---|---|---|---|---|---|
+| Nordtor Stormwater Upgrade | 40 | EUR 7.49 m | 2026-03-02 | 2027-06-14 | 2027-07-16 | Construction 65 % |
+| Lindenhof Office Building | 38 | EUR 28.08 m | 2025-09-01 | 2027-07-30 | 2027-08-17 | Fit-out 75 % |
+| Mainfeld Data Centre FRA-M1 | 38 | EUR 107.44 m | 2026-04-01 | 2028-03-21 | 2028-04-19 | Shell and core 21 % |
+
 ## 1. Infrastructure: Nordtor Stormwater Upgrade (fictional town of Eschenau, Hesse)
 
 | | |

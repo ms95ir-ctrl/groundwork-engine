@@ -16,8 +16,8 @@
   "Fit-out": 10,
   "Electrical": 30,
   "Mechanical": 25,
-  "HV": 5,
   "-": 5,
+  "HV": 5,
   "Civils": 5,
   "Fire": 5,
   "Controls": 5,
@@ -135,14 +135,26 @@
    "material": "Cable drums, trays"
   },
   {
+   "id": "M019",
+   "name": "Transformers 110/20 kV, manufacture and delivery (client pre-order)",
+   "status": "in_progress",
+   "milestone": false,
+   "remaining_wd": 277,
+   "early_start": "2026-04-01",
+   "early_finish": "2027-12-22",
+   "total_float_wd": -21,
+   "crew": "-",
+   "material": "Power transformers"
+  },
+  {
    "id": "M020",
    "name": "HV substation 110/20 kV with 2 transformers, install",
    "status": "not_started",
    "milestone": false,
    "remaining_wd": 20,
-   "early_start": "2026-12-01",
-   "early_finish": "2026-12-28",
-   "total_float_wd": 256,
+   "early_start": "2027-12-23",
+   "early_finish": "2028-01-19",
+   "total_float_wd": -21,
    "crew": "HV",
    "material": "Power transformers"
   },
@@ -183,18 +195,6 @@
    "material": "UPS modules, batteries"
   },
   {
-   "id": "M024",
-   "name": "Standby generators 2.5 MVA",
-   "status": "not_started",
-   "milestone": false,
-   "remaining_wd": 30,
-   "early_start": "2026-12-01",
-   "early_finish": "2027-01-11",
-   "total_float_wd": 246,
-   "crew": "Electrical",
-   "material": "Generator sets"
-  },
-  {
    "id": "M025",
    "name": "Busbars and power cabling",
    "status": "not_started",
@@ -224,9 +224,9 @@
    "status": "not_started",
    "milestone": true,
    "remaining_wd": 0,
-   "early_start": "2027-07-06",
-   "early_finish": "2027-07-06",
-   "total_float_wd": 120,
+   "early_start": "2028-01-19",
+   "early_finish": "2028-01-19",
+   "total_float_wd": -21,
    "crew": null,
    "material": null
   },
@@ -380,9 +380,9 @@
    "status": "not_started",
    "milestone": false,
    "remaining_wd": 50,
-   "early_start": "2027-12-22",
-   "early_finish": "2028-02-29",
-   "total_float_wd": 0,
+   "early_start": "2028-01-20",
+   "early_finish": "2028-03-29",
+   "total_float_wd": -21,
    "crew": "Commissioning",
    "material": "As per method statement"
   },
@@ -392,9 +392,9 @@
    "status": "not_started",
    "milestone": false,
    "remaining_wd": 15,
-   "early_start": "2028-03-01",
-   "early_finish": "2028-03-21",
-   "total_float_wd": 0,
+   "early_start": "2028-03-30",
+   "early_finish": "2028-04-19",
+   "total_float_wd": -21,
    "crew": "Site management",
    "material": "As per method statement"
   },
@@ -404,9 +404,9 @@
    "status": "not_started",
    "milestone": true,
    "remaining_wd": 0,
-   "early_start": "2028-03-21",
-   "early_finish": "2028-03-21",
-   "total_float_wd": 0,
+   "early_start": "2028-04-19",
+   "early_finish": "2028-04-19",
+   "total_float_wd": -21,
    "crew": null,
    "material": null
   }
@@ -559,6 +559,17 @@
     "af": "2026-10-20"
    },
    {
+    "id": "M019",
+    "name": "Transformers 110/20 kV, manufacture and delivery (client pre-order)",
+    "dur": 261,
+    "status": "ip",
+    "rem": 277,
+    "crew": "-",
+    "material": "Power transformers",
+    "as": "2026-04-01",
+    "material_on_site": true
+   },
+   {
     "id": "M020",
     "name": "HV substation 110/20 kV with 2 transformers, install",
     "dur": 20,
@@ -598,10 +609,12 @@
     "id": "M024",
     "name": "Standby generators 2.5 MVA",
     "dur": 30,
-    "status": "ns",
-    "rem": 30,
+    "status": "cp",
+    "rem": 0,
     "crew": "Electrical",
-    "material": "Generator sets"
+    "material": "Generator sets",
+    "as": "2026-09-16",
+    "af": "2026-10-27"
    },
    {
     "id": "M025",
@@ -857,6 +870,12 @@
    },
    {
     "from": "M005",
+    "to": "M020",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M019",
     "to": "M020",
     "type": "FS",
     "lag": 0

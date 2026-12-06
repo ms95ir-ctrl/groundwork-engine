@@ -98,8 +98,8 @@
     "unit": "nr",
     "design_qty": "6",
     "bill_qty": "6",
-    "installed_qty": "0",
-    "status": "not_started",
+    "installed_qty": "6",
+    "status": "complete",
     "method": "none"
    },
    {

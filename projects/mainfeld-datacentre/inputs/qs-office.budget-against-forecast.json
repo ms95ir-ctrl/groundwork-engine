@@ -29,11 +29,11 @@
     "description": "Electrical",
     "budget_eur": "42254680.00",
     "committed_eur": "46057601.20",
-    "invoiced_eur": "805301.76",
+    "invoiced_eur": "6716559.36",
     "qty_budget": "",
     "qty_installed": "",
     "unit": "",
-    "progress_basis": "stated_0.02"
+    "progress_basis": "stated_0.17"
    },
    {
     "package": "P04-MECHAN",

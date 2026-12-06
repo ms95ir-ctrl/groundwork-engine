@@ -5,7 +5,7 @@
   "id": "MA-MOM-0012",
   "date": "2026-11-02",
   "chair": "Frauke Thalberg",
-  "text": "Action 12.1 — Contractor to issue the revised method statement for Precast frame erection by 2026-11-09.\nAction 12.2 — Engineer to confirm the instruction for temporary power generation while the grid connection is late by 2026-11-13.\nAction 12.3 — Client to give a decision on client change to the ups topology (distributed redundant) by 2026-11-16.\nAction 12.4 — Contractor to close out NCR-MA-0007 at Reinforcement to in-situ works by 2026-11-06.\nAction 12.5 — Contractor to issue the next interim payment application by 2026-12-04.\nItem 6.2 (discussion only, not listed under Actions): The weather outlook for December was discussed."
+  "text": "Action 12.1 — Contractor to issue the revised method statement for Precast frame erection by 2026-11-09.\nAction 12.2 — Engineer to confirm the instruction for temporary power generation while the grid connection is late by 2026-11-13.\nAction 12.3 — Client to give a decision on client change to the ups topology (distributed redundant) by 2026-11-16.\nAction 12.4 — Contractor to close out NCR-MA-0007 at Transformers 110/20 kV, manufacture and delivery (client pre-order) by 2026-11-06.\nAction 12.5 — Contractor to issue the next interim payment application by 2026-12-04.\nItem 6.2 (discussion only, not listed under Actions): The weather outlook for December was discussed."
  },
  "documents": [
   {
@@ -24,7 +24,7 @@
    "id": "MA-NCR-0007",
    "date": "2026-11-30",
    "kind": "register",
-   "text": "MA-NCR-0007 at Reinforcement to in-situ works, status open, target close 2026-11-06."
+   "text": "MA-NCR-0007 at Transformers 110/20 kV, manufacture and delivery (client pre-order), status open, target close 2026-11-06."
   }
  ],
  "replay": {
@@ -52,7 +52,7 @@
      "id": "12.4",
      "owner": "Contractor",
      "due": "2026-11-06",
-     "quote": "Contractor to close out NCR-MA-0007 at Reinforcement to in-situ works by 2026-11-06."
+     "quote": "Contractor to close out NCR-MA-0007 at Transformers 110/20 kV, manufacture and delivery (client pre-order) by 2026-11-06."
     },
     {
      "id": "12.5",

@@ -2,7 +2,8 @@
 
 10 MW IT load, air-cooled, one building. Cost from the sourced Frankfurt cost per watt, split by the sourced
 ranges (electrical 40-50 %, mechanical 15-25 %, shell and core 15-20 %).
-Story: transformer delivery far too late for energisation (late start), generators late, frame on time.
+Story: the client's pre-ordered transformers arrive 9 months late (the supplier moved the date in November), which
+moves energisation and completion; the generators are not ordered yet (procurement warning); frame on time.
 """
 import datetime as dt
 
@@ -24,11 +25,14 @@ acts = [
     A("M012", "Loading bay, goods lift and stores", "Shell and core", 30, ["M008"], 1, "ls", 680000, "Fit-out"),
     A("M028", "Cable containment and trays", "Electrical", 50, ["M009"], 6200, "m", 95, "Electrical"),
     A("M029", "Generator fuel tanks and fuel pipework", "Electrical", 25, ["M005"], 1, "ls", 940000, "Mechanical"),
-    A("M020", "HV substation 110/20 kV with 2 transformers, install", "Electrical", 20, ["M005"], 2, "nr", 3600000, "HV", late_start=330),
+    # client pre-order (free issue): planned on site end of March 2027; in November 2026 the supplier moved delivery to December 2027
+    A("M019", "Transformers 110/20 kV, manufacture and delivery (client pre-order)", "Electrical", 261, [], 2, "nr", 0, "-",
+      overrun=190, valuation_line=False, overrun_known_from="2026-11-09"),
+    A("M020", "HV substation 110/20 kV with 2 transformers, install", "Electrical", 20, ["M005", "M019"], 2, "nr", 3600000, "HV"),
     A("M021", "MV switchgear 20 kV", "Electrical", 25, ["M009"], 1, "ls", 4200000, "Electrical"),
     A("M022", "LV switchboards", "Electrical", 30, ["M021"], 1, "ls", 5600000, "Electrical"),
     A("M023", "UPS systems, 10 MW", "Electrical", 40, ["M010"], 1, "ls", 9500000, "Electrical"),
-    A("M024", "Standby generators 2.5 MVA", "Electrical", 30, ["M005"], 6, "nr", 1150000, "Electrical", late_start=200),
+    A("M024", "Standby generators 2.5 MVA", "Electrical", 30, ["M005"], 6, "nr", 1150000, "Electrical"),
     A("M025", "Busbars and power cabling", "Electrical", 80, ["M022"], 1, "ls", 8400000, "Electrical"),
     A("M026", "Earthing, lightning protection, small power and lighting", "Electrical", 60, ["M009"], 1, "ls", 2600000, "Electrical"),
     A("M027", "Energisation", "Milestones", 0, ["M020", "M021", "M022"], 0, "nr", 0, "-", valuation_line=False, milestone=True),
