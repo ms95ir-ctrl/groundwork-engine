@@ -31,10 +31,18 @@ def _canned(name: str) -> str:
     raise KeyError(name)
 
 
-def ask(ctx, name, data):
-    """ctx.llm, with the canned replay answer when the engine is in mock mode (it returns a '[mock draft: ...]' echo)."""
+DEMO_PROJECT = json.loads((FIX / "run-input.json").read_text())["project"]
+
+
+def ask(ctx, name, data, built=None):
+    """ctx.llm. In mock mode (a '[mock draft: ...]' echo) the demo replays its canned answer; any other project gets
+    `built`, an answer code builds from that project's own input, so a mock run never shows the demo's content."""
     out = ctx.llm(name, data)
-    return _canned(name) if isinstance(out, str) and out.lstrip().startswith(C.MOCK_PREFIX) else out
+    if isinstance(out, str) and out.lstrip().startswith(C.MOCK_PREFIX):
+        if built is not None and ctx.input.get("project", DEMO_PROJECT) != DEMO_PROJECT:
+            return built() if callable(built) else built
+        return _canned(name)
+    return out
 
 
 def defaults(ctx):
@@ -58,7 +66,12 @@ class MonthlyUpdateReview(Tool):
 
     def get_data(self, ctx: RunContext):
         i = defaults(ctx)
-        out = C.json_from(ask(ctx, "gather", {"files": ["rev02 logic", "rev03 progress", "rev04 progress"], "data_dates": {k: i["dates"][k] for k in ("rev03_data_date", "rev04_data_date")}}))
+        dd = {k: i["dates"][k] for k in ("rev03_data_date", "rev04_data_date")}
+        built = json.dumps({"files": i.get("file_names") or ["previous update (logic)", "previous progress", "current progress"],
+                            "data_dates": {"rev03": dd["rev03_data_date"], "rev04": dd["rev04_data_date"]},
+                            "missing": ["no separate baseline file: the logic file is the comparison baseline",
+                                        "no cost loading: earned schedule is duration-weighted"]})
+        out = C.json_from(ask(ctx, "gather", {"files": ["rev02 logic", "rev03 progress", "rev04 progress"], "data_dates": dd}, built))
         for m in out.get("missing", []):
             ctx.finding(Finding("low", "Missing input", m))
         return out
@@ -75,7 +88,9 @@ class MonthlyUpdateReview(Tool):
                 "nrm": ["calendar Monday to Friday, no holidays", "durations read as working days", "only finish-to-start logic with no lag is implemented"]}
 
     def study(self, ctx: RunContext):
-        return C.json_from(ask(ctx, "study", {"summary": ctx.results["normalise"]}))
+        built = json.dumps({"changes": {"only_in_one_file": [], "likely_key_date_milestones": [ctx.input.get("key_milestone")],
+                                        "out_of_sequence_progress": []}, "requests": []})
+        return C.json_from(ask(ctx, "study", {"summary": ctx.results["normalise"]}, built))
 
 
     def _oos(self, ctx) -> dict:
@@ -147,7 +162,7 @@ class MonthlyUpdateReview(Tool):
 
     def narrative(self, ctx: RunContext):
         res = ctx.results["calculate"]
-        text = ask(ctx, "narrative", {"result": res})
+        text = ask(ctx, "narrative", {"result": res}, lambda: calc.narrative_text(res))
         bad = C.unsupported_figures(text, res)
         if bad:
             ctx.finding(Finding("high", "Draft short explanation used figures not in the code result", f"{sorted(bad)}; the short explanation may only use figures from the code result, so the code-written narrative is used."))

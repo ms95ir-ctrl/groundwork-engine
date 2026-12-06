@@ -1,0 +1,22 @@
+{
+ "project": "Mainfeld Data Centre FRA-M1 (fictional)",
+ "key_milestone": "M052",
+ "activities_csv": "id,name,wbs,dur_wd,predecessors,constraint,constraint_date,crew,material\nM001,Mobilisation and site setup,Prelims,15,,,,Site management,—\nM002,Site overheads  time-related,Prelims,480,M001FS,,,Site management,—\nM003,Site clearance and earthworks,Shell and core,25,M001FS,,,Earthworks,—\nM004,Bored piles,Shell and core,40,M003FS,,,Piling,—\nM005,Ground beams and ground slab,Shell and core,40,M004FS,,,Concrete gang,—\nM006,Precast frame erection,Shell and core,60,M005FS,,,Precast erection,—\nM007,Reinforcement to in-situ works,Shell and core,120,M005FS,,,Steel fixers,—\nM008,Roof and cladding,Shell and core,50,M006FS,,,Envelope,—\nM009,Internal walls and fire compartments,Shell and core,45,M008FS,,,Drywall,—\nM010,Data hall floors and finishes,Shell and core,30,M009FS,,,Flooring,—\nM011,Office and ancillary block,Shell and core,90,M006FS,,,Fit-out,—\nM012,Loading bay  goods lift and stores,Shell and core,30,M008FS,,,Fit-out,—\nM028,Cable containment and trays,Electrical,50,M009FS,,,Electrical,—\nM029,Generator fuel tanks and fuel pipework,Electrical,25,M005FS,,,Mechanical,—\nM020,HV substation 110/20 kV with 2 transformers  install,Electrical,20,M005FS,,,HV,—\nM021,MV switchgear 20 kV,Electrical,25,M009FS,,,Electrical,—\nM022,LV switchboards,Electrical,30,M021FS,,,Electrical,—\nM023,UPS systems  10 MW,Electrical,40,M010FS,,,Electrical,—\nM024,Standby generators 2.5 MVA,Electrical,30,M005FS,,,Electrical,—\nM025,Busbars and power cabling,Electrical,80,M022FS;M028FS,,,Electrical,—\nM026,Earthing  lightning protection  small power and lighting,Electrical,60,M009FS,,,Electrical,—\nM027,Energisation,Milestones,0,M020FS;M021FS;M022FS,,,-,—\nM030,Chillers,Mechanical,30,M008FS,,,Mechanical,—\nM031,Computer-room air handlers,Mechanical,30,M010FS,,,Mechanical,—\nM032,Chilled-water pipework,Mechanical,90,M008FS,,,Mechanical,—\nM033,Dry coolers,Mechanical,25,M008FS,,,Mechanical,—\nM034,Ventilation and smoke extract,Mechanical,40,M009FS,,,Mechanical,—\nM035,Water treatment and make-up water,Mechanical,20,M032FS,,,Mechanical,—\nM036,Hot-aisle containment,Mechanical,25,M031FS,,,Mechanical,—\nM044,Roads  parking and drainage,External,35,M043FS,,,Civils,—\nM040,Fire detection and gas suppression,Systems,40,M010FS,,,Fire,—\nM041,Building and power management controls,Systems,40,M025FS;M032FS,,,Controls,—\nM042,Security and access control,Systems,30,M009FS,,,Security,—\nM043,External works and fencing,External,40,M008FS;M007FS,,,Landscaping,—\nM050,Integrated systems test (commissioning levels 1-5),Commissioning,50,M027FS;M023FS;M024FS;M029FS;M036FS;M041FS;M040FS;M012FS;M026FS;M030FS;M033FS;M034FS;M035FS;M042FS,,,Commissioning,—\nM051,Handover and documentation,Commissioning,15,M050FS;M002FS;M011FS;M044FS,,,Site management,—\nM052,Ready for service,Milestones,0,M051FS,FNLT,2028-03-22,-,—\n",
+ "rev03_progress_csv": "id,status,pct,actual_start,actual_finish,remaining_wd\nM001,cp,100,2026-04-01,2026-04-21,0\nM002,ip,29,2026-04-22,,341\nM003,cp,100,2026-04-22,2026-05-26,0\nM004,cp,100,2026-05-27,2026-07-21,0\nM005,cp,100,2026-07-22,2026-09-15,0\nM006,ip,57,2026-09-16,,26\nM007,ip,28,2026-09-16,,86\nM029,cp,100,2026-09-16,2026-10-20,0\n",
+ "rev04_progress_csv": "id,status,pct,actual_start,actual_finish,remaining_wd\nM001,cp,100,2026-04-01,2026-04-21,0\nM002,ip,33,2026-04-22,,321\nM003,cp,100,2026-04-22,2026-05-26,0\nM004,cp,100,2026-05-27,2026-07-21,0\nM005,cp,100,2026-07-22,2026-09-15,0\nM006,ip,90,2026-09-16,,6\nM007,ip,45,2026-09-16,,66\nM009,ip,10,2026-11-02,,43\nM029,cp,100,2026-09-16,2026-10-20,0\n",
+ "dates": {
+  "plan_start": "2026-04-01",
+  "key_date": "2028-03-22",
+  "rev03_data_date": "2026-11-02",
+  "rev04_data_date": "2026-11-30"
+ },
+ "file_names": [
+  "mainfeld-datacentre-programme-logic.csv",
+  "mainfeld-datacentre-progress-2026-11-02.csv",
+  "mainfeld-datacentre-progress-2026-11-30.csv"
+ ],
+ "logic_mode": "ask",
+ "float_threshold": 0,
+ "example_dates": true,
+ "timezone": "Europe/Berlin"
+}

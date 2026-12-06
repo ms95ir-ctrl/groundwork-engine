@@ -89,6 +89,13 @@ class Spec:
     extra: dict = field(default_factory=dict)
 
 
+def tie_ends(acts: list[Act], links: dict[str, list[str]]) -> None:
+    """Close open ends: links = {successor id: [extra predecessor ids]} (so every activity but the finish has a successor)."""
+    by = {a.id: a for a in acts}
+    for succ, preds in links.items():
+        by[succ].preds = by[succ].preds + [p for p in preds if p not in by[succ].preds]
+
+
 # ---- schedule ------------------------------------------------------------------------------------
 def _forward(acts: list[Act], start: dt.date, actual: bool) -> dict[str, tuple[dt.date, dt.date]]:
     out: dict[str, tuple[dt.date, dt.date]] = {}
@@ -142,7 +149,7 @@ def build(spec: Spec) -> dict:
             "baseline_start": bs.isoformat(), "baseline_finish": bf.isoformat(),
             "status": status, "percent_complete": pct,
             "actual_start": a_s.isoformat() if a_s else None, "actual_finish": a_f.isoformat() if a_f else None,
-            "forecast_finish": fc_f.isoformat(),
+            "forecast_start": rs.isoformat(), "forecast_finish": fc_f.isoformat(),
         })
     base_finish = max(f for _, f in base.values())
     fc_finish = max(f for _, f in real.values())

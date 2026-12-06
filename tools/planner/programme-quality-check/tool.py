@@ -22,7 +22,7 @@ def _norm(ctx: RunContext) -> dict:
     """The one input normaliser (calc.normalise_input): run input 'xer_text' or 'csv_text', else the synthetic Northgate demo CSV."""
     if ctx.input.get("xer_text") or ctx.input.get("csv_text"):
         return calc.normalise_input(csv_text=ctx.input.get("csv_text"), xer_text=ctx.input.get("xer_text"),
-                                    name=ctx.input.get("name"))
+                                    name=ctx.input.get("name"), plan_start=ctx.input.get("plan_start"))
     return calc.normalise_input(path=HERE / "fixtures" / "northgate-submitted-quality.csv",
                                 name="northgate-submitted-quality.csv (synthetic demo, Northgate Pumping Station)")
 

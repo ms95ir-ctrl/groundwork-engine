@@ -13,7 +13,7 @@ dev = [
 ]
 
 [tool.pytest.ini_options]
-testpaths = ["engine", "models", "lib", "api", "tools", "scripts", "tests"]
+testpaths = ["engine", "models", "lib", "api", "tools", "scripts", "tests", "projects"]
 pythonpath = ["."]
 
 [tool.setuptools]

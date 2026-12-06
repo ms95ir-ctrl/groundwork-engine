@@ -81,7 +81,7 @@ def _iso(n):
     return None if n is None else cpm.to_iso(n)
 
 
-def normalise_input(csv_text=None, xer_text=None, path=None, name=None) -> dict:
+def normalise_input(csv_text=None, xer_text=None, path=None, name=None, plan_start=None) -> dict:
     """ONE input normaliser for the tool: a CSV (demo format) or an XER export becomes the same thing.
 
     Returns {name, format, acts, rels, model, plan_start, data_date, key_date_hint, notes}. `acts`/`rels` are the plain
@@ -123,9 +123,10 @@ def normalise_input(csv_text=None, xer_text=None, path=None, name=None) -> dict:
     if csv_text is None:
         raise ValueError("no programme given: pass csv_text, xer_text or path")
     acts, rels = parse_csv(io.StringIO(csv_text))
-    model = cpm.build_model(acts, rels, PLAN_START)
+    start = plan_start or PLAN_START  # a CSV has no project start of its own: the run input may give one
+    model = cpm.build_model(acts, rels, start)
     return {"name": name or "submitted-programme.csv", "format": "csv", "acts": acts, "rels": rels, "model": model,
-            "plan_start": PLAN_START, "data_date": PLAN_START, "key_date_hint": None, "notes": []}
+            "plan_start": start, "data_date": start, "key_date_hint": None, "notes": []}
 
 
 def schedule(acts, rels, plan_start, delay_days=None, model=None):

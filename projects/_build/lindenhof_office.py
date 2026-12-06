@@ -6,7 +6,7 @@ Story: facade supplier late (late start), drywall slowed by a client layout chan
 """
 import datetime as dt
 
-from common import Act, Spec, write
+from common import Act, Spec, tie_ends, write
 
 A = Act
 acts = [
@@ -49,6 +49,8 @@ acts = [
     A("L061", "Snagging and handover", "Completion", 15, ["L060", "L050"], 1, "ls", 120000, "Site management"),
     A("L062", "Practical completion", "Milestones", 0, ["L061"], 0, "nr", 0, "-", valuation_line=False, milestone=True),
 ]
+
+tie_ends(acts, {"L061": ["L002"], "L060": ["L008", "L022"], "L016": ["L009"], "L022": ["L016"]})
 
 SPEC = Spec(
     id="lindenhof-office",

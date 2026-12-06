@@ -6,7 +6,7 @@ Story: transformer delivery far too late for energisation (late start), generato
 """
 import datetime as dt
 
-from common import Act, Spec, write
+from common import Act, Spec, tie_ends, write
 
 A = Act
 acts = [
@@ -49,6 +49,8 @@ acts = [
     A("M051", "Handover and documentation", "Commissioning", 15, ["M050"], 1, "ls", 450000, "Site management"),
     A("M052", "Ready for service", "Milestones", 0, ["M051"], 0, "nr", 0, "-", valuation_line=False, milestone=True),
 ]
+
+tie_ends(acts, {"M051": ["M002", "M011", "M044"], "M043": ["M007"], "M025": ["M028"], "M050": ["M012", "M026", "M030", "M033", "M034", "M035", "M042"]})
 
 SPEC = Spec(
     id="mainfeld-datacentre",

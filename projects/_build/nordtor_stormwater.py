@@ -6,7 +6,7 @@ Story: groundwater in the tank excavation (overrun), utility diversions late, se
 """
 import datetime as dt
 
-from common import Act, Spec, write
+from common import Act, Spec, tie_ends, write
 
 A = Act
 acts = [
@@ -51,6 +51,8 @@ acts = [
     A("N062", "Handover and demobilisation", "Finishing", 10, ["N060", "N061"], 1, "ls", 30000, "Site management"),
     A("N063", "Completion", "Milestones", 0, ["N062"], 0, "nr", 0, "-", valuation_line=False, milestone=True),
 ]
+
+tie_ends(acts, {"N062": ["N002"], "N021": ["N014", "N023", "N024"], "N033": ["N035"], "N041": ["N044"], "N053": ["N052"]})
 
 SPEC = Spec(
     id="nordtor-stormwater",
