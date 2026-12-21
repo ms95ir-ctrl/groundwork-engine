@@ -13,7 +13,7 @@ if ! command -v uv >/dev/null 2>&1; then
   {
     echo "demo.sh: 'uv' is not installed (or not on PATH), and the demo needs it."
     echo "  Install (no sudo):  curl -LsSf https://astral.sh/uv/install.sh | sh   then run:  . \"\$HOME/.local/bin/env\""
-    echo "  Details: README.md, section 3 (Quick start), 'Before you start'."
+    echo "  Details: README.md, 'Install and run'."
   } >&2
   exit 127
 fi

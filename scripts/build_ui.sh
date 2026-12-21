@@ -7,7 +7,7 @@ root="${1:-$(cd "$(dirname "$0")/.." && pwd)}"
 [ -f "$root/ui/package.json" ] || { echo "UI: ui/package.json not found; API only"; exit 0; }
 if ! command -v npm >/dev/null 2>&1 || ! command -v node >/dev/null 2>&1; then
   echo "UI: node/npm not found, so ui/dist cannot be built; serving the API only (no web page at /)."
-  echo "    Install Node 22 LTS, e.g. from https://nodejs.org/dist/latest-v22.x/ (the linux-x64 .tar.gz, unpacked in ~/.local), then rerun sh demo.sh. See README.md section 3, 'Before you start'."
+  echo "    Install Node 22 LTS, e.g. from https://nodejs.org/dist/latest-v22.x/ (the linux-x64 .tar.gz, unpacked in ~/.local), then rerun sh demo.sh. See README.md, 'Install and run'."
   exit 0
 fi
 mkdir -p "$root/var"
