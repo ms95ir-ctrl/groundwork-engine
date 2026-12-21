@@ -1,0 +1,49 @@
+id: buyer.quote-levelling
+name: Quote levelling
+department: buyer
+star: true
+signoff_by: Buyer
+status: live   # derived by scripts/derive_status.py; vocabulary there
+spec: specs/buyer/quote-levelling.md   # source: PR #58, workflows/procurement/01-quote-levelling.md
+summary: Like-for-like comparison of supplier and subcontractor quotes, with gaps priced by a visible rule.
+inputs:
+  - scope: scope register (item, description, qty, unit)
+  - allowances: buyer allowance per item, used only if no other quote included the item
+  - quotes: one row per quoter and item (status included / excluded / silent, qty, rate, amount)
+outputs:
+  - levelling sheet (original vs adjusted totals, plugs with reasons, ranking, recommendation not an award)
+  - findings (gap plugs, shortfalls, unpriced gaps, ranking change)
+steps:
+  - {id: get-data,   title: Get data,           kind: agent}
+  - {id: normalise,  title: Normalise,          kind: agent}
+  - {id: study,      title: Study,              kind: agent}
+  - {id: calculate,  title: Calculate in code,  kind: code}
+  - {id: check,      title: Check,              kind: agent}
+  - {id: output,     title: Produce output,     kind: code}
+  - {id: display,    title: Display,            kind: code}
+  - {id: signoff,    title: Buyer sign-off,     kind: human}
+signoff:
+  by: Buyer
+  shows: original totals, plugs and reasons, adjusted totals, silences vs exclusions, provisional ranking
+  options: [accept, clarify, refuse-to-rank]
+findings_rules:
+  - {severity: high,   when: a quote has an excluded/silent item with no other quote and no allowance (unpriced gap)}
+  - {severity: medium, when: ranking by adjusted total differs from ranking by cover price}
+  - {severity: medium, when: an excluded or silent item is plugged}
+  - {severity: low,    when: quoted quantity is short of the scope quantity}
+  - {severity: low,    when: a quoted amount does not foot to qty x rate}
+  - {severity: high,   when: a plug names no gap-fill rule, or an alternative or provisional sum is inside an adjusted total}
+  - {severity: info,   when: alternatives or provisional sums exist; they stay outside the comparison}
+  - {severity: medium, when: a quoter has an open clarification (its ranking is provisional)}
+not_doing: [award, letter of intent, rewriting the offer, MEAT scoring, GAEB X83/X84 parsing, model-invented rates]
+assumptions:
+  - "ASSUMPTION: amounts are EUR net of VAT; VAT, retention, bonds and discounts stay as qualifications beside the total (spec open question 2)."
+  - "ASSUMPTION: default plug is lowest included amount from the other quotes, else the buyer allowance (spec open question 1)."
+  - "ASSUMPTION: the other quotes' included amounts are compared as quoted, not scaled to the scope quantity."
+  - "ASSUMPTION: a missing quote row for an item counts as a silence; on a tie for lowest included, the first-listed quoter is cited."
+  - "ASSUMPTION: input is a structured pack (JSON); the agent steps draft notes over it. GAEB X84 import is out (spec open question 3)."
+  - "ASSUMPTION: the signer is the Buyer (spec open question 4, estimator or procurement lead)."
+  - "Standards note: researched summary of public practice sources; no paid Beuth/DIN standard was bought."
+  - "ASSUMPTION: open clarifications arrive as an optional pack list `clarifications` (quoter, item, status open or closed, text); the spec names no input for them. A quoter with an open one is marked provisional in findings and the sign-off data; the ranking and the sheet text are not changed."
+  - "ASSUMPTION: each plug carries a `rule` field (rule 2 shortfall, rule 3 lowest included or buyer allowance), added beside the existing fields; no amount or reason text changed."
+  - "ASSUMPTION: alternatives_inside reconstructs the comparison as included lines plus plugs only. A line marked excluded or silent is not counted as included, even when it carries a stated amount (spec: included / excluded / silent; rule 3 plugs those lines; rule 4 keeps alternatives and provisionals outside the adjusted total). This is a check only; it does not change a figure or the sheet."

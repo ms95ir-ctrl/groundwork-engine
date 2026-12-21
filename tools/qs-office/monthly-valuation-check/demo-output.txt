@@ -1,0 +1,466 @@
+qs-office.monthly-valuation-check demo (mode=mock, offline, no key)
+run RUN_ID: done
+Answers supplied for human steps: {'signoff': 'Accept'}
+  step get-data   [agent] done
+  step normalise  [code ] done
+  step study      [agent] done
+  step calculate  [code ] done
+  step check      [code ] done
+  step summary    [agent] done
+  step produce-output [code ] done
+  step signoff    [human] done
+  step record     [code ] done
+
+SIGN-OFF 1 ASKED: Quantity surveyor: review the recommended amount due and the line differences. You recommend; the Engineer certifies. options=['Accept', 'Amend quantity', 'Reject line', 'Send back']
+  shows.recommended_amount_due: €55,265.30
+  shows.claimed_amount_due: €59,892.75
+  shows.difference: €4,627.45
+  shows.heads_recommended: {
+     "gross": "€201,349.00",
+     "materials_on_site": "€7,425.00",
+     "measured_works": "€191,370.00",
+     "net": "€191,281.55",
+     "retention": "€10,067.45",
+     "variations": "€2,554.00"
+    }
+  shows.heads_claimed: {
+     "gross": "€206,220.00",
+     "materials_on_site": "€9,900.00",
+     "measured_works": "€193,590.00",
+     "net": "€195,909.00",
+     "retention": "€10,311.00",
+     "variations": "€2,730.00"
+    }
+  shows.previous_certified_net: €136,016.25
+  shows.disagreed_lines: [
+     {
+      "formula": "(1020 − 980) × 18.50",
+      "gap": "€740.00",
+      "line": "1.1.10"
+     },
+     {
+      "formula": "(39.200 − 38.400) × 1,850.00",
+      "gap": "€1,480.00",
+      "line": "1.3.15"
+     },
+     {
+      "formula": "(40 − 32) × 22.00",
+      "gap": "€176.00",
+      "line": "VO-05"
+     },
+     {
+      "formula": "(6.000 − 4.500) × 1,650.00",
+      "gap": "€2,475.00",
+      "line": "MOS-1"
+     }
+    ]
+  shows.draft_summary: [mock draft: summary] Based on the supplied data only: {"claimed": "59,892.75", "difference": "4,627.45", "disagreed": "1.1.10 (1020 − 980) × 18.50 gap 740.00; 1.3.15 (39.200 − 38.400) × 1,850.00 gap 1,480.00; VO-05 (40 − 32) × 22.00 gap 176.00; MOS-1 (6.000 − 4.500) × 1,650.00 gap 2,475.00", "gross_recommended": "201,349.00", "materials_recommended": "7,425.00", "previous_net": "136,016.25", "recommended": "55,265.30", "retention_recommended": "10,067.45", "variations_recommended": "2,554.00", "works_recommended": "191,370.00"}
+  shows.caveat: Replay of one precomputed run. The engine is not live. Nothing is sent and no certificate is issued.
+  shows.footer: Replay · synthetic data · researched summary, not a certificate
+Answered 'Accept' -> options were ['Accept', 'Amend quantity', 'Reject line', 'Send back']
+
+=== RESULTS ===
+{
+ "calculate": {
+  "amount_due_claimed_cents": 5989275,
+  "amount_due_recommended_cents": 5526530,
+  "difference_cents": 462745,
+  "formulas": {
+   "amount_due": "net − previous certified net",
+   "gross": "measured works + variations + materials on site",
+   "net": "gross − retention",
+   "retention": "0.05 × gross"
+  },
+  "gap_lines": [
+   {
+    "formula": "(1020 − 980) × 18.50",
+    "gap_cents": 74000,
+    "id": "1.1.10"
+   },
+   {
+    "formula": "(39.200 − 38.400) × 1,850.00",
+    "gap_cents": 148000,
+    "id": "1.3.15"
+   },
+   {
+    "formula": "(40 − 32) × 22.00",
+    "gap_cents": 17600,
+    "id": "VO-05"
+   },
+   {
+    "formula": "(6.000 − 4.500) × 1,650.00",
+    "gap_cents": 247500,
+    "id": "MOS-1"
+   }
+  ],
+  "gross_gap_cents": 487100,
+  "heads": {
+   "claimed": {
+    "gross": 20622000,
+    "materials_on_site": 990000,
+    "measured_works": 19359000,
+    "net": 19590900,
+    "retention": 1031100,
+    "variations": 273000
+   },
+   "prev": {
+    "gross": 14317500,
+    "materials_on_site": 330000,
+    "measured_works": 13987500,
+    "net": 13601625,
+    "retention": 715875,
+    "variations": 0
+   },
+   "recommended": {
+    "gross": 20134900,
+    "materials_on_site": 742500,
+    "measured_works": 19137000,
+    "net": 19128155,
+    "retention": 1006745,
+    "variations": 255400
+   }
+  },
+  "materials": [
+   {
+    "claimed_cents": 990000,
+    "claimed_qty": "6.000",
+    "description": "Unfixed 16 mm reinforcement bars",
+    "formula": "4.500 × 1,650.00 = 7,425.00",
+    "head": "materials_on_site",
+    "id": "MOS-1",
+    "prev_cents": 330000,
+    "prev_qty": "2.000",
+    "rate_cents": 165000,
+    "recommended_cents": 742500,
+    "recommended_qty": "4.500",
+    "unit": "t"
+   }
+  ],
+  "previous_certified_net_cents": 13601625,
+  "retention_on_gap_cents": 24355,
+  "retention_rate": "0.05",
+  "variations": [
+   {
+    "claimed_cents": 185000,
+    "claimed_qty": "1",
+    "description": "Additional silt fence at inlet",
+    "formula": "1 × 1,850.00 = 1,850.00",
+    "head": "variations",
+    "id": "VO-03",
+    "prev_cents": 0,
+    "prev_qty": "0",
+    "rate_cents": 185000,
+    "recommended_cents": 185000,
+    "recommended_qty": "1",
+    "unit": "item"
+   },
+   {
+    "claimed_cents": 88000,
+    "claimed_qty": "40",
+    "description": "Extra excavation at outlet",
+    "formula": "32 × 22.00 = 704.00",
+    "head": "variations",
+    "id": "VO-05",
+    "prev_cents": 0,
+    "prev_qty": "0",
+    "rate_cents": 2200,
+    "recommended_cents": 70400,
+    "recommended_qty": "32",
+    "unit": "m3"
+   }
+  ],
+  "works": [
+   {
+    "claimed_cents": 1887000,
+    "claimed_qty": "1020",
+    "description": "Excavation in soft material",
+    "formula": "980 × 18.50 = 18,130.00",
+    "head": "measured_works",
+    "id": "1.1.10",
+    "prev_cents": 1387500,
+    "prev_qty": "750",
+    "rate_cents": 1850,
+    "recommended_cents": 1813000,
+    "recommended_qty": "980",
+    "unit": "m3"
+   },
+   {
+    "claimed_cents": 6860000,
+    "claimed_qty": "280",
+    "description": "In-situ concrete C30/37 in walls",
+    "formula": "280 × 245.00 = 68,600.00",
+    "head": "measured_works",
+    "id": "1.2.20",
+    "prev_cents": 4900000,
+    "prev_qty": "200",
+    "rate_cents": 24500,
+    "recommended_cents": 6860000,
+    "recommended_qty": "280",
+    "unit": "m3"
+   },
+   {
+    "claimed_cents": 7252000,
+    "claimed_qty": "39.200",
+    "description": "Reinforcement bars",
+    "formula": "38.400 × 1,850.00 = 71,040.00",
+    "head": "measured_works",
+    "id": "1.3.15",
+    "prev_cents": 5180000,
+    "prev_qty": "28.000",
+    "rate_cents": 185000,
+    "recommended_cents": 7104000,
+    "recommended_qty": "38.400",
+    "unit": "t"
+   },
+   {
+    "claimed_cents": 3360000,
+    "claimed_qty": "8",
+    "description": "Precast culvert units",
+    "formula": "8 × 4,200.00 = 33,600.00",
+    "head": "measured_works",
+    "id": "2.1.05",
+    "prev_cents": 2520000,
+    "prev_qty": "6",
+    "rate_cents": 420000,
+    "recommended_cents": 3360000,
+    "recommended_qty": "8",
+    "unit": "nr"
+   }
+  ]
+ },
+ "check": {
+  "failures": [],
+  "identities": [
+   "heads add to gross",
+   "gross − retention = net",
+   "claimed − recommended = difference",
+   "gap lines after retention = difference"
+  ],
+  "ok": true
+ },
+ "get-data": "[mock draft: get_data] Based on the supplied data only: {\"application_no\": 4, \"materials_rows\": 1, \"previous_certificate_no\": 3, \"project\": \"SYN-Willow Reach Outfall (synthetic)\", \"valuation_date\": \"2026-10-31\", \"variation_rows\": 2, \"works_rows\": 4}",
+ "normalise": {
+  "bundle": {
+   "materials": [
+    {
+     "claimed_qty": "6.000",
+     "description": "Unfixed 16 mm reinforcement bars",
+     "inspected_qty": "4.500",
+     "mos_id": "MOS-1",
+     "prev_certified_qty": "2.000",
+     "rate_eur": "1650.00",
+     "unit": "t"
+    }
+   ],
+   "project": {
+    "application_no": 4,
+    "contractor": "Hedge & Kiln Civil Ltd (fictional)",
+    "currency": "EUR, exclusive of VAT/USt",
+    "employer": "North Fen Drainage Board (fictional)",
+    "previous_certificate_no": 3,
+    "project": "SYN-Willow Reach Outfall (synthetic)",
+    "retention_rate": "0.05",
+    "valuation_date": "2026-10-31"
+   },
+   "variations": [
+    {
+     "agreed_rate_or_lump_eur": "1850.00",
+     "claimed_qty": "1",
+     "description": "Additional silt fence at inlet",
+     "measured_or_agreed_qty": "1",
+     "prev_certified_qty": "0",
+     "unit": "item",
+     "vo_id": "VO-03"
+    },
+    {
+     "agreed_rate_or_lump_eur": "22.00",
+     "claimed_qty": "40",
+     "description": "Extra excavation at outlet",
+     "measured_or_agreed_qty": "32",
+     "prev_certified_qty": "0",
+     "unit": "m3",
+     "vo_id": "VO-05"
+    }
+   ],
+   "works": [
+    {
+     "bill_qty": "1200",
+     "claimed_qty": "1020",
+     "description": "Excavation in soft material",
+     "item": "1.1.10",
+     "measured_qty": "980",
+     "prev_certified_qty": "750",
+     "rate_eur": "18.50",
+     "unit": "m3"
+    },
+    {
+     "bill_qty": "320",
+     "claimed_qty": "280",
+     "description": "In-situ concrete C30/37 in walls",
+     "item": "1.2.20",
+     "measured_qty": "280",
+     "prev_certified_qty": "200",
+     "rate_eur": "245.00",
+     "unit": "m3"
+    },
+    {
+     "bill_qty": "42.000",
+     "claimed_qty": "39.200",
+     "description": "Reinforcement bars",
+     "item": "1.3.15",
+     "measured_qty": "38.400",
+     "prev_certified_qty": "28.000",
+     "rate_eur": "1850.00",
+     "unit": "t"
+    },
+    {
+     "bill_qty": "12",
+     "claimed_qty": "8",
+     "description": "Precast culvert units",
+     "item": "2.1.05",
+     "measured_qty": "8",
+     "prev_certified_qty": "6",
+     "rate_eur": "4200.00",
+     "unit": "nr"
+    }
+   ]
+  },
+  "issues": [],
+  "materials_rows": 1,
+  "variation_rows": 2,
+  "works_rows": 4
+ },
+ "produce-output": {
+  "application_no": 4,
+  "claimed_amount_due_cents": 5989275,
+  "currency": "EUR, exclusive of VAT/USt",
+  "difference_cents": 462745,
+  "disagreed_lines": [
+   {
+    "formula": "(1020 − 980) × 18.50",
+    "gap_cents": 74000,
+    "id": "1.1.10"
+   },
+   {
+    "formula": "(39.200 − 38.400) × 1,850.00",
+    "gap_cents": 148000,
+    "id": "1.3.15"
+   },
+   {
+    "formula": "(40 − 32) × 22.00",
+    "gap_cents": 17600,
+    "id": "VO-05"
+   },
+   {
+    "formula": "(6.000 − 4.500) × 1,650.00",
+    "gap_cents": 247500,
+    "id": "MOS-1"
+   }
+  ],
+  "formulas": {
+   "amount_due": "net − previous certified net",
+   "gross": "measured works + variations + materials on site",
+   "net": "gross − retention",
+   "retention": "0.05 × gross"
+  },
+  "heads_claimed": {
+   "gross": 20622000,
+   "materials_on_site": 990000,
+   "measured_works": 19359000,
+   "net": 19590900,
+   "retention": 1031100,
+   "variations": 273000
+  },
+  "heads_recommended": {
+   "gross": 20134900,
+   "materials_on_site": 742500,
+   "measured_works": 19137000,
+   "net": 19128155,
+   "retention": 1006745,
+   "variations": 255400
+  },
+  "notice": "Draft for the quantity surveyor. Not a certificate and not a payment notice.",
+  "previous_certificate_no": 3,
+  "previous_certified_net_cents": 13601625,
+  "project": "SYN-Willow Reach Outfall (synthetic)",
+  "recommended_amount_due_cents": 5526530,
+  "status": "draft",
+  "valuation_date": "2026-10-31"
+ },
+ "record": {
+  "application_no": 4,
+  "claimed_amount_due_cents": 5989275,
+  "currency": "EUR, exclusive of VAT/USt",
+  "decision": "Accept",
+  "difference_cents": 462745,
+  "disagreed_lines": [
+   {
+    "formula": "(1020 − 980) × 18.50",
+    "gap_cents": 74000,
+    "id": "1.1.10"
+   },
+   {
+    "formula": "(39.200 − 38.400) × 1,850.00",
+    "gap_cents": 148000,
+    "id": "1.3.15"
+   },
+   {
+    "formula": "(40 − 32) × 22.00",
+    "gap_cents": 17600,
+    "id": "VO-05"
+   },
+   {
+    "formula": "(6.000 − 4.500) × 1,650.00",
+    "gap_cents": 247500,
+    "id": "MOS-1"
+   }
+  ],
+  "formulas": {
+   "amount_due": "net − previous certified net",
+   "gross": "measured works + variations + materials on site",
+   "net": "gross − retention",
+   "retention": "0.05 × gross"
+  },
+  "heads_claimed": {
+   "gross": 20622000,
+   "materials_on_site": 990000,
+   "measured_works": 19359000,
+   "net": 19590900,
+   "retention": 1031100,
+   "variations": 273000
+  },
+  "heads_recommended": {
+   "gross": 20134900,
+   "materials_on_site": 742500,
+   "measured_works": 19137000,
+   "net": 19128155,
+   "retention": 1006745,
+   "variations": 255400
+  },
+  "note": "Ready for the Engineer to certify. Not a certificate and not a payment notice.",
+  "notice": "Draft for the quantity surveyor. Not a certificate and not a payment notice.",
+  "previous_certificate_no": 3,
+  "previous_certified_net_cents": 13601625,
+  "project": "SYN-Willow Reach Outfall (synthetic)",
+  "recommended_amount_due_cents": 5526530,
+  "status": "accepted_by_qs",
+  "valuation_date": "2026-10-31"
+ },
+ "signoff": {
+  "answer": "Accept",
+  "note": "",
+  "outcome": "continue",
+  "payload": null
+ },
+ "study": "[mock draft: study] Based on the supplied data only: {\"issue_lines\": \"1.1.10 claimed 1020 against measured 980; 1.3.15 claimed 39.200 against measured 38.400; VO-05 claimed 40 against measured 32; MOS-1 claimed 6.000 against measured 4.500\"}",
+ "summary": "[mock draft: summary] Based on the supplied data only: {\"claimed\": \"59,892.75\", \"difference\": \"4,627.45\", \"disagreed\": \"1.1.10 (1020 − 980) × 18.50 gap 740.00; 1.3.15 (39.200 − 38.400) × 1,850.00 gap 1,480.00; VO-05 (40 − 32) × 22.00 gap 176.00; MOS-1 (6.000 − 4.500) × 1,650.00 gap 2,475.00\", \"gross_recommended\": \"201,349.00\", \"materials_recommended\": \"7,425.00\", \"previous_net\": \"136,016.25\", \"recommended\": \"55,265.30\", \"retention_recommended\": \"10,067.45\", \"variations_recommended\": \"2,554.00\", \"works_recommended\": \"191,370.00\"}"
+}
+findings:
+  [high] Application exceeds the recommended amount: Claimed amount due €59,892.75; recommended €55,265.30; difference €4,627.45.
+  [medium] Claimed above measured: 1.1.10: (1020 − 980) × 18.50 = €740.00 gross.
+  [medium] Claimed above measured: 1.3.15: (39.200 − 38.400) × 1,850.00 = €1,480.00 gross.
+  [medium] Claimed above measured: VO-05: (40 − 32) × 22.00 = €176.00 gross.
+  [medium] Claimed above measured: MOS-1: (6.000 − 4.500) × 1,650.00 = €2,475.00 gross.
+  [info] Materials on site: title or security not checked: Assumed satisfied (project rule). Code does not prove title.
+cost log total: USD 0.00
+DEMO OK

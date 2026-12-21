@@ -1,0 +1,122 @@
+{
+ "project": "Mainfeld Data Centre FRA-M1",
+ "events_csv": "event_id,description,awareness_date,awareness_stated_in,rule_pack,notice_already_sent\nEV-01,Grid operator moves the connection date for the 110 kV supply,2026-10-05,C-MF01 (2026-10-05),VOB-B-2016-para6-lab-v1,no\nEV-02,Unsuitable ground at the piling area,2026-06-03,SITE-MF-0603 (2026-06-03),VOB-B-2016-para6-lab-v1,yes\nEV-03,Client change to the UPS topology,2026-09-21,MOM-MF03 (2026-09-21),VOB-B-2016-para6-lab-v1,yes\n",
+ "rule_packs": {
+  "FIDIC-2017-20.2-lab-v1": {
+   "notice_days": 28,
+   "particulars_days": 84,
+   "unit": "calendar_day",
+   "period_type": "event_exclusive",
+   "rollover": "none",
+   "source_note": "Lab pack modelled on public summaries of unamended FIDIC 2017 Sub-Clause 20.2. Not the contract text."
+  },
+  "NEC4-ECC-61.3-lab-v1": {
+   "notice_weeks": 8,
+   "unit": "calendar_week",
+   "period_type": "event_exclusive",
+   "rollover": "none",
+   "source_note": "Lab pack modelled on public summaries of unamended NEC4 ECC 61.3. Not the contract text. First-day rule is authored in this pack."
+  },
+  "VOB-B-2016-para6-lab-v1": {
+   "obligation": "unverzueglich_written_notice",
+   "unit": "no_fixed_day_count",
+   "source_note": "Lab pack records the obligation only. Unverzüglich is not converted into a number of days."
+  },
+  "JCT-SBC-2.27-lab-v1": {
+   "obligation": "forthwith_when_delay_reasonably_apparent",
+   "unit": "no_fixed_day_count",
+   "source_note": "Lab pack records the obligation only. The unamended JCT first notice is not given a day count here."
+  }
+ },
+ "source_texts": {
+  "C-MF01": "C-MF01  |  05 October 2026\nMainfeld Data Centre FRA-M1  [fictional]\n\nOn 05 October 2026: Grid operator moves the connection date for the 110 kV supply. The work is hindered.\n",
+  "SITE-MF-0603": "SITE-MF-0603  |  03 June 2026\nMainfeld Data Centre FRA-M1  [fictional]\n\nOn 03 June 2026: Unsuitable ground at the piling area. The work is hindered.\n",
+  "MOM-MF03": "MOM-MF03  |  21 September 2026\nMainfeld Data Centre FRA-M1  [fictional]\n\nOn 21 September 2026: Client change to the UPS topology. The work is hindered.\n"
+ },
+ "desk_date": "2026-11-30",
+ "timezone": "Europe/Berlin",
+ "example_dates": true,
+ "replay": {
+  "gather": {
+   "files": [
+    {
+     "source_id": "C-MF01",
+     "file": "C-MF01.txt"
+    },
+    {
+     "source_id": "SITE-MF-0603",
+     "file": "SITE-MF-0603.txt"
+    },
+    {
+     "source_id": "MOM-MF03",
+     "file": "MOM-MF03.txt"
+    }
+   ],
+   "rule_packs_loaded": [
+    "FIDIC-2017-20.2-lab-v1",
+    "JCT-SBC-2.27-lab-v1",
+    "NEC4-ECC-61.3-lab-v1",
+    "VOB-B-2016-para6-lab-v1"
+   ],
+   "notices_already_sent": [
+    "EV-02",
+    "EV-03"
+   ],
+   "desk_date": "2026-11-30",
+   "timezone": "Europe/Berlin"
+  },
+  "normalise": {
+   "desk_date": "2026-11-30",
+   "timezone": "Europe/Berlin",
+   "example_dates": true,
+   "events": [
+    {
+     "event_id": "EV-01",
+     "description": "Grid operator moves the connection date for the 110 kV supply",
+     "awareness_date": "2026-10-05",
+     "awareness_stated_in": "C-MF01 (2026-10-05)",
+     "rule_pack": "VOB-B-2016-para6-lab-v1",
+     "notice_already_sent": "no"
+    },
+    {
+     "event_id": "EV-02",
+     "description": "Unsuitable ground at the piling area",
+     "awareness_date": "2026-06-03",
+     "awareness_stated_in": "SITE-MF-0603 (2026-06-03)",
+     "rule_pack": "VOB-B-2016-para6-lab-v1",
+     "notice_already_sent": "yes"
+    },
+    {
+     "event_id": "EV-03",
+     "description": "Client change to the UPS topology",
+     "awareness_date": "2026-09-21",
+     "awareness_stated_in": "MOM-MF03 (2026-09-21)",
+     "rule_pack": "VOB-B-2016-para6-lab-v1",
+     "notice_already_sent": "yes"
+    }
+   ]
+  },
+  "study": {
+   "clocks_to_run": [
+    {
+     "event_id": "EV-01",
+     "clocks": [
+      "no_fixed_day_count"
+     ]
+    },
+    {
+     "event_id": "EV-02",
+     "clocks": [
+      "no_fixed_day_count"
+     ]
+    },
+    {
+     "event_id": "EV-03",
+     "clocks": [
+      "no_fixed_day_count"
+     ]
+    }
+   ]
+  }
+ }
+}

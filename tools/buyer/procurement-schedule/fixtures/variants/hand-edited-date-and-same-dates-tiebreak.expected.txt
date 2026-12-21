@@ -1,0 +1,51 @@
+Procurement schedule — as of 2027-01-11 (Europe/Berlin)
+Rule: latest_on_site = need_by - float; latest_dispatch = latest_on_site - delivery;
+latest_fab_start = latest_dispatch - fabrication; order_by = latest_fab_start - submittal;
+design_release_by = order_by - design. Calendar days. No holiday calendar.
+Identity: design_release_by + all five legs = need_by, checked for every row.
+
+PKG-T-01  Handrails
+  Activity / need-by: Rail install / 2027-04-01
+  Legs (days): design 7, submittal 7, fabrication 21, delivery 7, float 0  (chain 42)
+  Lead times: confirmed
+  design_release_by: 2027-02-18
+  order_by:          2027-02-25   (45 calendar days from as-of)
+  latest_fab_start:  2027-03-04
+  latest_dispatch:   2027-03-25
+  latest_on_site:    2027-04-01
+  Action for the lead: confirm the design release in February; order by 25 February 2027.
+
+PKG-T-02  Steel stairs
+  Activity / need-by: Stair install / 2027-04-01
+  Legs (days): design 7, submittal 7, fabrication 21, delivery 7, float 0  (chain 42)
+  Lead times: confirmed
+  design_release_by: 2027-02-18
+  order_by:          2027-02-25   (45 calendar days from as-of)
+  latest_fab_start:  2027-03-04
+  latest_dispatch:   2027-03-25
+  latest_on_site:    2027-04-01
+  Action for the lead: confirm the design release in February; order by 25 February 2027.
+
+PKG-H-01  Switchgear
+  Activity / need-by: Switchgear install / 2027-05-03
+  Legs (days): design 10, submittal 10, fabrication 30, delivery 7, float 5  (chain 62)
+  Lead times: confirmed
+  design_release_by: 2027-03-02
+  order_by:          2027-03-12   (60 calendar days from as-of)
+  latest_fab_start:  2027-03-22
+  latest_dispatch:   2027-04-21
+  latest_on_site:    2027-04-28
+  Action for the lead: confirm the design release in March; order by 12 March 2027.
+
+PKG-U-01  Fire doors
+  Activity / need-by: Door install / 2027-06-01
+  Legs (days): design 7, submittal 7, fabrication 28, delivery 7, float 0  (chain 49)
+  Lead times: assumed (not confirmed) — dates are provisional
+  design_release_by: 2027-04-13
+  order_by:          2027-04-20   (99 calendar days from as-of)
+  latest_fab_start:  2027-04-27
+  latest_dispatch:   2027-05-25
+  latest_on_site:    2027-06-01
+  Action for the lead: confirm the lead times before treating 2027-04-20 as a deadline.
+
+Look-ahead order: PKG-T-01 (order-by 2027-02-25), then PKG-T-02 (order-by 2027-02-25), then PKG-H-01 (order-by 2027-03-12), then PKG-U-01 (order-by 2027-04-20, provisional).

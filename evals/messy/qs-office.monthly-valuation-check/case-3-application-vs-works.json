@@ -1,0 +1,133 @@
+{
+  "bundle": {
+    "project": {
+      "project": "SYN-Otter Lea Pumping Station (synthetic)",
+      "employer": "Mossbeck Internal Drainage Board (fictional)",
+      "contractor": "Harl & Twine Civil GmbH (fictional)",
+      "application_no": 7,
+      "valuation_date": "2026-11-15",
+      "previous_certificate_no": 6,
+      "currency": "EUR, exclusive of VAT/USt",
+      "retention_rate": "0.05",
+      "contractor_application_ref": "APP-OL-07",
+      "contractor_application": {
+        "title": "Contractor interim application No. 7",
+        "application_no": 7,
+        "application_ref": "APP-OL-07",
+        "contractor": "Harl & Twine Civil GmbH (fictional)",
+        "note": "Application No. 7 claims 18 nr of precast pump-chamber rings OL-8.2.14.",
+        "lines": [
+          {
+            "item": "OL-8.2.14",
+            "description": "Precast pump-chamber rings",
+            "unit": "nr",
+            "claimed_qty": "18",
+            "rate_eur": "3850.00"
+          },
+          {
+            "item": "OL-8.2.20",
+            "description": "Chamber cover slab",
+            "unit": "nr",
+            "claimed_qty": "1",
+            "rate_eur": "2200.00"
+          },
+          {
+            "vo_id": "VO-OL-21",
+            "description": "Extra intake screen",
+            "unit": "item",
+            "claimed_qty": "1",
+            "agreed_rate_or_lump_eur": "6420.00"
+          },
+          {
+            "mos_id": "MOS-OL-4",
+            "description": "Unfixed 16 mm reinforcement bars",
+            "unit": "t",
+            "claimed_qty": "2.250",
+            "rate_eur": "1650.00"
+          }
+        ]
+      }
+    },
+    "application": {
+      "title": "Contractor interim application No. 7",
+      "application_no": 7,
+      "application_ref": "APP-OL-07",
+      "contractor": "Harl & Twine Civil GmbH (fictional)",
+      "note": "Application No. 7 claims 18 nr of precast pump-chamber rings OL-8.2.14.",
+      "lines": [
+        {
+          "item": "OL-8.2.14",
+          "description": "Precast pump-chamber rings",
+          "unit": "nr",
+          "claimed_qty": "18",
+          "rate_eur": "3850.00"
+        },
+        {
+          "item": "OL-8.2.20",
+          "description": "Chamber cover slab",
+          "unit": "nr",
+          "claimed_qty": "1",
+          "rate_eur": "2200.00"
+        },
+        {
+          "vo_id": "VO-OL-21",
+          "description": "Extra intake screen",
+          "unit": "item",
+          "claimed_qty": "1",
+          "agreed_rate_or_lump_eur": "6420.00"
+        },
+        {
+          "mos_id": "MOS-OL-4",
+          "description": "Unfixed 16 mm reinforcement bars",
+          "unit": "t",
+          "claimed_qty": "2.250",
+          "rate_eur": "1650.00"
+        }
+      ]
+    },
+    "works": [
+      {
+        "item": "OL-8.2.14",
+        "description": "Precast pump-chamber rings",
+        "unit": "nr",
+        "rate_eur": "3850.00",
+        "bill_qty": "16",
+        "prev_certified_qty": "8",
+        "claimed_qty": "14",
+        "measured_qty": "14"
+      },
+      {
+        "item": "OL-8.2.20",
+        "description": "Chamber cover slab",
+        "unit": "nr",
+        "rate_eur": "2200.00",
+        "bill_qty": "1",
+        "prev_certified_qty": "0",
+        "claimed_qty": "1",
+        "measured_qty": "1"
+      }
+    ],
+    "variations": [
+      {
+        "vo_id": "VO-OL-21",
+        "description": "Extra intake screen",
+        "unit": "item",
+        "agreed_rate_or_lump_eur": "6420.00",
+        "prev_certified_qty": "0",
+        "claimed_qty": "1",
+        "measured_or_agreed_qty": "1"
+      }
+    ],
+    "materials": [
+      {
+        "mos_id": "MOS-OL-4",
+        "description": "Unfixed 16 mm reinforcement bars",
+        "unit": "t",
+        "rate_eur": "1650.00",
+        "prev_certified_qty": "0",
+        "claimed_qty": "2.250",
+        "inspected_qty": "2.250"
+      }
+    ]
+  }
+}

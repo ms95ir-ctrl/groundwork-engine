@@ -1,0 +1,70 @@
+id: planner.three-week-look-ahead
+name: Three-week look-ahead
+star: false
+department: planner
+signoff_by: Site manager (planner confirms crews and materials first)
+status: live   # derived by scripts/derive_status.py; vocabulary there
+spec: specs/planner/three-week-look-ahead.md
+line: Cuts the master programme into a three-week working list with crews and materials; the site manager adjusts and signs it.
+inputs:
+  - network: activities (duration, status, remaining wd, actuals, constraint, crew, material) and relationships; demo = Northgate Pumping Station rev 04 (fictional), 13 activities
+  - activities: the input schedule as stated (early start/finish, total float); compared with the recomputed values
+  - data_date: YYYY-MM-DD (demo 2026-05-01)
+  - lookahead_weeks: default 3 (6 is a parameter, not a second workflow)
+  - capacity_crew_days_per_week: optional (demo 4, an assumption)
+  - thresholds: optional JSON, thr_start_soon_days (default 14), the limit of the start-soon rule
+outputs:
+  - activity list in early-start order; crew loading by window and by week; material need-by list; flags; draft make-ready note; editable copy
+  - constraint check: each finish-no-later-than / must-finish constraint (MS12 FNLT 2026-05-29 in the demo) with the stated date beside the computed early start/finish, total float, slip in calendar days and in working days (code), contractual flag, severity
+  - disclaimer on every output: "Dates are recalculated by our own scheduling code; the CPM is not verified against P6."
+steps:
+  - {id: get_data, title: Get data, kind: code, note: "window = data date .. data date + 7 x weeks"}
+  - {id: normalise, title: Normalise, kind: code, note: "crew/material filled or marked missing"}
+  - {id: confirm_assignments, title: Planner confirms crews and materials, kind: human, note: "options: Confirm assignments / Proceed with blanks flagged"}
+  - {id: study, title: "Study: likely make-ready issues", kind: agent, note: "never moves a date"}
+  - {id: calculate, title: Calculate in code, kind: code, note: "lib/cpm.py recompute of early/late dates, float, critical; comparison with the input schedule; selection, working days per week, crew-day totals, need-by, capacity flag"}
+  - {id: check, title: Check, kind: code, note: "no crew, need-by in the past, capacity overruns, a computed finish later than a finish-no-later-than constraint (calendar and working days, High if contractual else Medium) -> findings"}
+  - {id: draft_note, title: Draft make-ready note, kind: agent, note: "only figures from the code result (checked)"}
+  - {id: produce, title: Produce output, kind: code, note: "pack incl. disclaimer; adjustments stay on the look-ahead"}
+  - {id: site_manager_signs, title: Site manager adjusts and signs, kind: human, note: "options: Sign look-ahead as working list / Send back to planner"}
+signoffs:
+  - who: Planner
+    by: Planner
+    step: confirm_assignments
+    options: [Confirm assignments, Proceed with blanks flagged]
+    sees: "activities with no crew or material; selected activity ids"
+  - who: Site manager
+    by: Site manager
+    step: site_manager_signs
+    options: [Sign look-ahead as working list, Send back to planner]
+    sees: "each activity's early start/finish, remaining duration, total float, critical flag, crew, material need-by, weekly crew-day totals, capacity flag, draft note, disclaimer. Signing accepts a site plan, not a change to the contract programme"
+findings:
+  - {severity: medium, rule: "recomputed early start, early finish or total float differs from the input schedule (recomputed value used)"}
+  - {severity: medium, rule: "crew over assumed weekly capacity"}
+  - {severity: medium, rule: "material need-by before the data date (work already started: check on site)"}
+  - {severity: medium, rule: "activity without crew or material"}
+  - {severity: info,   rule: "count of critical activities in the window"}
+  - {id: lookahead.start_soon_unstarted_predecessor, severity: medium, rule: "a window activity starts within thr_start_soon_days (default 14) calendar days of the data date while a finish-to-start predecessor has not started (computed in code; researched summary, paid DCMA manual not bought)"}
+demo:
+  data_date: 2026-05-01
+  window: 2026-05-01 to 2026-05-22
+  expected:
+    activities: [A005, A008, A007, A009, A010]
+    critical: [A005, A007, A009, A010]
+    crew_days: {Concrete: 13, MEICA: 10, Electrical: 2}
+    over: [W1 Concrete 5, W2 Concrete 5]
+assumptions:
+  - 'ASSUMPTION: the spec names no disclaimer wording; the wording is set by the CEO (3 Dec): "Dates are recalculated by our own scheduling code; the CPM is not verified against P6." (Programme standard line: "Our own scheduling code, not verified against P6.")'
+  - "ASSUMPTION: working days are Monday to Friday, no holidays (file calendar not read). Crew-days per activity = weekdays from max(early start, data date) to min(early finish, window end); this is why A005 shows 8 wd in the window although 7 wd remain (the spec's own table)."
+  - "ASSUMPTION: weeks are DD+7(k-1)..DD+7k-1 and the last week runs to the window end (W3 = 2026-05-15..2026-05-22, 8 days), as in the spec."
+  - "ASSUMPTION: capacity 4 crew-days per crew per week is a demo assumption, labelled in every output; an OVER flag is not a P6 resource limit."
+  - "ASSUMPTION: critical = total float <= 0 (spec: against the 2026-05-29 key date)."
+  - "ASSUMPTION: A011 has no early finish in the spec data; an activity without an early finish cannot be selected."
+  - "ASSUMPTION: human step 1 always pauses (the run loop requires a SignOff); when nothing is missing it shows all_assigned=true and the planner just confirms."
+  - "ASSUMPTION: need-by = early start of the activity that uses the material."
+  - "ASSUMPTION: dates are recomputed by lib/cpm.py (Programme's port; read-only here) on the one Mon-Fri calendar with data date 2026-05-01 and ddNext (remaining work starts the next workday), and MS12's FNLT 2026-05-29 mapped to the cpm kind FB, as the programme-quality-check tool does. The result equals the spec's stated numbers, so no difference findings arise in the demo."
+  - "ASSUMPTION: the tie caveat of cpm.longest_path (lower index wins; MS12 and A011 both finish 2026-06-08) does not matter here: the look-ahead excludes milestones and does not use longest_path. A test documents it."
+  - "ASSUMPTION: the input schedule states nothing for the milestone MS12 and no early finish for A011; only stated fields are compared."
+  - "ASSUMPTION: a finish-no-later-than (FNLT, cpm kind FB) or must-finish (MF) constraint is contractual when the input flags it (`contractual: true` on the constraint) or its date equals the input key date (the key-date marker; in the demo 2026-05-29 on MS12, so High). Otherwise it is treated as non-contractual and the finding is Medium. The input and spec do not otherwise say."
+  - "ASSUMPTION: slip in working days = Monday-Friday days after the stated date up to and including the computed finish (no holidays); slip in calendar days = computed finish minus stated date. For MS12 these are 6 working days (equal to total float -6) and 10 calendar days. The finding is raised only when the computed finish is later than the stated date."
+  - "ASSUMPTION: the stated constraint date is kept as its own field (stated_constraint_date, constraint_type) beside the computed dates and is never overwritten. FNLT (finish-no-later-than) is the only constraint kind in the demo; SNLT/start constraints are not checked."

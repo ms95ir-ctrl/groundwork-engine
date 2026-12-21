@@ -1,0 +1,184 @@
+{
+ "project": "Mainfeld Data Centre FRA-M1",
+ "source_texts": {
+  "C-MA01": "Kessler Rao Bau GmbH  |  letter C-MA01  |  12 October 2026\nMainfeld Data Centre FRA-M1  [fictional]\n\nWe record a change: Temporary power generation while the grid connection is late (activity M020), estimated quantity 16 wk. We ask for the Engineer's instruction.\n",
+  "ENG-MA02": "Thalberg Engineering Partners  |  instruction ENG-MA02  |  08 June 2026\nMainfeld Data Centre FRA-M1  [fictional]\n\nYou are instructed to carry out the following: Extra piles in unsuitable ground (activity M004), quantity 18 nr, to be valued at the agreed rate.\n",
+  "MOM-MA03": "Progress meeting minutes MOM-MA03  |  21 September 2026\nMainfeld Data Centre FRA-M1  [fictional]\n\nItem 3.1: Client change to the UPS topology (distributed redundant) (activity M023). The contractor claims one lump sum ls as a change; the client's representative does not accept that this is a change. Not agreed.\n",
+  "ENG-MA04": "Thalberg Engineering Partners  |  instruction ENG-MA04  |  26 October 2026\nMainfeld Data Centre FRA-M1  [fictional]\n\nYou are instructed to carry out the following: Additional cable trays for the client's fibre (activity M028), quantity 900 m, to be valued at the agreed rate.\n",
+  "C-MA05": "Kessler Rao Bau GmbH  |  letter C-MA05  |  09 November 2026\nMainfeld Data Centre FRA-M1  [fictional]\n\nWe record a change: Larger chillers for liquid-cooling readiness (activity M030), estimated quantity 1 nr. We ask for the Engineer's instruction.\n",
+  "ENG-MA06": "Thalberg Engineering Partners  |  instruction ENG-MA06  |  24 August 2026\nMainfeld Data Centre FRA-M1  [fictional]\n\nYou are instructed to carry out the following: Storage of client-supplied switchgear (activity M021), quantity 10 wk, to be valued at the agreed rate.\n"
+ },
+ "rates_csv": "item_code,description,unit,rate_eur\nV01-WK,Temporary power generation while the grid connection is late,wk,14500.00\nV02-NR,Extra piles in unsuitable ground,nr,6800.00\nV03-LS,Client change to the UPS topology (distributed redundant),ls,420000.00\nV04-M,Additional cable trays for the client's fibre,m,95.00\nV05-NR,Larger chillers for liquid-cooling readiness,nr,1380000.00\nV06-WK,Storage of client-supplied switchgear,wk,3200.00\n",
+ "productivity_csv": "item_code,unit,units_per_working_day\nV01-WK,wk,1\nV02-NR,nr,10.5\nV03-LS,ls,0.03\nV04-M,m,124.0\nV05-NR,nr,0.13\nV06-WK,wk,1\n",
+ "desk_date": "2026-11-30",
+ "timezone": "Europe/Berlin",
+ "example_dates": true,
+ "replay": {
+  "gather": {
+   "files": [
+    {
+     "source_id": "C-MA01",
+     "date": "2026-10-12",
+     "type": "letter",
+     "file": "C-MA01.txt"
+    },
+    {
+     "source_id": "ENG-MA02",
+     "date": "2026-06-08",
+     "type": "instruction",
+     "file": "ENG-MA02.txt"
+    },
+    {
+     "source_id": "MOM-MA03",
+     "date": "2026-09-21",
+     "type": "minutes",
+     "file": "MOM-MA03.txt"
+    },
+    {
+     "source_id": "ENG-MA04",
+     "date": "2026-10-26",
+     "type": "instruction",
+     "file": "ENG-MA04.txt"
+    },
+    {
+     "source_id": "C-MA05",
+     "date": "2026-11-09",
+     "type": "letter",
+     "file": "C-MA05.txt"
+    },
+    {
+     "source_id": "ENG-MA06",
+     "date": "2026-08-24",
+     "type": "instruction",
+     "file": "ENG-MA06.txt"
+    }
+   ],
+   "missing": []
+  },
+  "normalise": {
+   "desk_date": "2026-11-30",
+   "timezone": "Europe/Berlin",
+   "example_dates": true,
+   "candidates": [
+    {
+     "change_id": "CR-001",
+     "description": "Temporary power generation while the grid connection is late",
+     "sources": [
+      {
+       "id": "C-MA01",
+       "date": "2026-10-12",
+       "ref": ""
+      }
+     ],
+     "quantity": "16",
+     "unit": "day",
+     "item_code": "V01-WK",
+     "clause_label": "VOB/B § 2 (6)"
+    },
+    {
+     "change_id": "CR-002",
+     "description": "Extra piles in unsuitable ground",
+     "sources": [
+      {
+       "id": "ENG-MA02",
+       "date": "2026-06-08",
+       "ref": ""
+      }
+     ],
+     "quantity": "18",
+     "unit": "nr",
+     "item_code": "V02-NR",
+     "clause_label": "VOB/B § 2 (5)"
+    },
+    {
+     "change_id": "CR-003",
+     "description": "Client change to the UPS topology (distributed redundant)",
+     "sources": [
+      {
+       "id": "MOM-MA03",
+       "date": "2026-09-21",
+       "ref": ""
+      }
+     ],
+     "quantity": null,
+     "unit": "ls",
+     "item_code": "V03-LS",
+     "clause_label": "VOB/B § 2 (6)"
+    },
+    {
+     "change_id": "CR-004",
+     "description": "Additional cable trays for the client's fibre",
+     "sources": [
+      {
+       "id": "ENG-MA04",
+       "date": "2026-10-26",
+       "ref": ""
+      }
+     ],
+     "quantity": "900",
+     "unit": "m",
+     "item_code": "V04-M",
+     "clause_label": "VOB/B § 2 (5)"
+    },
+    {
+     "change_id": "CR-005",
+     "description": "Larger chillers for liquid-cooling readiness",
+     "sources": [
+      {
+       "id": "C-MA05",
+       "date": "2026-11-09",
+       "ref": ""
+      }
+     ],
+     "quantity": "1",
+     "unit": "nr",
+     "item_code": "V05-NR",
+     "clause_label": "VOB/B § 2 (6)"
+    },
+    {
+     "change_id": "CR-006",
+     "description": "Storage of client-supplied switchgear",
+     "sources": [
+      {
+       "id": "ENG-MA06",
+       "date": "2026-08-24",
+       "ref": ""
+      }
+     ],
+     "quantity": "10",
+     "unit": "wk",
+     "item_code": "V06-WK",
+     "clause_label": "VOB/B § 2 (5)"
+    }
+   ]
+  },
+  "study": {
+   "rows": [
+    {
+     "change_id": "CR-001",
+     "action": "new"
+    },
+    {
+     "change_id": "CR-002",
+     "action": "new"
+    },
+    {
+     "change_id": "CR-003",
+     "action": "new"
+    },
+    {
+     "change_id": "CR-004",
+     "action": "new"
+    },
+    {
+     "change_id": "CR-005",
+     "action": "new"
+    },
+    {
+     "change_id": "CR-006",
+     "action": "new"
+    }
+   ]
+  }
+ }
+}

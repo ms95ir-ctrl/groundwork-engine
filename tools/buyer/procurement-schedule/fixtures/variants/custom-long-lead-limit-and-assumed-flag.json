@@ -1,0 +1,43 @@
+{
+ "as_of": "2027-01-11",
+ "long_lead_days": 56,
+ "packages": [
+  {
+   "package_id": "PKG-X-01",
+   "name": "Transformer",
+   "activity": "Substation energise",
+   "need_by": "2027-08-02",
+   "design_days": 14,
+   "submittal_days": 14,
+   "fabrication_days": 70,
+   "delivery_days": 21,
+   "float_days": 5,
+   "leads_confirmed": "no",
+   "lead_times_assumed": true
+  },
+  {
+   "package_id": "PKG-X-02",
+   "name": "Cable trays",
+   "activity": "Tray install",
+   "need_by": "2027-05-03",
+   "design_days": 0,
+   "submittal_days": 7,
+   "fabrication_days": 21,
+   "delivery_days": 7,
+   "float_days": 7,
+   "leads_confirmed": "yes"
+  },
+  {
+   "package_id": "PKG-X-03",
+   "name": "Pumps",
+   "activity": "Pump room fit-out",
+   "need_by": "2027-06-01",
+   "design_days": 7,
+   "submittal_days": 14,
+   "fabrication_days": 28,
+   "delivery_days": 7,
+   "float_days": 0,
+   "leads_confirmed": "no"
+  }
+ ]
+}

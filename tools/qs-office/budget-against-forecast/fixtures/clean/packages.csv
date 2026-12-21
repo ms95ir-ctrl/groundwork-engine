@@ -1,0 +1,2 @@
+package,description,budget_eur,committed_eur,invoiced_eur,qty_budget,qty_installed,unit,progress_basis
+P-EXC,Earthworks,85000.00,85000.00,42500.00,1200,600,m3,quantity

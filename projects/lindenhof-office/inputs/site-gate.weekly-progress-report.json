@@ -1,0 +1,98 @@
+{
+ "project": "Lindenhof Office Building",
+ "plan_csv": "period_start,period_end,activity,zone,planned_qty,unit\n2026-11-23,2026-11-27,Roofing and green roof,Envelope,420.0,m2\n2026-11-23,2026-11-27,Screed,Fit-out,1300.0,m2\n2026-11-23,2026-11-27,External works and landscaping,External,325.0,m2\n",
+ "dailies_csv": "date,signed,people,labour_h,plant_op_h,plant_idle_h,delay_h,delay_notes\n2026-11-23,yes,13,104,8,0,0,\"\"\n2026-11-24,yes,13,104,8,0,0,\"\"\n2026-11-25,yes,13,104,8,0,0,\"\"\n2026-11-26,no,13,104,8,0,0,\"\"\n2026-11-27,yes,13,104,6,2,2,\"Mini excavator idle 2 h rain\"\n",
+ "photos_csv": "date,photo_id,named_in,caption_as_filed\n2026-11-23,PHOTO-112301,DSR-2026-11-23,Roofing and green roof\n2026-11-23,PHOTO-112302,DSR-2026-11-23,Screed\n2026-11-24,PHOTO-112401,DSR-2026-11-24,Roofing and green roof\n2026-11-24,PHOTO-112402,DSR-2026-11-24,Screed\n2026-11-25,PHOTO-112501,DSR-2026-11-25,Roofing and green roof\n2026-11-25,PHOTO-112502,DSR-2026-11-25,Screed\n2026-11-26,PHOTO-112601,DSR-2026-11-26,Roofing and green roof\n2026-11-26,PHOTO-112602,DSR-2026-11-26,Screed\n2026-11-27,PHOTO-112701,DSR-2026-11-27,Roofing and green roof\n2026-11-27,PHOTO-112702,DSR-2026-11-27,Screed\n",
+ "quantities": [
+  {
+   "date": "2026-11-23",
+   "activity": "Roofing and green roof",
+   "qty": "84.0",
+   "unit": "m2"
+  },
+  {
+   "date": "2026-11-24",
+   "activity": "Roofing and green roof",
+   "qty": "84.0",
+   "unit": "m2"
+  },
+  {
+   "date": "2026-11-25",
+   "activity": "Roofing and green roof",
+   "qty": "84.0",
+   "unit": "m2"
+  },
+  {
+   "date": "2026-11-26",
+   "activity": "Roofing and green roof",
+   "qty": "84.0",
+   "unit": "m2"
+  },
+  {
+   "date": "2026-11-27",
+   "activity": "Roofing and green roof",
+   "qty": "63.0",
+   "unit": "m2"
+  },
+  {
+   "date": "2026-11-23",
+   "activity": "Screed",
+   "qty": "260.0",
+   "unit": "m2"
+  },
+  {
+   "date": "2026-11-24",
+   "activity": "Screed",
+   "qty": "260.0",
+   "unit": "m2"
+  },
+  {
+   "date": "2026-11-25",
+   "activity": "Screed",
+   "qty": "260.0",
+   "unit": "m2"
+  },
+  {
+   "date": "2026-11-26",
+   "activity": "Screed",
+   "qty": "260.0",
+   "unit": "m2"
+  },
+  {
+   "date": "2026-11-27",
+   "activity": "Screed",
+   "qty": "260.0",
+   "unit": "m2"
+  },
+  {
+   "date": "2026-11-23",
+   "activity": "External works and landscaping",
+   "qty": "65.0",
+   "unit": "m3"
+  },
+  {
+   "date": "2026-11-24",
+   "activity": "External works and landscaping",
+   "qty": "65.0",
+   "unit": "m2"
+  },
+  {
+   "date": "2026-11-25",
+   "activity": "External works and landscaping",
+   "qty": "65.0",
+   "unit": "m2"
+  },
+  {
+   "date": "2026-11-26",
+   "activity": "External works and landscaping",
+   "qty": "65.0",
+   "unit": "m2"
+  },
+  {
+   "date": "2026-11-27",
+   "activity": "External works and landscaping",
+   "qty": "48.8",
+   "unit": "m2"
+  }
+ ]
+}

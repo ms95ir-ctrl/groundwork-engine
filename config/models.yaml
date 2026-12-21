@@ -1,0 +1,15 @@
+# Model per department, LiteLLM OpenRouter ids (openrouter/<vendor>/<model>).
+# Ids checked 3 Dec 2026 against the public openrouter.ai model pages (no API calls).
+# Used only in live mode (GW_LIVE=1). Mock mode, the default, never calls a provider.
+# gemini-2.0-flash was skipped as a fallback: its page says it is deprecated.
+default: openrouter/openai/gpt-4o-mini
+fallback: openrouter/meta-llama/llama-3.3-70b-instruct
+departments:
+  planner: openrouter/openai/gpt-4o-mini
+  meeting-room: openrouter/openai/gpt-4o-mini
+  qs-office: openrouter/openai/gpt-4o-mini
+  buyer: openrouter/openai/gpt-4o-mini
+  contracts: openrouter/openai/gpt-4o-mini
+  site-gate: openrouter/openai/gpt-4o-mini
+  demo: openrouter/openai/gpt-4o-mini
+total_cap_usd: 10.0   # whole run, all tools, all days (owner brief 4 Dec); models/llm.py never goes above USD 10

@@ -1,0 +1,26 @@
+{
+  "_comment": "Synthetic site holiday / zero-headcount day. No crews, no plant. Figures, if any, are folded by calc.py.",
+  "project": "Kronenbach Culvert",
+  "work_date": "2027-06-24",
+  "notes": [
+    {
+      "id": "N-D24-01",
+      "sent": "2027-06-24 09:15",
+      "author": "Ines Krüger, Polierin, Bauhof Nord GmbH",
+      "party": "Bauhof Nord GmbH",
+      "zone": "Shaft 4",
+      "labour": [],
+      "plant": [],
+      "work": [],
+      "deliveries": [],
+      "delays": [],
+      "weather": null,
+      "safety": "Keine Verletzungen. Baustelle geschlossen.",
+      "instructions": [
+        "Site manager: record the employer-declared rest day."
+      ],
+      "photos": [],
+      "text": "24. Juni 2027. Baustellenruhe (betrieblicher Ruhetag auf Anordnung des Auftraggebers).\nKeine Kolonnen, keine Geräte, keine Lieferungen, keine Verzögerung.\nKeine Verletzungen."
+    }
+  ]
+}

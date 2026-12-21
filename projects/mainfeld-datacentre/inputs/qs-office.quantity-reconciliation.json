@@ -1,0 +1,170 @@
+{
+ "project": "Mainfeld Data Centre FRA-M1",
+ "bundle": {
+  "items": [
+   {
+    "item": "M003",
+    "description": "Site clearance and earthworks",
+    "unit": "m3",
+    "design_qty": "38000",
+    "bill_qty": "38000",
+    "installed_qty": "38000",
+    "status": "complete",
+    "method": "none"
+   },
+   {
+    "item": "M004",
+    "description": "Bored piles",
+    "unit": "nr",
+    "design_qty": "420",
+    "bill_qty": "420",
+    "installed_qty": "438",
+    "status": "complete",
+    "method": "none"
+   },
+   {
+    "item": "M005",
+    "description": "Ground beams and ground slab",
+    "unit": "m3",
+    "design_qty": "4200",
+    "bill_qty": "4200",
+    "installed_qty": "4200",
+    "status": "complete",
+    "method": "none"
+   },
+   {
+    "item": "M007",
+    "description": "Reinforcement to in-situ works",
+    "unit": "t",
+    "design_qty": "1300",
+    "bill_qty": "1300",
+    "installed_qty": "585",
+    "status": "in_progress",
+    "method": "none"
+   },
+   {
+    "item": "M008",
+    "description": "Roof and cladding",
+    "unit": "m2",
+    "design_qty": "9600",
+    "bill_qty": "9600",
+    "installed_qty": "0",
+    "status": "not_started",
+    "method": "none"
+   },
+   {
+    "item": "M009",
+    "description": "Internal walls and fire compartments",
+    "unit": "m2",
+    "design_qty": "11000",
+    "bill_qty": "11000",
+    "installed_qty": "0",
+    "status": "not_started",
+    "method": "none"
+   },
+   {
+    "item": "M010",
+    "description": "Data hall floors and finishes",
+    "unit": "m2",
+    "design_qty": "5600",
+    "bill_qty": "5600",
+    "installed_qty": "0",
+    "status": "not_started",
+    "method": "none"
+   },
+   {
+    "item": "M028",
+    "description": "Cable containment and trays",
+    "unit": "m",
+    "design_qty": "7100",
+    "bill_qty": "6200",
+    "installed_qty": "0",
+    "status": "not_started",
+    "method": "none"
+   },
+   {
+    "item": "M020",
+    "description": "HV substation 110/20 kV with 2 transformers, install",
+    "unit": "nr",
+    "design_qty": "2",
+    "bill_qty": "2",
+    "installed_qty": "0",
+    "status": "not_started",
+    "method": "none"
+   },
+   {
+    "item": "M024",
+    "description": "Standby generators 2.5 MVA",
+    "unit": "nr",
+    "design_qty": "6",
+    "bill_qty": "6",
+    "installed_qty": "6",
+    "status": "complete",
+    "method": "none"
+   },
+   {
+    "item": "M030",
+    "description": "Chillers",
+    "unit": "nr",
+    "design_qty": "4",
+    "bill_qty": "4",
+    "installed_qty": "0",
+    "status": "not_started",
+    "method": "none"
+   },
+   {
+    "item": "M031",
+    "description": "Computer-room air handlers",
+    "unit": "nr",
+    "design_qty": "48",
+    "bill_qty": "48",
+    "installed_qty": "0",
+    "status": "not_started",
+    "method": "none"
+   },
+   {
+    "item": "M033",
+    "description": "Dry coolers",
+    "unit": "nr",
+    "design_qty": "8",
+    "bill_qty": "8",
+    "installed_qty": "0",
+    "status": "not_started",
+    "method": "none"
+   },
+   {
+    "item": "M036",
+    "description": "Hot-aisle containment",
+    "unit": "nr",
+    "design_qty": "96",
+    "bill_qty": "96",
+    "installed_qty": "0",
+    "status": "not_started",
+    "method": "none"
+   },
+   {
+    "item": "M044",
+    "description": "Roads, parking and drainage",
+    "unit": "m2",
+    "design_qty": "5200",
+    "bill_qty": "5200",
+    "installed_qty": "0",
+    "status": "not_started",
+    "method": "none"
+   }
+  ],
+  "project": {
+   "project": "Mainfeld Data Centre FRA-M1 (fictional)",
+   "bands": {
+    "m": "0.005",
+    "m2": "0.005",
+    "m3": "0.005",
+    "t": "0.015",
+    "nr": "exact",
+    "wk": "exact"
+   },
+   "price_band": "0.10",
+   "price_band_label": "VOB/B § 2 (3) style price conversation, not a measurement verdict"
+  }
+ }
+}

@@ -1,0 +1,40 @@
+Procurement schedule — as of 2027-01-11 (Europe/Berlin)
+Rule: latest_on_site = need_by - float; latest_dispatch = latest_on_site - delivery;
+latest_fab_start = latest_dispatch - fabrication; order_by = latest_fab_start - submittal;
+design_release_by = order_by - design. Calendar days. No holiday calendar.
+Identity: design_release_by + all five legs = need_by, checked for every row.
+
+PKG-X-02  Cable trays
+  Activity / need-by: Tray install / 2027-05-03
+  Legs (days): design 0, submittal 7, fabrication 21, delivery 7, float 7  (chain 42)
+  Lead times: confirmed
+  design_release_by: 2027-03-22
+  order_by:          2027-03-22   (70 calendar days from as-of)
+  latest_fab_start:  2027-03-29
+  latest_dispatch:   2027-04-19
+  latest_on_site:    2027-04-26
+  Action for the lead: confirm the design release in March; order by 22 March 2027.
+
+PKG-X-03  Pumps
+  Activity / need-by: Pump room fit-out / 2027-06-01
+  Legs (days): design 7, submittal 14, fabrication 28, delivery 7, float 0  (chain 56, long-lead)
+  Lead times: assumed (not confirmed) — dates are provisional
+  design_release_by: 2027-04-06
+  order_by:          2027-04-13   (92 calendar days from as-of)
+  latest_fab_start:  2027-04-27
+  latest_dispatch:   2027-05-25
+  latest_on_site:    2027-06-01
+  Action for the lead: confirm the lead times before treating 2027-04-13 as a deadline.
+
+PKG-X-01  Transformer
+  Activity / need-by: Substation energise / 2027-08-02
+  Legs (days): design 14, submittal 14, fabrication 70, delivery 21, float 5  (chain 124, long-lead)
+  Lead times: assumed (not confirmed) — dates are provisional
+  design_release_by: 2027-03-31
+  order_by:          2027-04-14   (93 calendar days from as-of)
+  latest_fab_start:  2027-04-28
+  latest_dispatch:   2027-07-07
+  latest_on_site:    2027-07-28
+  Action for the lead: confirm the lead times before treating 2027-04-14 as a deadline.
+
+Look-ahead order: PKG-X-02 (order-by 2027-03-22), then PKG-X-03 (order-by 2027-04-13, provisional), then PKG-X-01 (order-by 2027-04-14, provisional).

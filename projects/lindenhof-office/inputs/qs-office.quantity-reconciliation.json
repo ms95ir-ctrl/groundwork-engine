@@ -1,0 +1,280 @@
+{
+ "project": "Lindenhof Office Building",
+ "bundle": {
+  "items": [
+   {
+    "item": "L005",
+    "description": "Bored pile retaining wall",
+    "unit": "m2",
+    "design_qty": "1900",
+    "bill_qty": "1900",
+    "installed_qty": "1900",
+    "status": "complete",
+    "method": "none"
+   },
+   {
+    "item": "L004",
+    "description": "Basement excavation",
+    "unit": "m3",
+    "design_qty": "14500",
+    "bill_qty": "14500",
+    "installed_qty": "14500",
+    "status": "complete",
+    "method": "none"
+   },
+   {
+    "item": "L006",
+    "description": "Raft foundation incl. formwork",
+    "unit": "m3",
+    "design_qty": "1650",
+    "bill_qty": "1650",
+    "installed_qty": "1650",
+    "status": "complete",
+    "method": "none"
+   },
+   {
+    "item": "L007",
+    "description": "Basement walls incl. formwork",
+    "unit": "m3",
+    "design_qty": "620",
+    "bill_qty": "620",
+    "installed_qty": "620",
+    "status": "complete",
+    "method": "none"
+   },
+   {
+    "item": "L009",
+    "description": "Reinforcement, supply and fix",
+    "unit": "t",
+    "design_qty": "1420",
+    "bill_qty": "1420",
+    "installed_qty": "1420",
+    "status": "complete",
+    "method": "none"
+   },
+   {
+    "item": "L010",
+    "description": "Ground floor slab and columns",
+    "unit": "m3",
+    "design_qty": "540",
+    "bill_qty": "540",
+    "installed_qty": "540",
+    "status": "complete",
+    "method": "none"
+   },
+   {
+    "item": "L011",
+    "description": "Frame levels 1-2",
+    "unit": "m3",
+    "design_qty": "1050",
+    "bill_qty": "1050",
+    "installed_qty": "1050",
+    "status": "complete",
+    "method": "none"
+   },
+   {
+    "item": "L012",
+    "description": "Frame levels 3-4",
+    "unit": "m3",
+    "design_qty": "1050",
+    "bill_qty": "1050",
+    "installed_qty": "1050",
+    "status": "complete",
+    "method": "none"
+   },
+   {
+    "item": "L013",
+    "description": "Frame levels 5-6",
+    "unit": "m3",
+    "design_qty": "1050",
+    "bill_qty": "1050",
+    "installed_qty": "1050",
+    "status": "complete",
+    "method": "none"
+   },
+   {
+    "item": "L014",
+    "description": "Roof slab and plant deck",
+    "unit": "m3",
+    "design_qty": "380",
+    "bill_qty": "380",
+    "installed_qty": "380",
+    "status": "complete",
+    "method": "none"
+   },
+   {
+    "item": "L020",
+    "description": "Unitised facade north and east, supply and install",
+    "unit": "m2",
+    "design_qty": "3300",
+    "bill_qty": "3300",
+    "installed_qty": "3300",
+    "status": "complete",
+    "method": "none"
+   },
+   {
+    "item": "L021",
+    "description": "Unitised facade south and west, supply and install",
+    "unit": "m2",
+    "design_qty": "3300",
+    "bill_qty": "3300",
+    "installed_qty": "3300",
+    "status": "complete",
+    "method": "none"
+   },
+   {
+    "item": "L022",
+    "description": "Roofing and green roof",
+    "unit": "m2",
+    "design_qty": "2100",
+    "bill_qty": "2100",
+    "installed_qty": "504",
+    "status": "in_progress",
+    "method": "none"
+   },
+   {
+    "item": "L030",
+    "description": "HVAC first fix",
+    "unit": "m2",
+    "design_qty": "13100",
+    "bill_qty": "12000",
+    "installed_qty": "12000",
+    "status": "complete",
+    "method": "none"
+   },
+   {
+    "item": "L031",
+    "description": "Electrical first fix",
+    "unit": "m2",
+    "design_qty": "12000",
+    "bill_qty": "12000",
+    "installed_qty": "12000",
+    "status": "complete",
+    "method": "none"
+   },
+   {
+    "item": "L032",
+    "description": "Plumbing and sprinklers",
+    "unit": "m2",
+    "design_qty": "12950",
+    "bill_qty": "12000",
+    "installed_qty": "12000",
+    "status": "complete",
+    "method": "none"
+   },
+   {
+    "item": "L033",
+    "description": "Lifts, supply and install",
+    "unit": "nr",
+    "design_qty": "4",
+    "bill_qty": "4",
+    "installed_qty": "4",
+    "status": "complete",
+    "method": "none"
+   },
+   {
+    "item": "L035",
+    "description": "HVAC second fix and plant",
+    "unit": "m2",
+    "design_qty": "12000",
+    "bill_qty": "12000",
+    "installed_qty": "0",
+    "status": "not_started",
+    "method": "none"
+   },
+   {
+    "item": "L036",
+    "description": "Electrical second fix and lighting",
+    "unit": "m2",
+    "design_qty": "12000",
+    "bill_qty": "12000",
+    "installed_qty": "0",
+    "status": "not_started",
+    "method": "none"
+   },
+   {
+    "item": "L041",
+    "description": "Screed",
+    "unit": "m2",
+    "design_qty": "10400",
+    "bill_qty": "10400",
+    "installed_qty": "10400",
+    "status": "complete",
+    "method": "none"
+   },
+   {
+    "item": "L040",
+    "description": "Drywall partitions",
+    "unit": "m2",
+    "design_qty": "9800",
+    "bill_qty": "9800",
+    "installed_qty": "196",
+    "status": "in_progress",
+    "method": "none"
+   },
+   {
+    "item": "L042",
+    "description": "Raised access floor",
+    "unit": "m2",
+    "design_qty": "7800",
+    "bill_qty": "7800",
+    "installed_qty": "156",
+    "status": "in_progress",
+    "method": "none"
+   },
+   {
+    "item": "L043",
+    "description": "Suspended ceilings",
+    "unit": "m2",
+    "design_qty": "8900",
+    "bill_qty": "8900",
+    "installed_qty": "0",
+    "status": "not_started",
+    "method": "none"
+   },
+   {
+    "item": "L045",
+    "description": "Floor finishes",
+    "unit": "m2",
+    "design_qty": "10400",
+    "bill_qty": "10400",
+    "installed_qty": "0",
+    "status": "not_started",
+    "method": "none"
+   },
+   {
+    "item": "L046",
+    "description": "Painting",
+    "unit": "m2",
+    "design_qty": "21000",
+    "bill_qty": "21000",
+    "installed_qty": "0",
+    "status": "not_started",
+    "method": "none"
+   },
+   {
+    "item": "L050",
+    "description": "External works and landscaping",
+    "unit": "m2",
+    "design_qty": "2600",
+    "bill_qty": "2600",
+    "installed_qty": "728",
+    "status": "in_progress",
+    "method": "none"
+   }
+  ],
+  "project": {
+   "project": "Lindenhof Office Building (fictional)",
+   "bands": {
+    "m": "0.005",
+    "m2": "0.005",
+    "m3": "0.005",
+    "t": "0.015",
+    "nr": "exact",
+    "wk": "exact"
+   },
+   "price_band": "0.10",
+   "price_band_label": "VOB/B § 2 (3) style price conversation, not a measurement verdict"
+  }
+ }
+}

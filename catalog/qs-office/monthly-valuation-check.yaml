@@ -1,0 +1,48 @@
+id: qs-office.monthly-valuation-check
+name: Monthly valuation check
+department: qs-office
+starred: true
+status: live   # derived by scripts/derive_status.py; vocabulary there
+signoff_by: Quantity surveyor (the QS recommends; the Engineer certifies)
+spec: specs/qs-office/monthly-valuation-check.md
+sources_note: Legal, fee and standards content is a researched summary with sources, not law. JCT and NEC4 contract texts were not bought; VOB/B read from public pages only.
+summary: >
+  Checks a contractor's interim payment application against measured quantities and rates.
+  Code computes every line value, the heads, retention, net and the recommended amount due.
+inputs:
+  - {id: works, file: works.csv, desc: "Bill rates and quantities: bill, previous, claimed and measured quantity per item"}
+  - {id: variations, file: variations.csv, desc: "Instructed variations only, with agreed rate or lump"}
+  - {id: materials, file: materials.csv, desc: "Materials on site, current stock (replaces previous stock)"}
+  - {id: project, file: project.json, desc: "Project rules as data: retention rate, currency, valuation date, application and certificate numbers"}
+outputs:
+  - Draft valuation record (line schedules, four heads, retention, previous certified net, recommended amount due, claimed comparison, formula per figure)
+  - Findings (quantity differences, unmatched or unsupported lines)
+steps:
+  - {id: get-data, title: Get data, kind: agent}
+  - {id: normalise, title: Normalise, kind: code}
+  - {id: study, title: Study, kind: agent}
+  - {id: calculate, title: Calculate in code, kind: code}
+  - {id: check, title: Check, kind: code}
+  - {id: summary, title: Draft summary for the QS, kind: agent}
+  - {id: produce-output, title: Produce output, kind: code}
+  - {id: signoff, title: QS sign-off, kind: human, options: [Accept, Amend quantity, Reject line, Send back]}
+  - {id: record, title: Record the decision, kind: code}
+demo:
+  project: SYN-Willow Reach Outfall (synthetic; employer and contractor fictional)
+  expected:
+    claimed_amount_due_cents: 5989275
+    recommended_amount_due_cents: 5526530
+    difference_cents: 462745
+    mos_1_recommended_cents: 742500
+display: Display is a Studio step on Platform's artifact; not built here.
+assumptions:
+  - "ASSUMPTION: the spec's 'Display' step belongs to Studio and is not a tool step."
+  - "ASSUMPTION: the 'Get data' and 'Study' agent steps return narrative text only (the contract lets agent steps return a str); the data bundle itself is loaded by code from ctx.input or the fixtures, so no model ever produces a figure."
+  - "ASSUMPTION: 'Check, then agent' is split into a code step (check) and an agent step (summary) so the sign-off screen shows the check result first and the drafted wording second."
+  - "ASSUMPTION: each line value is round-half-up(quantity × rate) to whole cents, then summed; retention is round-half-up(rate × gross) to cents, as in the spec's compute.py."
+  - "ASSUMPTION: the spec's 'amend quantity' and 'reject line' options are recorded as the QS's choice with the status needs_rework; the demo does not re-run the calculation with amended quantities (the spec does not define the amendment input)."
+  - "ASSUMPTION: variations are valued as quantity × agreed rate; a lump sum is a rate with quantity 1 (VO-03). Only rows in the instructed register file are valued."
+  - "ASSUMPTION: title or security for materials on site is assumed satisfied and is never checked by code (spec project rule); flagged to the QS as an info finding."
+  - "ASSUMPTION: retention rate and the inclusion of materials on site in gross are project data in project.json (spec open questions 1-2 are still open for the owner)."
+  - "ASSUMPTION: demo mode only. Agent wording comes from the engine LiteLLM mock; a draft containing a figure not in the data it was given or the code result is replaced by code-built wording and raises a high finding."
+left_for_another_seat: "Brief 5 / 8.4 'run once with a real model, cost logged' is not done here: the owner's guardrails forbid model API calls for this seat."

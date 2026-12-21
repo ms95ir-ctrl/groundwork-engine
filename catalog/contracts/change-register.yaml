@@ -1,0 +1,70 @@
+id: contracts.change-register
+name: Change register
+purpose: "Every potential change is logged from the incoming file, a first cost and time estimate is worked out where the numbers exist, and a human decides what to pursue."
+department: contracts
+department_name: Contracts
+starred: false
+signoff_by: Commercial manager
+signoff:
+  by: Commercial manager
+  options: [pursue, do_not_pursue, need_more_information]
+demo_answers: {decision: need_more_information}  # spec: specs/contracts/change-register.md:123 — commercial manager has not yet decided; need_more_information is the existing option that defers rather than pursue or do_not_pursue
+status: live   # derived by scripts/derive_status.py; vocabulary there
+spec: specs/contracts/change-register.md   # Consultant's name-scanned copy (3 Dec). Numbers checked equal to the 11 Nov seat copy.
+source_pr: 61
+inputs:
+  - {id: correspondence, kind: files, desc: "New letters, instructions and minutes (synthetic text files)"}
+  - {id: register, kind: json, desc: "Current register rows (may be empty)"}
+  - {id: rates, kind: csv, desc: "rates.csv: item_code, description, unit, rate_eur"}
+  - {id: productivity, kind: csv, desc: "productivity.csv: item_code, unit, units_per_working_day"}
+  - {id: desk_date, kind: date, desc: "Desk date (ISO) and timezone, fixed for replay"}
+outputs:
+  - {id: register_extract, kind: table+json, desc: "Register extract: coded amount, coded duration or 'not calculated' reason, status"}
+  - {id: check_log, kind: json, desc: "Arithmetic replay, unit mismatches, duplicate sources, rows not calculated"}
+  - {id: estimate_sheets, kind: text, desc: "One-page estimate sheet per estimate_ready row"}
+  - {id: findings, kind: findings}
+steps:
+  - {id: get_data,      title: "Get data",              kind: agent, prompt: gather}
+  - {id: normalise,     title: "Normalise",             kind: agent, prompt: normalise, note: "code validates dates, units, money"}
+  - {id: study,         title: "Study",                 kind: agent, prompt: study}
+  - {id: calculate,     title: "Calculate in code",     kind: code,  calc: calc.calculate_register}
+    # joins on code-derived change_ids; a model 'not given' or colliding id is replaced in code
+  - {id: check,         title: "Check",                 kind: code,  calc: calc.check_register, note: "then the agent may add a question, never a number"}
+  - {id: produce,       title: "Produce output",        kind: agent, prompt: narrative, note: "code locks figures; figure check on the draft"}
+  - {id: decision,      title: "Commercial manager decision", kind: human, options: [pursue, do_not_pursue, need_more_information]}
+statuses: [potential, logged, estimate_incomplete, estimate_ready, pending_decision, pursue, do_not_pursue, superseded]
+demo:
+  desk_date: "2026-03-20"
+  timezone: Europe/Berlin
+  expected: {CR-001: {amount_eur: "34,000.00", duration_wd: "5.00"}, CR-002: {amount_eur: "7,500.00", duration_wd: "3.00"}, CR-003: "not calculated", total_eur: "41,500.00"}
+legal_content: >-
+  Contract, fee and method content is a researched summary of public sources, not law and not
+  a determination on any real contract. The paid NEC4, FIDIC, JCT and VOB/B (Beuth/DIN) texts
+  and AACE 29R-03 were not bought.
+fictional_data: >-
+  Demo project WB-CUL-01 Willow Brook Culvert, employer Riverside Lab Authority, contractor
+  Northspan Civil Ltd. All fictional. No real client data.
+example_dates: >-
+  Demo dates (March 2026 and June 2026) are example dates and are labelled so in every output.
+assumptions:
+  - "ASSUMPTION: amount = quantity x rate and duration = quantity / productivity are rounded half-up to 2 decimals. The spec says 'rounded only by an authored rounding rule' and authors none; the demo values are exact at 2 decimals."
+  - "ASSUMPTION: change_id is assigned in code (CR-001, CR-002, …) when the model omits it, writes 'not given', or writes an id that collides or does not match a normalised entry. Calculate joins on the code-derived id. A number word is not turned into digits."
+  - "ASSUMPTION: a row is estimate_ready only when BOTH amount and duration are calculated; otherwise estimate_incomplete. The spec demo only shows both-or-neither rows."
+  - "ASSUMPTION: a unit mismatch between quantity unit and rate/productivity unit makes that figure 'not calculated' (no conversion by guess)."
+  - "ASSUMPTION: the engine never sets pursue / do_not_pursue itself; rows leave the decision step as pending_decision until the commercial manager answers."
+  - "ASSUMPTION: Display (spec step 7, Studio) is the war-room UI, so it is not a step in tool.py."
+  - "ASSUMPTION: open question 2 (currency): EUR is taken from the rates file column name rate_eur; no conversion is ever made."
+  - "ASSUMPTION: the spec header is 'Register extract at desk date <date> (<tz>):' followed directly by the table. The disclaimer, the example-dates label and the Calculator id are printed after the header line and before the table, so the spec header line stays verbatim."
+  - "ASSUMPTION: the spec shows no 'CR-003: not calculated' workings line, only 'CR-003 is excluded from the total.'; we print exactly that (is/are by count)."
+findings_rules:
+  - {severity: medium, when: "a row is not calculated", title: "Change row has no coded estimate"}
+  - {severity: info,   when: "a row is estimate_ready", title: "Row ready for pursue / do-not-pursue decision"}
+  - {severity: low,    when: "duplicate source id on two rows or unit mismatch", title: "Register check"}
+  - {code: CR-NO-INSTRUCTION, severity: medium, when: "no source of the change is an instruction (only minutes, letters or sources not provided)", title: "Change has no instruction on file"}
+  - {code: CR-NO-CLAUSE, severity: low, when: "no contract clause is written in the source for the change", title: "Change has no contract clause reference"}
+  - {code: CR-DUPLICATE-ENTRY, severity: medium, when: "two rows have the same description, or the same item, quantity and unit", title: "Possible duplicate change entry"}
+  - {code: CR-AGED-UNDECIDED, severity: medium, when: "the earliest source of a change is more than 28 calendar days before the desk date (lab threshold, ASSUMPTION)", title: "Change logged more than 28 days before the desk date"}
+  - {code: CR-SOURCE-AFTER-DESK, severity: high, when: "a source date is after the desk date", title: "Change source is dated after the desk date"}
+  - {code: CR-SOURCE-DATE-INVALID, severity: low, when: "a source date is missing or not an ISO date", title: "Change source date is missing or not a valid date"}
+  - {code: CR-QUANTITY-NOT-POSITIVE, severity: medium, when: "a quantity is zero or negative", title: "Change quantity is zero or negative"}
+disclaimer: "Aid for the commercial manager. Not a legal determination, not an agreement of a change, not a notice."

@@ -1,0 +1,73 @@
+id: contracts.delay-claim-build-up
+name: Delay claim build-up
+purpose: "For one delay event, the file is gathered (programme, site records, letters), time and cost are computed in code from those inputs, and a human reviews the case before anyone sends it."
+department: contracts
+department_name: Contracts
+starred: false
+signoff_by: Claims lead
+signoff:
+  by: Claims lead
+  options: [ready_to_issue, needs_more_records, do_not_issue]
+demo_answers: {review: needs_more_records}  # spec: specs/contracts/delay-claim-build-up.md:157-159 — coded result is for the claims lead's review, not for issue
+status: live   # derived by scripts/derive_status.py; vocabulary there
+spec: specs/contracts/delay-claim-build-up.md   # Consultant's name-scanned copy (3 Dec). Numbers checked equal to the 11 Nov seat copy.
+source_pr: 63
+inputs:
+  - {id: event, kind: json, desc: "One delay event: withholds_activity, window_start, window_finish, unit, stated_in"}
+  - {id: programme, kind: csv, desc: "Accepted programme snapshot: activity_id, name, duration_wd, planned_start, planned_finish, predecessor"}
+  - {id: cost_rates, kind: csv, desc: "item, unit, rate_eur, source"}
+  - {id: site_records, kind: csv, desc: "date, resource, status (standing resource days)"}
+  - {id: calendar, kind: pack, desc: "lab-weekdays-no-holidays-v1"}
+  - {id: method, kind: pack, desc: "TIA-single-event-lab-v1"}
+  - {id: desk_date, kind: date, desc: "Desk date (ISO) and timezone, fixed for replay"}
+outputs:
+  - {id: completeness, kind: table}
+  - {id: time_impact, kind: table+json, desc: "Planned vs impacted dates, EOT in working days, calendar span labelled as span"}
+  - {id: cost_sheet, kind: table+json}
+  - {id: draft_case_header, kind: text}
+  - {id: findings, kind: findings}
+steps:
+  - {id: get_data,  title: "Get data",          kind: agent, prompt: gather}
+  - {id: normalise, title: "Normalise",         kind: agent, prompt: normalise}
+  - {id: study,     title: "Study",             kind: agent, prompt: study}
+  - {id: calculate, title: "Calculate in code", kind: code,  calc: calc.calculate_case}
+  - {id: check,     title: "Check",             kind: code,  calc: calc.check_case}
+  - {id: produce,   title: "Produce output",    kind: agent, prompt: draft_case}
+  - {id: review,    title: "Claims lead review", kind: human, options: [ready_to_issue, needs_more_records, do_not_issue]}
+demo:
+  desk_date: "2026-06-15"
+  timezone: Europe/Berlin
+  calculator_version: delay-case-lab-0.1
+  expected: {planned_completion: "2026-07-03", impacted_completion: "2026-07-17", eot_working_days: 10, calendar_span_days: 14, prelims_eur: "11,500.00", crane_eur: "3,600.00", total_eur: "15,100.00"}
+legal_content: >-
+  Contract, fee and method content is a researched summary of public sources, not law and not
+  a determination on any real contract. The paid NEC4, FIDIC, JCT and VOB/B (Beuth/DIN) texts
+  and AACE 29R-03 were not bought.
+fictional_data: >-
+  Demo project WB-CUL-01 Willow Brook Culvert, employer Riverside Lab Authority, contractor
+  Northspan Civil Ltd. All fictional. No real client data.
+example_dates: >-
+  Demo dates (March 2026 and June 2026) are example dates and are labelled so in every output.
+legal_sources:
+  - "SCL Delay and Disruption Protocol, 2nd ed. (Feb 2017), guidance only: https://www.scl.org.uk/resources/delay-disruption-protocol ; https://www.scl.org.uk/sites/default/files/documents/SCL_Delay_Protocol_2nd_Edition_Final.pdf"
+  - "AACE 29R-03 was not bought and is not applied or labelled here."
+assumptions:
+  - "ASSUMPTION: the impacted start of the withheld activity is the first working day after window_finish, applied only when the activity's planned start lies inside the event window. If it does not, the impact is 'not calculated' (spec: single event, activity withheld at its start)."
+  - "ASSUMPTION: successors start on the first working day after the latest predecessor finish (finish-to-start, no lags). The baseline is replayed from the programme logic and must equal the planned dates, otherwise the case is 'not calculated'."
+  - "ASSUMPTION: completion is the latest finish of all activities."
+  - "ASSUMPTION: standing-resource days count records whose status starts with 'standing', fall on a working day of the lab calendar, and lie inside the event window; each needs a rate in cost-rates.csv matched by resource name (item starts with the resource name, e.g. '80t crane standing')."
+  - "ASSUMPTION: EOT is a count of working days after planned completion through new completion, in the authored unit; the calendar span (14 days in the demo) is shown labelled 'span' and never as a second EOT."
+  - "ASSUMPTION: concurrency is always 'not assessed' in this pack; disruption is 'not calculated' without productivity records; head-office overhead is 'not calculated' without a rate."
+  - "ASSUMPTION: a formal notice is shown as 'drafted, not sent' (superseded by the completeness-row wording below) when the input says so; the build-up never treats a draft as a sent notice."
+  - "ASSUMPTION: the spec sentence '4 June is a Thursday and is a working day in this lab calendar' is generated from a calendar_notes input (case-input.json, calendar_notes: [2026-06-04]) naming the date, because the spec does not say where the date comes from. The weekday is computed, never typed."
+  - "ASSUMPTION: the completeness row 'Notice actually sent' uses the spec wording 'not assessed as a legal step; the notice workflow shows a draft only' (the spec's own 'Open points' prose says drafted, not sent; the Exact output is followed)."
+  - "ASSUMPTION: cost lines without a quantity use the spec cells: Qty '—', Rate 'not in file' (head office) or 'no records' (disruption), Amount 'not calculated'."
+  - "ASSUMPTION: our render adds one line the spec does not show, 'EOT: 10 working days. Calendar span: 14 days (calendar span, not a second EOT).' under the time-impact table; the spec shows the same facts only in the workings. Kept as an extra line."
+  - "ASSUMPTION: a weak record (Check step: the agent may flag a weak record, not change a number) is a cost line that is not calculated because a quantity or rate is missing from the file. The check step raises a Medium finding titled Weak record and leaves every coded number unchanged."
+disclaimer: "Not an expert determination and not a legal finding of entitlement. Coded result for the claims lead's review, not for issue."
+findings_rules:
+  - {severity: medium, when: "a cost line is not calculated because a quantity or rate is missing", title: "Weak record"}
+  - {code: DC-STANDING-OUTSIDE-WINDOW, severity: medium, when: "a standing-plant record is outside the event window or on a non-working day", title: "Standing-plant record is outside the event window"}
+  - {code: DC-COST-WITHOUT-EOT, severity: medium, when: "EOT is 0 working days but a cost line has an amount", title: "Cost lines are calculated but the event moves no completion date"}
+  - {code: DC-CONCURRENT-WORK-IN-WINDOW, severity: medium, when: "an unchanged activity is scheduled in the event window (concurrency is flagged, not assessed)", title: "Other work was scheduled in the event window"}
+  - {code: DC-NOTICE-NOT-SENT-AGED, severity: medium, when: "the notice is not recorded as sent and the earliest source is more than 28 calendar days before the desk date (lab threshold, ASSUMPTION)", title: "Notice is not recorded as sent more than 28 days after the earliest source"}

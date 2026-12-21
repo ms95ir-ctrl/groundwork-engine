@@ -1,0 +1,1 @@
+monthly.duration_grew PASS: A002 grows 8 to 9 working days (+1), which is not more than the default 1.

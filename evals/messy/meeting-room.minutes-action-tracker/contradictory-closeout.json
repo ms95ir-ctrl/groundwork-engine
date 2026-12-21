@@ -1,0 +1,24 @@
+{
+  "project": "Cedar Marsh Outfall (CM-OUT-02), fictional",
+  "as_of": "2026-12-15",
+  "minutes": {
+    "id": "CMF-MOM-7703",
+    "date": "2026-11-03",
+    "chair": "Lena Vogt",
+    "text": "Progress meeting 77, Cedar Marsh Outfall (CM-OUT-02), chair Lena Vogt, Lakeside Lab Authority.\nAction 12.1 \u2014 Westfield Civil Ltd to issue the east outfall as-built drawing by 2026-11-20.\nAction 12.2 \u2014 The Engineer to confirm the invert level at manhole CM-MH-14 by 2026-11-27."
+  },
+  "documents": [
+    {
+      "id": "CMF-EML-4410",
+      "date": "2026-11-18",
+      "kind": "email",
+      "text": "Westfield Civil Ltd issued the east outfall as-built drawing today, reference CMF-EML-4410, in response to Action 12.1."
+    },
+    {
+      "id": "CMF-LET-2201",
+      "date": "2026-11-22",
+      "kind": "letter",
+      "text": "Lakeside Lab Authority: the east outfall as-built drawing has not been issued and remains outstanding. This letter CMF-LET-2201 contradicts any claim that Action 12.1 is complete."
+    }
+  ]
+}

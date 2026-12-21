@@ -1,0 +1,9 @@
+{
+  "_comment": "E2 pack for SYN-Mill Pond Culvert; ids N-MP-E2-*, DN-MP-2241, PHOTO-MP-0801 — case 4 near-empty pack for SYN-Mill Pond Culvert 2027-09-08; no notes, no headcount rows",
+  "extracted": {
+    "project": "SYN-Mill Pond Culvert (synthetic)",
+    "work_date": "2027-09-08",
+    "notes": []
+  },
+  "headcount_csv": "date,party,trade,headcount,hours_each\n"
+}

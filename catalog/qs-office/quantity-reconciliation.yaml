@@ -1,0 +1,39 @@
+id: qs-office.quantity-reconciliation
+name: Quantity reconciliation
+department: qs-office
+starred: false
+status: live   # derived by scripts/derive_status.py; vocabulary there
+signoff_by: Quantity surveyor
+spec: specs/qs-office/quantity-reconciliation.md
+sources_note: Researched summary, not a standard. NRM2, CESMM and paid VOB/C ATV texts were not bought, so no measurement rule is applied and every row prints method none. The 10% band is a VOB/B § 2 (3) style price conversation, not a measurement verdict.
+summary: >
+  Compares design, bill and installed quantities per bill item with the project's tolerance bands.
+  In-progress and not-started items show remaining work, not a tolerance verdict.
+inputs:
+  - {id: items, file: items.csv, desc: "Design, bill and installed quantity, unit, status and method per item (empty cell = missing, not zero)"}
+  - {id: project, file: project.json, desc: "Tolerance bands per unit (0.5% m, m2, m3; 1.5% t; exact nr), price band"}
+outputs:
+  - Draft compare record (per item and pair: difference, percent, band, verdict, cause, method, price-band flag, needs-decision mark)
+  - Findings (rows that need a surveyor decision)
+steps:
+  - {id: get-data, title: Get data, kind: agent}
+  - {id: normalise, title: Normalise, kind: code}
+  - {id: study, title: Study, kind: agent}
+  - {id: calculate, title: Calculate in code, kind: code}
+  - {id: check, title: Check, kind: code}
+  - {id: summary, title: Draft summary for the QS, kind: agent}
+  - {id: produce-output, title: Produce output, kind: code}
+  - {id: signoff, title: QS sign-off, kind: human, options: [Accept within-band rows, Annotate row, Send back]}
+  - {id: record, title: Record the decision, kind: code}
+demo:
+  project: SYN-Willow Reach Outfall (synthetic)
+  expected: {rows: 9, needs_decision: [1.1.10, 3.1.10, 3.2.05, 4.1.10, 4.2.05], method: none on every row}
+assumptions:
+  - "ASSUMPTION: Display is a Studio step; not a tool step."
+  - "ASSUMPTION: agent steps return narrative text only; the bundle is loaded by code from ctx.input or fixtures."
+  - "ASSUMPTION: the price-band flag (|diff| / second > 10%) is set on completed items for pairs against the bill (design_vs_bill and installed_vs_bill) only. The spec text says completed items and its table flags 1.1.10 design vs bill; compute.py also printed YES for 4.2.05 installed vs design (not complete), which this tool does not flag."
+  - "ASSUMPTION: for installed pairs, a missing reference quantity wins over status (4.2.05 installed vs bill is extra_element, 4.1.10 installed vs design is no_data); otherwise in_progress / not_started status is the verdict, as in the spec's table."
+  - "ASSUMPTION: a completed item with no installed quantity is outside_tolerance with cause unexplained (the spec lists it as a Study issue but gives no verdict)."
+  - "ASSUMPTION: a zero second quantity refuses the percent and counts as outside_tolerance if the difference is not zero."
+  - "ASSUMPTION: 'accept within-band rows' is the sign-off choice; code never decides which difference matters."
+left_for_another_seat: "Real-model run (brief 5) not done: owner guardrails forbid model API calls for this seat."

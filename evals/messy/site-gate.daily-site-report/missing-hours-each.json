@@ -1,0 +1,59 @@
+{
+  "_comment": "E2 pack for SYN-Mill Pond Culvert; ids N-MP-E2-*, DN-MP-2241, PHOTO-MP-0801 — case 1 missing hours_each on N-MP-E2-01",
+  "extracted": {
+    "project": "SYN-Mill Pond Culvert (synthetic)",
+    "work_date": "2027-09-08",
+    "notes": [
+      {
+        "id": "N-MP-E2-01",
+        "sent": "2027-09-08 16:40",
+        "author": "K. Dunlin, shift lead, Moss Bank Civil GmbH",
+        "party": "Moss Bank Civil GmbH",
+        "zone": "Outfall bay",
+        "labour": [
+          {
+            "trade": "Culvert gang",
+            "people": "4",
+            "activity": "Bedding to the outfall"
+          }
+        ],
+        "plant": [
+          {
+            "plant": "Mini excavator",
+            "operating_h": "8",
+            "idle_h": "0",
+            "idle_reason": ""
+          }
+        ],
+        "work": [
+          {
+            "activity": "Bedding to the outfall",
+            "qty_raw": "18,5",
+            "unit": "m3"
+          }
+        ],
+        "deliveries": [],
+        "delays": [],
+        "weather": {
+          "place": "Mill Pond compound station",
+          "time": "14:00",
+          "sky": "cloudy",
+          "temp_raw": "19",
+          "unit": "°C",
+          "source": "labelled logger, logged by the clerk on 2027-09-08",
+          "labelled": true
+        },
+        "safety": "Toolbox 06:30, no injuries",
+        "instructions": [],
+        "photos": [
+          {
+            "id": "PHOTO-MP-0801",
+            "caption": "bedding before the next lift"
+          }
+        ],
+        "text": "8 Sept 2027, outfall bay, SYN-Mill Pond Culvert. Culvert gang 4 people on bedding (hours each not written). Foto PHOTO-MP-0801. Note N-MP-E2-01."
+      }
+    ]
+  },
+  "headcount_csv": "date,party,trade,headcount,hours_each\n2027-09-08,Moss Bank Civil GmbH,Culvert gang,4,8"
+}

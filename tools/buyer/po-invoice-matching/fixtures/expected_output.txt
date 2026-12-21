@@ -1,0 +1,32 @@
+Three-way match report — PO-1042 BetonNord GmbH
+Tolerance: unit price must match the PO within EUR 0.01. Payable quantity is the minimum of invoiced, remaining received and remaining ordered. Matched amounts are at PO rates.
+
+INV-9001  2026-10-22  billed 3,362.50  matched 3,362.50  recommend pay 3,362.50  flags: none
+  L1  inv 25 m3 x 128.00 = 3,200.00  received 40  prior claimed 0  payable 25  matched 3,200.00
+  L3  inv 25 m3 x 6.50 = 162.50      received 40  prior claimed 0  payable 25  matched 162.50
+  Action: approve payment of the invoice total (three-way match).
+
+INV-9001  2026-10-23  billed 3,362.50  matched 0.00  recommend pay 0.00  flags: duplicate-invoice
+  Action: hold — duplicate invoice number for this supplier. Claimed quantities are unchanged.
+
+INV-9002  2026-10-30  billed 2,917.50  matched 2,867.50  recommend pay 0.00  flags: price
+  L1  inv 15 m3 x 128.00 = 1,920.00  received 40  prior claimed 25  payable 15  matched 1,920.00
+  L2  inv 1 ls x 900.00 = 900.00     received 1   prior claimed 0   payable 1  matched 850.00
+      price variance +50.00 against PO rate 850.00
+  L3  inv 15 m3 x 6.50 = 97.50       received 40  prior claimed 25  payable 15  matched 97.50
+  Action: hold — price flag on L2. Accounts may release 2,867.50 at PO rates, or reject the line, after checking the invoice.
+
+INV-9003  2026-11-02  billed 80.00  matched 0.00  recommend pay 0.00  flags: quantity, missing-delivery
+  L4  inv 20 L x 4.00 = 80.00  received 0  prior claimed 0  payable 0  matched 0.00
+  Action: hold — no delivery note for curing compound. Pay nothing until a receipt is posted and the row is re-run.
+
+INV-9004  2026-11-03  billed 640.00  matched 0.00  recommend pay 0.00  flags: quantity
+  L1  inv 5 m3 x 128.00 = 640.00  received 40  prior claimed 40  payable 0  matched 0.00
+  Action: hold residual / pay matched quantity at PO rates only (here 0.00). L1 is already fully received and fully claimed on earlier invoices.
+
+PO residual after this pack
+  L1  ordered 40  received 40  claimed 45  (over-claimed by 5 on INV-9004)
+  L2  ordered 1   received 1   claimed 1   (held with INV-9002 because of the price flag)
+  L3  ordered 40  received 40  claimed 40
+  L4  ordered 20  received 0   claimed 20  (held: missing delivery)
+Total recommended payable: 3,362.50

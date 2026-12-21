@@ -1,0 +1,7 @@
+Source: Kronenbach compound station (labelled logger),
+        logged by site clerk A. Keller
+Time of reading: 2027-06-21 11:30
+Sky: rain
+Temperature: 16.5 °C
+Note: station reading at the Shaft 4 compound only.
+      Work stopped at 12:00 because of rain. Synthetic.

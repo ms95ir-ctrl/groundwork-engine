@@ -1,0 +1,71 @@
+{
+ "as_of": "2027-02-01",
+ "po": {
+  "po": "PO-2213",
+  "supplier": "Daemmstoff Test GmbH",
+  "currency": "EUR",
+  "price_tolerance": "0.01",
+  "lines": [
+   {
+    "line": "L1",
+    "description": "Insulation boards",
+    "unit": "m2",
+    "qty": "500",
+    "rate": "14.00"
+   },
+   {
+    "line": "L2",
+    "description": "Fixings",
+    "unit": "box",
+    "qty": "50",
+    "rate": "9.00"
+   }
+  ]
+ },
+ "delivery_notes": [
+  {
+   "dn": "DN-A1",
+   "date": "2027-01-15",
+   "line": "L1",
+   "qty": "520"
+  },
+  {
+   "dn": "DN-A1",
+   "date": "2027-01-15",
+   "line": "L2",
+   "qty": "50"
+  },
+  {
+   "dn": "DN-A2",
+   "date": "2027-01-16",
+   "line": "L9",
+   "qty": "3"
+  }
+ ],
+ "invoices": [
+  {
+   "invoice": "RE-801",
+   "date": "2027-01-20",
+   "line": "L1",
+   "qty": "520",
+   "rate": "14.00",
+   "amount": "7280.00"
+  },
+  {
+   "invoice": "RE-801",
+   "date": "2027-01-20",
+   "line": "L2",
+   "qty": "50",
+   "rate": "9.00",
+   "amount": "460.00"
+  },
+  {
+   "invoice": "RE-802",
+   "date": "2027-01-22",
+   "line": "L7",
+   "qty": "2",
+   "rate": "75.00",
+   "amount": "150.00"
+  }
+ ]
+}

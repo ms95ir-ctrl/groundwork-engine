@@ -1,0 +1,168 @@
+{
+ "project": "Nordtor Stormwater Upgrade",
+ "package": "precast manholes and chambers (route A and B)",
+ "currency": "EUR",
+ "scope": [
+  {
+   "item": "PM-01",
+   "description": "Precast manhole DN 1000, supply",
+   "qty": "26",
+   "unit": "nr",
+   "short": "DN 1000 manholes"
+  },
+  {
+   "item": "PM-02",
+   "description": "Precast manhole DN 1500, supply",
+   "qty": "12",
+   "unit": "nr",
+   "short": "DN 1500 manholes"
+  },
+  {
+   "item": "PM-03",
+   "description": "Covers and frames class D400",
+   "qty": "38",
+   "unit": "nr",
+   "short": "covers"
+  },
+  {
+   "item": "PM-04",
+   "description": "Delivery to site and crane offloading",
+   "qty": "1",
+   "unit": "ls",
+   "short": "delivery"
+  },
+  {
+   "item": "PM-05",
+   "description": "Design of chamber reinforcement",
+   "qty": "1",
+   "unit": "ls",
+   "short": "design"
+  }
+ ],
+ "allowances": {
+  "PM-04": "9500.00",
+  "PM-05": "6000.00"
+ },
+ "quotes": [
+  {
+   "quoter": "Betonwerk Ostheim",
+   "item": "PM-01",
+   "status": "included",
+   "qty": "26",
+   "rate": "2300.00",
+   "amount": "59800.00"
+  },
+  {
+   "quoter": "Betonwerk Ostheim",
+   "item": "PM-02",
+   "status": "included",
+   "qty": "12",
+   "rate": "3700.00",
+   "amount": "44400.00"
+  },
+  {
+   "quoter": "Betonwerk Ostheim",
+   "item": "PM-03",
+   "status": "included",
+   "qty": "38",
+   "rate": "420.00",
+   "amount": "15960.00"
+  },
+  {
+   "quoter": "Betonwerk Ostheim",
+   "item": "PM-04",
+   "status": "included",
+   "qty": "1",
+   "rate": "9500.00",
+   "amount": "9500.00"
+  },
+  {
+   "quoter": "Betonwerk Ostheim",
+   "item": "PM-05",
+   "status": "included",
+   "qty": "1",
+   "rate": "6000.00",
+   "amount": "6000.00"
+  },
+  {
+   "quoter": "Fertigteile Brandau",
+   "item": "PM-01",
+   "status": "included",
+   "qty": "26",
+   "rate": "2162.00",
+   "amount": "56212.00"
+  },
+  {
+   "quoter": "Fertigteile Brandau",
+   "item": "PM-02",
+   "status": "included",
+   "qty": "12",
+   "rate": "3478.00",
+   "amount": "41736.00"
+  },
+  {
+   "quoter": "Fertigteile Brandau",
+   "item": "PM-03",
+   "status": "included",
+   "qty": "38",
+   "rate": "394.80",
+   "amount": "15002.40"
+  },
+  {
+   "quoter": "Fertigteile Brandau",
+   "item": "PM-04",
+   "status": "included",
+   "qty": "1",
+   "rate": "8930.00",
+   "amount": "8930.00"
+  },
+  {
+   "quoter": "Fertigteile Brandau",
+   "item": "PM-05",
+   "status": "excluded",
+   "qty": null,
+   "rate": null,
+   "amount": "0.00"
+  },
+  {
+   "quoter": "Schachtbau Lindner",
+   "item": "PM-01",
+   "status": "included",
+   "qty": "22",
+   "rate": "2461.00",
+   "amount": "54142.00"
+  },
+  {
+   "quoter": "Schachtbau Lindner",
+   "item": "PM-02",
+   "status": "included",
+   "qty": "12",
+   "rate": "3959.00",
+   "amount": "47508.00"
+  },
+  {
+   "quoter": "Schachtbau Lindner",
+   "item": "PM-03",
+   "status": "included",
+   "qty": "38",
+   "rate": "449.40",
+   "amount": "17077.20"
+  },
+  {
+   "quoter": "Schachtbau Lindner",
+   "item": "PM-04",
+   "status": "included",
+   "qty": "1",
+   "rate": "10165.00",
+   "amount": "10165.00"
+  },
+  {
+   "quoter": "Schachtbau Lindner",
+   "item": "PM-05",
+   "status": "included",
+   "qty": "1",
+   "rate": "6420.00",
+   "amount": "6420.00"
+  }
+ ]
+}

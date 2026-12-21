@@ -1,0 +1,78 @@
+{
+ "package": "flat roof package (combined lump leaves a silent item)",
+ "currency": "EUR",
+ "scope": [
+  {
+   "item": "RF-01",
+   "description": "Flat roof membrane",
+   "qty": "800",
+   "unit": "m2",
+   "short": "membrane"
+  },
+  {
+   "item": "RF-02",
+   "description": "Roof edge protection",
+   "qty": "1",
+   "unit": "ls",
+   "short": "edge protection"
+  },
+  {
+   "item": "RF-03",
+   "description": "Rooflight upstands",
+   "qty": "1",
+   "unit": "ls",
+   "short": "upstands"
+  }
+ ],
+ "allowances": {},
+ "quotes": [
+  {
+   "quoter": "Linden Roofing",
+   "item": "RF-01",
+   "status": "included",
+   "qty": "800",
+   "rate": "42.50",
+   "amount": "34000.00"
+  },
+  {
+   "quoter": "Linden Roofing",
+   "item": "RF-02",
+   "status": "silent",
+   "qty": null,
+   "rate": null,
+   "amount": "0.00"
+  },
+  {
+   "quoter": "Linden Roofing",
+   "item": "RF-03",
+   "status": "included",
+   "qty": "1",
+   "rate": "3300.00",
+   "amount": "3300.00"
+  },
+  {
+   "quoter": "Moor Fit",
+   "item": "RF-01",
+   "status": "included",
+   "qty": "800",
+   "rate": "40.00",
+   "amount": "32000.00"
+  },
+  {
+   "quoter": "Moor Fit",
+   "item": "RF-02",
+   "status": "included",
+   "qty": "1",
+   "rate": "2500.00",
+   "amount": "2500.00"
+  },
+  {
+   "quoter": "Moor Fit",
+   "item": "RF-03",
+   "status": "included",
+   "qty": "1",
+   "rate": "3300.00",
+   "amount": "3300.00"
+  }
+ ]
+}

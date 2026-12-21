@@ -1,0 +1,10 @@
+Willow Brook Culvert (WB-CUL-01)  [fictional]
+Delay case EV-01  —  late access to the west bank
+Method: TIA-single-event-lab-v1  |  Calendar: lab-weekdays-no-holidays-v1
+Calculator: delay-case-lab-0.1  |  Desk date: 2026-06-15 (Europe/Berlin)
+
+Coded result, for the claims lead's review, not for issue:
+extension of time 10 working days; impacted completion 17 July 2026;
+calculated cost 15,100.00 EUR. Head-office overhead and disruption
+are not calculated. Concurrency was not assessed. This is not an
+expert determination and not a legal finding of entitlement.

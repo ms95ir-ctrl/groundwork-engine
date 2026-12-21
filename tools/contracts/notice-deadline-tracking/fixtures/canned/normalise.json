@@ -1,0 +1,39 @@
+{
+ "desk_date": "2026-03-20",
+ "timezone": "Europe/Berlin",
+ "example_dates": true,
+ "events": [
+  {
+   "event_id": "EV-01",
+   "description": "Late access to the west bank",
+   "awareness_date": "2026-03-03",
+   "awareness_stated_in": "C-061 (2026-03-03)",
+   "rule_pack": "FIDIC-2017-20.2-lab-v1",
+   "notice_already_sent": "no"
+  },
+  {
+   "event_id": "EV-02",
+   "description": "Unforeseen ground at pit 3",
+   "awareness_date": "2026-01-06",
+   "awareness_stated_in": "SITE-017 (2026-01-06)",
+   "rule_pack": "NEC4-ECC-61.3-lab-v1",
+   "notice_already_sent": "no"
+  },
+  {
+   "event_id": "EV-03",
+   "description": "Missing client setting-out for the east wing wall",
+   "awareness_date": "2026-03-18",
+   "awareness_stated_in": "C-070 (2026-03-18)",
+   "rule_pack": "VOB-B-2016-para6-lab-v1",
+   "notice_already_sent": "no"
+  },
+  {
+   "event_id": "EV-04",
+   "description": "Delayed issue of the parapet drawing",
+   "awareness_date": "2026-03-10",
+   "awareness_stated_in": "MOM-018 item 3.1 (2026-03-10)",
+   "rule_pack": "JCT-SBC-2.27-lab-v1",
+   "notice_already_sent": "no"
+  }
+ ]
+}

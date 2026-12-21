@@ -1,0 +1,11 @@
+Levelling sheet — flat roof package (single bidder) (synthetic)
+Gap-fill rule: shortfall at the quoter's own rate; excluded/silent at the lowest included amount from the other quotes; buyer allowance only if nobody included the item. Alternatives: none in this pack.
+
+Quoter        Original    RF-02 plug   Adjusted
+Dachwerk Test 32,800.00    3,000.00  not ranked
+
+Plug reasons
+- Dachwerk Test RF-02: excluded; no other quote included it, buyer allowance 3,000.00
+- Dachwerk Test RF-03: silent; no other quote and no allowance: UNPRICED GAP, not ranked
+
+Ranking by adjusted total: none (every quote has an unpriced gap, so none is ranked).

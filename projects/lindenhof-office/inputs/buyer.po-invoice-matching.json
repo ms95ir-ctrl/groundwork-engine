@@ -1,0 +1,229 @@
+{
+ "project": "Lindenhof Office Building",
+ "as_of": "2026-11-30",
+ "po": {
+  "po": "PO-LH-3108",
+  "supplier": "Estrichwerk Wieland KG",
+  "currency": "EUR",
+  "price_tolerance": "0.01",
+  "lines": [
+   {
+    "line": "L1",
+    "description": "Cement screed CT-C25-F4, pumped",
+    "unit": "m2",
+    "qty": "10400",
+    "rate": "14.20"
+   },
+   {
+    "line": "L2",
+    "description": "Edge insulation strip",
+    "unit": "m",
+    "qty": "6240",
+    "rate": "0.90"
+   },
+   {
+    "line": "L3",
+    "description": "Screed pump per day",
+    "unit": "ls",
+    "qty": "6",
+    "rate": "480.00"
+   }
+  ]
+ },
+ "delivery_notes": [
+  {
+   "dn": "DN-LH001",
+   "date": "2026-11-02",
+   "line": "L1",
+   "qty": "1040"
+  },
+  {
+   "dn": "DN-LH001",
+   "date": "2026-11-02",
+   "line": "L2",
+   "qty": "624"
+  },
+  {
+   "dn": "DN-LH001",
+   "date": "2026-11-02",
+   "line": "L3",
+   "qty": "1"
+  },
+  {
+   "dn": "DN-LH002",
+   "date": "2026-11-09",
+   "line": "L1",
+   "qty": "1300"
+  },
+  {
+   "dn": "DN-LH002",
+   "date": "2026-11-09",
+   "line": "L2",
+   "qty": "780"
+  },
+  {
+   "dn": "DN-LH002",
+   "date": "2026-11-09",
+   "line": "L3",
+   "qty": "1"
+  },
+  {
+   "dn": "DN-LH003",
+   "date": "2026-11-16",
+   "line": "L1",
+   "qty": "1300"
+  },
+  {
+   "dn": "DN-LH003",
+   "date": "2026-11-16",
+   "line": "L2",
+   "qty": "780"
+  },
+  {
+   "dn": "DN-LH003",
+   "date": "2026-11-16",
+   "line": "L3",
+   "qty": "1"
+  },
+  {
+   "dn": "DN-LH004",
+   "date": "2026-11-23",
+   "line": "L1",
+   "qty": "1300"
+  },
+  {
+   "dn": "DN-LH004",
+   "date": "2026-11-23",
+   "line": "L2",
+   "qty": "780"
+  },
+  {
+   "dn": "DN-LH004",
+   "date": "2026-11-23",
+   "line": "L3",
+   "qty": "1"
+  }
+ ],
+ "invoices": [
+  {
+   "invoice": "RE-LH-0001",
+   "date": "2026-11-05",
+   "line": "L1",
+   "qty": "1040",
+   "rate": "14.20",
+   "amount": "14768.00"
+  },
+  {
+   "invoice": "RE-LH-0001",
+   "date": "2026-11-05",
+   "line": "L2",
+   "qty": "624",
+   "rate": "0.90",
+   "amount": "561.60"
+  },
+  {
+   "invoice": "RE-LH-0001",
+   "date": "2026-11-05",
+   "line": "L3",
+   "qty": "1",
+   "rate": "480.00",
+   "amount": "480.00"
+  },
+  {
+   "invoice": "RE-LH-0002",
+   "date": "2026-11-12",
+   "line": "L1",
+   "qty": "1300",
+   "rate": "15.40",
+   "amount": "20020.00"
+  },
+  {
+   "invoice": "RE-LH-0002",
+   "date": "2026-11-12",
+   "line": "L2",
+   "qty": "780",
+   "rate": "0.90",
+   "amount": "702.00"
+  },
+  {
+   "invoice": "RE-LH-0002",
+   "date": "2026-11-12",
+   "line": "L3",
+   "qty": "1",
+   "rate": "480.00",
+   "amount": "480.00"
+  },
+  {
+   "invoice": "RE-LH-0003",
+   "date": "2026-11-19",
+   "line": "L1",
+   "qty": "1300",
+   "rate": "14.20",
+   "amount": "18460.00"
+  },
+  {
+   "invoice": "RE-LH-0003",
+   "date": "2026-11-19",
+   "line": "L2",
+   "qty": "780",
+   "rate": "0.90",
+   "amount": "702.00"
+  },
+  {
+   "invoice": "RE-LH-0003",
+   "date": "2026-11-19",
+   "line": "L3",
+   "qty": "1",
+   "rate": "480.00",
+   "amount": "480.00"
+  },
+  {
+   "invoice": "RE-LH-0004",
+   "date": "2026-11-26",
+   "line": "L1",
+   "qty": "1300",
+   "rate": "14.20",
+   "amount": "18460.00"
+  },
+  {
+   "invoice": "RE-LH-0004",
+   "date": "2026-11-26",
+   "line": "L2",
+   "qty": "780",
+   "rate": "0.90",
+   "amount": "702.00"
+  },
+  {
+   "invoice": "RE-LH-0004",
+   "date": "2026-11-26",
+   "line": "L3",
+   "qty": "1",
+   "rate": "480.00",
+   "amount": "480.00"
+  },
+  {
+   "invoice": "RE-LH-0001",
+   "date": "2026-11-06",
+   "line": "L1",
+   "qty": "1040",
+   "rate": "14.20",
+   "amount": "14768.00"
+  },
+  {
+   "invoice": "RE-LH-0001",
+   "date": "2026-11-06",
+   "line": "L2",
+   "qty": "624",
+   "rate": "0.90",
+   "amount": "561.60"
+  },
+  {
+   "invoice": "RE-LH-0001",
+   "date": "2026-11-06",
+   "line": "L3",
+   "qty": "1",
+   "rate": "480.00",
+   "amount": "480.00"
+  }
+ ]
+}

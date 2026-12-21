@@ -1,0 +1,42 @@
+id: site-gate.daily-site-report
+name: Daily site report (Tagesbericht)
+purpose: The day's notes, the headcount sheet and any labelled weather reading are turned into one standard daily report, then the site manager signs that day.
+department: site-gate
+starred: true
+status: live   # derived by scripts/derive_status.py; vocabulary there
+signoff_by: Site manager
+signoff:
+  by: Site manager
+  options: [sign, correct row, send back]
+spec: specs/site-gate/daily-site-report.md   # source: PR #65, branch seat/site-reporting/workflow-01-*
+inputs:
+  - {id: notes, desc: "Foreman notes (de/en/ar) with id, sent time, channel, author"}
+  - {id: headcount_sheet, desc: "CSV date,party,trade,headcount,hours_each"}
+  - {id: weather_log, desc: "Optional labelled weather-station reading"}
+outputs:
+  - {id: daily_report, desc: "Draft daily report DSR-<date>: weather as stated, people and hours by contractor and trade, plant with idle hours, work, deliveries, delays, instructions, safety, photo refs"}
+  - {id: findings, desc: "Flags with severity"}
+steps:
+  - {id: gather, kind: agent, title: "Get data: gather notes, headcount sheet, weather log"}
+  - {id: normalise, kind: code, title: "Normalise: fold Arabic-Indic digits and decimal commas, dedupe resent notes, ambiguous numbers omitted"}
+  - {id: study, kind: agent, title: "Study: propose field list and questions; no figures invented"}
+  - {id: calculate, kind: code, title: "Calculate: count x hours, party and day totals, plant totals, delay totals"}
+  - {id: check, kind: code, title: "Check: headcount mismatch, duplicates, weather readings, delivery order, idle vs delay, not-a-notice"}
+  - {id: draft, kind: agent, title: "Produce output: plain-language explanation of flags, figures copied from code"}
+  - {id: signoff, kind: human, title: "Site manager signs, corrects a row, or sends a section back"}
+findings: [headcount_match, headcount_mismatch, duplicate_note, weather_two_readings, weather_unlabelled, delivery_order_unchecked, not_a_notice, idle_delay_match, idle_delay_differ, ambiguous_number, value_not_in_note, crew_not_from_today, headcount_sheet_other_day, crew_same_as_yesterday]
+demo: {project: Kronenbach Culvert (fictional), date: "2027-06-16", expected: "30 people, 240 h; 20 h operating, 4 h idle; delays 4 h; 12.4 m2 / 10.4 m / 14.5 m3"}
+tests: tools/site-gate/daily-site-report/test_daily_calc.py
+assumptions:
+  - "ASSUMPTION: The Normalise/Study output (field list per note) is a fixture (fixtures/extracted.json) in demo mode; in a live run the agent proposes it and code folds numerals. Reading raw free text is not done by code."
+  - "ASSUMPTION: In demo mode the Get data step is a code step that reads the synthetic pack. In a live run the agent would call list_notes / get_note. The Display/PDF step is Studio's, not a tool.py step."
+  - "ASSUMPTION: Delivery order check needs a purchase-order register; none exists in the engine, so the report says 'not checked' instead of inventing a PO. The 'delivery without an order' flag therefore cannot fire yet."
+  - "ASSUMPTION: Remaining-quantity / quantity-over-remaining checks need a BoQ; none is in the demo, so those flags cannot fire. value_not_in_note is implemented against the source note text."
+  - "ASSUMPTION: A resent note is a duplicate when author and all extracted figures are identical; the earlier note is kept."
+  - "ASSUMPTION: Number reading: a single separator followed by 1-2 digits is a decimal; followed by exactly 3 digits, or both separators present, is ambiguous and omitted with a finding."
+  - "ASSUMPTION: Weather is shown per reading in note order; two readings raise a low finding and are never averaged."
+  - "ASSUMPTION: Project cut-off (spec: e.g. 18:00) is not enforced in demo mode; all four notes are before it."
+  - "ASSUMPTION: 'correct row' is offered at sign-off. The run loop only accepts an option, not edited figures, so choosing it leaves the day unsigned for a re-total after an edit; it does not re-total in place."
+  - "ASSUMPTION: 'Yesterday's crews are not copied forward' (spec Check row) is read as: today's crew lines come only from today's notes and today's headcount sheet. Code flags (high) a labour line whose note was sent on another day than the work date and a headcount-sheet row dated another day; with the optional input previous_report (yesterday's signed report: work_date and labour rows party/trade/people/hours_each, context only) it flags (medium) a crew line equal to yesterday's, as a question because crews legitimately repeat. Without previous_report that last comparison is not made. Flags never change a total."
+  - "ASSUMPTION: crew_not_from_today is medium, not high, when the note's sent date is exactly one calendar day after the work date (a late note after midnight). It stays high for any other off-date, including a note sent the day before."
+legal_note: "Legal and standards remarks (Bautagebuch, HOAI, VOB/B, FIDIC) are researched summaries of public sources, not law. Official VOB/B text and FIDIC books were not bought or opened."

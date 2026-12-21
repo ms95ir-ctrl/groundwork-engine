@@ -1,0 +1,338 @@
+{
+ "project": "Northgate Pumping Station rev 04 (fictional)",
+ "data_date": "2026-05-01",
+ "lookahead_weeks": 3,
+ "key_date": "2026-05-29",
+ "capacity_crew_days_per_week": 4,
+ "capacity_source": "assumption (demo): not in the programme file",
+ "cpm_source": "activities = the input schedule as stated (spec demo values); network = the same Northgate rev 04 network (13 activities, fictional) recomputed with lib/cpm.py",
+ "activities": [
+  {
+   "id": "A005",
+   "name": "Inlet chamber walls",
+   "status": "in_progress",
+   "milestone": false,
+   "remaining_wd": 7,
+   "early_start": "2026-04-23",
+   "early_finish": "2026-05-12",
+   "total_float_wd": -6,
+   "crew": "Concrete",
+   "material": "Formwork, ready-mix"
+  },
+  {
+   "id": "A007",
+   "name": "Install inlet MEICA",
+   "status": "not_started",
+   "milestone": false,
+   "remaining_wd": 6,
+   "early_start": "2026-05-13",
+   "early_finish": "2026-05-20",
+   "total_float_wd": -6,
+   "crew": "MEICA",
+   "material": "Inlet pumps, valves"
+  },
+  {
+   "id": "A008",
+   "name": "Install outlet MEICA",
+   "status": "not_started",
+   "milestone": false,
+   "remaining_wd": 4,
+   "early_start": "2026-05-04",
+   "early_finish": "2026-05-07",
+   "total_float_wd": 3,
+   "crew": "MEICA",
+   "material": "Outlet valves"
+  },
+  {
+   "id": "A009",
+   "name": "Cast wet well roof",
+   "status": "not_started",
+   "milestone": false,
+   "remaining_wd": 5,
+   "early_start": "2026-05-13",
+   "early_finish": "2026-05-19",
+   "total_float_wd": -5,
+   "crew": "Concrete",
+   "material": "Precast roof units"
+  },
+  {
+   "id": "A010",
+   "name": "Electrical and ICA",
+   "status": "not_started",
+   "milestone": false,
+   "remaining_wd": 8,
+   "early_start": "2026-05-21",
+   "early_finish": "2026-06-01",
+   "total_float_wd": -6,
+   "crew": "Electrical",
+   "material": "ICA panels"
+  },
+  {
+   "id": "A011",
+   "name": "Testing and commissioning",
+   "status": "not_started",
+   "milestone": false,
+   "remaining_wd": null,
+   "early_start": "2026-06-02",
+   "early_finish": null,
+   "total_float_wd": null,
+   "crew": null,
+   "material": null
+  },
+  {
+   "id": "MS12",
+   "name": "Sectional completion",
+   "status": "not_started",
+   "milestone": true,
+   "remaining_wd": 0,
+   "early_start": null,
+   "early_finish": null,
+   "total_float_wd": null,
+   "crew": null,
+   "material": null
+  }
+ ],
+ "network": {
+  "plan_start": "2026-03-02",
+  "data_date": "2026-05-01",
+  "dd_next": true,
+  "activities": [
+   {
+    "id": "A001",
+    "name": "Site establishment",
+    "dur": 5,
+    "status": "cp",
+    "rem": 0,
+    "crew": "General",
+    "material": "Temporary fencing, welfare",
+    "as": "2026-03-02",
+    "af": "2026-03-06"
+   },
+   {
+    "id": "A002",
+    "name": "Excavate wet well",
+    "dur": 8,
+    "status": "cp",
+    "rem": 0,
+    "crew": "Earthworks",
+    "material": null,
+    "as": "2026-03-09",
+    "af": "2026-03-18"
+   },
+   {
+    "id": "A003",
+    "name": "Drive piles",
+    "dur": 10,
+    "status": "cp",
+    "rem": 0,
+    "crew": "Piling",
+    "material": "Precast piles (24 no.)",
+    "as": "2026-03-19",
+    "af": "2026-04-10"
+   },
+   {
+    "id": "A004",
+    "name": "Cast pile caps",
+    "dur": 6,
+    "status": "cp",
+    "rem": 0,
+    "crew": "Concrete",
+    "material": "Ready-mix, cages",
+    "as": "2026-04-13",
+    "af": "2026-04-22"
+   },
+   {
+    "id": "A005",
+    "name": "Inlet chamber walls",
+    "dur": 12,
+    "status": "ip",
+    "rem": 7,
+    "crew": "Concrete",
+    "material": "Formwork, ready-mix",
+    "as": "2026-04-23"
+   },
+   {
+    "id": "A006",
+    "name": "Outlet chamber walls",
+    "dur": 8,
+    "status": "cp",
+    "rem": 0,
+    "crew": "Concrete",
+    "material": "Formwork, ready-mix",
+    "as": "2026-04-23",
+    "af": "2026-05-01"
+   },
+   {
+    "id": "A007",
+    "name": "Install inlet MEICA",
+    "dur": 6,
+    "status": "ns",
+    "rem": 6,
+    "crew": "MEICA",
+    "material": "Inlet pumps, valves"
+   },
+   {
+    "id": "A008",
+    "name": "Install outlet MEICA",
+    "dur": 4,
+    "status": "ns",
+    "rem": 4,
+    "crew": "MEICA",
+    "material": "Outlet valves"
+   },
+   {
+    "id": "A009",
+    "name": "Cast wet well roof",
+    "dur": 5,
+    "status": "ns",
+    "rem": 5,
+    "crew": "Concrete",
+    "material": "Precast roof units"
+   },
+   {
+    "id": "A010",
+    "name": "Electrical and ICA",
+    "dur": 8,
+    "status": "ns",
+    "rem": 8,
+    "crew": "Electrical",
+    "material": "ICA panels"
+   },
+   {
+    "id": "A011",
+    "name": "Testing and commissioning",
+    "dur": 5,
+    "status": "ns",
+    "rem": 5,
+    "crew": "MEICA",
+    "material": null
+   },
+   {
+    "id": "A013",
+    "name": "Landscaping and make-good",
+    "dur": 6,
+    "status": "cp",
+    "rem": 0,
+    "crew": "General",
+    "material": "Topsoil, fencing",
+    "as": "2026-03-09",
+    "af": "2026-03-16"
+   },
+   {
+    "id": "MS12",
+    "name": "Sectional completion",
+    "dur": 0,
+    "status": "ns",
+    "rem": 0,
+    "crew": null,
+    "material": null,
+    "kind": "ms",
+    "finMs": true,
+    "cstr": {
+     "k": "FB",
+     "d": "2026-05-29",
+     "hard": true,
+     "code": "FNLT"
+    }
+   }
+  ],
+  "relationships": [
+   {
+    "from": "A001",
+    "to": "A002",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "A002",
+    "to": "A003",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "A003",
+    "to": "A004",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "A004",
+    "to": "A005",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "A004",
+    "to": "A006",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "A005",
+    "to": "A007",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "A006",
+    "to": "A008",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "A005",
+    "to": "A009",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "A006",
+    "to": "A009",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "A007",
+    "to": "A010",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "A008",
+    "to": "A010",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "A009",
+    "to": "A010",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "A010",
+    "to": "A011",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "A001",
+    "to": "A013",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "A011",
+    "to": "MS12",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "A013",
+    "to": "MS12",
+    "type": "FS",
+    "lag": 0
+   }
+  ]
+ }
+}

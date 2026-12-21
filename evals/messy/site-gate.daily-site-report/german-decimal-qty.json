@@ -1,0 +1,69 @@
+{
+  "_comment": "E2 pack for SYN-Mill Pond Culvert; ids N-MP-E2-*, DN-MP-2241, PHOTO-MP-0801 — case 2 German decimal 1.234,50 t on DN-MP-2241 / Filter stone",
+  "extracted": {
+    "project": "SYN-Mill Pond Culvert (synthetic)",
+    "work_date": "2027-09-08",
+    "notes": [
+      {
+        "id": "N-MP-E2-01",
+        "sent": "2027-09-08 16:40",
+        "author": "K. Dunlin, shift lead, Moss Bank Civil GmbH",
+        "party": "Moss Bank Civil GmbH",
+        "zone": "Outfall bay",
+        "labour": [
+          {
+            "trade": "Culvert gang",
+            "people": "4",
+            "hours_each": "8",
+            "activity": "Bedding to the outfall"
+          }
+        ],
+        "plant": [
+          {
+            "plant": "Mini excavator",
+            "operating_h": "8",
+            "idle_h": "0",
+            "idle_reason": ""
+          }
+        ],
+        "work": [
+          {
+            "activity": "Filter stone to the outfall",
+            "qty_raw": "1.234,50",
+            "unit": "t"
+          }
+        ],
+        "deliveries": [
+          {
+            "delivery_note": "DN-MP-2241",
+            "supplier": "Fen Aggregate Yard",
+            "qty_raw": "1.234,50",
+            "unit": "t",
+            "item": "filter stone",
+            "to": "Moss Bank Civil GmbH"
+          }
+        ],
+        "delays": [],
+        "weather": {
+          "place": "Mill Pond compound station",
+          "time": "14:00",
+          "sky": "cloudy",
+          "temp_raw": "19",
+          "unit": "°C",
+          "source": "labelled logger, logged by the clerk on 2027-09-08",
+          "labelled": true
+        },
+        "safety": "Toolbox 06:30, no injuries",
+        "instructions": [],
+        "photos": [
+          {
+            "id": "PHOTO-MP-0801",
+            "caption": "bedding before the next lift"
+          }
+        ],
+        "text": "8 Sept 2027, outfall bay, SYN-Mill Pond Culvert. Culvert gang 4 people, 8 hours each. Filter stone 1.234,50 t, delivery DN-MP-2241 from Fen Aggregate Yard. Foto PHOTO-MP-0801. Note N-MP-E2-01."
+      }
+    ]
+  },
+  "headcount_csv": "date,party,trade,headcount,hours_each\n2027-09-08,Moss Bank Civil GmbH,Culvert gang,4,8"
+}

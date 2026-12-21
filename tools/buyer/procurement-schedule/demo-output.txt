@@ -1,0 +1,284 @@
+buyer.procurement-schedule demo (mode=mock, offline, no key)
+run RUN_ID: done
+Answers supplied for human steps: {'signoff': 'confirm'}
+  step get-data   [agent] done
+  step normalise  [agent] done
+  step study      [agent] done
+  step calculate  [code ] done
+  step check      [agent] done
+  step output     [code ] done
+  step display    [code ] done
+  step signoff    [human] done
+  step record     [code ] done
+
+SIGN-OFF 1 ASKED: Procurement lead: confirm these dates before they are used as buying deadlines? options=['confirm', 'send-back', 'reject']
+  shows.table: {
+     "columns": [
+      "Package",
+      "Need-by",
+      "Chain (days)",
+      "Leads",
+      "Design release by",
+      "Order by",
+      "Latest on site",
+      "Flags"
+     ],
+     "rows": [
+      [
+       "PKG-FC-01 Facade panels",
+       "2027-02-02",
+       133,
+       "confirmed",
+       "2026-09-22",
+       "2026-10-13",
+       "2027-01-26",
+       "OVERDUE, long-lead"
+      ],
+      [
+       "PKG-DR-01 Timber door sets",
+       "2027-02-01",
+       29,
+       "assumed",
+       "2027-01-03",
+       "2027-01-03",
+       "2027-01-29",
+       "provisional"
+      ],
+      [
+       "PKG-EL-01 LV switchboard",
+       "2027-03-15",
+       79,
+       "confirmed",
+       "2026-12-26",
+       "2027-01-05",
+       "2027-03-10",
+       "-"
+      ]
+     ],
+     "rule": "order_by = need_by - float - delivery - fabrication - submittal; design_release_by = order_by - design. Calendar days."
+    }
+  shows.report: Procurement schedule — as of 2026-11-11 (Europe/Berlin)
+    Rule: latest_on_site = need_by - float; latest_dispatch = latest_on_site - delivery;
+    latest_fab_start = latest_dispatch - fabrication; order_by = latest_fab_start - submittal;
+    design_release_by = order_by - design. Calendar days. No holiday calendar.
+    Identity: design_release_by + all five legs = need_by, checked for every row.
+    
+    PKG-FC-01  Facade panels
+      Activity / need-by: Start facade install / 2027-02-02
+      Legs (days): design 21, submittal 21, fabrication 70, delivery 14, float 7  (chain 133, long-lead)
+      Lead times: confirmed
+      design_release_by: 2026-09-22   OVERDUE (50 calendar days before as-of)
+      order_by:          2026-10-13   OVERDUE (29 calendar days before as-of)
+      latest_fab_start:  2026-11-03
+      latest_dispatch:   2027-01-12
+      latest_on_site:    2027-01-26
+      Action for the lead: recovery required; re-compute if float, route or need-by changes.
+    
+    PKG-DR-01  Timber door sets
+      Activity / need-by: First-fix door hanging (level 1) / 2027-02-01
+      Legs (days): design 0, submittal 7, fabrication 14, delivery 5, float 3  (chain 29)
+      Lead times: assumed (not confirmed) — dates are provisional
+      design_release_by: 2027-01-03
+      order_by:          2027-01-03   (53 calendar days from as-of)
+      latest_fab_start:  2027-01-10
+      latest_dispatch:   2027-01-24
+      latest_on_site:    2027-01-29
+      Action for the lead: confirm the lead times before treating 2027-01-03 as a deadline.
+    
+    PKG-EL-01  LV switchboard
+      Activity / need-by: Install LV switchboard / 2027-03-15
+      Legs (days): design 10, submittal 15, fabrication 42, delivery 7, float 5  (chain 79)
+      Lead times: confirmed
+      design_release_by: 2026-12-26
+      order_by:          2027-01-05   (55 calendar days from as-of)
+      latest_fab_start:  2027-01-20
+      latest_dispatch:   2027-03-03
+      latest_on_site:    2027-03-10
+      Action for the lead: confirm the design release in December; order by 5 January 2027.
+    
+    Look-ahead order: PKG-FC-01 (overdue), then PKG-DR-01 (order-by 2027-01-03, provisional), then PKG-EL-01 (order-by 2027-01-05).
+  shows.overdue_for_the_planner: [
+     "PKG-FC-01"
+    ]
+  shows.options_meaning: {
+     "confirm": "dates become buying deadlines (assumed lead times stay provisional)",
+     "reject": "do not use this schedule",
+     "send-back": "replace an assumed lead time, add float or agree a recovery; the schedule is re-computed"
+    }
+Answered 'confirm' -> options were ['confirm', 'send-back', 'reject']
+
+=== RESULTS ===
+{
+ "calculate": {
+  "as_of": "2026-11-11",
+  "look_ahead": [
+   "PKG-FC-01",
+   "PKG-DR-01",
+   "PKG-EL-01"
+  ],
+  "report": "Procurement schedule — as of 2026-11-11 (Europe/Berlin)\nRule: latest_on_site = need_by - float; latest_dispatch = latest_on_site - delivery;\nlatest_fab_start = latest_dispatch - fabrication; order_by = latest_fab_start - submittal;\ndesign_release_by = order_by - design. Calendar days. No holiday calendar.\nIdentity: design_release_by + all five legs = need_by, checked for every row.\n\nPKG-FC-01  Facade panels\n  Activity / need-by: Start facade install / 2027-02-02\n  Legs (days): design 21, submittal 21, fabrication 70, delivery 14, float 7  (chain 133, long-lead)\n  Lead times: confirmed\n  design_release_by: 2026-09-22   OVERDUE (50 calendar days before as-of)\n  order_by:          2026-10-13   OVERDUE (29 calendar days before as-of)\n  latest_fab_start:  2026-11-03\n  latest_dispatch:   2027-01-12\n  latest_on_site:    2027-01-26\n  Action for the lead: recovery required; re-compute if float, route or need-by changes.\n\nPKG-DR-01  Timber door sets\n  Activity / need-by: First-fix door hanging (level 1) / 2027-02-01\n  Legs (days): design 0, submittal 7, fabrication 14, delivery 5, float 3  (chain 29)\n  Lead times: assumed (not confirmed) — dates are provisional\n  design_release_by: 2027-01-03\n  order_by:          2027-01-03   (53 calendar days from as-of)\n  latest_fab_start:  2027-01-10\n  latest_dispatch:   2027-01-24\n  latest_on_site:    2027-01-29\n  Action for the lead: confirm the lead times before treating 2027-01-03 as a deadline.\n\nPKG-EL-01  LV switchboard\n  Activity / need-by: Install LV switchboard / 2027-03-15\n  Legs (days): design 10, submittal 15, fabrication 42, delivery 7, float 5  (chain 79)\n  Lead times: confirmed\n  design_release_by: 2026-12-26\n  order_by:          2027-01-05   (55 calendar days from as-of)\n  latest_fab_start:  2027-01-20\n  latest_dispatch:   2027-03-03\n  latest_on_site:    2027-03-10\n  Action for the lead: confirm the design release in December; order by 5 January 2027.\n\nLook-ahead order: PKG-FC-01 (overdue), then PKG-DR-01 (order-by 2027-01-03, provisional), then PKG-EL-01 (order-by 2027-01-05).\n",
+  "rows": [
+   {
+    "activity": "Start facade install",
+    "chain": 133,
+    "confirmed": true,
+    "design_days_from_as_of": -50,
+    "design_release_by": "2026-09-22",
+    "design_release_overdue": true,
+    "latest_dispatch": "2027-01-12",
+    "latest_fab_start": "2026-11-03",
+    "latest_on_site": "2027-01-26",
+    "legs": {
+     "delivery_days": 14,
+     "design_days": 21,
+     "fabrication_days": 70,
+     "float_days": 7,
+     "submittal_days": 21
+    },
+    "long_lead": true,
+    "name": "Facade panels",
+    "need_by": "2027-02-02",
+    "order_by": "2026-10-13",
+    "order_by_days_from_as_of": -29,
+    "order_by_overdue": true,
+    "overdue": true,
+    "package_id": "PKG-FC-01"
+   },
+   {
+    "activity": "First-fix door hanging (level 1)",
+    "chain": 29,
+    "confirmed": false,
+    "design_days_from_as_of": 53,
+    "design_release_by": "2027-01-03",
+    "design_release_overdue": false,
+    "latest_dispatch": "2027-01-24",
+    "latest_fab_start": "2027-01-10",
+    "latest_on_site": "2027-01-29",
+    "legs": {
+     "delivery_days": 5,
+     "design_days": 0,
+     "fabrication_days": 14,
+     "float_days": 3,
+     "submittal_days": 7
+    },
+    "long_lead": false,
+    "name": "Timber door sets",
+    "need_by": "2027-02-01",
+    "order_by": "2027-01-03",
+    "order_by_days_from_as_of": 53,
+    "order_by_overdue": false,
+    "overdue": false,
+    "package_id": "PKG-DR-01"
+   },
+   {
+    "activity": "Install LV switchboard",
+    "chain": 79,
+    "confirmed": true,
+    "design_days_from_as_of": 45,
+    "design_release_by": "2026-12-26",
+    "design_release_overdue": false,
+    "latest_dispatch": "2027-03-03",
+    "latest_fab_start": "2027-01-20",
+    "latest_on_site": "2027-03-10",
+    "legs": {
+     "delivery_days": 7,
+     "design_days": 10,
+     "fabrication_days": 42,
+     "float_days": 5,
+     "submittal_days": 15
+    },
+    "long_lead": false,
+    "name": "LV switchboard",
+    "need_by": "2027-03-15",
+    "order_by": "2027-01-05",
+    "order_by_days_from_as_of": 55,
+    "order_by_overdue": false,
+    "overdue": false,
+    "package_id": "PKG-EL-01"
+   }
+  ]
+ },
+ "check": "[mock draft: procurement-schedule.check] Based on the supplied data only: {\"look_ahead\": [\"PKG-FC-01\", \"PKG-DR-01\", \"PKG-EL-01\"], \"rows\": [{\"activity\": \"Start facade install\", \"chain\": 133, \"confirmed\": true, \"design_days_from_as_of\": -50, \"design_release_by\": \"2026-09-22\", \"design_release_overdue\": true, \"latest_dispatch\": \"2027-01-12\", \"latest_fab_start\": \"2026-11-03\", \"latest_on_site\": \"2027-01-26\", \"legs\": {\"delivery_days\": 14, \"design_days\": 21, \"fabrication_days\": 70, \"float_days\": 7, \"submittal_days\": 21}, \"long_lead\": true, \"name\": \"Facade panels\", \"need_by\": \"2027-02-02\", \"order_by\": \"2026-10-13\", \"order_by_days_from_as_of\": -29, \"order_by_overdue\": true, \"overdue\": true, \"package_id\": \"PKG-FC-01\"}, {\"activity\": \"First-fix door hanging (level 1)\", \"chain\": 29, \"confirmed\": false, \"design_days_from_as_of\": 53, \"design_release_by\": \"2027-01-03\", \"design_release_overdue\": false, \"latest_dispatch\": \"2027-01-24\", \"latest_fab_start\": \"2027-01-10\", \"latest_on_site\": \"2027-01-29\", \"legs\": {\"delivery_days\": 5, \"design_days\": 0, \"fabrication_days\": 14, \"float_days\": 3, \"submittal_days\": 7}, \"long_lead\": false, \"name\": \"Timber door sets\", \"need_by\": \"2027-02-01\", \"order_by\": \"2027-01-03\", \"order_by_days_from_as_of\": 53, \"order_by_overdue\": false, \"overdue\": false, \"package_id\": \"PKG-DR-01\"}, {\"activity\": \"Install LV switchboard\", \"chain\": 79, \"confirmed\": true, \"design_days_from_as_of\": 45, \"design_release_by\": \"2026-12-26\", \"design_release_overdue\": false, \"latest_dispatch\": \"2027-03-03\", \"latest_fab_start\": \"2027-01-20\", \"latest_on_site\": \"2027-03-10\", \"legs\": {\"delivery_days\": 7, \"design_days\": 10, \"fabrication_days\": 42, \"float_days\": 5, \"submittal_days\": 15}, \"long_lead\": false, \"name\": \"LV switchboard\", \"need_by\": \"2027-03-15\", \"order_by\": \"2027-01-05\", \"order_by_days_from_as_of\": 55, \"order_by_overdue\": false, \"overdue\": false, \"package_id\": \"PKG-EL-01\"}]}",
+ "display": {
+  "columns": [
+   "Package",
+   "Need-by",
+   "Chain (days)",
+   "Leads",
+   "Design release by",
+   "Order by",
+   "Latest on site",
+   "Flags"
+  ],
+  "rows": [
+   [
+    "PKG-FC-01 Facade panels",
+    "2027-02-02",
+    133,
+    "confirmed",
+    "2026-09-22",
+    "2026-10-13",
+    "2027-01-26",
+    "OVERDUE, long-lead"
+   ],
+   [
+    "PKG-DR-01 Timber door sets",
+    "2027-02-01",
+    29,
+    "assumed",
+    "2027-01-03",
+    "2027-01-03",
+    "2027-01-29",
+    "provisional"
+   ],
+   [
+    "PKG-EL-01 LV switchboard",
+    "2027-03-15",
+    79,
+    "confirmed",
+    "2026-12-26",
+    "2027-01-05",
+    "2027-03-10",
+    "-"
+   ]
+  ],
+  "rule": "order_by = need_by - float - delivery - fabrication - submittal; design_release_by = order_by - design. Calendar days."
+ },
+ "get-data": "[mock draft: procurement-schedule.get-data] Based on the supplied data only: {\"as_of\": \"2026-11-11\", \"packages\": [{\"activity\": \"Install LV switchboard\", \"leads_confirmed\": \"yes\", \"name\": \"LV switchboard\", \"need_by\": \"2027-03-15\", \"package_id\": \"PKG-EL-01\"}, {\"activity\": \"Start facade install\", \"leads_confirmed\": \"yes\", \"name\": \"Facade panels\", \"need_by\": \"2027-02-02\", \"package_id\": \"PKG-FC-01\"}, {\"activity\": \"First-fix door hanging (level 1)\", \"leads_confirmed\": \"no\", \"name\": \"Timber door sets\", \"need_by\": \"2027-02-01\", \"package_id\": \"PKG-DR-01\"}]}",
+ "normalise": "[mock draft: procurement-schedule.normalise] Based on the supplied data only: {\"packages\": [{\"activity\": \"Install LV switchboard\", \"delivery_days\": 7, \"design_days\": 10, \"fabrication_days\": 42, \"float_days\": 5, \"leads_confirmed\": \"yes\", \"name\": \"LV switchboard\", \"need_by\": \"2027-03-15\", \"package_id\": \"PKG-EL-01\", \"submittal_days\": 15}, {\"activity\": \"Start facade install\", \"delivery_days\": 14, \"design_days\": 21, \"fabrication_days\": 70, \"float_days\": 7, \"leads_confirmed\": \"yes\", \"name\": \"Facade panels\", \"need_by\": \"2027-02-02\", \"package_id\": \"PKG-FC-01\", \"submittal_days\": 21}, {\"activity\": \"First-fix door hanging (level 1)\", \"delivery_days\": 5, \"design_days\": 0, \"fabrication_days\": 14, \"float_days\": 3, \"leads_confirmed\": \"no\", \"name\": \"Timber door sets\", \"need_by\": \"2027-02-01\", \"package_id\": \"PKG-DR-01\", \"submittal_days\": 7}]}",
+ "output": {
+  "look_ahead": [
+   "PKG-FC-01",
+   "PKG-DR-01",
+   "PKG-EL-01"
+  ],
+  "note": "Overdue packages first. Confirming the schedule is not placing the order.",
+  "report": "Procurement schedule — as of 2026-11-11 (Europe/Berlin)\nRule: latest_on_site = need_by - float; latest_dispatch = latest_on_site - delivery;\nlatest_fab_start = latest_dispatch - fabrication; order_by = latest_fab_start - submittal;\ndesign_release_by = order_by - design. Calendar days. No holiday calendar.\nIdentity: design_release_by + all five legs = need_by, checked for every row.\n\nPKG-FC-01  Facade panels\n  Activity / need-by: Start facade install / 2027-02-02\n  Legs (days): design 21, submittal 21, fabrication 70, delivery 14, float 7  (chain 133, long-lead)\n  Lead times: confirmed\n  design_release_by: 2026-09-22   OVERDUE (50 calendar days before as-of)\n  order_by:          2026-10-13   OVERDUE (29 calendar days before as-of)\n  latest_fab_start:  2026-11-03\n  latest_dispatch:   2027-01-12\n  latest_on_site:    2027-01-26\n  Action for the lead: recovery required; re-compute if float, route or need-by changes.\n\nPKG-DR-01  Timber door sets\n  Activity / need-by: First-fix door hanging (level 1) / 2027-02-01\n  Legs (days): design 0, submittal 7, fabrication 14, delivery 5, float 3  (chain 29)\n  Lead times: assumed (not confirmed) — dates are provisional\n  design_release_by: 2027-01-03\n  order_by:          2027-01-03   (53 calendar days from as-of)\n  latest_fab_start:  2027-01-10\n  latest_dispatch:   2027-01-24\n  latest_on_site:    2027-01-29\n  Action for the lead: confirm the lead times before treating 2027-01-03 as a deadline.\n\nPKG-EL-01  LV switchboard\n  Activity / need-by: Install LV switchboard / 2027-03-15\n  Legs (days): design 10, submittal 15, fabrication 42, delivery 7, float 5  (chain 79)\n  Lead times: confirmed\n  design_release_by: 2026-12-26\n  order_by:          2027-01-05   (55 calendar days from as-of)\n  latest_fab_start:  2027-01-20\n  latest_dispatch:   2027-03-03\n  latest_on_site:    2027-03-10\n  Action for the lead: confirm the design release in December; order by 5 January 2027.\n\nLook-ahead order: PKG-FC-01 (overdue), then PKG-DR-01 (order-by 2027-01-03, provisional), then PKG-EL-01 (order-by 2027-01-05).\n",
+  "title": "Procurement schedule and look-ahead"
+ },
+ "record": {
+  "confirmed": true,
+  "decision": "confirm",
+  "look_ahead": [
+   "PKG-FC-01",
+   "PKG-DR-01",
+   "PKG-EL-01"
+  ],
+  "status": "confirmed; placing orders is a separate step"
+ },
+ "signoff": {
+  "answer": "confirm",
+  "note": "",
+  "outcome": "continue",
+  "payload": null
+ },
+ "study": "[mock draft: procurement-schedule.study] Based on the supplied data only: {\"no_design_release\": [\"PKG-DR-01\"], \"unconfirmed\": [\"PKG-DR-01\"]}"
+}
+findings:
+  [high] PKG-FC-01 Facade panels: order-by date passed: order_by 2026-10-13 is 29 calendar days before 2026-11-11
+  [medium] PKG-FC-01 Facade panels: long-lead package: Chain of 133 calendar days (flag at 84 or more)
+  [medium] PKG-DR-01 Timber door sets: lead times assumed: Dates are provisional until the procurement lead confirms the lead times; order_by 2027-01-03
+  [info] PKG-DR-01 Timber door sets: order-by within 60 days: order_by 2027-01-03 is 53 calendar days from 2026-11-11
+  [info] PKG-EL-01 LV switchboard: order-by within 60 days: order_by 2027-01-05 is 55 calendar days from 2026-11-11
+cost log total: USD 0.00
+DEMO OK

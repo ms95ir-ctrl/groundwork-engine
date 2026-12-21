@@ -1,0 +1,3 @@
+item,description,unit,design_qty,bill_qty,installed_qty,status,method
+1.1.10,Aushub in weichem Boden,m3,"59.892,75","59.892,75","59.892,75",complete,none
+2.1.05,Over-measure trial pits,m3,300,300,340,complete,none

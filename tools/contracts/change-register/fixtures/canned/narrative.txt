@@ -1,0 +1,1 @@
+CR-001 and CR-002 have coded first estimates and are ready for a pursue / do-not-pursue decision. CR-003 is logged from C-044 but has no quantity or rate, so cost and time are not calculated. A pursue decision would still need an estimate before any quotation is drafted.

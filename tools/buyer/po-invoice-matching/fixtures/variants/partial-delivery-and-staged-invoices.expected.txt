@@ -1,0 +1,21 @@
+Three-way match report — PO-2210 Ziegelwerk Test AG
+Tolerance: unit price must match the PO within EUR 0.01. Payable quantity is the minimum of invoiced, remaining received and remaining ordered. Matched amounts are at PO rates.
+
+RE-501  2027-01-12  billed 920.00  matched 920.00  recommend pay 920.00  flags: none
+  L1  inv 400 pcs x 0.60 = 240.00  received 700  prior claimed 0  payable 400  matched 240.00
+  L2  inv 8 t x 85.00 = 680.00     received 8    prior claimed 0  payable 8  matched 680.00
+  Action: approve payment of the invoice total (three-way match).
+
+RE-502  2027-01-26  billed 360.00  matched 180.00  recommend pay 180.00  flags: quantity, missing-delivery
+  L1  inv 600 pcs x 0.60 = 360.00  received 700  prior claimed 400  payable 300  matched 180.00
+  Action: pay 180.00 for the quantity received and hold the rest (L1: pay 300 of 600 pcs, hold 300). Release the held quantity only after a receipt is posted and the row is re-run.
+
+RE-503  2027-01-30  billed 120.00  matched 0.00  recommend pay 0.00  flags: quantity, missing-delivery
+  L3  inv 1 ls x 120.00 = 120.00  received 0  prior claimed 0  payable 0  matched 0.00
+  Action: hold — no delivery note for pallet deposit. Pay nothing until a receipt is posted and the row is re-run.
+
+PO residual after this pack
+  L1  ordered 1000  received 700  claimed 1000  (held: missing delivery)
+  L2  ordered 20    received 8    claimed 8
+  L3  ordered 1     received 0    claimed 1     (held: missing delivery)
+Total recommended payable: 1,100.00

@@ -1,0 +1,2032 @@
+qs-office.quantity-reconciliation demo (mode=mock, offline, no key)
+run RUN_ID: done
+Answers supplied for human steps: {'signoff': 'Accept within-band rows'}
+  step get-data   [agent] done
+  step normalise  [code ] done
+  step study      [agent] done
+  step calculate  [code ] done
+  step check      [code ] done
+  step summary    [agent] done
+  step produce-output [code ] done
+  step signoff    [human] done
+  step record     [code ] done
+
+SIGN-OFF 1 ASKED: Quantity surveyor: accept the rows within band and decide what to do with the rest. Code does not decide which difference matters. options=['Accept within-band rows', 'Annotate row', 'Send back']
+  shows.method_line: method: none on every row (no measurement rule applied)
+  shows.summary: {
+     "needs_decision": 5,
+     "rows": 9,
+     "within": 4
+    }
+  shows.needs_decision: [
+     {
+      "description": "Excavation in soft material",
+      "item": "1.1.10",
+      "method": "none",
+      "pairs": {
+       "design_vs_bill": {
+        "cause": "unexplained",
+        "diff": "-190.00",
+        "pct": "-15.83%",
+        "price_band_flag": true,
+        "remaining": null,
+        "verdict": "outside_tolerance"
+       },
+       "installed_vs_bill": {
+        "cause": "unexplained",
+        "diff": "-220.00",
+        "pct": "-18.33%",
+        "price_band_flag": true,
+        "remaining": null,
+        "verdict": "outside_tolerance"
+       },
+       "installed_vs_design": {
+        "cause": "unexplained",
+        "diff": "-30.00",
+        "pct": "-2.97%",
+        "price_band_flag": false,
+        "remaining": null,
+        "verdict": "outside_tolerance"
+       }
+      },
+      "status": "complete",
+      "unit": "m3"
+     },
+     {
+      "description": "Outlet headwall concrete",
+      "item": "3.1.10",
+      "method": "none",
+      "pairs": {
+       "design_vs_bill": {
+        "cause": "unexplained",
+        "diff": "0.62",
+        "pct": "3.10%",
+        "price_band_flag": false,
+        "remaining": null,
+        "verdict": "outside_tolerance"
+       },
+       "installed_vs_bill": {
+        "cause": "unexplained",
+        "diff": "0.62",
+        "pct": "3.10%",
+        "price_band_flag": false,
+        "remaining": null,
+        "verdict": "outside_tolerance"
+       },
+       "installed_vs_design": {
+        "cause": "—",
+        "diff": "0.00",
+        "pct": "0.00%",
+        "price_band_flag": false,
+        "remaining": null,
+        "verdict": "within_tolerance"
+       }
+      },
+      "status": "complete",
+      "unit": "m3"
+     },
+     {
+      "description": "Handrailing posts",
+      "item": "3.2.05",
+      "method": "none",
+      "pairs": {
+       "design_vs_bill": {
+        "cause": "—",
+        "diff": "0",
+        "pct": "0.00%",
+        "price_band_flag": false,
+        "remaining": null,
+        "verdict": "within_tolerance"
+       },
+       "installed_vs_bill": {
+        "cause": "count",
+        "diff": "-1",
+        "pct": "-6.25%",
+        "price_band_flag": false,
+        "remaining": null,
+        "verdict": "outside_tolerance"
+       },
+       "installed_vs_design": {
+        "cause": "count",
+        "diff": "-1",
+        "pct": "-6.25%",
+        "price_band_flag": false,
+        "remaining": null,
+        "verdict": "outside_tolerance"
+       }
+      },
+      "status": "complete",
+      "unit": "nr"
+     },
+     {
+      "description": "Coping stones",
+      "item": "4.1.10",
+      "method": "none",
+      "pairs": {
+       "design_vs_bill": {
+        "cause": "no_design_content",
+        "diff": null,
+        "pct": null,
+        "price_band_flag": false,
+        "remaining": null,
+        "verdict": "no_design_content"
+       },
+       "installed_vs_bill": {
+        "cause": "not_started",
+        "diff": null,
+        "pct": null,
+        "price_band_flag": false,
+        "remaining": null,
+        "verdict": "not_started"
+       },
+       "installed_vs_design": {
+        "cause": "unexplained",
+        "diff": null,
+        "pct": null,
+        "price_band_flag": false,
+        "remaining": null,
+        "verdict": "no_data"
+       }
+      },
+      "status": "not_started",
+      "unit": "m"
+     },
+     {
+      "description": "Rip-rap at outlet",
+      "item": "4.2.05",
+      "method": "none",
+      "pairs": {
+       "design_vs_bill": {
+        "cause": "extra_element",
+        "diff": null,
+        "pct": null,
+        "price_band_flag": false,
+        "remaining": null,
+        "verdict": "extra_element"
+       },
+       "installed_vs_bill": {
+        "cause": "extra_element",
+        "diff": null,
+        "pct": null,
+        "price_band_flag": false,
+        "remaining": null,
+        "verdict": "extra_element"
+       },
+       "installed_vs_design": {
+        "cause": "not_started",
+        "diff": "-12.00",
+        "pct": "-100.00%",
+        "price_band_flag": false,
+        "remaining": "12.00",
+        "verdict": "not_started"
+       }
+      },
+      "status": "not_started",
+      "unit": "m3"
+     }
+    ]
+  shows.within_band_or_in_progress: [
+     "1.2.20",
+     "1.3.15",
+     "2.1.05",
+     "5.1.10"
+    ]
+  shows.remaining_work: [
+     {
+      "description": "In-situ concrete C30/37 in walls",
+      "item": "1.2.20",
+      "pairs": [
+       {
+        "against": "design",
+        "pair": "installed_vs_design",
+        "remaining": "38.50",
+        "verdict": "in_progress"
+       },
+       {
+        "against": "bill",
+        "pair": "installed_vs_bill",
+        "remaining": "40.00",
+        "verdict": "in_progress"
+       }
+      ],
+      "status": "in_progress",
+      "unit": "m3"
+     },
+     {
+      "description": "Reinforcement bars",
+      "item": "1.3.15",
+      "pairs": [
+       {
+        "against": "design",
+        "pair": "installed_vs_design",
+        "remaining": "3.400",
+        "verdict": "in_progress"
+       },
+       {
+        "against": "bill",
+        "pair": "installed_vs_bill",
+        "remaining": "3.600",
+        "verdict": "in_progress"
+       }
+      ],
+      "status": "in_progress",
+      "unit": "t"
+     },
+     {
+      "description": "Precast culvert units",
+      "item": "2.1.05",
+      "pairs": [
+       {
+        "against": "design",
+        "pair": "installed_vs_design",
+        "remaining": "4",
+        "verdict": "in_progress"
+       },
+       {
+        "against": "bill",
+        "pair": "installed_vs_bill",
+        "remaining": "4",
+        "verdict": "in_progress"
+       }
+      ],
+      "status": "in_progress",
+      "unit": "nr"
+     },
+     {
+      "description": "Rip-rap at outlet",
+      "item": "4.2.05",
+      "pairs": [
+       {
+        "against": "design",
+        "pair": "installed_vs_design",
+        "remaining": "12.00",
+        "verdict": "not_started"
+       }
+      ],
+      "status": "not_started",
+      "unit": "m3"
+     }
+    ]
+  shows.draft_summary: [mock draft: summary] Based on the supplied data only: {"needs": 5, "needs_items": "1.1.10, 3.1.10, 3.2.05, 4.1.10, 4.2.05", "rows": 9, "within": 4}
+  shows.caveat: Replay of one precomputed run. The engine is not live. Nothing is sent and no bill is changed.
+  shows.footer: Replay · synthetic data · researched summary, not a revised bill
+Answered 'Accept within-band rows' -> options were ['Accept within-band rows', 'Annotate row', 'Send back']
+
+=== RESULTS ===
+{
+ "calculate": {
+  "needs_decision": [
+   "1.1.10",
+   "3.1.10",
+   "3.2.05",
+   "4.1.10",
+   "4.2.05"
+  ],
+  "note": "Draft compare record. Not a revised bill and not a certificate. Every row prints its method (none unless a project names one).",
+  "price_band_label": "VOB/B § 2 (3) style price conversation, not a measurement verdict",
+  "remaining_work": [
+   {
+    "description": "In-situ concrete C30/37 in walls",
+    "item": "1.2.20",
+    "pairs": [
+     {
+      "against": "design",
+      "pair": "installed_vs_design",
+      "remaining": "38.50",
+      "verdict": "in_progress"
+     },
+     {
+      "against": "bill",
+      "pair": "installed_vs_bill",
+      "remaining": "40.00",
+      "verdict": "in_progress"
+     }
+    ],
+    "status": "in_progress",
+    "unit": "m3"
+   },
+   {
+    "description": "Reinforcement bars",
+    "item": "1.3.15",
+    "pairs": [
+     {
+      "against": "design",
+      "pair": "installed_vs_design",
+      "remaining": "3.400",
+      "verdict": "in_progress"
+     },
+     {
+      "against": "bill",
+      "pair": "installed_vs_bill",
+      "remaining": "3.600",
+      "verdict": "in_progress"
+     }
+    ],
+    "status": "in_progress",
+    "unit": "t"
+   },
+   {
+    "description": "Precast culvert units",
+    "item": "2.1.05",
+    "pairs": [
+     {
+      "against": "design",
+      "pair": "installed_vs_design",
+      "remaining": "4",
+      "verdict": "in_progress"
+     },
+     {
+      "against": "bill",
+      "pair": "installed_vs_bill",
+      "remaining": "4",
+      "verdict": "in_progress"
+     }
+    ],
+    "status": "in_progress",
+    "unit": "nr"
+   },
+   {
+    "description": "Rip-rap at outlet",
+    "item": "4.2.05",
+    "pairs": [
+     {
+      "against": "design",
+      "pair": "installed_vs_design",
+      "remaining": "12.00",
+      "verdict": "not_started"
+     }
+    ],
+    "status": "not_started",
+    "unit": "m3"
+   }
+  ],
+  "rows": [
+   {
+    "bill": "1200.00",
+    "description": "Excavation in soft material",
+    "design": "1010.00",
+    "installed": "980.00",
+    "item": "1.1.10",
+    "method": "none",
+    "needs_decision": true,
+    "pairs": {
+     "design_vs_bill": {
+      "band": "0.500% relative",
+      "cause": "unexplained",
+      "diff": "-190.00",
+      "first": "1010.00",
+      "pair": "design_vs_bill",
+      "pct": "-15.83%",
+      "price_band_flag": true,
+      "remaining": null,
+      "second": "1200.00",
+      "verdict": "outside_tolerance"
+     },
+     "installed_vs_bill": {
+      "band": "0.500% relative",
+      "cause": "unexplained",
+      "diff": "-220.00",
+      "first": "980.00",
+      "pair": "installed_vs_bill",
+      "pct": "-18.33%",
+      "price_band_flag": true,
+      "remaining": null,
+      "second": "1200.00",
+      "verdict": "outside_tolerance"
+     },
+     "installed_vs_design": {
+      "band": "0.500% relative",
+      "cause": "unexplained",
+      "diff": "-30.00",
+      "first": "980.00",
+      "pair": "installed_vs_design",
+      "pct": "-2.97%",
+      "price_band_flag": false,
+      "remaining": null,
+      "second": "1010.00",
+      "verdict": "outside_tolerance"
+     }
+    },
+    "status": "complete",
+    "unit": "m3"
+   },
+   {
+    "bill": "320.00",
+    "description": "In-situ concrete C30/37 in walls",
+    "design": "318.50",
+    "installed": "280.00",
+    "item": "1.2.20",
+    "method": "none",
+    "needs_decision": false,
+    "pairs": {
+     "design_vs_bill": {
+      "band": "0.500% relative",
+      "cause": "—",
+      "diff": "-1.50",
+      "first": "318.50",
+      "pair": "design_vs_bill",
+      "pct": "-0.47%",
+      "price_band_flag": false,
+      "remaining": null,
+      "second": "320.00",
+      "verdict": "within_tolerance"
+     },
+     "installed_vs_bill": {
+      "band": "0.500% relative",
+      "cause": "in_progress",
+      "diff": "-40.00",
+      "first": "280.00",
+      "pair": "installed_vs_bill",
+      "pct": "-12.50%",
+      "price_band_flag": false,
+      "remaining": "40.00",
+      "second": "320.00",
+      "verdict": "in_progress"
+     },
+     "installed_vs_design": {
+      "band": "0.500% relative",
+      "cause": "in_progress",
+      "diff": "-38.50",
+      "first": "280.00",
+      "pair": "installed_vs_design",
+      "pct": "-12.09%",
+      "price_band_flag": false,
+      "remaining": "38.50",
+      "second": "318.50",
+      "verdict": "in_progress"
+     }
+    },
+    "status": "in_progress",
+    "unit": "m3"
+   },
+   {
+    "bill": "42.000",
+    "description": "Reinforcement bars",
+    "design": "41.800",
+    "installed": "38.400",
+    "item": "1.3.15",
+    "method": "none",
+    "needs_decision": false,
+    "pairs": {
+     "design_vs_bill": {
+      "band": "1.500% relative",
+      "cause": "—",
+      "diff": "-0.200",
+      "first": "41.800",
+      "pair": "design_vs_bill",
+      "pct": "-0.48%",
+      "price_band_flag": false,
+      "remaining": null,
+      "second": "42.000",
+      "verdict": "within_tolerance"
+     },
+     "installed_vs_bill": {
+      "band": "1.500% relative",
+      "cause": "in_progress",
+      "diff": "-3.600",
+      "first": "38.400",
+      "pair": "installed_vs_bill",
+      "pct": "-8.57%",
+      "price_band_flag": false,
+      "remaining": "3.600",
+      "second": "42.000",
+      "verdict": "in_progress"
+     },
+     "installed_vs_design": {
+      "band": "1.500% relative",
+      "cause": "in_progress",
+      "diff": "-3.400",
+      "first": "38.400",
+      "pair": "installed_vs_design",
+      "pct": "-8.13%",
+      "price_band_flag": false,
+      "remaining": "3.400",
+      "second": "41.800",
+      "verdict": "in_progress"
+     }
+    },
+    "status": "in_progress",
+    "unit": "t"
+   },
+   {
+    "bill": "12",
+    "description": "Precast culvert units",
+    "design": "12",
+    "installed": "8",
+    "item": "2.1.05",
+    "method": "none",
+    "needs_decision": false,
+    "pairs": {
+     "design_vs_bill": {
+      "band": "exact",
+      "cause": "—",
+      "diff": "0",
+      "first": "12",
+      "pair": "design_vs_bill",
+      "pct": "0.00%",
+      "price_band_flag": false,
+      "remaining": null,
+      "second": "12",
+      "verdict": "within_tolerance"
+     },
+     "installed_vs_bill": {
+      "band": "exact",
+      "cause": "in_progress",
+      "diff": "-4",
+      "first": "8",
+      "pair": "installed_vs_bill",
+      "pct": "-33.33%",
+      "price_band_flag": false,
+      "remaining": "4",
+      "second": "12",
+      "verdict": "in_progress"
+     },
+     "installed_vs_design": {
+      "band": "exact",
+      "cause": "in_progress",
+      "diff": "-4",
+      "first": "8",
+      "pair": "installed_vs_design",
+      "pct": "-33.33%",
+      "price_band_flag": false,
+      "remaining": "4",
+      "second": "12",
+      "verdict": "in_progress"
+     }
+    },
+    "status": "in_progress",
+    "unit": "nr"
+   },
+   {
+    "bill": "20.00",
+    "description": "Outlet headwall concrete",
+    "design": "20.62",
+    "installed": "20.62",
+    "item": "3.1.10",
+    "method": "none",
+    "needs_decision": true,
+    "pairs": {
+     "design_vs_bill": {
+      "band": "0.500% relative",
+      "cause": "unexplained",
+      "diff": "0.62",
+      "first": "20.62",
+      "pair": "design_vs_bill",
+      "pct": "3.10%",
+      "price_band_flag": false,
+      "remaining": null,
+      "second": "20.00",
+      "verdict": "outside_tolerance"
+     },
+     "installed_vs_bill": {
+      "band": "0.500% relative",
+      "cause": "unexplained",
+      "diff": "0.62",
+      "first": "20.62",
+      "pair": "installed_vs_bill",
+      "pct": "3.10%",
+      "price_band_flag": false,
+      "remaining": null,
+      "second": "20.00",
+      "verdict": "outside_tolerance"
+     },
+     "installed_vs_design": {
+      "band": "0.500% relative",
+      "cause": "—",
+      "diff": "0.00",
+      "first": "20.62",
+      "pair": "installed_vs_design",
+      "pct": "0.00%",
+      "price_band_flag": false,
+      "remaining": null,
+      "second": "20.62",
+      "verdict": "within_tolerance"
+     }
+    },
+    "status": "complete",
+    "unit": "m3"
+   },
+   {
+    "bill": "16",
+    "description": "Handrailing posts",
+    "design": "16",
+    "installed": "15",
+    "item": "3.2.05",
+    "method": "none",
+    "needs_decision": true,
+    "pairs": {
+     "design_vs_bill": {
+      "band": "exact",
+      "cause": "—",
+      "diff": "0",
+      "first": "16",
+      "pair": "design_vs_bill",
+      "pct": "0.00%",
+      "price_band_flag": false,
+      "remaining": null,
+      "second": "16",
+      "verdict": "within_tolerance"
+     },
+     "installed_vs_bill": {
+      "band": "exact",
+      "cause": "count",
+      "diff": "-1",
+      "first": "15",
+      "pair": "installed_vs_bill",
+      "pct": "-6.25%",
+      "price_band_flag": false,
+      "remaining": null,
+      "second": "16",
+      "verdict": "outside_tolerance"
+     },
+     "installed_vs_design": {
+      "band": "exact",
+      "cause": "count",
+      "diff": "-1",
+      "first": "15",
+      "pair": "installed_vs_design",
+      "pct": "-6.25%",
+      "price_band_flag": false,
+      "remaining": null,
+      "second": "16",
+      "verdict": "outside_tolerance"
+     }
+    },
+    "status": "complete",
+    "unit": "nr"
+   },
+   {
+    "bill": "8.50",
+    "description": "Coping stones",
+    "design": null,
+    "installed": null,
+    "item": "4.1.10",
+    "method": "none",
+    "needs_decision": true,
+    "pairs": {
+     "design_vs_bill": {
+      "band": "0.500% relative",
+      "cause": "no_design_content",
+      "diff": null,
+      "first": null,
+      "pair": "design_vs_bill",
+      "pct": null,
+      "price_band_flag": false,
+      "remaining": null,
+      "second": "8.50",
+      "verdict": "no_design_content"
+     },
+     "installed_vs_bill": {
+      "band": "0.500% relative",
+      "cause": "not_started",
+      "diff": null,
+      "first": null,
+      "pair": "installed_vs_bill",
+      "pct": null,
+      "price_band_flag": false,
+      "remaining": null,
+      "second": "8.50",
+      "verdict": "not_started"
+     },
+     "installed_vs_design": {
+      "band": "0.500% relative",
+      "cause": "unexplained",
+      "diff": null,
+      "first": null,
+      "pair": "installed_vs_design",
+      "pct": null,
+      "price_band_flag": false,
+      "remaining": null,
+      "second": null,
+      "verdict": "no_data"
+     }
+    },
+    "status": "not_started",
+    "unit": "m"
+   },
+   {
+    "bill": null,
+    "description": "Rip-rap at outlet",
+    "design": "12.00",
+    "installed": "0.00",
+    "item": "4.2.05",
+    "method": "none",
+    "needs_decision": true,
+    "pairs": {
+     "design_vs_bill": {
+      "band": "0.500% relative",
+      "cause": "extra_element",
+      "diff": null,
+      "first": "12.00",
+      "pair": "design_vs_bill",
+      "pct": null,
+      "price_band_flag": false,
+      "remaining": null,
+      "second": null,
+      "verdict": "extra_element"
+     },
+     "installed_vs_bill": {
+      "band": "0.500% relative",
+      "cause": "extra_element",
+      "diff": null,
+      "first": "0.00",
+      "pair": "installed_vs_bill",
+      "pct": null,
+      "price_band_flag": false,
+      "remaining": null,
+      "second": null,
+      "verdict": "extra_element"
+     },
+     "installed_vs_design": {
+      "band": "0.500% relative",
+      "cause": "not_started",
+      "diff": "-12.00",
+      "first": "0.00",
+      "pair": "installed_vs_design",
+      "pct": "-100.00%",
+      "price_band_flag": false,
+      "remaining": "12.00",
+      "second": "12.00",
+      "verdict": "not_started"
+     }
+    },
+    "status": "not_started",
+    "unit": "m3"
+   },
+   {
+    "bill": "4",
+    "description": "Access chamber covers",
+    "design": "4",
+    "installed": "4",
+    "item": "5.1.10",
+    "method": "none",
+    "needs_decision": false,
+    "pairs": {
+     "design_vs_bill": {
+      "band": "exact",
+      "cause": "—",
+      "diff": "0",
+      "first": "4",
+      "pair": "design_vs_bill",
+      "pct": "0.00%",
+      "price_band_flag": false,
+      "remaining": null,
+      "second": "4",
+      "verdict": "within_tolerance"
+     },
+     "installed_vs_bill": {
+      "band": "exact",
+      "cause": "—",
+      "diff": "0",
+      "first": "4",
+      "pair": "installed_vs_bill",
+      "pct": "0.00%",
+      "price_band_flag": false,
+      "remaining": null,
+      "second": "4",
+      "verdict": "within_tolerance"
+     },
+     "installed_vs_design": {
+      "band": "exact",
+      "cause": "—",
+      "diff": "0",
+      "first": "4",
+      "pair": "installed_vs_design",
+      "pct": "0.00%",
+      "price_band_flag": false,
+      "remaining": null,
+      "second": "4",
+      "verdict": "within_tolerance"
+     }
+    },
+    "status": "complete",
+    "unit": "nr"
+   }
+  ],
+  "summary": {
+   "needs_decision": 5,
+   "rows": 9,
+   "within": 4
+  }
+ },
+ "check": {
+  "failures": [],
+  "identities": [
+   "no percent where the divisor is missing or zero",
+   "every row prints a method",
+   "summary adds up"
+  ],
+  "ok": true
+ },
+ "get-data": "[mock draft: get_data] Based on the supplied data only: {\"item_rows\": 9, \"project\": \"SYN-Willow Reach Outfall (synthetic)\"}",
+ "normalise": {
+  "bundle": {
+   "items": [
+    {
+     "bill_qty": "1200.00",
+     "description": "Excavation in soft material",
+     "design_qty": "1010.00",
+     "installed_qty": "980.00",
+     "item": "1.1.10",
+     "method": "none",
+     "status": "complete",
+     "unit": "m3"
+    },
+    {
+     "bill_qty": "320.00",
+     "description": "In-situ concrete C30/37 in walls",
+     "design_qty": "318.50",
+     "installed_qty": "280.00",
+     "item": "1.2.20",
+     "method": "none",
+     "status": "in_progress",
+     "unit": "m3"
+    },
+    {
+     "bill_qty": "42.000",
+     "description": "Reinforcement bars",
+     "design_qty": "41.800",
+     "installed_qty": "38.400",
+     "item": "1.3.15",
+     "method": "none",
+     "status": "in_progress",
+     "unit": "t"
+    },
+    {
+     "bill_qty": "12",
+     "description": "Precast culvert units",
+     "design_qty": "12",
+     "installed_qty": "8",
+     "item": "2.1.05",
+     "method": "none",
+     "status": "in_progress",
+     "unit": "nr"
+    },
+    {
+     "bill_qty": "20.00",
+     "description": "Outlet headwall concrete",
+     "design_qty": "20.62",
+     "installed_qty": "20.62",
+     "item": "3.1.10",
+     "method": "none",
+     "status": "complete",
+     "unit": "m3"
+    },
+    {
+     "bill_qty": "16",
+     "description": "Handrailing posts",
+     "design_qty": "16",
+     "installed_qty": "15",
+     "item": "3.2.05",
+     "method": "none",
+     "status": "complete",
+     "unit": "nr"
+    },
+    {
+     "bill_qty": "8.50",
+     "description": "Coping stones",
+     "design_qty": "",
+     "installed_qty": "",
+     "item": "4.1.10",
+     "method": "none",
+     "status": "not_started",
+     "unit": "m"
+    },
+    {
+     "bill_qty": "",
+     "description": "Rip-rap at outlet",
+     "design_qty": "12.00",
+     "installed_qty": "0",
+     "item": "4.2.05",
+     "method": "none",
+     "status": "not_started",
+     "unit": "m3"
+    },
+    {
+     "bill_qty": "4",
+     "description": "Access chamber covers",
+     "design_qty": "4",
+     "installed_qty": "4",
+     "item": "5.1.10",
+     "method": "none",
+     "status": "complete",
+     "unit": "nr"
+    }
+   ],
+   "project": {
+    "bands": {
+     "m": "0.005",
+     "m2": "0.005",
+     "m3": "0.005",
+     "nr": "exact",
+     "t": "0.015"
+    },
+    "price_band": "0.10",
+    "price_band_label": "VOB/B § 2 (3) style price conversation, not a measurement verdict",
+    "project": "SYN-Willow Reach Outfall (synthetic)"
+   }
+  },
+  "issues": [
+   "4.1.10: no design quantity (not zero)",
+   "4.2.05: no bill quantity (design row with no bill item)"
+  ],
+  "item_rows": 9
+ },
+ "produce-output": {
+  "needs_decision": [
+   "1.1.10",
+   "3.1.10",
+   "3.2.05",
+   "4.1.10",
+   "4.2.05"
+  ],
+  "note": "Draft compare record. Not a revised bill and not a certificate. Every row prints its method (none unless a project names one).",
+  "price_band_label": "VOB/B § 2 (3) style price conversation, not a measurement verdict",
+  "project": "SYN-Willow Reach Outfall (synthetic)",
+  "remaining_work": [
+   {
+    "description": "In-situ concrete C30/37 in walls",
+    "item": "1.2.20",
+    "pairs": [
+     {
+      "against": "design",
+      "pair": "installed_vs_design",
+      "remaining": "38.50",
+      "verdict": "in_progress"
+     },
+     {
+      "against": "bill",
+      "pair": "installed_vs_bill",
+      "remaining": "40.00",
+      "verdict": "in_progress"
+     }
+    ],
+    "status": "in_progress",
+    "unit": "m3"
+   },
+   {
+    "description": "Reinforcement bars",
+    "item": "1.3.15",
+    "pairs": [
+     {
+      "against": "design",
+      "pair": "installed_vs_design",
+      "remaining": "3.400",
+      "verdict": "in_progress"
+     },
+     {
+      "against": "bill",
+      "pair": "installed_vs_bill",
+      "remaining": "3.600",
+      "verdict": "in_progress"
+     }
+    ],
+    "status": "in_progress",
+    "unit": "t"
+   },
+   {
+    "description": "Precast culvert units",
+    "item": "2.1.05",
+    "pairs": [
+     {
+      "against": "design",
+      "pair": "installed_vs_design",
+      "remaining": "4",
+      "verdict": "in_progress"
+     },
+     {
+      "against": "bill",
+      "pair": "installed_vs_bill",
+      "remaining": "4",
+      "verdict": "in_progress"
+     }
+    ],
+    "status": "in_progress",
+    "unit": "nr"
+   },
+   {
+    "description": "Rip-rap at outlet",
+    "item": "4.2.05",
+    "pairs": [
+     {
+      "against": "design",
+      "pair": "installed_vs_design",
+      "remaining": "12.00",
+      "verdict": "not_started"
+     }
+    ],
+    "status": "not_started",
+    "unit": "m3"
+   }
+  ],
+  "rows": [
+   {
+    "bill": "1200.00",
+    "description": "Excavation in soft material",
+    "design": "1010.00",
+    "installed": "980.00",
+    "item": "1.1.10",
+    "method": "none",
+    "needs_decision": true,
+    "pairs": {
+     "design_vs_bill": {
+      "band": "0.500% relative",
+      "cause": "unexplained",
+      "diff": "-190.00",
+      "first": "1010.00",
+      "pair": "design_vs_bill",
+      "pct": "-15.83%",
+      "price_band_flag": true,
+      "remaining": null,
+      "second": "1200.00",
+      "verdict": "outside_tolerance"
+     },
+     "installed_vs_bill": {
+      "band": "0.500% relative",
+      "cause": "unexplained",
+      "diff": "-220.00",
+      "first": "980.00",
+      "pair": "installed_vs_bill",
+      "pct": "-18.33%",
+      "price_band_flag": true,
+      "remaining": null,
+      "second": "1200.00",
+      "verdict": "outside_tolerance"
+     },
+     "installed_vs_design": {
+      "band": "0.500% relative",
+      "cause": "unexplained",
+      "diff": "-30.00",
+      "first": "980.00",
+      "pair": "installed_vs_design",
+      "pct": "-2.97%",
+      "price_band_flag": false,
+      "remaining": null,
+      "second": "1010.00",
+      "verdict": "outside_tolerance"
+     }
+    },
+    "status": "complete",
+    "unit": "m3"
+   },
+   {
+    "bill": "320.00",
+    "description": "In-situ concrete C30/37 in walls",
+    "design": "318.50",
+    "installed": "280.00",
+    "item": "1.2.20",
+    "method": "none",
+    "needs_decision": false,
+    "pairs": {
+     "design_vs_bill": {
+      "band": "0.500% relative",
+      "cause": "—",
+      "diff": "-1.50",
+      "first": "318.50",
+      "pair": "design_vs_bill",
+      "pct": "-0.47%",
+      "price_band_flag": false,
+      "remaining": null,
+      "second": "320.00",
+      "verdict": "within_tolerance"
+     },
+     "installed_vs_bill": {
+      "band": "0.500% relative",
+      "cause": "in_progress",
+      "diff": "-40.00",
+      "first": "280.00",
+      "pair": "installed_vs_bill",
+      "pct": "-12.50%",
+      "price_band_flag": false,
+      "remaining": "40.00",
+      "second": "320.00",
+      "verdict": "in_progress"
+     },
+     "installed_vs_design": {
+      "band": "0.500% relative",
+      "cause": "in_progress",
+      "diff": "-38.50",
+      "first": "280.00",
+      "pair": "installed_vs_design",
+      "pct": "-12.09%",
+      "price_band_flag": false,
+      "remaining": "38.50",
+      "second": "318.50",
+      "verdict": "in_progress"
+     }
+    },
+    "status": "in_progress",
+    "unit": "m3"
+   },
+   {
+    "bill": "42.000",
+    "description": "Reinforcement bars",
+    "design": "41.800",
+    "installed": "38.400",
+    "item": "1.3.15",
+    "method": "none",
+    "needs_decision": false,
+    "pairs": {
+     "design_vs_bill": {
+      "band": "1.500% relative",
+      "cause": "—",
+      "diff": "-0.200",
+      "first": "41.800",
+      "pair": "design_vs_bill",
+      "pct": "-0.48%",
+      "price_band_flag": false,
+      "remaining": null,
+      "second": "42.000",
+      "verdict": "within_tolerance"
+     },
+     "installed_vs_bill": {
+      "band": "1.500% relative",
+      "cause": "in_progress",
+      "diff": "-3.600",
+      "first": "38.400",
+      "pair": "installed_vs_bill",
+      "pct": "-8.57%",
+      "price_band_flag": false,
+      "remaining": "3.600",
+      "second": "42.000",
+      "verdict": "in_progress"
+     },
+     "installed_vs_design": {
+      "band": "1.500% relative",
+      "cause": "in_progress",
+      "diff": "-3.400",
+      "first": "38.400",
+      "pair": "installed_vs_design",
+      "pct": "-8.13%",
+      "price_band_flag": false,
+      "remaining": "3.400",
+      "second": "41.800",
+      "verdict": "in_progress"
+     }
+    },
+    "status": "in_progress",
+    "unit": "t"
+   },
+   {
+    "bill": "12",
+    "description": "Precast culvert units",
+    "design": "12",
+    "installed": "8",
+    "item": "2.1.05",
+    "method": "none",
+    "needs_decision": false,
+    "pairs": {
+     "design_vs_bill": {
+      "band": "exact",
+      "cause": "—",
+      "diff": "0",
+      "first": "12",
+      "pair": "design_vs_bill",
+      "pct": "0.00%",
+      "price_band_flag": false,
+      "remaining": null,
+      "second": "12",
+      "verdict": "within_tolerance"
+     },
+     "installed_vs_bill": {
+      "band": "exact",
+      "cause": "in_progress",
+      "diff": "-4",
+      "first": "8",
+      "pair": "installed_vs_bill",
+      "pct": "-33.33%",
+      "price_band_flag": false,
+      "remaining": "4",
+      "second": "12",
+      "verdict": "in_progress"
+     },
+     "installed_vs_design": {
+      "band": "exact",
+      "cause": "in_progress",
+      "diff": "-4",
+      "first": "8",
+      "pair": "installed_vs_design",
+      "pct": "-33.33%",
+      "price_band_flag": false,
+      "remaining": "4",
+      "second": "12",
+      "verdict": "in_progress"
+     }
+    },
+    "status": "in_progress",
+    "unit": "nr"
+   },
+   {
+    "bill": "20.00",
+    "description": "Outlet headwall concrete",
+    "design": "20.62",
+    "installed": "20.62",
+    "item": "3.1.10",
+    "method": "none",
+    "needs_decision": true,
+    "pairs": {
+     "design_vs_bill": {
+      "band": "0.500% relative",
+      "cause": "unexplained",
+      "diff": "0.62",
+      "first": "20.62",
+      "pair": "design_vs_bill",
+      "pct": "3.10%",
+      "price_band_flag": false,
+      "remaining": null,
+      "second": "20.00",
+      "verdict": "outside_tolerance"
+     },
+     "installed_vs_bill": {
+      "band": "0.500% relative",
+      "cause": "unexplained",
+      "diff": "0.62",
+      "first": "20.62",
+      "pair": "installed_vs_bill",
+      "pct": "3.10%",
+      "price_band_flag": false,
+      "remaining": null,
+      "second": "20.00",
+      "verdict": "outside_tolerance"
+     },
+     "installed_vs_design": {
+      "band": "0.500% relative",
+      "cause": "—",
+      "diff": "0.00",
+      "first": "20.62",
+      "pair": "installed_vs_design",
+      "pct": "0.00%",
+      "price_band_flag": false,
+      "remaining": null,
+      "second": "20.62",
+      "verdict": "within_tolerance"
+     }
+    },
+    "status": "complete",
+    "unit": "m3"
+   },
+   {
+    "bill": "16",
+    "description": "Handrailing posts",
+    "design": "16",
+    "installed": "15",
+    "item": "3.2.05",
+    "method": "none",
+    "needs_decision": true,
+    "pairs": {
+     "design_vs_bill": {
+      "band": "exact",
+      "cause": "—",
+      "diff": "0",
+      "first": "16",
+      "pair": "design_vs_bill",
+      "pct": "0.00%",
+      "price_band_flag": false,
+      "remaining": null,
+      "second": "16",
+      "verdict": "within_tolerance"
+     },
+     "installed_vs_bill": {
+      "band": "exact",
+      "cause": "count",
+      "diff": "-1",
+      "first": "15",
+      "pair": "installed_vs_bill",
+      "pct": "-6.25%",
+      "price_band_flag": false,
+      "remaining": null,
+      "second": "16",
+      "verdict": "outside_tolerance"
+     },
+     "installed_vs_design": {
+      "band": "exact",
+      "cause": "count",
+      "diff": "-1",
+      "first": "15",
+      "pair": "installed_vs_design",
+      "pct": "-6.25%",
+      "price_band_flag": false,
+      "remaining": null,
+      "second": "16",
+      "verdict": "outside_tolerance"
+     }
+    },
+    "status": "complete",
+    "unit": "nr"
+   },
+   {
+    "bill": "8.50",
+    "description": "Coping stones",
+    "design": null,
+    "installed": null,
+    "item": "4.1.10",
+    "method": "none",
+    "needs_decision": true,
+    "pairs": {
+     "design_vs_bill": {
+      "band": "0.500% relative",
+      "cause": "no_design_content",
+      "diff": null,
+      "first": null,
+      "pair": "design_vs_bill",
+      "pct": null,
+      "price_band_flag": false,
+      "remaining": null,
+      "second": "8.50",
+      "verdict": "no_design_content"
+     },
+     "installed_vs_bill": {
+      "band": "0.500% relative",
+      "cause": "not_started",
+      "diff": null,
+      "first": null,
+      "pair": "installed_vs_bill",
+      "pct": null,
+      "price_band_flag": false,
+      "remaining": null,
+      "second": "8.50",
+      "verdict": "not_started"
+     },
+     "installed_vs_design": {
+      "band": "0.500% relative",
+      "cause": "unexplained",
+      "diff": null,
+      "first": null,
+      "pair": "installed_vs_design",
+      "pct": null,
+      "price_band_flag": false,
+      "remaining": null,
+      "second": null,
+      "verdict": "no_data"
+     }
+    },
+    "status": "not_started",
+    "unit": "m"
+   },
+   {
+    "bill": null,
+    "description": "Rip-rap at outlet",
+    "design": "12.00",
+    "installed": "0.00",
+    "item": "4.2.05",
+    "method": "none",
+    "needs_decision": true,
+    "pairs": {
+     "design_vs_bill": {
+      "band": "0.500% relative",
+      "cause": "extra_element",
+      "diff": null,
+      "first": "12.00",
+      "pair": "design_vs_bill",
+      "pct": null,
+      "price_band_flag": false,
+      "remaining": null,
+      "second": null,
+      "verdict": "extra_element"
+     },
+     "installed_vs_bill": {
+      "band": "0.500% relative",
+      "cause": "extra_element",
+      "diff": null,
+      "first": "0.00",
+      "pair": "installed_vs_bill",
+      "pct": null,
+      "price_band_flag": false,
+      "remaining": null,
+      "second": null,
+      "verdict": "extra_element"
+     },
+     "installed_vs_design": {
+      "band": "0.500% relative",
+      "cause": "not_started",
+      "diff": "-12.00",
+      "first": "0.00",
+      "pair": "installed_vs_design",
+      "pct": "-100.00%",
+      "price_band_flag": false,
+      "remaining": "12.00",
+      "second": "12.00",
+      "verdict": "not_started"
+     }
+    },
+    "status": "not_started",
+    "unit": "m3"
+   },
+   {
+    "bill": "4",
+    "description": "Access chamber covers",
+    "design": "4",
+    "installed": "4",
+    "item": "5.1.10",
+    "method": "none",
+    "needs_decision": false,
+    "pairs": {
+     "design_vs_bill": {
+      "band": "exact",
+      "cause": "—",
+      "diff": "0",
+      "first": "4",
+      "pair": "design_vs_bill",
+      "pct": "0.00%",
+      "price_band_flag": false,
+      "remaining": null,
+      "second": "4",
+      "verdict": "within_tolerance"
+     },
+     "installed_vs_bill": {
+      "band": "exact",
+      "cause": "—",
+      "diff": "0",
+      "first": "4",
+      "pair": "installed_vs_bill",
+      "pct": "0.00%",
+      "price_band_flag": false,
+      "remaining": null,
+      "second": "4",
+      "verdict": "within_tolerance"
+     },
+     "installed_vs_design": {
+      "band": "exact",
+      "cause": "—",
+      "diff": "0",
+      "first": "4",
+      "pair": "installed_vs_design",
+      "pct": "0.00%",
+      "price_band_flag": false,
+      "remaining": null,
+      "second": "4",
+      "verdict": "within_tolerance"
+     }
+    },
+    "status": "complete",
+    "unit": "nr"
+   }
+  ],
+  "status": "draft",
+  "summary": {
+   "needs_decision": 5,
+   "rows": 9,
+   "within": 4
+  }
+ },
+ "record": {
+  "decision": "Accept within-band rows",
+  "needs_decision": [
+   "1.1.10",
+   "3.1.10",
+   "3.2.05",
+   "4.1.10",
+   "4.2.05"
+  ],
+  "note": "Within-band rows accepted; rows needing a decision stay open.",
+  "price_band_label": "VOB/B § 2 (3) style price conversation, not a measurement verdict",
+  "project": "SYN-Willow Reach Outfall (synthetic)",
+  "remaining_work": [
+   {
+    "description": "In-situ concrete C30/37 in walls",
+    "item": "1.2.20",
+    "pairs": [
+     {
+      "against": "design",
+      "pair": "installed_vs_design",
+      "remaining": "38.50",
+      "verdict": "in_progress"
+     },
+     {
+      "against": "bill",
+      "pair": "installed_vs_bill",
+      "remaining": "40.00",
+      "verdict": "in_progress"
+     }
+    ],
+    "status": "in_progress",
+    "unit": "m3"
+   },
+   {
+    "description": "Reinforcement bars",
+    "item": "1.3.15",
+    "pairs": [
+     {
+      "against": "design",
+      "pair": "installed_vs_design",
+      "remaining": "3.400",
+      "verdict": "in_progress"
+     },
+     {
+      "against": "bill",
+      "pair": "installed_vs_bill",
+      "remaining": "3.600",
+      "verdict": "in_progress"
+     }
+    ],
+    "status": "in_progress",
+    "unit": "t"
+   },
+   {
+    "description": "Precast culvert units",
+    "item": "2.1.05",
+    "pairs": [
+     {
+      "against": "design",
+      "pair": "installed_vs_design",
+      "remaining": "4",
+      "verdict": "in_progress"
+     },
+     {
+      "against": "bill",
+      "pair": "installed_vs_bill",
+      "remaining": "4",
+      "verdict": "in_progress"
+     }
+    ],
+    "status": "in_progress",
+    "unit": "nr"
+   },
+   {
+    "description": "Rip-rap at outlet",
+    "item": "4.2.05",
+    "pairs": [
+     {
+      "against": "design",
+      "pair": "installed_vs_design",
+      "remaining": "12.00",
+      "verdict": "not_started"
+     }
+    ],
+    "status": "not_started",
+    "unit": "m3"
+   }
+  ],
+  "rows": [
+   {
+    "bill": "1200.00",
+    "description": "Excavation in soft material",
+    "design": "1010.00",
+    "installed": "980.00",
+    "item": "1.1.10",
+    "method": "none",
+    "needs_decision": true,
+    "pairs": {
+     "design_vs_bill": {
+      "band": "0.500% relative",
+      "cause": "unexplained",
+      "diff": "-190.00",
+      "first": "1010.00",
+      "pair": "design_vs_bill",
+      "pct": "-15.83%",
+      "price_band_flag": true,
+      "remaining": null,
+      "second": "1200.00",
+      "verdict": "outside_tolerance"
+     },
+     "installed_vs_bill": {
+      "band": "0.500% relative",
+      "cause": "unexplained",
+      "diff": "-220.00",
+      "first": "980.00",
+      "pair": "installed_vs_bill",
+      "pct": "-18.33%",
+      "price_band_flag": true,
+      "remaining": null,
+      "second": "1200.00",
+      "verdict": "outside_tolerance"
+     },
+     "installed_vs_design": {
+      "band": "0.500% relative",
+      "cause": "unexplained",
+      "diff": "-30.00",
+      "first": "980.00",
+      "pair": "installed_vs_design",
+      "pct": "-2.97%",
+      "price_band_flag": false,
+      "remaining": null,
+      "second": "1010.00",
+      "verdict": "outside_tolerance"
+     }
+    },
+    "status": "complete",
+    "unit": "m3"
+   },
+   {
+    "bill": "320.00",
+    "description": "In-situ concrete C30/37 in walls",
+    "design": "318.50",
+    "installed": "280.00",
+    "item": "1.2.20",
+    "method": "none",
+    "needs_decision": false,
+    "pairs": {
+     "design_vs_bill": {
+      "band": "0.500% relative",
+      "cause": "—",
+      "diff": "-1.50",
+      "first": "318.50",
+      "pair": "design_vs_bill",
+      "pct": "-0.47%",
+      "price_band_flag": false,
+      "remaining": null,
+      "second": "320.00",
+      "verdict": "within_tolerance"
+     },
+     "installed_vs_bill": {
+      "band": "0.500% relative",
+      "cause": "in_progress",
+      "diff": "-40.00",
+      "first": "280.00",
+      "pair": "installed_vs_bill",
+      "pct": "-12.50%",
+      "price_band_flag": false,
+      "remaining": "40.00",
+      "second": "320.00",
+      "verdict": "in_progress"
+     },
+     "installed_vs_design": {
+      "band": "0.500% relative",
+      "cause": "in_progress",
+      "diff": "-38.50",
+      "first": "280.00",
+      "pair": "installed_vs_design",
+      "pct": "-12.09%",
+      "price_band_flag": false,
+      "remaining": "38.50",
+      "second": "318.50",
+      "verdict": "in_progress"
+     }
+    },
+    "status": "in_progress",
+    "unit": "m3"
+   },
+   {
+    "bill": "42.000",
+    "description": "Reinforcement bars",
+    "design": "41.800",
+    "installed": "38.400",
+    "item": "1.3.15",
+    "method": "none",
+    "needs_decision": false,
+    "pairs": {
+     "design_vs_bill": {
+      "band": "1.500% relative",
+      "cause": "—",
+      "diff": "-0.200",
+      "first": "41.800",
+      "pair": "design_vs_bill",
+      "pct": "-0.48%",
+      "price_band_flag": false,
+      "remaining": null,
+      "second": "42.000",
+      "verdict": "within_tolerance"
+     },
+     "installed_vs_bill": {
+      "band": "1.500% relative",
+      "cause": "in_progress",
+      "diff": "-3.600",
+      "first": "38.400",
+      "pair": "installed_vs_bill",
+      "pct": "-8.57%",
+      "price_band_flag": false,
+      "remaining": "3.600",
+      "second": "42.000",
+      "verdict": "in_progress"
+     },
+     "installed_vs_design": {
+      "band": "1.500% relative",
+      "cause": "in_progress",
+      "diff": "-3.400",
+      "first": "38.400",
+      "pair": "installed_vs_design",
+      "pct": "-8.13%",
+      "price_band_flag": false,
+      "remaining": "3.400",
+      "second": "41.800",
+      "verdict": "in_progress"
+     }
+    },
+    "status": "in_progress",
+    "unit": "t"
+   },
+   {
+    "bill": "12",
+    "description": "Precast culvert units",
+    "design": "12",
+    "installed": "8",
+    "item": "2.1.05",
+    "method": "none",
+    "needs_decision": false,
+    "pairs": {
+     "design_vs_bill": {
+      "band": "exact",
+      "cause": "—",
+      "diff": "0",
+      "first": "12",
+      "pair": "design_vs_bill",
+      "pct": "0.00%",
+      "price_band_flag": false,
+      "remaining": null,
+      "second": "12",
+      "verdict": "within_tolerance"
+     },
+     "installed_vs_bill": {
+      "band": "exact",
+      "cause": "in_progress",
+      "diff": "-4",
+      "first": "8",
+      "pair": "installed_vs_bill",
+      "pct": "-33.33%",
+      "price_band_flag": false,
+      "remaining": "4",
+      "second": "12",
+      "verdict": "in_progress"
+     },
+     "installed_vs_design": {
+      "band": "exact",
+      "cause": "in_progress",
+      "diff": "-4",
+      "first": "8",
+      "pair": "installed_vs_design",
+      "pct": "-33.33%",
+      "price_band_flag": false,
+      "remaining": "4",
+      "second": "12",
+      "verdict": "in_progress"
+     }
+    },
+    "status": "in_progress",
+    "unit": "nr"
+   },
+   {
+    "bill": "20.00",
+    "description": "Outlet headwall concrete",
+    "design": "20.62",
+    "installed": "20.62",
+    "item": "3.1.10",
+    "method": "none",
+    "needs_decision": true,
+    "pairs": {
+     "design_vs_bill": {
+      "band": "0.500% relative",
+      "cause": "unexplained",
+      "diff": "0.62",
+      "first": "20.62",
+      "pair": "design_vs_bill",
+      "pct": "3.10%",
+      "price_band_flag": false,
+      "remaining": null,
+      "second": "20.00",
+      "verdict": "outside_tolerance"
+     },
+     "installed_vs_bill": {
+      "band": "0.500% relative",
+      "cause": "unexplained",
+      "diff": "0.62",
+      "first": "20.62",
+      "pair": "installed_vs_bill",
+      "pct": "3.10%",
+      "price_band_flag": false,
+      "remaining": null,
+      "second": "20.00",
+      "verdict": "outside_tolerance"
+     },
+     "installed_vs_design": {
+      "band": "0.500% relative",
+      "cause": "—",
+      "diff": "0.00",
+      "first": "20.62",
+      "pair": "installed_vs_design",
+      "pct": "0.00%",
+      "price_band_flag": false,
+      "remaining": null,
+      "second": "20.62",
+      "verdict": "within_tolerance"
+     }
+    },
+    "status": "complete",
+    "unit": "m3"
+   },
+   {
+    "bill": "16",
+    "description": "Handrailing posts",
+    "design": "16",
+    "installed": "15",
+    "item": "3.2.05",
+    "method": "none",
+    "needs_decision": true,
+    "pairs": {
+     "design_vs_bill": {
+      "band": "exact",
+      "cause": "—",
+      "diff": "0",
+      "first": "16",
+      "pair": "design_vs_bill",
+      "pct": "0.00%",
+      "price_band_flag": false,
+      "remaining": null,
+      "second": "16",
+      "verdict": "within_tolerance"
+     },
+     "installed_vs_bill": {
+      "band": "exact",
+      "cause": "count",
+      "diff": "-1",
+      "first": "15",
+      "pair": "installed_vs_bill",
+      "pct": "-6.25%",
+      "price_band_flag": false,
+      "remaining": null,
+      "second": "16",
+      "verdict": "outside_tolerance"
+     },
+     "installed_vs_design": {
+      "band": "exact",
+      "cause": "count",
+      "diff": "-1",
+      "first": "15",
+      "pair": "installed_vs_design",
+      "pct": "-6.25%",
+      "price_band_flag": false,
+      "remaining": null,
+      "second": "16",
+      "verdict": "outside_tolerance"
+     }
+    },
+    "status": "complete",
+    "unit": "nr"
+   },
+   {
+    "bill": "8.50",
+    "description": "Coping stones",
+    "design": null,
+    "installed": null,
+    "item": "4.1.10",
+    "method": "none",
+    "needs_decision": true,
+    "pairs": {
+     "design_vs_bill": {
+      "band": "0.500% relative",
+      "cause": "no_design_content",
+      "diff": null,
+      "first": null,
+      "pair": "design_vs_bill",
+      "pct": null,
+      "price_band_flag": false,
+      "remaining": null,
+      "second": "8.50",
+      "verdict": "no_design_content"
+     },
+     "installed_vs_bill": {
+      "band": "0.500% relative",
+      "cause": "not_started",
+      "diff": null,
+      "first": null,
+      "pair": "installed_vs_bill",
+      "pct": null,
+      "price_band_flag": false,
+      "remaining": null,
+      "second": "8.50",
+      "verdict": "not_started"
+     },
+     "installed_vs_design": {
+      "band": "0.500% relative",
+      "cause": "unexplained",
+      "diff": null,
+      "first": null,
+      "pair": "installed_vs_design",
+      "pct": null,
+      "price_band_flag": false,
+      "remaining": null,
+      "second": null,
+      "verdict": "no_data"
+     }
+    },
+    "status": "not_started",
+    "unit": "m"
+   },
+   {
+    "bill": null,
+    "description": "Rip-rap at outlet",
+    "design": "12.00",
+    "installed": "0.00",
+    "item": "4.2.05",
+    "method": "none",
+    "needs_decision": true,
+    "pairs": {
+     "design_vs_bill": {
+      "band": "0.500% relative",
+      "cause": "extra_element",
+      "diff": null,
+      "first": "12.00",
+      "pair": "design_vs_bill",
+      "pct": null,
+      "price_band_flag": false,
+      "remaining": null,
+      "second": null,
+      "verdict": "extra_element"
+     },
+     "installed_vs_bill": {
+      "band": "0.500% relative",
+      "cause": "extra_element",
+      "diff": null,
+      "first": "0.00",
+      "pair": "installed_vs_bill",
+      "pct": null,
+      "price_band_flag": false,
+      "remaining": null,
+      "second": null,
+      "verdict": "extra_element"
+     },
+     "installed_vs_design": {
+      "band": "0.500% relative",
+      "cause": "not_started",
+      "diff": "-12.00",
+      "first": "0.00",
+      "pair": "installed_vs_design",
+      "pct": "-100.00%",
+      "price_band_flag": false,
+      "remaining": "12.00",
+      "second": "12.00",
+      "verdict": "not_started"
+     }
+    },
+    "status": "not_started",
+    "unit": "m3"
+   },
+   {
+    "bill": "4",
+    "description": "Access chamber covers",
+    "design": "4",
+    "installed": "4",
+    "item": "5.1.10",
+    "method": "none",
+    "needs_decision": false,
+    "pairs": {
+     "design_vs_bill": {
+      "band": "exact",
+      "cause": "—",
+      "diff": "0",
+      "first": "4",
+      "pair": "design_vs_bill",
+      "pct": "0.00%",
+      "price_band_flag": false,
+      "remaining": null,
+      "second": "4",
+      "verdict": "within_tolerance"
+     },
+     "installed_vs_bill": {
+      "band": "exact",
+      "cause": "—",
+      "diff": "0",
+      "first": "4",
+      "pair": "installed_vs_bill",
+      "pct": "0.00%",
+      "price_band_flag": false,
+      "remaining": null,
+      "second": "4",
+      "verdict": "within_tolerance"
+     },
+     "installed_vs_design": {
+      "band": "exact",
+      "cause": "—",
+      "diff": "0",
+      "first": "4",
+      "pair": "installed_vs_design",
+      "pct": "0.00%",
+      "price_band_flag": false,
+      "remaining": null,
+      "second": "4",
+      "verdict": "within_tolerance"
+     }
+    },
+    "status": "complete",
+    "unit": "nr"
+   }
+  ],
+  "status": "within_band_rows_accepted",
+  "summary": {
+   "needs_decision": 5,
+   "rows": 9,
+   "within": 4
+  }
+ },
+ "signoff": {
+  "answer": "Accept within-band rows",
+  "note": "",
+  "outcome": "continue",
+  "payload": null
+ },
+ "study": "[mock draft: study] Based on the supplied data only: {\"issue_lines\": \"4.1.10: no design quantity (not zero); 4.2.05: no bill quantity (design row with no bill item)\"}",
+ "summary": "[mock draft: summary] Based on the supplied data only: {\"needs\": 5, \"needs_items\": \"1.1.10, 3.1.10, 3.2.05, 4.1.10, 4.2.05\", \"rows\": 9, \"within\": 4}"
+}
+findings:
+  [medium] Normalise: missing or unmatched quantity: 4.1.10: no design quantity (not zero)
+  [medium] Normalise: missing or unmatched quantity: 4.2.05: no bill quantity (design row with no bill item)
+  [high] Surveyor decision needed: 1.1.10 Excavation in soft material: status complete, method none. design_vs_bill -190.00 (-15.83%) outside_tolerance/unexplained; installed_vs_design -30.00 (-2.97%) outside_tolerance/unexplained; installed_vs_bill -220.00 (-18.33%) outside_tolerance/unexplained; price-band flag on (VOB/B § 2 (3) style price conversation, not a measurement verdict)
+  [medium] Surveyor decision needed: 3.1.10 Outlet headwall concrete: status complete, method none. design_vs_bill 0.62 (3.10%) outside_tolerance/unexplained; installed_vs_bill 0.62 (3.10%) outside_tolerance/unexplained
+  [medium] Surveyor decision needed: 3.2.05 Handrailing posts: status complete, method none. installed_vs_design -1 (-6.25%) outside_tolerance/count; installed_vs_bill -1 (-6.25%) outside_tolerance/count
+  [medium] Surveyor decision needed: 4.1.10 Coping stones: status not_started, method none. design_vs_bill None (None) no_design_content/no_design_content
+  [medium] Surveyor decision needed: 4.2.05 Rip-rap at outlet: status not_started, method none. design_vs_bill None (None) extra_element/extra_element; installed_vs_bill None (None) extra_element/extra_element
+  [info] Remaining work on in-progress item 1.2.20: In-situ concrete C30/37 in walls: 38.50 m3 remaining against design; 40.00 m3 remaining against bill (verdict in_progress, not a tolerance test).
+  [info] Remaining work on in-progress item 1.3.15: Reinforcement bars: 3.400 t remaining against design; 3.600 t remaining against bill (verdict in_progress, not a tolerance test).
+  [info] Remaining work on in-progress item 2.1.05: Precast culvert units: 4 nr remaining against design; 4 nr remaining against bill (verdict in_progress, not a tolerance test).
+  [info] Remaining work on not-started item 4.2.05: Rip-rap at outlet: 12.00 m3 remaining against design (verdict not_started, not a tolerance test).
+cost log total: USD 0.00
+DEMO OK

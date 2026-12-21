@@ -1,0 +1,12 @@
+Levelling sheet — flat roof package (every quote has a gap, no allowance) (synthetic)
+Gap-fill rule: shortfall at the quoter's own rate; excluded/silent at the lowest included amount from the other quotes; buyer allowance only if nobody included the item. Alternatives: none in this pack.
+
+Quoter        Original     Adjusted
+Aldersgate    35,500.00  not ranked
+Brightline    33,500.00  not ranked
+
+Plug reasons
+- Aldersgate RF-02: excluded; no other quote and no allowance: UNPRICED GAP, not ranked
+- Brightline RF-02: silent; no other quote and no allowance: UNPRICED GAP, not ranked
+
+Ranking by adjusted total: none (every quote has an unpriced gap, so none is ranked).

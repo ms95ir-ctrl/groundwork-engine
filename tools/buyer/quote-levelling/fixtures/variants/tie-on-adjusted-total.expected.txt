@@ -1,0 +1,16 @@
+Levelling sheet — flat roof package (tie) (synthetic)
+Gap-fill rule: shortfall at the quoter's own rate; excluded/silent at the lowest included amount from the other quotes; buyer allowance only if nobody included the item. Alternatives: none in this pack.
+
+Quoter        Original    RF-02 plug   Adjusted
+Aldersgate    38,000.00        0.00   38,000.00
+Brightline    37,600.00        0.00   37,600.00
+Cobalt        38,000.00        0.00   38,000.00
+Delta Roofing 38,800.00    2,500.00   41,300.00
+
+Plug reasons
+- Delta Roofing RF-02: silent; lowest included = Aldersgate 2,500.00
+
+Ranking by adjusted total: 1 Brightline 37,600.00; 2 Aldersgate 38,000.00; 3 Cobalt 38,000.00; 4 Delta Roofing 41,300.00
+Tie on adjusted total 38,000.00: Aldersgate, Cobalt. Equal totals are listed by original total, then by name; the buyer decides between them.
+Brightline is lowest on the cover prices and after levelling.
+Recommendation (not an award): take Brightline forward, subject to the buyer's usual checks on programme, qualifications and capacity.

@@ -1,0 +1,53 @@
+{
+  "project": "Helmsford Riverside Cycle Bridge (fictional)",
+  "topic": "What was agreed about omitting the soffit access scaffold at Pier 2?",
+  "as_of": "2026-06-15",
+  "documents": [
+    {
+      "id": "RCB-EML-0201",
+      "date": "2026-03-03",
+      "kind": "email",
+      "text": "We propose to omit the soffit access scaffold at Pier 2 and to use a MEWP from the east berm instead."
+    },
+    {
+      "id": "RCB-MOM-0014",
+      "date": "2026-03-10",
+      "kind": "minutes",
+      "text": "Agreed in principle to omit the soffit access scaffold at Pier 2, subject to the Engineer's written confirmation."
+    },
+    {
+      "id": "RCB-EML-0225",
+      "date": "2026-03-25",
+      "kind": "email",
+      "text": "We will proceed with the MEWP access at Pier 2 from Monday, as agreed in principle at Progress Meeting 14."
+    },
+    {
+      "id": "RCB-SI-0002",
+      "date": "2026-04-08",
+      "kind": "instruction",
+      "text": "The soffit access scaffold at Pier 2 is to remain. The earlier in-principle agreement to omit it is withdrawn."
+    }
+  ],
+  "classification": [
+    {
+      "id": "RCB-EML-0201",
+      "class": "proposal",
+      "quote": "We propose to omit the soffit access scaffold at Pier 2 and to use a MEWP from the east berm instead."
+    },
+    {
+      "id": "RCB-MOM-0014",
+      "class": "in_principle",
+      "quote": "Agreed in principle to omit the soffit access scaffold at Pier 2, subject to the Engineer's written confirmation."
+    },
+    {
+      "id": "RCB-EML-0225",
+      "class": "statement_of_intent",
+      "quote": "We will proceed with the MEWP access at Pier 2 from Monday, as agreed in principle at Progress Meeting 14."
+    },
+    {
+      "id": "RCB-SI-0002",
+      "class": "instruction",
+      "quote": "The soffit access scaffold at Pier 2 is to remain. The earlier in-principle agreement to omit it is withdrawn."
+    }
+  ]
+}

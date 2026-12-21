@@ -1,0 +1,229 @@
+{
+ "project": "Mainfeld Data Centre FRA-M1",
+ "as_of": "2026-11-30",
+ "po": {
+  "po": "PO-MF-0457",
+  "supplier": "Stahlhandel Taunus GmbH",
+  "currency": "EUR",
+  "price_tolerance": "0.01",
+  "lines": [
+   {
+    "line": "L1",
+    "description": "Reinforcing steel B500B, cut and bent",
+    "unit": "t",
+    "qty": "1300",
+    "rate": "865.00"
+   },
+   {
+    "line": "L2",
+    "description": "Couplers M20",
+    "unit": "nr",
+    "qty": "15600",
+    "rate": "7.80"
+   },
+   {
+    "line": "L3",
+    "description": "Delivery per load",
+    "unit": "ls",
+    "qty": "6",
+    "rate": "420.00"
+   }
+  ]
+ },
+ "delivery_notes": [
+  {
+   "dn": "DN-MF001",
+   "date": "2026-11-02",
+   "line": "L1",
+   "qty": "43.2"
+  },
+  {
+   "dn": "DN-MF001",
+   "date": "2026-11-02",
+   "line": "L2",
+   "qty": "518.4"
+  },
+  {
+   "dn": "DN-MF001",
+   "date": "2026-11-02",
+   "line": "L3",
+   "qty": "1"
+  },
+  {
+   "dn": "DN-MF002",
+   "date": "2026-11-09",
+   "line": "L1",
+   "qty": "51.3"
+  },
+  {
+   "dn": "DN-MF002",
+   "date": "2026-11-09",
+   "line": "L2",
+   "qty": "615.6"
+  },
+  {
+   "dn": "DN-MF002",
+   "date": "2026-11-09",
+   "line": "L3",
+   "qty": "1"
+  },
+  {
+   "dn": "DN-MF003",
+   "date": "2026-11-16",
+   "line": "L1",
+   "qty": "51.3"
+  },
+  {
+   "dn": "DN-MF003",
+   "date": "2026-11-16",
+   "line": "L2",
+   "qty": "615.6"
+  },
+  {
+   "dn": "DN-MF003",
+   "date": "2026-11-16",
+   "line": "L3",
+   "qty": "1"
+  },
+  {
+   "dn": "DN-MF004",
+   "date": "2026-11-23",
+   "line": "L1",
+   "qty": "51.3"
+  },
+  {
+   "dn": "DN-MF004",
+   "date": "2026-11-23",
+   "line": "L2",
+   "qty": "615.6"
+  },
+  {
+   "dn": "DN-MF004",
+   "date": "2026-11-23",
+   "line": "L3",
+   "qty": "1"
+  }
+ ],
+ "invoices": [
+  {
+   "invoice": "RE-MF-0001",
+   "date": "2026-11-05",
+   "line": "L1",
+   "qty": "43.2",
+   "rate": "865.00",
+   "amount": "37368.00"
+  },
+  {
+   "invoice": "RE-MF-0001",
+   "date": "2026-11-05",
+   "line": "L2",
+   "qty": "518.4",
+   "rate": "7.80",
+   "amount": "4043.52"
+  },
+  {
+   "invoice": "RE-MF-0001",
+   "date": "2026-11-05",
+   "line": "L3",
+   "qty": "1",
+   "rate": "420.00",
+   "amount": "420.00"
+  },
+  {
+   "invoice": "RE-MF-0002",
+   "date": "2026-11-12",
+   "line": "L1",
+   "qty": "51.3",
+   "rate": "865.00",
+   "amount": "44374.50"
+  },
+  {
+   "invoice": "RE-MF-0002",
+   "date": "2026-11-12",
+   "line": "L2",
+   "qty": "615.6",
+   "rate": "7.80",
+   "amount": "4801.68"
+  },
+  {
+   "invoice": "RE-MF-0002",
+   "date": "2026-11-12",
+   "line": "L3",
+   "qty": "1",
+   "rate": "420.00",
+   "amount": "420.00"
+  },
+  {
+   "invoice": "RE-MF-0003",
+   "date": "2026-11-19",
+   "line": "L1",
+   "qty": "51.3",
+   "rate": "865.00",
+   "amount": "44374.50"
+  },
+  {
+   "invoice": "RE-MF-0003",
+   "date": "2026-11-19",
+   "line": "L2",
+   "qty": "615.6",
+   "rate": "7.80",
+   "amount": "4801.68"
+  },
+  {
+   "invoice": "RE-MF-0003",
+   "date": "2026-11-19",
+   "line": "L3",
+   "qty": "1",
+   "rate": "420.00",
+   "amount": "420.00"
+  },
+  {
+   "invoice": "RE-MF-0004",
+   "date": "2026-11-26",
+   "line": "L1",
+   "qty": "63.3",
+   "rate": "865.00",
+   "amount": "54754.50"
+  },
+  {
+   "invoice": "RE-MF-0004",
+   "date": "2026-11-26",
+   "line": "L2",
+   "qty": "615.6",
+   "rate": "7.80",
+   "amount": "4801.68"
+  },
+  {
+   "invoice": "RE-MF-0004",
+   "date": "2026-11-26",
+   "line": "L3",
+   "qty": "1",
+   "rate": "420.00",
+   "amount": "420.00"
+  },
+  {
+   "invoice": "RE-MF-0001",
+   "date": "2026-11-06",
+   "line": "L1",
+   "qty": "43.2",
+   "rate": "865.00",
+   "amount": "37368.00"
+  },
+  {
+   "invoice": "RE-MF-0001",
+   "date": "2026-11-06",
+   "line": "L2",
+   "qty": "518.4",
+   "rate": "7.80",
+   "amount": "4043.52"
+  },
+  {
+   "invoice": "RE-MF-0001",
+   "date": "2026-11-06",
+   "line": "L3",
+   "qty": "1",
+   "rate": "420.00",
+   "amount": "420.00"
+  }
+ ]
+}

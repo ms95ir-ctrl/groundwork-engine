@@ -1,0 +1,233 @@
+meeting-room.decision-trail demo (mode=mock, offline, no key)
+run RUN_ID: done
+Answers supplied for human steps: {'director_confirms': 'Confirm trail'}
+  step get_data   [agent] done
+  step normalise  [agent] done
+  step study      [agent] done
+  step calculate  [code ] done
+  step check      [code ] done
+  step produce    [agent] done
+  step director_confirms [human] done
+
+SIGN-OFF 1 ASKED: Is this trail a fair record of the file? Confirmation does not create an instruction. options=['Confirm trail', 'Mark row out of scope', 'Note missing document']
+  shows.topic: What was agreed about omitting the soffit access scaffold at Pier 2?
+  shows.as_of: 2026-06-15
+  shows.trail: [
+     {
+      "age_days": 104,
+      "class": "proposal",
+      "class_label": "Proposal",
+      "date": "2026-03-03",
+      "id": "RCB-EML-0142",
+      "quote": "We propose to omit the soffit access scaffold at Pier 2 and to use a MEWP from the east berm instead."
+     },
+     {
+      "age_days": 97,
+      "class": "in_principle",
+      "class_label": "In-principle agreement, qualified",
+      "date": "2026-03-10",
+      "id": "RCB-MOM-0009",
+      "quote": "Agreed in principle to omit the soffit access scaffold at Pier 2, subject to the Engineer's written confirmation and a contractor method statement."
+     },
+     {
+      "age_days": 95,
+      "class": "qualification",
+      "class_label": "Qualification / request",
+      "date": "2026-03-12",
+      "id": "RCB-EML-0160",
+      "quote": "Please issue the method statement for Pier 2 access without the soffit scaffold."
+     },
+     {
+      "age_days": 87,
+      "class": "submittal_accepted",
+      "class_label": "Submittal accepted",
+      "date": "2026-03-20",
+      "id": "RCB-REG-SUB-044",
+      "quote": "Method statement MS-P2-ACC-03, Pier 2 access by MEWP, accepted with comments on 2026-03-20."
+     },
+     {
+      "age_days": 82,
+      "class": "statement_of_intent",
+      "class_label": "Statement of intent, not an instruction",
+      "date": "2026-03-25",
+      "id": "RCB-EML-0188",
+      "quote": "We will proceed with the MEWP access at Pier 2 from Monday, as agreed at Progress Meeting 9."
+     }
+    ]
+  shows.not_found: [
+     {
+      "class": "instruction",
+      "label": "Written instruction",
+      "result": "not found"
+     }
+    ]
+  shows.contradiction: Site email states intent to proceed; minutes still require written confirmation
+  shows.counts_line: Counts (code): 5 documents on the trail, 1 in-principle agreement, 1 accepted method statement, 0 written instructions, 1 statement of intent. Days since the in-principle agreement: 97. Days since the method statement was accepted: 87.
+  shows.status_draft: [mock draft: produce] Based on the supplied data only: {"counts_line": "Counts (code): 5 documents on the trail, 1 in-principle agreement, 1 accepted method statement, 0 written instructions, 1 statement of intent. Days since the in-principle agreement: 97. Days since the method statement was accepted: 87.", "not_found": [{"class": "instruction", "label": "Written instruction", "result": "not found"}], "rows": [{"age_days": 104, "class": "proposal", "class_label": "Proposal", "date": "2026-03-03", "id": "RCB-EML-0142", "quote": "We propose to omit the soffit access scaffold at Pier 2 and to use a MEWP from the east berm instead."}, {"age_days": 97, "class": "in_principle", "class_label": "In-principle agreement, qualified", "date": "2026-03-10", "id": "RCB-MOM-0009", "quote": "Agreed in principle to omit the soffit access scaffold at Pier 2, subject to the Engineer's written confirmation and a contractor method statement."}, {"age_days": 95, "class": "qualification", "class_label": "Qualification / request", "date": "2026-03-12", "id": "RCB-EML-0160", "quote": "Please issue the method statement for Pier 2 access without the soffit scaffold."}, {"age_days": 87, "class": "submittal_accepted", "class_label": "Submittal accepted", "date": "2026-03-20", "id": "RCB-REG-SUB-044", "quote": "Method statement MS-P2-ACC-03, Pier 2 access by MEWP, accepted with comments on 2026-03-20."}, {"age_days": 82, "class": "statement_of_intent", "class_label": "Statement of intent, not an instruction", "date": "2026-03-25", "id": "RCB-EML-0188", "quote": "We will proceed with the MEWP access at Pier 2 from Monday, as agreed at Progress Meeting 9."}]}
+Answered 'Confirm trail' -> options were ['Confirm trail', 'Mark row out of scope', 'Note missing document']
+
+=== RESULTS ===
+{
+ "calculate": {
+  "contradiction": true,
+  "counts": {
+   "accepted_ms": 1,
+   "documents": 5,
+   "in_principle": 1,
+   "instructions": 0,
+   "not_found": 1,
+   "statements_of_intent": 1
+  },
+  "counts_line": "Counts (code): 5 documents on the trail, 1 in-principle agreement, 1 accepted method statement, 0 written instructions, 1 statement of intent. Days since the in-principle agreement: 97. Days since the method statement was accepted: 87.",
+  "days_since_in_principle": 97,
+  "days_since_ms_accepted": 87,
+  "failed": [],
+  "missing_sources": [
+   "instruction"
+  ],
+  "not_found": [
+   {
+    "class": "instruction",
+    "label": "Written instruction",
+    "result": "not found"
+   }
+  ],
+  "rows": [
+   {
+    "age_days": 104,
+    "class": "proposal",
+    "class_label": "Proposal",
+    "date": "2026-03-03",
+    "id": "RCB-EML-0142",
+    "quote": "We propose to omit the soffit access scaffold at Pier 2 and to use a MEWP from the east berm instead."
+   },
+   {
+    "age_days": 97,
+    "class": "in_principle",
+    "class_label": "In-principle agreement, qualified",
+    "date": "2026-03-10",
+    "id": "RCB-MOM-0009",
+    "quote": "Agreed in principle to omit the soffit access scaffold at Pier 2, subject to the Engineer's written confirmation and a contractor method statement."
+   },
+   {
+    "age_days": 95,
+    "class": "qualification",
+    "class_label": "Qualification / request",
+    "date": "2026-03-12",
+    "id": "RCB-EML-0160",
+    "quote": "Please issue the method statement for Pier 2 access without the soffit scaffold."
+   },
+   {
+    "age_days": 87,
+    "class": "submittal_accepted",
+    "class_label": "Submittal accepted",
+    "date": "2026-03-20",
+    "id": "RCB-REG-SUB-044",
+    "quote": "Method statement MS-P2-ACC-03, Pier 2 access by MEWP, accepted with comments on 2026-03-20."
+   },
+   {
+    "age_days": 82,
+    "class": "statement_of_intent",
+    "class_label": "Statement of intent, not an instruction",
+    "date": "2026-03-25",
+    "id": "RCB-EML-0188",
+    "quote": "We will proceed with the MEWP access at Pier 2 from Monday, as agreed at Progress Meeting 9."
+   }
+  ]
+ },
+ "check": {
+  "contradiction": true,
+  "failed": [],
+  "not_found": [
+   {
+    "class": "instruction",
+    "label": "Written instruction",
+    "result": "not found"
+   }
+  ],
+  "verified_rows": 5
+ },
+ "director_confirms": {
+  "answer": "Confirm trail",
+  "note": "",
+  "outcome": "continue",
+  "payload": null
+ },
+ "get_data": {
+  "documents": [
+   {
+    "date": "2026-03-03",
+    "id": "RCB-EML-0142",
+    "kind": "email",
+    "text": "We propose to omit the soffit access scaffold at Pier 2 and to use a MEWP from the east berm instead. This avoids a mid-river tie-in. Please confirm whether the Engineer will accept this arrangement."
+   },
+   {
+    "date": "2026-03-10",
+    "id": "RCB-MOM-0009",
+    "kind": "minutes",
+    "text": "Agreed in principle to omit the soffit access scaffold at Pier 2, subject to the Engineer's written confirmation and a contractor method statement."
+   },
+   {
+    "date": "2026-03-12",
+    "id": "RCB-EML-0160",
+    "kind": "email",
+    "text": "Please issue the method statement for Pier 2 access without the soffit scaffold. We will review it before any written confirmation is given."
+   },
+   {
+    "date": "2026-03-20",
+    "id": "RCB-REG-SUB-044",
+    "kind": "register",
+    "text": "Method statement MS-P2-ACC-03, Pier 2 access by MEWP, accepted with comments on 2026-03-20."
+   },
+   {
+    "date": "2026-03-25",
+    "id": "RCB-EML-0188",
+    "kind": "email",
+    "text": "We will proceed with the MEWP access at Pier 2 from Monday, as agreed at Progress Meeting 9."
+   }
+  ],
+  "draft": "[mock draft: get_data] Based on the supplied data only: {\"documents\": [{\"date\": \"2026-03-03\", \"id\": \"RCB-EML-0142\", \"kind\": \"email\"}, {\"date\": \"2026-03-10\", \"id\": \"RCB-MOM-0009\", \"kind\": \"minutes\"}, {\"date\": \"2026-03-12\", \"id\": \"RCB-EML-0160\", \"kind\": \"email\"}, {\"date\": \"2026-03-20\", \"id\": \"RCB-REG-SUB-044\", \"kind\": \"register\"}, {\"date\": \"2026-03-25\", \"id\": \"RCB-EML-0188\", \"kind\": \"email\"}], \"topic\": \"What was agreed about omitting the soffit access scaffold at Pier 2?\"}"
+ },
+ "normalise": {
+  "draft": "[mock draft: normalise] Based on the supplied data only: {\"document_ids\": [\"RCB-EML-0142\", \"RCB-MOM-0009\", \"RCB-EML-0160\", \"RCB-REG-SUB-044\", \"RCB-EML-0188\"], \"topic\": \"What was agreed about omitting the soffit access scaffold at Pier 2?\"}",
+  "scope_check_needed": false
+ },
+ "produce": "[mock draft: produce] Based on the supplied data only: {\"counts_line\": \"Counts (code): 5 documents on the trail, 1 in-principle agreement, 1 accepted method statement, 0 written instructions, 1 statement of intent. Days since the in-principle agreement: 97. Days since the method statement was accepted: 87.\", \"not_found\": [{\"class\": \"instruction\", \"label\": \"Written instruction\", \"result\": \"not found\"}], \"rows\": [{\"age_days\": 104, \"class\": \"proposal\", \"class_label\": \"Proposal\", \"date\": \"2026-03-03\", \"id\": \"RCB-EML-0142\", \"quote\": \"We propose to omit the soffit access scaffold at Pier 2 and to use a MEWP from the east berm instead.\"}, {\"age_days\": 97, \"class\": \"in_principle\", \"class_label\": \"In-principle agreement, qualified\", \"date\": \"2026-03-10\", \"id\": \"RCB-MOM-0009\", \"quote\": \"Agreed in principle to omit the soffit access scaffold at Pier 2, subject to the Engineer's written confirmation and a contractor method statement.\"}, {\"age_days\": 95, \"class\": \"qualification\", \"class_label\": \"Qualification / request\", \"date\": \"2026-03-12\", \"id\": \"RCB-EML-0160\", \"quote\": \"Please issue the method statement for Pier 2 access without the soffit scaffold.\"}, {\"age_days\": 87, \"class\": \"submittal_accepted\", \"class_label\": \"Submittal accepted\", \"date\": \"2026-03-20\", \"id\": \"RCB-REG-SUB-044\", \"quote\": \"Method statement MS-P2-ACC-03, Pier 2 access by MEWP, accepted with comments on 2026-03-20.\"}, {\"age_days\": 82, \"class\": \"statement_of_intent\", \"class_label\": \"Statement of intent, not an instruction\", \"date\": \"2026-03-25\", \"id\": \"RCB-EML-0188\", \"quote\": \"We will proceed with the MEWP access at Pier 2 from Monday, as agreed at Progress Meeting 9.\"}]}",
+ "study": {
+  "classification": [
+   {
+    "class": "proposal",
+    "id": "RCB-EML-0142",
+    "quote": "We propose to omit the soffit access scaffold at Pier 2 and to use a MEWP from the east berm instead."
+   },
+   {
+    "class": "in_principle",
+    "id": "RCB-MOM-0009",
+    "quote": "Agreed in principle to omit the soffit access scaffold at Pier 2, subject to the Engineer's written confirmation and a contractor method statement."
+   },
+   {
+    "class": "qualification",
+    "id": "RCB-EML-0160",
+    "quote": "Please issue the method statement for Pier 2 access without the soffit scaffold."
+   },
+   {
+    "class": "submittal_accepted",
+    "id": "RCB-REG-SUB-044",
+    "quote": "Method statement MS-P2-ACC-03, Pier 2 access by MEWP, accepted with comments on 2026-03-20."
+   },
+   {
+    "class": "statement_of_intent",
+    "id": "RCB-EML-0188",
+    "quote": "We will proceed with the MEWP access at Pier 2 from Monday, as agreed at Progress Meeting 9."
+   }
+  ],
+  "draft": "[mock draft: study] Based on the supplied data only: {\"documents\": [{\"date\": \"2026-03-03\", \"id\": \"RCB-EML-0142\", \"kind\": \"email\", \"text\": \"We propose to omit the soffit access scaffold at Pier 2 and to use a MEWP from the east berm instead. This avoids a mid-river tie-in. Please confirm whether the Engineer will accept this arrangement.\"}, {\"date\": \"2026-03-10\", \"id\": \"RCB-MOM-0009\", \"kind\": \"minutes\", \"text\": \"Agreed in principle to omit the soffit access scaffold at Pier 2, subject to the Engineer's written confirmation and a contractor method statement.\"}, {\"date\": \"2026-03-12\", \"id\": \"RCB-EML-0160\", \"kind\": \"email\", \"text\": \"Please issue the method statement for Pier 2 access without the soffit scaffold. We will review it before any written confirmation is given.\"}, {\"date\": \"2026-03-20\", \"id\": \"RCB-REG-SUB-044\", \"kind\": \"register\", \"text\": \"Method statement MS-P2-ACC-03, Pier 2 access by MEWP, accepted with comments on 2026-03-20.\"}, {\"date\": \"2026-03-25\", \"id\": \"RCB-EML-0188\", \"kind\": \"email\", \"text\": \"We will proceed with the MEWP access at Pier 2 from Monday, as agreed at Progress Meeting 9.\"}], \"topic\": \"What was agreed about omitting the soffit access scaffold at Pier 2?\"}",
+  "source": "canned"
+ }
+}
+findings:
+  [info] Demo mode: canned classification: No model JSON was returned; the canned answer for the synthetic file was used. Code checks it the same way.
+  [info] No instruction in the set (flag): The set holds no instruction; shown as a flag, nothing is assumed.
+  [high] Missing class the director would expect: Written instruction (explicit 'not found' row, not omitted): A statement of intent sits next to a qualified in-principle agreement; no instruction in the file.
+cost log total: USD 0.00
+DEMO OK

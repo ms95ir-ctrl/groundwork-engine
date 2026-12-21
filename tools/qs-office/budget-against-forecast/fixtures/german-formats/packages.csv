@@ -1,0 +1,5 @@
+package,description,budget_eur,committed_eur,invoiced_eur,qty_budget,qty_installed,unit,progress_basis
+P-EXC,Earthworks,"59.892,75","50.000,00","30.000,00",1200,980,m3,quantity
+P-ACC,Access road,EUR 2.5m,EUR 2.5m,EUR 1.2m,1,1,item,quantity
+P-CMP,Compound,12.000 EUR,12.000 EUR,12.000 EUR,1,1,item,quantity
+P-CON,Concrete over-commitment,15000.00,20000.00,10000.00,50,40,m3,quantity

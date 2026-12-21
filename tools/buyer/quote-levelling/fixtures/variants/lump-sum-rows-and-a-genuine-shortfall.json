@@ -1,0 +1,103 @@
+{
+ "package": "flat roof package (lump sums)",
+ "currency": "EUR",
+ "scope": [
+  {
+   "item": "RF-01",
+   "description": "Flat roof membrane",
+   "qty": "800",
+   "unit": "m2",
+   "short": "membrane"
+  },
+  {
+   "item": "RF-02",
+   "description": "Roof edge protection",
+   "qty": "1",
+   "unit": "ls",
+   "short": "edge protection"
+  },
+  {
+   "item": "RF-03",
+   "description": "Rooflight upstands",
+   "qty": "40",
+   "unit": "m",
+   "short": "upstands"
+  }
+ ],
+ "allowances": {},
+ "quotes": [
+  {
+   "quoter": "Kiefer",
+   "item": "RF-01",
+   "status": "included",
+   "qty": "1",
+   "rate": "32000.00",
+   "amount": "32000.00"
+  },
+  {
+   "quoter": "Kiefer",
+   "item": "RF-02",
+   "status": "included",
+   "qty": "1",
+   "rate": "2500.00",
+   "amount": "2500.00"
+  },
+  {
+   "quoter": "Kiefer",
+   "item": "RF-03",
+   "status": "included",
+   "qty": "40",
+   "rate": "90.00",
+   "amount": "3600.00"
+  },
+  {
+   "quoter": "Larch",
+   "item": "RF-01",
+   "status": "included",
+   "qty": "1",
+   "rate": "33500.00",
+   "amount": "33500.00",
+   "unit": " Lump Sum "
+  },
+  {
+   "quoter": "Larch",
+   "item": "RF-02",
+   "status": "included",
+   "qty": "1",
+   "rate": "2400.00",
+   "amount": "2400.00"
+  },
+  {
+   "quoter": "Larch",
+   "item": "RF-03",
+   "status": "included",
+   "qty": "40",
+   "rate": "88.00",
+   "amount": "3520.00"
+  },
+  {
+   "quoter": "Mallow",
+   "item": "RF-01",
+   "status": "included",
+   "qty": "800",
+   "rate": "41.00",
+   "amount": "32800.00"
+  },
+  {
+   "quoter": "Mallow",
+   "item": "RF-02",
+   "status": "included",
+   "qty": "1",
+   "rate": "2600.00",
+   "amount": "2600.00"
+  },
+  {
+   "quoter": "Mallow",
+   "item": "RF-03",
+   "status": "included",
+   "qty": "30",
+   "rate": "90.00",
+   "amount": "2700.00"
+  }
+ ]
+}

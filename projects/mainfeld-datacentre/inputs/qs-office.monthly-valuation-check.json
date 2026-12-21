@@ -1,0 +1,183 @@
+{
+ "project": "Mainfeld Data Centre FRA-M1",
+ "bundle": {
+  "works": [
+   {
+    "item": "M001",
+    "description": "Mobilisation and site setup",
+    "unit": "ls",
+    "rate_eur": "950000.00",
+    "bill_qty": "1",
+    "prev_certified_qty": "1",
+    "claimed_qty": "1",
+    "measured_qty": "1"
+   },
+   {
+    "item": "M002",
+    "description": "Site overheads  time-related",
+    "unit": "month",
+    "rate_eur": "310000.00",
+    "bill_qty": "24",
+    "prev_certified_qty": "6.96",
+    "claimed_qty": "7.92",
+    "measured_qty": "7.92"
+   },
+   {
+    "item": "M003",
+    "description": "Site clearance and earthworks",
+    "unit": "m3",
+    "rate_eur": "14.00",
+    "bill_qty": "38000",
+    "prev_certified_qty": "38000",
+    "claimed_qty": "38000",
+    "measured_qty": "38000"
+   },
+   {
+    "item": "M004",
+    "description": "Bored piles",
+    "unit": "nr",
+    "rate_eur": "6800.00",
+    "bill_qty": "420",
+    "prev_certified_qty": "420",
+    "claimed_qty": "420",
+    "measured_qty": "420"
+   },
+   {
+    "item": "M005",
+    "description": "Ground beams and ground slab",
+    "unit": "m3",
+    "rate_eur": "410.00",
+    "bill_qty": "4200",
+    "prev_certified_qty": "4200",
+    "claimed_qty": "4200",
+    "measured_qty": "4200"
+   },
+   {
+    "item": "M006",
+    "description": "Precast frame erection",
+    "unit": "ls",
+    "rate_eur": "5900000.00",
+    "bill_qty": "1",
+    "prev_certified_qty": "0.57",
+    "claimed_qty": "1",
+    "measured_qty": "0.9"
+   },
+   {
+    "item": "M007",
+    "description": "Reinforcement to in-situ works",
+    "unit": "t",
+    "rate_eur": "1450.00",
+    "bill_qty": "1300",
+    "prev_certified_qty": "364",
+    "claimed_qty": "585",
+    "measured_qty": "585"
+   },
+   {
+    "item": "M029",
+    "description": "Generator fuel tanks and fuel pipework",
+    "unit": "ls",
+    "rate_eur": "940000.00",
+    "bill_qty": "1",
+    "prev_certified_qty": "1",
+    "claimed_qty": "1",
+    "measured_qty": "1"
+   },
+   {
+    "item": "M024",
+    "description": "Standby generators 2.5 MVA",
+    "unit": "nr",
+    "rate_eur": "1150000.00",
+    "bill_qty": "6",
+    "prev_certified_qty": "6",
+    "claimed_qty": "6",
+    "measured_qty": "6"
+   }
+  ],
+  "variations": [
+   {
+    "vo_id": "V01",
+    "description": "Temporary power generation while the grid connection is late",
+    "unit": "wk",
+    "agreed_rate_or_lump_eur": "14500.00",
+    "prev_certified_qty": "0",
+    "claimed_qty": "16",
+    "measured_or_agreed_qty": "0"
+   },
+   {
+    "vo_id": "V02",
+    "description": "Extra piles in unsuitable ground",
+    "unit": "nr",
+    "agreed_rate_or_lump_eur": "6800.00",
+    "prev_certified_qty": "18",
+    "claimed_qty": "18",
+    "measured_or_agreed_qty": "18"
+   },
+   {
+    "vo_id": "V03",
+    "description": "Client change to the UPS topology (distributed redundant)",
+    "unit": "ls",
+    "agreed_rate_or_lump_eur": "420000.00",
+    "prev_certified_qty": "0",
+    "claimed_qty": "1",
+    "measured_or_agreed_qty": "0"
+   },
+   {
+    "vo_id": "V04",
+    "description": "Additional cable trays for the client's fibre",
+    "unit": "m",
+    "agreed_rate_or_lump_eur": "95.00",
+    "prev_certified_qty": "900",
+    "claimed_qty": "900",
+    "measured_or_agreed_qty": "900"
+   },
+   {
+    "vo_id": "V05",
+    "description": "Larger chillers for liquid-cooling readiness",
+    "unit": "nr",
+    "agreed_rate_or_lump_eur": "1380000.00",
+    "prev_certified_qty": "0",
+    "claimed_qty": "1",
+    "measured_or_agreed_qty": "0"
+   },
+   {
+    "vo_id": "V06",
+    "description": "Storage of client-supplied switchgear",
+    "unit": "wk",
+    "agreed_rate_or_lump_eur": "3200.00",
+    "prev_certified_qty": "10",
+    "claimed_qty": "10",
+    "measured_or_agreed_qty": "10"
+   }
+  ],
+  "materials": [
+   {
+    "mos_id": "MOS-1",
+    "description": "LV switchboard sections delivered",
+    "unit": "nr",
+    "rate_eur": "180000.00",
+    "prev_certified_qty": "0",
+    "claimed_qty": "6",
+    "inspected_qty": "4"
+   },
+   {
+    "mos_id": "MOS-2",
+    "description": "Computer-room air handlers delivered",
+    "unit": "nr",
+    "rate_eur": "52000.00",
+    "prev_certified_qty": "0",
+    "claimed_qty": "12",
+    "inspected_qty": "12"
+   }
+  ],
+  "project": {
+   "project": "Mainfeld Data Centre FRA-M1 (fictional)",
+   "employer": "Mainfeld Digital Infrastructure GmbH (fictional)",
+   "contractor": "Kessler Rao Bau GmbH (fictional)",
+   "application_no": 8,
+   "valuation_date": "2026-11-30",
+   "previous_certificate_no": 7,
+   "currency": "EUR, exclusive of VAT/USt",
+   "retention_rate": "0.05"
+  }
+ }
+}

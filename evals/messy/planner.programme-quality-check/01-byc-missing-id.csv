@@ -1,0 +1,8 @@
+name,dur_wd,predecessors,constraint,constraint_date
+Site set-up at Brackenmere Culvert SIP-14 (BYC-410),8,,,
+Excavate barrel (BYC-411),15,,,
+Cast culvert invert (BYC-412),12,,,
+Cast culvert walls (BYC-413),20,,,
+Backfill and make-good (BYC-414),10,,,
+Wing-wall stitch pour (BYC-419),87,,,
+SIP-14 sectional completion (BYC-MS14),0,,FNLT,2027-09-16

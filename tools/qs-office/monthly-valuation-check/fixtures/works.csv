@@ -1,0 +1,5 @@
+item,description,unit,rate_eur,bill_qty,prev_certified_qty,claimed_qty,measured_qty
+1.1.10,Excavation in soft material,m3,18.50,1200,750,1020,980
+1.2.20,In-situ concrete C30/37 in walls,m3,245.00,320,200,280,280
+1.3.15,Reinforcement bars,t,1850.00,42.000,28.000,39.200,38.400
+2.1.05,Precast culvert units,nr,4200.00,12,6,8,8

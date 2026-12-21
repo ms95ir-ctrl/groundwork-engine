@@ -1,0 +1,55 @@
+{
+  "_comment": "Synthetic subcontractor-only day. Arabic-language notes with Arabic-Indic digits; no weather field on any note. calc.py folds numerals.",
+  "project": "Kronenbach Culvert",
+  "work_date": "2027-06-22",
+  "notes": [
+    {
+      "id": "N-D22-01",
+      "sent": "2027-06-22 17:20",
+      "author": "Rami Saleh, Foreman, Al-Nahr Civil LLC",
+      "party": "Al-Nahr Civil LLC",
+      "zone": "Drive 4",
+      "labour": [
+        {
+          "trade": "Miners",
+          "people": "٨",
+          "hours_each": "٨",
+          "activity": "Pipe jacking, Drive 4"
+        },
+        {
+          "trade": "Fitters",
+          "people": "٢",
+          "hours_each": "٨",
+          "activity": "Pipe jacking, Drive 4"
+        }
+      ],
+      "plant": [
+        {
+          "plant": "MTBM",
+          "operating_h": "٨",
+          "idle_h": "٠",
+          "idle_reason": ""
+        }
+      ],
+      "work": [
+        {
+          "activity": "Pipe jacking, Drive 4",
+          "qty_raw": "٢٠٫٠",
+          "unit": "m"
+        }
+      ],
+      "deliveries": [],
+      "delays": [],
+      "weather": null,
+      "safety": "تم عقد حديث السلامة. لا إصابات.",
+      "instructions": [],
+      "photos": [
+        {
+          "id": "PHOTO-2201",
+          "caption": "pipe face, Drive 4"
+        }
+      ],
+      "text": "الثلاثاء ٢٢ يونيو ٢٠٢٧، الدفعة 4.\n٨ عمال حفر، كل واحد ٨ ساعات. ٢ فني تركيب، كل واحد ٨ ساعات.\nأنفقنا ٢٠٫٠ م حفر أنابيب.\nالآلة MTBM اشتغلت ٨ ساعات، بدون توقف، ٠ ساعة توقف.\nتم عقد حديث السلامة. لا إصابات.\nصورة PHOTO-2201 لوجه الأنبوب."
+    }
+  ]
+}

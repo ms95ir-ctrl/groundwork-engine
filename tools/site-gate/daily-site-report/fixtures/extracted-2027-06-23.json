@@ -1,0 +1,57 @@
+{
+  "_comment": "Synthetic two-foremen conflict: same party and trade, different headcounts. calc.py must flag it and not pick one figure.",
+  "project": "Kronenbach Culvert",
+  "work_date": "2027-06-23",
+  "notes": [
+    {
+      "id": "N-D23-01",
+      "sent": "2027-06-23 16:10",
+      "author": "Ines Krüger, Polierin, Bauhof Nord GmbH",
+      "party": "Bauhof Nord GmbH",
+      "zone": "Shaft 4",
+      "labour": [
+        {"trade": "Steel fixers", "people": "6", "hours_each": "8", "activity": "Rebar soffit, Shaft 4"}
+      ],
+      "plant": [
+        {"plant": "Mobile crane", "operating_h": "8", "idle_h": "0", "idle_reason": ""}
+      ],
+      "work": [
+        {"activity": "Rebar soffit, Shaft 4", "qty_raw": "12,0", "unit": "m²"}
+      ],
+      "deliveries": [],
+      "delays": [],
+      "weather": {
+        "place": "Shaft 4 compound station",
+        "time": "07:00",
+        "sky": "clear",
+        "temp_raw": "18",
+        "unit": "°C",
+        "source": "labelled logger, logged by site clerk; also stated in N-D23-01 by Polierin Krüger",
+        "labelled": true
+      },
+      "safety": "Toolbox 06:30, keine Verletzungen",
+      "instructions": [],
+      "photos": [{"id": "PHOTO-2301", "caption": "soffit at mid-afternoon"}],
+      "text": "23. Juni 2027, Schacht 4. Bewehrung Sohle, 12,0 m².\n6 Eisenflechter je 8 Stunden, Autokran 8 Betriebsstunden, 0 Stillstand.\nWetter laut Baustellenstation, 07:00: klar, 18 °C.\nToolbox um 06:30, keine Verletzungen.\nFoto PHOTO-2301."
+    },
+    {
+      "id": "N-D23-02",
+      "sent": "2027-06-23 16:45",
+      "author": "Marta Vogel, Polierin, Bauhof Nord GmbH",
+      "party": "Bauhof Nord GmbH",
+      "zone": "Shaft 4",
+      "labour": [
+        {"trade": "Steel fixers", "people": "7", "hours_each": "8", "activity": "Rebar soffit, Shaft 4"}
+      ],
+      "plant": [],
+      "work": [],
+      "deliveries": [],
+      "delays": [],
+      "weather": null,
+      "safety": "keine Verletzungen",
+      "instructions": [],
+      "photos": [],
+      "text": "23. Juni 2027, Schacht 4. Ich habe die Eisenflechter noch einmal gezählt: 7 Eisenflechter je 8 Stunden, nicht die frühere Zahl.\nKeine Verletzungen."
+    }
+  ]
+}

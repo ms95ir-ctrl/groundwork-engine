@@ -1,0 +1,17 @@
+Levelling sheet — flat roof package (revised quotes) (synthetic)
+Gap-fill rule: shortfall at the quoter's own rate; excluded/silent at the lowest included amount from the other quotes; buyer allowance only if nobody included the item. Alternatives: none in this pack.
+
+Quoter        Original     Adjusted
+Oakley        38,100.00   38,100.00
+Pine          38,500.00   38,500.00
+
+Plug reasons
+
+Revised quote rows (every row is kept; one is used)
+- Oakley RF-01: used row 1 included revision 2 2027-01-12 32,000.00 (highest revision); superseded row 2 included revision 1 2027-01-05 35,200.00
+- Pine RF-02: used row 7 included 2,300.00 (last row in file order); superseded row 6 included 2,500.00
+- Pine RF-03: used row 8 included 2027-01-14 3,400.00 (latest date); superseded row 9 included 2027-01-08 3,680.00
+
+Ranking by adjusted total: 1 Oakley 38,100.00; 2 Pine 38,500.00
+Oakley is lowest on the cover prices and after levelling.
+Recommendation (not an award): take Oakley forward, subject to the buyer's usual checks on programme, qualifications and capacity.

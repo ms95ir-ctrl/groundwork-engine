@@ -1,0 +1,515 @@
+site-gate.labour-and-plant-records demo (mode=mock, offline, no key)
+run RUN_ID: done
+Answers supplied for human steps: {'signoff': 'confirm'}
+  step gather     [code ] done
+  step normalise  [code ] done
+  step study      [agent] done
+  step calculate  [code ] done
+  step check      [code ] done
+  step draft      [agent] done
+  step signoff    [human] done
+  step finalise   [code ] done
+
+SIGN-OFF 1 ASKED: Site manager: confirm this labour and plant register, send a row back, or reject? options=['confirm', 'send back', 'reject']
+  shows.report: KRONENBACH CULVERT — LABOUR AND PLANT REGISTER
+    Period: 2027-06-14 to 2027-06-18
+    Register id: LPR-2027-W24
+    Status: DRAFT — awaiting site manager confirmation
+    Sources: labour and plant rows on signed dailies DSR-2027-06-14 … 06-18
+    All hours were computed as count × hours_each, or taken as
+    stated operating / idle hours. No 8-hour default was applied
+    by the tool (the source rows already stated the hours).
+    
+    1. Labour by trade
+    
+       Trade (party)                         People-days   Hours
+       Steel fixers (Bauhof Nord)                    40     320
+         8 people × 8 h × 5 days = 320
+       Carpenters (Bauhof Nord)                      10      80
+         2 people × 8 h × 5 days = 80
+       Miners (Al-Nahr Civil)                        30     240
+         6 people × 8 h × 5 days = 240
+       Fitters (Al-Nahr Civil)                       10      80
+         2 people × 8 h × 5 days = 80
+       Carpenters (Al-Nahr Civil)                    58     464
+         (10+11+12+12+13) people-days × 8 h = 58×8 = 464
+       WEEK LABOUR                                  148   1,184
+    
+    2. Labour by activity
+    
+       Activity                    Hours    Share of 1,184
+       Rebar soffit, Shaft 4         400    steel fixers 320 + carpenters (Bauhof) 80
+       Pipe jacking, Drive 4         320    miners 240 + fitters 80
+       Concrete, Column A1           464    carpenters (Al-Nahr) 464
+       WEEK LABOUR                 1,184    400+320+464 = 1,184
+    
+    3. Labour by party and by day (hours)
+    
+                Mon14  Tue15  Wed16  Thu17  Fri18    Week
+       Bauhof      80     80     80     80     80     400
+       Al-Nahr    144    152    160    160    168     784
+       DAY TOTAL  224    232    240    240    248   1,184
+    
+       People     28     29     30     30     31     148 people-days
+       Check: each day's hours = that day's people × 8, because
+       every source row for that day stated 8 hours each
+       (28×8=224, 29×8=232, 30×8=240, 30×8=240, 31×8=248).
+       Average headcount 148/5 = 29.6; peak 31 (Friday).
+       Check against weekly progress report section 2: 1,184 h,
+       peak 31, average 29.6. Match.
+    
+    4. Plant by item
+    
+       Plant (party, activity)     Operating   Idle   Total   Idle reasons
+       Mobile crane
+         Bauhof, rebar Shaft 4            39      1      40   Mon 14: 1 h waiting on rebar
+       MTBM
+         Al-Nahr, jacking Drive 4         35      5      40   Wed 16: 2 h segments;
+                                                              Thu 17: 3 h wind
+       Concrete pump
+         Al-Nahr, concrete Col. A1        36      4      40   Wed 16: 2 h late mixer;
+                                                              Fri 18: 2 h late mixer
+       WEEK PLANT                        110     10     120
+    
+       Checks: crane 7+8+8+8+8 = 39 operating, 1 idle
+               MTBM  8+8+6+5+8 = 35 operating, 2+3 = 5 idle
+               pump  8+8+6+8+6 = 36 operating, 2+2 = 4 idle
+               39+35+36 = 110 operating; 1+5+4 = 10 idle; 110+10 = 120
+    
+    5. Plant by activity
+    
+       Activity                  Operating   Idle   Total
+       Rebar soffit, Shaft 4            39      1      40
+       Pipe jacking, Drive 4            35      5      40
+       Concrete, Column A1              36      4      40
+       WEEK PLANT                      110     10     120
+    
+    6. Idle hours versus recorded delay hours
+    
+       Delay hours on the signed dailies this week: 1+0+4+3+2 = 10
+       Idle plant hours this week: 10
+       Check: they match this week. Both series stay visible so a
+       later week that disagrees is not hidden.
+    
+    7. Hours per unit this window (computed, not a contract rate)
+    
+       Rebar soffit     400 labour h / 60.4 m²  = 6.62 h/m²
+       Pipe jacking     320 labour h / 49.2 m   = 6.50 h/m
+       Concrete         464 labour h / 80.0 m³  = 5.80 h/m³
+       Rounding: two decimal places, half away from zero.
+       These rates describe this week only. They are not a BoQ rate
+       and not a production norm for a claim.
+    
+    8. Flags for the site manager
+       C1  Idle hours and delay hours match this week (10 = 10).
+       C2  Register labour 1,184 h and plant 110 + 10 h agree with
+           the weekly progress totals from the same dailies.
+       (No missing-hours flag in this demo: every labour row stated
+       hours_each.)
+    
+    Confirmation
+      Site manager: __________________  Date/time: __________________
+      Confirming accepts this register as the hours record for the
+      period. It does not authorise payroll, name individual workers,
+      or issue a contractual notice.
+  shows.flags: [
+     {
+      "code": "idle_delay_match",
+      "detail": "10 = 10. Both stay visible.",
+      "severity": "info",
+      "title": "Idle and delay hours match this week"
+     },
+     {
+      "code": "agrees_with_weekly",
+      "detail": "Labour 1184 h and plant 110 + 10 h.",
+      "severity": "info",
+      "title": "Register agrees with weekly progress totals"
+     }
+    ]
+  shows.explanation: [mock draft: labour_flags] Based on the supplied data only: {"delay_hours": 10, "flags": [{"code": "idle_delay_match", "detail": "10 = 10. Both stay visible.", "severity": "info", "title": "Idle and delay hours match this week"}, {"code": "agrees_with_weekly", "detail": "Labour 1184 h and plant 110 + 10 h.", "severity": "info", "title": "Register agrees with weekly progress totals"}], "people_days": 148, "plant_idle": 10, "plant_operating": 110, "rates": [{"activity": "Rebar soffit Shaft 4", "hours": 400, "qty": "60.4", "rate": "6.62", "unit": "m2"}, {"activity": "Pipe jacking Drive 4", "hours": 320, "qty": "49.2", "rate": "6.50", "unit": "m"}, {"activity": "Concrete Column A1", "hours": 464, "qty": 80, "rate": "5.80", "unit": "m3"}], "week_hours": 1184}
+Answered 'confirm' -> options were ['confirm', 'send back', 'reject']
+
+=== RESULTS ===
+{
+ "calculate": {
+  "flags": [
+   {
+    "code": "idle_delay_match",
+    "detail": "10 = 10. Both stay visible.",
+    "severity": "info",
+    "title": "Idle and delay hours match this week"
+   },
+   {
+    "code": "agrees_with_weekly",
+    "detail": "Labour 1184 h and plant 110 + 10 h.",
+    "severity": "info",
+    "title": "Register agrees with weekly progress totals"
+   }
+  ],
+  "register": {
+   "avg_headcount": "29.6",
+   "by_activity": {
+    "Concrete Column A1": 464,
+    "Pipe jacking Drive 4": 320,
+    "Rebar soffit Shaft 4": 400
+   },
+   "by_party_day": {
+    "Al-Nahr Civil LLC": {
+     "2027-06-14": 144,
+     "2027-06-15": 152,
+     "2027-06-16": 160,
+     "2027-06-17": 160,
+     "2027-06-18": 168
+    },
+    "Bauhof Nord GmbH": {
+     "2027-06-14": 80,
+     "2027-06-15": 80,
+     "2027-06-16": 80,
+     "2027-06-17": 80,
+     "2027-06-18": 80
+    }
+   },
+   "by_plant": [
+    {
+     "activity": "Rebar soffit Shaft 4",
+     "idle": 1,
+     "idle_by_day": {
+      "2027-06-14": 1,
+      "2027-06-15": 0,
+      "2027-06-16": 0,
+      "2027-06-17": 0,
+      "2027-06-18": 0
+     },
+     "operating": 39,
+     "operating_by_day": {
+      "2027-06-14": 7,
+      "2027-06-15": 8,
+      "2027-06-16": 8,
+      "2027-06-17": 8,
+      "2027-06-18": 8
+     },
+     "party": "Bauhof Nord GmbH",
+     "plant": "Mobile crane",
+     "reasons": [
+      {
+       "date": "2027-06-14",
+       "hours": 1,
+       "reason": "waiting on rebar"
+      }
+     ]
+    },
+    {
+     "activity": "Pipe jacking Drive 4",
+     "idle": 5,
+     "idle_by_day": {
+      "2027-06-14": 0,
+      "2027-06-15": 0,
+      "2027-06-16": 2,
+      "2027-06-17": 3,
+      "2027-06-18": 0
+     },
+     "operating": 35,
+     "operating_by_day": {
+      "2027-06-14": 8,
+      "2027-06-15": 8,
+      "2027-06-16": 6,
+      "2027-06-17": 5,
+      "2027-06-18": 8
+     },
+     "party": "Al-Nahr Civil LLC",
+     "plant": "MTBM",
+     "reasons": [
+      {
+       "date": "2027-06-16",
+       "hours": 2,
+       "reason": "waiting on segments"
+      },
+      {
+       "date": "2027-06-17",
+       "hours": 3,
+       "reason": "wind"
+      }
+     ]
+    },
+    {
+     "activity": "Concrete Column A1",
+     "idle": 4,
+     "idle_by_day": {
+      "2027-06-14": 0,
+      "2027-06-15": 0,
+      "2027-06-16": 2,
+      "2027-06-17": 0,
+      "2027-06-18": 2
+     },
+     "operating": 36,
+     "operating_by_day": {
+      "2027-06-14": 8,
+      "2027-06-15": 8,
+      "2027-06-16": 6,
+      "2027-06-17": 8,
+      "2027-06-18": 6
+     },
+     "party": "Al-Nahr Civil LLC",
+     "plant": "Concrete pump",
+     "reasons": [
+      {
+       "date": "2027-06-16",
+       "hours": 2,
+       "reason": "late mixer"
+      },
+      {
+       "date": "2027-06-18",
+       "hours": 2,
+       "reason": "late mixer"
+      }
+     ]
+    }
+   ],
+   "by_plant_activity": {
+    "Concrete Column A1": {
+     "idle": 4,
+     "operating": 36
+    },
+    "Pipe jacking Drive 4": {
+     "idle": 5,
+     "operating": 35
+    },
+    "Rebar soffit Shaft 4": {
+     "idle": 1,
+     "operating": 39
+    }
+   },
+   "by_trade": [
+    {
+     "activity": "Rebar soffit Shaft 4",
+     "hours": 320,
+     "hours_each_set": [
+      8
+     ],
+     "party": "Bauhof Nord GmbH",
+     "people_by_date": {
+      "2027-06-14": 8,
+      "2027-06-15": 8,
+      "2027-06-16": 8,
+      "2027-06-17": 8,
+      "2027-06-18": 8
+     },
+     "people_days": 40,
+     "trade": "Steel fixers"
+    },
+    {
+     "activity": "Rebar soffit Shaft 4",
+     "hours": 80,
+     "hours_each_set": [
+      8
+     ],
+     "party": "Bauhof Nord GmbH",
+     "people_by_date": {
+      "2027-06-14": 2,
+      "2027-06-15": 2,
+      "2027-06-16": 2,
+      "2027-06-17": 2,
+      "2027-06-18": 2
+     },
+     "people_days": 10,
+     "trade": "Carpenters"
+    },
+    {
+     "activity": "Pipe jacking Drive 4",
+     "hours": 240,
+     "hours_each_set": [
+      8
+     ],
+     "party": "Al-Nahr Civil LLC",
+     "people_by_date": {
+      "2027-06-14": 6,
+      "2027-06-15": 6,
+      "2027-06-16": 6,
+      "2027-06-17": 6,
+      "2027-06-18": 6
+     },
+     "people_days": 30,
+     "trade": "Miners"
+    },
+    {
+     "activity": "Pipe jacking Drive 4",
+     "hours": 80,
+     "hours_each_set": [
+      8
+     ],
+     "party": "Al-Nahr Civil LLC",
+     "people_by_date": {
+      "2027-06-14": 2,
+      "2027-06-15": 2,
+      "2027-06-16": 2,
+      "2027-06-17": 2,
+      "2027-06-18": 2
+     },
+     "people_days": 10,
+     "trade": "Fitters"
+    },
+    {
+     "activity": "Concrete Column A1",
+     "hours": 464,
+     "hours_each_set": [
+      8
+     ],
+     "party": "Al-Nahr Civil LLC",
+     "people_by_date": {
+      "2027-06-14": 10,
+      "2027-06-15": 11,
+      "2027-06-16": 12,
+      "2027-06-17": 12,
+      "2027-06-18": 13
+     },
+     "people_days": 58,
+     "trade": "Carpenters"
+    }
+   ],
+   "day_hours": {
+    "2027-06-14": 224,
+    "2027-06-15": 232,
+    "2027-06-16": 240,
+    "2027-06-17": 240,
+    "2027-06-18": 248
+   },
+   "days": [
+    "2027-06-14",
+    "2027-06-15",
+    "2027-06-16",
+    "2027-06-17",
+    "2027-06-18"
+   ],
+   "delay_by_day": {
+    "2027-06-14": 1,
+    "2027-06-15": 0,
+    "2027-06-16": 4,
+    "2027-06-17": 3,
+    "2027-06-18": 2
+   },
+   "delay_hours": 10,
+   "labour_by_key": {
+    "('2027-06-14', 'Al-Nahr Civil LLC', 'Carpenters')": 80,
+    "('2027-06-14', 'Al-Nahr Civil LLC', 'Fitters')": 16,
+    "('2027-06-14', 'Al-Nahr Civil LLC', 'Miners')": 48,
+    "('2027-06-14', 'Bauhof Nord GmbH', 'Carpenters')": 16,
+    "('2027-06-14', 'Bauhof Nord GmbH', 'Steel fixers')": 64,
+    "('2027-06-15', 'Al-Nahr Civil LLC', 'Carpenters')": 88,
+    "('2027-06-15', 'Al-Nahr Civil LLC', 'Fitters')": 16,
+    "('2027-06-15', 'Al-Nahr Civil LLC', 'Miners')": 48,
+    "('2027-06-15', 'Bauhof Nord GmbH', 'Carpenters')": 16,
+    "('2027-06-15', 'Bauhof Nord GmbH', 'Steel fixers')": 64,
+    "('2027-06-16', 'Al-Nahr Civil LLC', 'Carpenters')": 96,
+    "('2027-06-16', 'Al-Nahr Civil LLC', 'Fitters')": 16,
+    "('2027-06-16', 'Al-Nahr Civil LLC', 'Miners')": 48,
+    "('2027-06-16', 'Bauhof Nord GmbH', 'Carpenters')": 16,
+    "('2027-06-16', 'Bauhof Nord GmbH', 'Steel fixers')": 64,
+    "('2027-06-17', 'Al-Nahr Civil LLC', 'Carpenters')": 96,
+    "('2027-06-17', 'Al-Nahr Civil LLC', 'Fitters')": 16,
+    "('2027-06-17', 'Al-Nahr Civil LLC', 'Miners')": 48,
+    "('2027-06-17', 'Bauhof Nord GmbH', 'Carpenters')": 16,
+    "('2027-06-17', 'Bauhof Nord GmbH', 'Steel fixers')": 64,
+    "('2027-06-18', 'Al-Nahr Civil LLC', 'Carpenters')": 104,
+    "('2027-06-18', 'Al-Nahr Civil LLC', 'Fitters')": 16,
+    "('2027-06-18', 'Al-Nahr Civil LLC', 'Miners')": 48,
+    "('2027-06-18', 'Bauhof Nord GmbH', 'Carpenters')": 16,
+    "('2027-06-18', 'Bauhof Nord GmbH', 'Steel fixers')": 64
+   },
+   "missing_hours_rows": [],
+   "party_hours": {
+    "Al-Nahr Civil LLC": 784,
+    "Bauhof Nord GmbH": 400
+   },
+   "peak_day": "2027-06-18",
+   "peak_headcount": 31,
+   "people_by_day": {
+    "2027-06-14": 28,
+    "2027-06-15": 29,
+    "2027-06-16": 30,
+    "2027-06-17": 30,
+    "2027-06-18": 31
+   },
+   "people_days": 148,
+   "period": [
+    "2027-06-14",
+    "2027-06-18"
+   ],
+   "plant_idle": 10,
+   "plant_operating": 110,
+   "rates": [
+    {
+     "activity": "Rebar soffit Shaft 4",
+     "hours": 400,
+     "qty": "60.4",
+     "rate": "6.62",
+     "unit": "m2"
+    },
+    {
+     "activity": "Pipe jacking Drive 4",
+     "hours": 320,
+     "qty": "49.2",
+     "rate": "6.50",
+     "unit": "m"
+    },
+    {
+     "activity": "Concrete Column A1",
+     "hours": 464,
+     "qty": 80,
+     "rate": "5.80",
+     "unit": "m3"
+    }
+   ],
+   "register_id": "LPR-2027-W24",
+   "unknown_plants": [],
+   "unknown_trades": [],
+   "week_hours": 1184
+  },
+  "report": "KRONENBACH CULVERT — LABOUR AND PLANT REGISTER\nPeriod: 2027-06-14 to 2027-06-18\nRegister id: LPR-2027-W24\nStatus: DRAFT — awaiting site manager confirmation\nSources: labour and plant rows on signed dailies DSR-2027-06-14 … 06-18\nAll hours were computed as count × hours_each, or taken as\nstated operating / idle hours. No 8-hour default was applied\nby the tool (the source rows already stated the hours).\n\n1. Labour by trade\n\n   Trade (party)                         People-days   Hours\n   Steel fixers (Bauhof Nord)                    40     320\n     8 people × 8 h × 5 days = 320\n   Carpenters (Bauhof Nord)                      10      80\n     2 people × 8 h × 5 days = 80\n   Miners (Al-Nahr Civil)                        30     240\n     6 people × 8 h × 5 days = 240\n   Fitters (Al-Nahr Civil)                       10      80\n     2 people × 8 h × 5 days = 80\n   Carpenters (Al-Nahr Civil)                    58     464\n     (10+11+12+12+13) people-days × 8 h = 58×8 = 464\n   WEEK LABOUR                                  148   1,184\n\n2. Labour by activity\n\n   Activity                    Hours    Share of 1,184\n   Rebar soffit, Shaft 4         400    steel fixers 320 + carpenters (Bauhof) 80\n   Pipe jacking, Drive 4         320    miners 240 + fitters 80\n   Concrete, Column A1           464    carpenters (Al-Nahr) 464\n   WEEK LABOUR                 1,184    400+320+464 = 1,184\n\n3. Labour by party and by day (hours)\n\n            Mon14  Tue15  Wed16  Thu17  Fri18    Week\n   Bauhof      80     80     80     80     80     400\n   Al-Nahr    144    152    160    160    168     784\n   DAY TOTAL  224    232    240    240    248   1,184\n\n   People     28     29     30     30     31     148 people-days\n   Check: each day's hours = that day's people × 8, because\n   every source row for that day stated 8 hours each\n   (28×8=224, 29×8=232, 30×8=240, 30×8=240, 31×8=248).\n   Average headcount 148/5 = 29.6; peak 31 (Friday).\n   Check against weekly progress report section 2: 1,184 h,\n   peak 31, average 29.6. Match.\n\n4. Plant by item\n\n   Plant (party, activity)     Operating   Idle   Total   Idle reasons\n   Mobile crane\n     Bauhof, rebar Shaft 4            39      1      40   Mon 14: 1 h waiting on rebar\n   MTBM\n     Al-Nahr, jacking Drive 4         35      5      40   Wed 16: 2 h segments;\n                                                          Thu 17: 3 h wind\n   Concrete pump\n     Al-Nahr, concrete Col. A1        36      4      40   Wed 16: 2 h late mixer;\n                                                          Fri 18: 2 h late mixer\n   WEEK PLANT                        110     10     120\n\n   Checks: crane 7+8+8+8+8 = 39 operating, 1 idle\n           MTBM  8+8+6+5+8 = 35 operating, 2+3 = 5 idle\n           pump  8+8+6+8+6 = 36 operating, 2+2 = 4 idle\n           39+35+36 = 110 operating; 1+5+4 = 10 idle; 110+10 = 120\n\n5. Plant by activity\n\n   Activity                  Operating   Idle   Total\n   Rebar soffit, Shaft 4            39      1      40\n   Pipe jacking, Drive 4            35      5      40\n   Concrete, Column A1              36      4      40\n   WEEK PLANT                      110     10     120\n\n6. Idle hours versus recorded delay hours\n\n   Delay hours on the signed dailies this week: 1+0+4+3+2 = 10\n   Idle plant hours this week: 10\n   Check: they match this week. Both series stay visible so a\n   later week that disagrees is not hidden.\n\n7. Hours per unit this window (computed, not a contract rate)\n\n   Rebar soffit     400 labour h / 60.4 m²  = 6.62 h/m²\n   Pipe jacking     320 labour h / 49.2 m   = 6.50 h/m\n   Concrete         464 labour h / 80.0 m³  = 5.80 h/m³\n   Rounding: two decimal places, half away from zero.\n   These rates describe this week only. They are not a BoQ rate\n   and not a production norm for a claim.\n\n8. Flags for the site manager\n   C1  Idle hours and delay hours match this week (10 = 10).\n   C2  Register labour 1,184 h and plant 110 + 10 h agree with\n       the weekly progress totals from the same dailies.\n   (No missing-hours flag in this demo: every labour row stated\n   hours_each.)\n\nConfirmation\n  Site manager: __________________  Date/time: __________________\n  Confirming accepts this register as the hours record for the\n  period. It does not authorise payroll, name individual workers,\n  or issue a contractual notice."
+ },
+ "check": {
+  "count": 2,
+  "flags": [
+   {
+    "code": "idle_delay_match",
+    "detail": "10 = 10. Both stay visible.",
+    "severity": "info",
+    "title": "Idle and delay hours match this week"
+   },
+   {
+    "code": "agrees_with_weekly",
+    "detail": "Labour 1184 h and plant 110 + 10 h.",
+    "severity": "info",
+    "title": "Register agrees with weekly progress totals"
+   }
+  ]
+ },
+ "draft": "[mock draft: labour_flags] Based on the supplied data only: {\"delay_hours\": 10, \"flags\": [{\"code\": \"idle_delay_match\", \"detail\": \"10 = 10. Both stay visible.\", \"severity\": \"info\", \"title\": \"Idle and delay hours match this week\"}, {\"code\": \"agrees_with_weekly\", \"detail\": \"Labour 1184 h and plant 110 + 10 h.\", \"severity\": \"info\", \"title\": \"Register agrees with weekly progress totals\"}], \"people_days\": 148, \"plant_idle\": 10, \"plant_operating\": 110, \"rates\": [{\"activity\": \"Rebar soffit Shaft 4\", \"hours\": 400, \"qty\": \"60.4\", \"rate\": \"6.62\", \"unit\": \"m2\"}, {\"activity\": \"Pipe jacking Drive 4\", \"hours\": 320, \"qty\": \"49.2\", \"rate\": \"6.50\", \"unit\": \"m\"}, {\"activity\": \"Concrete Column A1\", \"hours\": 464, \"qty\": 80, \"rate\": \"5.80\", \"unit\": \"m3\"}], \"week_hours\": 1184}",
+ "finalise": {
+  "note": "Not payroll; names no individual worker; not a contractual notice.",
+  "register_id": "LPR-2027-W24",
+  "status": "CONFIRMED"
+ },
+ "gather": {
+  "dailies_csv": "date,signed,rebar_m2,jacking_m,concrete_m3,people,labour_h,plant_op_h,plant_idle_h,delay_h,delay_notes\n2027-06-14,yes,11.0,9.6,15.0,28,224,23,1,1,\"mobile crane idle 1 h waiting on rebar (Bauhof Nord)\"\n2027-06-15,yes,12.2,10.0,16.0,29,232,24,0,0,\"\"\n2027-06-16,yes,12.4,10.4,14.5,30,240,20,4,4,\"MTBM idle 2 h waiting on segments; pump idle 2 h late mixer (Al-Nahr)\"\n2027-06-17,yes,13.0,8.2,18.0,30,240,21,3,3,\"MTBM idle 3 h in wind (Al-Nahr)\"\n2027-06-18,yes,11.8,11.0,16.5,31,248,22,2,2,\"pump idle 2 h late mixer (Al-Nahr)\"\n",
+  "labour_csv": "date,party,trade,activity,people,hours_each\n2027-06-14,Bauhof Nord GmbH,Steel fixers,Rebar soffit Shaft 4,8,8\n2027-06-15,Bauhof Nord GmbH,Steel fixers,Rebar soffit Shaft 4,8,8\n2027-06-16,Bauhof Nord GmbH,Steel fixers,Rebar soffit Shaft 4,8,8\n2027-06-17,Bauhof Nord GmbH,Steel fixers,Rebar soffit Shaft 4,8,8\n2027-06-18,Bauhof Nord GmbH,Steel fixers,Rebar soffit Shaft 4,8,8\n2027-06-14,Bauhof Nord GmbH,Carpenters,Rebar soffit Shaft 4,2,8\n2027-06-15,Bauhof Nord GmbH,Carpenters,Rebar soffit Shaft 4,2,8\n2027-06-16,Bauhof Nord GmbH,Carpenters,Rebar soffit Shaft 4,2,8\n2027-06-17,Bauhof Nord GmbH,Carpenters,Rebar soffit Shaft 4,2,8\n2027-06-18,Bauhof Nord GmbH,Carpenters,Rebar soffit Shaft 4,2,8\n2027-06-14,Al-Nahr Civil LLC,Miners,Pipe jacking Drive 4,6,8\n2027-06-15,Al-Nahr Civil LLC,Miners,Pipe jacking Drive 4,6,8\n2027-06-16,Al-Nahr Civil LLC,Miners,Pipe jacking Drive 4,6,8\n2027-06-17,Al-Nahr Civil LLC,Miners,Pipe jacking Drive 4,6,8\n2027-06-18,Al-Nahr Civil LLC,Miners,Pipe jacking Drive 4,6,8\n2027-06-14,Al-Nahr Civil LLC,Fitters,Pipe jacking Drive 4,2,8\n2027-06-15,Al-Nahr Civil LLC,Fitters,Pipe jacking Drive 4,2,8\n2027-06-16,Al-Nahr Civil LLC,Fitters,Pipe jacking Drive 4,2,8\n2027-06-17,Al-Nahr Civil LLC,Fitters,Pipe jacking Drive 4,2,8\n2027-06-18,Al-Nahr Civil LLC,Fitters,Pipe jacking Drive 4,2,8\n2027-06-14,Al-Nahr Civil LLC,Carpenters,Concrete Column A1,10,8\n2027-06-15,Al-Nahr Civil LLC,Carpenters,Concrete Column A1,11,8\n2027-06-16,Al-Nahr Civil LLC,Carpenters,Concrete Column A1,12,8\n2027-06-17,Al-Nahr Civil LLC,Carpenters,Concrete Column A1,12,8\n2027-06-18,Al-Nahr Civil LLC,Carpenters,Concrete Column A1,13,8\n",
+  "plant_csv": "date,party,plant,activity,operating_h,idle_h,idle_reason\n2027-06-14,Bauhof Nord GmbH,Mobile crane,Rebar soffit Shaft 4,7,1,waiting on rebar\n2027-06-15,Bauhof Nord GmbH,Mobile crane,Rebar soffit Shaft 4,8,0,\n2027-06-16,Bauhof Nord GmbH,Mobile crane,Rebar soffit Shaft 4,8,0,\n2027-06-17,Bauhof Nord GmbH,Mobile crane,Rebar soffit Shaft 4,8,0,\n2027-06-18,Bauhof Nord GmbH,Mobile crane,Rebar soffit Shaft 4,8,0,\n2027-06-14,Al-Nahr Civil LLC,MTBM,Pipe jacking Drive 4,8,0,\n2027-06-15,Al-Nahr Civil LLC,MTBM,Pipe jacking Drive 4,8,0,\n2027-06-16,Al-Nahr Civil LLC,MTBM,Pipe jacking Drive 4,6,2,waiting on segments\n2027-06-17,Al-Nahr Civil LLC,MTBM,Pipe jacking Drive 4,5,3,wind\n2027-06-18,Al-Nahr Civil LLC,MTBM,Pipe jacking Drive 4,8,0,\n2027-06-14,Al-Nahr Civil LLC,Concrete pump,Concrete Column A1,8,0,\n2027-06-15,Al-Nahr Civil LLC,Concrete pump,Concrete Column A1,8,0,\n2027-06-16,Al-Nahr Civil LLC,Concrete pump,Concrete Column A1,6,2,late mixer\n2027-06-17,Al-Nahr Civil LLC,Concrete pump,Concrete Column A1,8,0,\n2027-06-18,Al-Nahr Civil LLC,Concrete pump,Concrete Column A1,6,2,late mixer\n",
+  "quantities_csv": "activity,actual_qty,unit\nRebar soffit Shaft 4,60.4,m2\nPipe jacking Drive 4,49.2,m\nConcrete Column A1,80.0,m3\n"
+ },
+ "normalise": {
+  "labour_rows": 25,
+  "plant_rows": 15,
+  "rows_missing_hours": []
+ },
+ "signoff": {
+  "answer": "confirm",
+  "note": "",
+  "outcome": "continue",
+  "payload": null
+ },
+ "study": "[mock draft: labour_study] Based on the supplied data only: {\"labour_rows\": 25, \"plant_rows\": 15, \"rows_missing_hours\": []}"
+}
+findings:
+  [info] Idle and delay hours match this week: 10 = 10. Both stay visible.
+  [info] Register agrees with weekly progress totals: Labour 1184 h and plant 110 + 10 h.
+cost log total: USD 0.00
+DEMO OK

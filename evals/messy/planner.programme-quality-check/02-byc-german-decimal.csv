@@ -1,0 +1,8 @@
+id,name,dur_wd,predecessors,constraint,constraint_date
+BYC-410,Site set-up at Brackenmere Culvert SIP-14,8,,,
+BYC-411,Excavate barrel,15,BYC-410FS,,
+BYC-412,Cast culvert invert,12,BYC-411FS,,
+BYC-413,Cast culvert walls,20,BYC-412FS,,
+BYC-414,Backfill and make-good,10,BYC-413FS,,
+BYC-418,Import selected fill (cost pasted as duration),"1.234,50",BYC-410FS,,
+BYC-MS14,SIP-14 sectional completion,0,BYC-414FS,FNLT,2027-09-16

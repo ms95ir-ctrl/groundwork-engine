@@ -1,0 +1,48 @@
+{
+  "bundle": {
+    "project": {
+      "project": "SYN-Gorse Bank Footbridge (synthetic)",
+      "employer": "Upper Spinney Parish Council (fictional)",
+      "contractor": "Kiefer & Holm Bau GmbH (fictional)",
+      "application_no": 9,
+      "valuation_date": "30.09.2026",
+      "previous_certificate_no": 8,
+      "currency": "EUR, exclusive of VAT/USt",
+      "retention_rate": "0.05"
+    },
+    "works": [
+      {
+        "item": "GB-3.1.09",
+        "description": "Structural fill to east abutment (volume, billed in m3)",
+        "unit": "t",
+        "rate_eur": "48,60",
+        "bill_qty": "1.400,00",
+        "prev_certified_qty": "800,00",
+        "claimed_qty": "1.234,50",
+        "measured_qty": "1.234,50"
+      },
+      {
+        "item": "GB-3.2.04",
+        "description": "In-situ concrete C30/37 in abutment wall",
+        "unit": "m3",
+        "rate_eur": "245,00",
+        "bill_qty": "120",
+        "prev_certified_qty": "40",
+        "claimed_qty": "88",
+        "measured_qty": "88"
+      }
+    ],
+    "variations": [
+      {
+        "vo_id": "VO-GB-06",
+        "description": "Access track repair after flood",
+        "unit": "item",
+        "agreed_rate_or_lump_eur": "3.600,00",
+        "prev_certified_qty": "0",
+        "claimed_qty": "1",
+        "measured_or_agreed_qty": "1"
+      }
+    ],
+    "materials": []
+  }
+}

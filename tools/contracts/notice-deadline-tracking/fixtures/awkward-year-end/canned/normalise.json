@@ -1,0 +1,23 @@
+{
+  "desk_date": "2027-01-08",
+  "timezone": "Europe/Berlin",
+  "example_dates": true,
+  "events": [
+    {
+      "event_id": "EV-11",
+      "description": "Late access to the Cedar Marsh outfall after the year-end shutdown",
+      "awareness_date": "2026-12-25",
+      "awareness_stated_in": "C-088 (25.12.2026)",
+      "rule_pack": "FIDIC-2017-20.2-lab-v1",
+      "notice_already_sent": "no"
+    },
+    {
+      "event_id": "EV-12",
+      "description": "Missing client setting-out for the east wing wall",
+      "awareness_date": "2026-12-28",
+      "awareness_stated_in": "C-089 (28.12.2026)",
+      "rule_pack": "",
+      "notice_already_sent": "no"
+    }
+  ]
+}

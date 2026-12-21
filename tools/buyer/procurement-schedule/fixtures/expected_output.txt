@@ -1,0 +1,40 @@
+Procurement schedule — as of 2026-11-11 (Europe/Berlin)
+Rule: latest_on_site = need_by - float; latest_dispatch = latest_on_site - delivery;
+latest_fab_start = latest_dispatch - fabrication; order_by = latest_fab_start - submittal;
+design_release_by = order_by - design. Calendar days. No holiday calendar.
+Identity: design_release_by + all five legs = need_by, checked for every row.
+
+PKG-FC-01  Facade panels
+  Activity / need-by: Start facade install / 2027-02-02
+  Legs (days): design 21, submittal 21, fabrication 70, delivery 14, float 7  (chain 133, long-lead)
+  Lead times: confirmed
+  design_release_by: 2026-09-22   OVERDUE (50 calendar days before as-of)
+  order_by:          2026-10-13   OVERDUE (29 calendar days before as-of)
+  latest_fab_start:  2026-11-03
+  latest_dispatch:   2027-01-12
+  latest_on_site:    2027-01-26
+  Action for the lead: recovery required; re-compute if float, route or need-by changes.
+
+PKG-DR-01  Timber door sets
+  Activity / need-by: First-fix door hanging (level 1) / 2027-02-01
+  Legs (days): design 0, submittal 7, fabrication 14, delivery 5, float 3  (chain 29)
+  Lead times: assumed (not confirmed) — dates are provisional
+  design_release_by: 2027-01-03
+  order_by:          2027-01-03   (53 calendar days from as-of)
+  latest_fab_start:  2027-01-10
+  latest_dispatch:   2027-01-24
+  latest_on_site:    2027-01-29
+  Action for the lead: confirm the lead times before treating 2027-01-03 as a deadline.
+
+PKG-EL-01  LV switchboard
+  Activity / need-by: Install LV switchboard / 2027-03-15
+  Legs (days): design 10, submittal 15, fabrication 42, delivery 7, float 5  (chain 79)
+  Lead times: confirmed
+  design_release_by: 2026-12-26
+  order_by:          2027-01-05   (55 calendar days from as-of)
+  latest_fab_start:  2027-01-20
+  latest_dispatch:   2027-03-03
+  latest_on_site:    2027-03-10
+  Action for the lead: confirm the design release in December; order by 5 January 2027.
+
+Look-ahead order: PKG-FC-01 (overdue), then PKG-DR-01 (order-by 2027-01-03, provisional), then PKG-EL-01 (order-by 2027-01-05).

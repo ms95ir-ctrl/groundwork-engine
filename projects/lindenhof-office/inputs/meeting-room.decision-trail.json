@@ -1,0 +1,44 @@
+{
+ "project": "Lindenhof Office Building",
+ "topic": "What was agreed about the client layout change on floors 3 and 4 (partitions moved)?",
+ "as_of": "2026-11-30",
+ "documents": [
+  {
+   "id": "LI-LET-0301",
+   "date": "2026-09-14",
+   "kind": "letter",
+   "text": "We propose to carry out the client layout change on floors 3 and 4 (partitions moved) and ask for the Engineer's instruction. Our price follows."
+  },
+  {
+   "id": "LI-INS-0014",
+   "date": "2026-09-22",
+   "kind": "instruction",
+   "text": "You are instructed to carry out the client layout change on floors 3 and 4 (partitions moved) under VOB/B § 1 (4). The price is to be agreed under § 2 (6)."
+  },
+  {
+   "id": "LI-EML-0240",
+   "date": "2026-09-24",
+   "kind": "email",
+   "text": "We confirm receipt of instruction LI-INS-0014 for the client layout change on floors 3 and 4 (partitions moved). Work starts on Monday."
+  }
+ ],
+ "replay": {
+  "classification": [
+   {
+    "id": "LI-LET-0301",
+    "class": "proposal",
+    "quote": "We propose to carry out the client layout change on floors 3 and 4 (partitions moved) and ask for the Engineer's instruction."
+   },
+   {
+    "id": "LI-INS-0014",
+    "class": "instruction",
+    "quote": "You are instructed to carry out the client layout change on floors 3 and 4 (partitions moved) under VOB/B § 1 (4)."
+   },
+   {
+    "id": "LI-EML-0240",
+    "class": "confirmation",
+    "quote": "We confirm receipt of instruction LI-INS-0014 for the client layout change on floors 3 and 4 (partitions moved)."
+   }
+  ]
+ }
+}

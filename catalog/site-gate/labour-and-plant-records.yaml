@@ -1,0 +1,38 @@
+id: site-gate.labour-and-plant-records
+name: Labour and plant records (weekly register)
+purpose: Labour hours and plant hours, including idle time, are totalled by trade and by activity for a day or a week, then the site manager confirms the register.
+department: site-gate
+starred: false
+status: live   # derived by scripts/derive_status.py; vocabulary there
+signoff_by: Site manager
+signoff:
+  by: Site manager
+  options: [confirm, send back, reject]
+spec: specs/site-gate/labour-and-plant-records.md   # source: PR #64, branch seat/site-reporting/workflow-03-*
+inputs:
+  - {id: labour_rows, desc: "CSV date,party,trade,activity,people,hours_each from signed dailies"}
+  - {id: plant_rows, desc: "CSV date,party,plant,activity,operating_h,idle_h,idle_reason"}
+  - {id: week_quantities, desc: "Optional actual quantities for the hours-per-unit column"}
+outputs:
+  - {id: register, desc: "Draft LPR-<year>-W<nn>: labour by trade, activity, party and day; plant by item and activity; idle vs delay; hours per unit"}
+  - {id: findings, desc: "Flags with severity"}
+steps:
+  - {id: gather, kind: agent, title: "Get data: labour and plant rows from signed dailies"}
+  - {id: normalise, kind: code, title: "Normalise: group keys, units"}
+  - {id: study, kind: agent, title: "Study: questions about missing hours or unmatched activities"}
+  - {id: calculate, kind: code, title: "Calculate: people-days x hours by trade/activity/party/day, plant totals, h per unit"}
+  - {id: check, kind: code, title: "Check: missing hours (flag, never default), idle vs delay, agreement with weekly totals"}
+  - {id: draft, kind: agent, title: "Produce output: short explanation of flags from code figures"}
+  - {id: signoff, kind: human, title: "Site manager confirms register or sends a row back"}
+findings: [missing_hours, idle_delay_match, idle_delay_differ, agrees_with_weekly, weekly_mismatch, unknown_trade, unknown_plant, hours_sheet_disagrees]
+demo: {project: Kronenbach Culvert (fictional), week: "2027-06-14..18", expected: "1,184 labour h (148 people-days); plant 110 op + 10 idle; rates 6.62 / 6.50 / 5.80"}
+tests: tools/site-gate/labour-and-plant-records/test_labour_calc.py
+assumptions:
+  - "ASSUMPTION: Delay hours (10) are taken from the weekly tool's signed-dailies fixture, since the labour/plant spec only quotes them."
+  - "ASSUMPTION: Flag C2 is computed when weekly progress totals from the same signed dailies are supplied (labour hours, plant operating, plant idle). run_demo and the tool always supply them; C2 is not emitted if those totals are omitted."
+  - "ASSUMPTION: Missing hours_each leaves the row out of totals and raises a high finding; no standard shift is applied (spec open question 3 answered conservatively)."
+  - "ASSUMPTION: Hours per unit is shown (spec open question 2); it is a computed week figure, not a rate."
+  - "ASSUMPTION: The register id is LPR-<ISO year>-W<ISO week> from the period start (demo: LPR-2027-W24)."
+  - "ASSUMPTION: The composed register follows the demo tables (no separate plant-by-day table), even though the step text also names plant totals by day."
+  - "ASSUMPTION: Known trades/plants are the demo lexicon (Steel fixers, Carpenters, Miners, Fitters; Mobile crane, MTBM, Concrete pump). Unknown names are kept as written and flagged."
+legal_note: "Not payroll, names no individual workers, issues no contractual notice."

@@ -1,0 +1,14 @@
+{
+  "tool_id": "contracts.change-register",
+  "mode": "mock",
+  "status": "waiting",
+  "steps": [
+    "get_data",
+    "normalise",
+    "study",
+    "calculate",
+    "check",
+    "produce",
+    "decision"
+  ]
+}

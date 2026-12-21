@@ -1,0 +1,184 @@
+{
+ "project": "Nordtor Stormwater Upgrade",
+ "source_texts": {
+  "ENG-NO01": "Ingenieurbüro Hallstein  |  instruction ENG-NO01  |  22 June 2026\nNordtor Stormwater Upgrade  [fictional]\n\nYou are instructed to carry out the following: Additional dewatering for high groundwater in the tank excavation (activity N012), quantity 9 wk, to be valued at the agreed rate.\n",
+  "ENG-NO02": "Ingenieurbüro Hallstein  |  instruction ENG-NO02  |  06 July 2026\nNordtor Stormwater Upgrade  [fictional]\n\nYou are instructed to carry out the following: Extra excavation of soft spots under the tank base (activity N012), quantity 420 m³, to be valued at the agreed rate.\n",
+  "C-NO03": "Brenner und Vogt Tiefbau GmbH  |  letter C-NO03  |  20 April 2026\nNordtor Stormwater Upgrade  [fictional]\n\nWe record a change: Relocate telecom duct not shown on the drawings (activity N006), estimated quantity one lump sum ls. We ask for the Engineer's instruction.\n",
+  "ENG-NO04": "Ingenieurbüro Hallstein  |  instruction ENG-NO04  |  14 September 2026\nNordtor Stormwater Upgrade  [fictional]\n\nYou are instructed to carry out the following: Additional manhole MH-B27 on route B (activity N032), quantity 1 nr, to be valued at the agreed rate.\n",
+  "MOM-NO05": "Progress meeting minutes MOM-NO05  |  03 August 2026\nNordtor Stormwater Upgrade  [fictional]\n\nItem 5.1: Client-requested widening of the access road (activity N005). The contractor claims 380 m² as a change; the client's representative does not accept that this is a change. Not agreed.\n",
+  "C-NO06": "Brenner und Vogt Tiefbau GmbH  |  letter C-NO06  |  20 July 2026\nNordtor Stormwater Upgrade  [fictional]\n\nWe record a change: Disposal of contaminated soil (class Z2) (activity N012), estimated quantity 260 t. We ask for the Engineer's instruction.\n"
+ },
+ "rates_csv": "item_code,description,unit,rate_eur\nV01-WK,Additional dewatering for high groundwater in the tank excavation,wk,6800.00\nV02-M3,Extra excavation of soft spots under the tank base,m3,31.00\nV03-LS,Relocate telecom duct not shown on the drawings,ls,18500.00\nV04-NR,Additional manhole MH-B27 on route B,nr,5600.00\nV05-M2,Client-requested widening of the access road,m2,46.00\nV06-T,Disposal of contaminated soil (class Z2),t,58.00\n",
+ "productivity_csv": "item_code,unit,units_per_working_day\nV01-WK,wk,1\nV02-M3,m3,328.57\nV03-LS,ls,0.04\nV04-NR,nr,0.87\nV05-M2,m2,1200.0\nV06-T,t,50\n",
+ "desk_date": "2026-11-30",
+ "timezone": "Europe/Berlin",
+ "example_dates": true,
+ "replay": {
+  "gather": {
+   "files": [
+    {
+     "source_id": "ENG-NO01",
+     "date": "2026-06-22",
+     "type": "instruction",
+     "file": "ENG-NO01.txt"
+    },
+    {
+     "source_id": "ENG-NO02",
+     "date": "2026-07-06",
+     "type": "instruction",
+     "file": "ENG-NO02.txt"
+    },
+    {
+     "source_id": "C-NO03",
+     "date": "2026-04-20",
+     "type": "letter",
+     "file": "C-NO03.txt"
+    },
+    {
+     "source_id": "ENG-NO04",
+     "date": "2026-09-14",
+     "type": "instruction",
+     "file": "ENG-NO04.txt"
+    },
+    {
+     "source_id": "MOM-NO05",
+     "date": "2026-08-03",
+     "type": "minutes",
+     "file": "MOM-NO05.txt"
+    },
+    {
+     "source_id": "C-NO06",
+     "date": "2026-07-20",
+     "type": "letter",
+     "file": "C-NO06.txt"
+    }
+   ],
+   "missing": []
+  },
+  "normalise": {
+   "desk_date": "2026-11-30",
+   "timezone": "Europe/Berlin",
+   "example_dates": true,
+   "candidates": [
+    {
+     "change_id": "CR-001",
+     "description": "Additional dewatering for high groundwater in the tank excavation",
+     "sources": [
+      {
+       "id": "ENG-NO01",
+       "date": "2026-06-22",
+       "ref": ""
+      }
+     ],
+     "quantity": "9",
+     "unit": "wk",
+     "item_code": "V01-WK",
+     "clause_label": "VOB/B § 2 (5)"
+    },
+    {
+     "change_id": "CR-002",
+     "description": "Extra excavation of soft spots under the tank base",
+     "sources": [
+      {
+       "id": "ENG-NO02",
+       "date": "2026-07-06",
+       "ref": ""
+      }
+     ],
+     "quantity": "420",
+     "unit": "m3",
+     "item_code": "V02-M3",
+     "clause_label": "VOB/B § 2 (5)"
+    },
+    {
+     "change_id": "CR-003",
+     "description": "Relocate telecom duct not shown on the drawings",
+     "sources": [
+      {
+       "id": "C-NO03",
+       "date": "2026-04-20",
+       "ref": ""
+      }
+     ],
+     "quantity": null,
+     "unit": "ls",
+     "item_code": "V03-LS",
+     "clause_label": "VOB/B § 2 (6)"
+    },
+    {
+     "change_id": "CR-004",
+     "description": "Additional manhole MH-B27 on route B",
+     "sources": [
+      {
+       "id": "ENG-NO04",
+       "date": "2026-09-14",
+       "ref": ""
+      }
+     ],
+     "quantity": "1",
+     "unit": "nr",
+     "item_code": "V04-NR",
+     "clause_label": "VOB/B § 2 (5)"
+    },
+    {
+     "change_id": "CR-005",
+     "description": "Client-requested widening of the access road",
+     "sources": [
+      {
+       "id": "MOM-NO05",
+       "date": "2026-08-03",
+       "ref": ""
+      }
+     ],
+     "quantity": "380",
+     "unit": "m2",
+     "item_code": "V05-M2",
+     "clause_label": "VOB/B § 2 (6)"
+    },
+    {
+     "change_id": "CR-006",
+     "description": "Disposal of contaminated soil (class Z2)",
+     "sources": [
+      {
+       "id": "C-NO06",
+       "date": "2026-07-20",
+       "ref": ""
+      }
+     ],
+     "quantity": "260",
+     "unit": "m3",
+     "item_code": "V06-T",
+     "clause_label": "VOB/B § 2 (6)"
+    }
+   ]
+  },
+  "study": {
+   "rows": [
+    {
+     "change_id": "CR-001",
+     "action": "new"
+    },
+    {
+     "change_id": "CR-002",
+     "action": "new"
+    },
+    {
+     "change_id": "CR-003",
+     "action": "new"
+    },
+    {
+     "change_id": "CR-004",
+     "action": "new"
+    },
+    {
+     "change_id": "CR-005",
+     "action": "new"
+    },
+    {
+     "change_id": "CR-006",
+     "action": "new"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,122 @@
+{
+ "project": "Lindenhof Office Building",
+ "events_csv": "event_id,description,awareness_date,awareness_stated_in,rule_pack,notice_already_sent\nEV-01,Late layout drawings for floors 3 and 4 from the client,2026-09-21,SITE-LH-0921 (2026-09-21),VOB-B-2016-para6-lab-v1,no\nEV-02,Late approval of the facade colour sample,2026-05-04,C-LH03 (2026-05-04),VOB-B-2016-para6-lab-v1,yes\nEV-03,Client request for extra floor boxes,2026-08-17,ENG-LH02 (2026-08-17),VOB-B-2016-para6-lab-v1,yes\n",
+ "rule_packs": {
+  "FIDIC-2017-20.2-lab-v1": {
+   "notice_days": 28,
+   "particulars_days": 84,
+   "unit": "calendar_day",
+   "period_type": "event_exclusive",
+   "rollover": "none",
+   "source_note": "Lab pack modelled on public summaries of unamended FIDIC 2017 Sub-Clause 20.2. Not the contract text."
+  },
+  "NEC4-ECC-61.3-lab-v1": {
+   "notice_weeks": 8,
+   "unit": "calendar_week",
+   "period_type": "event_exclusive",
+   "rollover": "none",
+   "source_note": "Lab pack modelled on public summaries of unamended NEC4 ECC 61.3. Not the contract text. First-day rule is authored in this pack."
+  },
+  "VOB-B-2016-para6-lab-v1": {
+   "obligation": "unverzueglich_written_notice",
+   "unit": "no_fixed_day_count",
+   "source_note": "Lab pack records the obligation only. Unverzüglich is not converted into a number of days."
+  },
+  "JCT-SBC-2.27-lab-v1": {
+   "obligation": "forthwith_when_delay_reasonably_apparent",
+   "unit": "no_fixed_day_count",
+   "source_note": "Lab pack records the obligation only. The unamended JCT first notice is not given a day count here."
+  }
+ },
+ "source_texts": {
+  "SITE-LH-0921": "SITE-LH-0921  |  21 September 2026\nLindenhof Office Building  [fictional]\n\nOn 21 September 2026: Late layout drawings for floors 3 and 4 from the client. The work is hindered.\n",
+  "C-LH03": "C-LH03  |  04 May 2026\nLindenhof Office Building  [fictional]\n\nOn 04 May 2026: Late approval of the facade colour sample. The work is hindered.\n",
+  "ENG-LH02": "ENG-LH02  |  17 August 2026\nLindenhof Office Building  [fictional]\n\nOn 17 August 2026: Client request for extra floor boxes. The work is hindered.\n"
+ },
+ "desk_date": "2026-11-30",
+ "timezone": "Europe/Berlin",
+ "example_dates": true,
+ "replay": {
+  "gather": {
+   "files": [
+    {
+     "source_id": "SITE-LH-0921",
+     "file": "SITE-LH-0921.txt"
+    },
+    {
+     "source_id": "C-LH03",
+     "file": "C-LH03.txt"
+    },
+    {
+     "source_id": "ENG-LH02",
+     "file": "ENG-LH02.txt"
+    }
+   ],
+   "rule_packs_loaded": [
+    "FIDIC-2017-20.2-lab-v1",
+    "JCT-SBC-2.27-lab-v1",
+    "NEC4-ECC-61.3-lab-v1",
+    "VOB-B-2016-para6-lab-v1"
+   ],
+   "notices_already_sent": [
+    "EV-02",
+    "EV-03"
+   ],
+   "desk_date": "2026-11-30",
+   "timezone": "Europe/Berlin"
+  },
+  "normalise": {
+   "desk_date": "2026-11-30",
+   "timezone": "Europe/Berlin",
+   "example_dates": true,
+   "events": [
+    {
+     "event_id": "EV-01",
+     "description": "Late layout drawings for floors 3 and 4 from the client",
+     "awareness_date": "2026-09-21",
+     "awareness_stated_in": "SITE-LH-0921 (2026-09-21)",
+     "rule_pack": "VOB-B-2016-para6-lab-v1",
+     "notice_already_sent": "no"
+    },
+    {
+     "event_id": "EV-02",
+     "description": "Late approval of the facade colour sample",
+     "awareness_date": "2026-05-04",
+     "awareness_stated_in": "C-LH03 (2026-05-04)",
+     "rule_pack": "VOB-B-2016-para6-lab-v1",
+     "notice_already_sent": "yes"
+    },
+    {
+     "event_id": "EV-03",
+     "description": "Client request for extra floor boxes",
+     "awareness_date": "2026-08-17",
+     "awareness_stated_in": "ENG-LH02 (2026-08-17)",
+     "rule_pack": "VOB-B-2016-para6-lab-v1",
+     "notice_already_sent": "yes"
+    }
+   ]
+  },
+  "study": {
+   "clocks_to_run": [
+    {
+     "event_id": "EV-01",
+     "clocks": [
+      "no_fixed_day_count"
+     ]
+    },
+    {
+     "event_id": "EV-02",
+     "clocks": [
+      "no_fixed_day_count"
+     ]
+    },
+    {
+     "event_id": "EV-03",
+     "clocks": [
+      "no_fixed_day_count"
+     ]
+    }
+   ]
+  }
+ }
+}

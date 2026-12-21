@@ -1,0 +1,16 @@
+{
+  "tool_id": "planner.monthly-update-review",
+  "mode": "mock",
+  "status": "waiting",
+  "steps": [
+    "get_data",
+    "normalise",
+    "study",
+    "logic_choice",
+    "calculate",
+    "check",
+    "narrative",
+    "produce",
+    "signoff"
+  ]
+}

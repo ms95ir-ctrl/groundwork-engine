@@ -1,0 +1,18 @@
+{
+  "project": "Cedar Marsh Outfall (CM-OUT-02), fictional",
+  "as_of": "2026-12-15",
+  "minutes": {
+    "id": "CMF-MOM-7703",
+    "date": "2026-11-03",
+    "chair": "Lena Vogt",
+    "text": "Progress meeting 77, Cedar Marsh Outfall (CM-OUT-02), chair Lena Vogt, Lakeside Lab Authority.\nAction 12.1 \u2014 Westfield Civil Ltd to supply 12 lfm of DN1200 pipe at the east outfall, discussed at 1.234,50 EUR/m (Baustellen-Diskussionszahl), by 11.05.2026.\nAction 12.2 \u2014 The Engineer to confirm the invert level at manhole CM-MH-14 by asap."
+  },
+  "documents": [
+    {
+      "id": "CMF-EML-4410",
+      "date": "2026-11-18",
+      "kind": "email",
+      "text": "Westfield Civil Ltd confirms the pipe length is 12 lfm; the site figure 1.234,50 EUR/m is discussion only. Total mentioned: 18.750,00 EUR."
+    }
+  ]
+}

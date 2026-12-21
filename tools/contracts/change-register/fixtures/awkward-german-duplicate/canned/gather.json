@@ -1,0 +1,35 @@
+{
+  "files": [
+    {
+      "source_id": "C-201",
+      "date": "2026-11-10",
+      "type": "letter",
+      "file": "C-201"
+    },
+    {
+      "source_id": "C-202",
+      "date": "2026-11-12",
+      "type": "letter",
+      "file": "C-202"
+    },
+    {
+      "source_id": "ENG-201",
+      "date": "2026-11-08",
+      "type": "instruction",
+      "file": "ENG-201"
+    },
+    {
+      "source_id": "ENG-203",
+      "date": "2026-11-05",
+      "type": "instruction",
+      "file": "ENG-203"
+    },
+    {
+      "source_id": "MOM-040",
+      "date": "2026-11-10",
+      "type": "minutes",
+      "file": "MOM-040"
+    }
+  ],
+  "missing": []
+}

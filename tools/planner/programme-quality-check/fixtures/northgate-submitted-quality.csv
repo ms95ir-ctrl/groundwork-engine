@@ -1,0 +1,16 @@
+id,name,dur_wd,predecessors,constraint,constraint_date
+A001,Site establishment,5,,,
+A002,Excavate wet well,8,A001FS,,
+A003,Drive piles,10,A002FS,,
+A004,Cast pile caps,6,A003FS,,
+A005,Inlet chamber walls,60,A004FS,,
+A006,Outlet chamber walls,8,A004FS+30,,
+A007,Install inlet MEICA,6,A005SS-2,,
+A008,Install outlet MEICA,4,A006FS,,
+A009,Cast wet well roof,5,A005FS;A006FS,,
+A010,Electrical and ICA,8,A007FS;A008FS;A009FS,MSO,2026-07-13
+A011,Testing and commissioning,5,A010FS,,
+A013,Landscaping and make-good,6,A001FS,,
+A014,Perimeter land drainage,4,,,
+A015,ICA supplier design,15,A001FS,,
+MS12,Sectional completion,0,A011FS;A013FS,FNLT,2026-05-29

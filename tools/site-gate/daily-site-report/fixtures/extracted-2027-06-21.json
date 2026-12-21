@@ -1,0 +1,70 @@
+{
+  "_comment": "Synthetic rain / weather-stoppage day. German-language foreman notes. Figures are raw strings; calc.py folds and totals them.",
+  "project": "Kronenbach Culvert",
+  "work_date": "2027-06-21",
+  "notes": [
+    {
+      "id": "N-D21-01",
+      "sent": "2027-06-21 16:10",
+      "author": "Ines Krüger, Polierin, Bauhof Nord GmbH",
+      "party": "Bauhof Nord GmbH",
+      "zone": "Shaft 4",
+      "labour": [
+        {
+          "trade": "Steel fixers",
+          "people": "4",
+          "hours_each": "4",
+          "activity": "Rebar soffit, Shaft 4"
+        },
+        {
+          "trade": "Carpenters",
+          "people": "2",
+          "hours_each": "4",
+          "activity": "Rebar soffit, Shaft 4"
+        }
+      ],
+      "plant": [
+        {
+          "plant": "Mobile crane",
+          "operating_h": "4",
+          "idle_h": "4",
+          "idle_reason": "rain stoppage"
+        }
+      ],
+      "work": [
+        {
+          "activity": "Rebar soffit, Shaft 4",
+          "qty_raw": "6,0",
+          "unit": "m²"
+        }
+      ],
+      "deliveries": [],
+      "delays": [
+        {
+          "hours_raw": "4",
+          "reason": "rain stoppage",
+          "plant": "Mobile crane",
+          "place": "Shaft 4"
+        }
+      ],
+      "weather": {
+        "place": "Shaft 4 compound station",
+        "time": "11:30",
+        "sky": "rain",
+        "temp_raw": "16,5",
+        "unit": "°C",
+        "source": "labelled logger, logged by site clerk A. Keller; also stated in N-D21-01 by Polierin Krüger",
+        "labelled": true
+      },
+      "safety": "Toolbox 06:30, keine Verletzungen",
+      "instructions": [],
+      "photos": [
+        {
+          "id": "PHOTO-2101",
+          "caption": "soffit under covers before the rain"
+        }
+      ],
+      "text": "21. Juni 2027, Schacht 4. Regen, Arbeit um 12:00 eingestellt.\nWetter laut Baustellenstation, abgelesen 11:30 durch Polierin Ines Krüger: Regen, 16,5 °C.\nBewehrung Sohle, 6,0 m² vor dem Regenstopp.\n4 Eisenflechter je 4 Stunden, 2 Tischler je 4 Stunden.\nAutokran 4 Betriebsstunden, 4 Stillstand wegen Regen.\nVerzögerung 4 Stunden: Regenstopp.\nToolbox um 06:30, keine Verletzungen.\nFoto PHOTO-2101 der Sohle unter den Abdeckungen."
+    }
+  ]
+}

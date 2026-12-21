@@ -1,0 +1,29 @@
+{
+ "clocks_to_run": [
+  {
+   "event_id": "EV-01",
+   "clocks": [
+    "notice",
+    "particulars"
+   ]
+  },
+  {
+   "event_id": "EV-02",
+   "clocks": [
+    "notice"
+   ]
+  },
+  {
+   "event_id": "EV-03",
+   "clocks": [
+    "no_fixed_day_count"
+   ]
+  },
+  {
+   "event_id": "EV-04",
+   "clocks": [
+    "no_fixed_day_count"
+   ]
+  }
+ ]
+}

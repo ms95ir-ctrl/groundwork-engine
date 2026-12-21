@@ -1,0 +1,9 @@
+{"desk_date": "2026-03-20", "timezone": "Europe/Berlin", "example_dates": true,
+ "candidates": [
+  {"change_id": "CR-001", "description": "Additional DN1200 pipe at the west outfall",
+   "sources": [{"id": "ENG-012", "date": "2026-02-12", "ref": ""}], "quantity": "40", "unit": "m", "item_code": "PIPE-1200", "clause_label": ""},
+  {"change_id": "CR-002", "description": "Six trial pits on the west bank",
+   "sources": [{"id": "MOM-014", "date": "2026-02-13", "ref": "item 4.2"}], "quantity": "6", "unit": "nr", "item_code": "PIT-TRIAL", "clause_label": ""},
+  {"change_id": "CR-003", "description": "Restricted access hours on the west bank",
+   "sources": [{"id": "C-044", "date": "2026-02-16", "ref": ""}], "quantity": null, "unit": null, "item_code": null, "clause_label": ""}
+ ]}

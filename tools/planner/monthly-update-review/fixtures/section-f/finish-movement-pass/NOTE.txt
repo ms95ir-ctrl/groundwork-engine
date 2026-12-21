@@ -1,0 +1,1 @@
+monthly.finish_movement PASS: A002 started late; forecast finish moves 4 working days, just under the default 5. Duration is unchanged.

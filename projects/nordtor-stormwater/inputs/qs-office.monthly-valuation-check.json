@@ -1,0 +1,323 @@
+{
+ "project": "Nordtor Stormwater Upgrade",
+ "bundle": {
+  "works": [
+   {
+    "item": "N001",
+    "description": "Mobilisation and site compound",
+    "unit": "ls",
+    "rate_eur": "180000.00",
+    "bill_qty": "1",
+    "prev_certified_qty": "1",
+    "claimed_qty": "1",
+    "measured_qty": "1"
+   },
+   {
+    "item": "N002",
+    "description": "Site overheads  time-related",
+    "unit": "month",
+    "rate_eur": "34000.00",
+    "bill_qty": "15",
+    "prev_certified_qty": "8.55",
+    "claimed_qty": "9.6",
+    "measured_qty": "9.6"
+   },
+   {
+    "item": "N003",
+    "description": "Traffic management and fencing",
+    "unit": "ls",
+    "rate_eur": "95000.00",
+    "bill_qty": "1",
+    "prev_certified_qty": "1",
+    "claimed_qty": "1",
+    "measured_qty": "1"
+   },
+   {
+    "item": "N004",
+    "description": "Topographic and utility survey",
+    "unit": "ls",
+    "rate_eur": "28000.00",
+    "bill_qty": "1",
+    "prev_certified_qty": "1",
+    "claimed_qty": "1",
+    "measured_qty": "1"
+   },
+   {
+    "item": "N005",
+    "description": "Topsoil strip and stockpile",
+    "unit": "m2",
+    "rate_eur": "4.20",
+    "bill_qty": "7200",
+    "prev_certified_qty": "7200",
+    "claimed_qty": "7200",
+    "measured_qty": "7200"
+   },
+   {
+    "item": "N006",
+    "description": "Utility diversions (water  telecom)",
+    "unit": "ls",
+    "rate_eur": "120000.00",
+    "bill_qty": "1",
+    "prev_certified_qty": "1",
+    "claimed_qty": "1",
+    "measured_qty": "1"
+   },
+   {
+    "item": "N010",
+    "description": "Sheet piling to tank excavation",
+    "unit": "m2",
+    "rate_eur": "165.00",
+    "bill_qty": "2400",
+    "prev_certified_qty": "2400",
+    "claimed_qty": "2400",
+    "measured_qty": "2400"
+   },
+   {
+    "item": "N011",
+    "description": "Dewatering wells  install and run",
+    "unit": "ls",
+    "rate_eur": "185000.00",
+    "bill_qty": "1",
+    "prev_certified_qty": "1",
+    "claimed_qty": "1",
+    "measured_qty": "1"
+   },
+   {
+    "item": "N012",
+    "description": "Bulk excavation  tank",
+    "unit": "m3",
+    "rate_eur": "22.00",
+    "bill_qty": "11500",
+    "prev_certified_qty": "11500",
+    "claimed_qty": "11500",
+    "measured_qty": "11500"
+   },
+   {
+    "item": "N013",
+    "description": "Blinding concrete",
+    "unit": "m2",
+    "rate_eur": "18.00",
+    "bill_qty": "1250",
+    "prev_certified_qty": "1250",
+    "claimed_qty": "1250",
+    "measured_qty": "1250"
+   },
+   {
+    "item": "N014",
+    "description": "Reinforcement to tank  supply and fix",
+    "unit": "t",
+    "rate_eur": "1450.00",
+    "bill_qty": "380",
+    "prev_certified_qty": "197.6",
+    "claimed_qty": "266",
+    "measured_qty": "266"
+   },
+   {
+    "item": "N015",
+    "description": "Base slab concrete incl. formwork",
+    "unit": "m3",
+    "rate_eur": "330.00",
+    "bill_qty": "1150",
+    "prev_certified_qty": "1150",
+    "claimed_qty": "1150",
+    "measured_qty": "1150"
+   },
+   {
+    "item": "N016",
+    "description": "Tank walls concrete incl. formwork",
+    "unit": "m3",
+    "rate_eur": "640.00",
+    "bill_qty": "1050",
+    "prev_certified_qty": "430.5",
+    "claimed_qty": "892.5",
+    "measured_qty": "745.5"
+   },
+   {
+    "item": "N030",
+    "description": "Route B DN 600  ch 0-550  trench and pipe",
+    "unit": "m",
+    "rate_eur": "695.00",
+    "bill_qty": "550",
+    "prev_certified_qty": "550",
+    "claimed_qty": "550",
+    "measured_qty": "550"
+   },
+   {
+    "item": "N031",
+    "description": "Route B DN 600  ch 550-1100  trench and pipe",
+    "unit": "m",
+    "rate_eur": "695.00",
+    "bill_qty": "550",
+    "prev_certified_qty": "550",
+    "claimed_qty": "550",
+    "measured_qty": "550"
+   },
+   {
+    "item": "N032",
+    "description": "Route B manholes DN 1000",
+    "unit": "nr",
+    "rate_eur": "4200.00",
+    "bill_qty": "26",
+    "prev_certified_qty": "26",
+    "claimed_qty": "26",
+    "measured_qty": "26"
+   },
+   {
+    "item": "N033",
+    "description": "Route B road reinstatement",
+    "unit": "m",
+    "rate_eur": "210.00",
+    "bill_qty": "1100",
+    "prev_certified_qty": "726",
+    "claimed_qty": "1100",
+    "measured_qty": "1100"
+   },
+   {
+    "item": "N034",
+    "description": "Route B CCTV survey",
+    "unit": "m",
+    "rate_eur": "6.00",
+    "bill_qty": "1100",
+    "prev_certified_qty": "0",
+    "claimed_qty": "1100",
+    "measured_qty": "1100"
+   },
+   {
+    "item": "N035",
+    "description": "Route B house connections",
+    "unit": "nr",
+    "rate_eur": "1900.00",
+    "bill_qty": "18",
+    "prev_certified_qty": "18",
+    "claimed_qty": "18",
+    "measured_qty": "18"
+   },
+   {
+    "item": "N040",
+    "description": "Route A DN 1000  ch 0-650  trench and pipe",
+    "unit": "m",
+    "rate_eur": "1130.00",
+    "bill_qty": "650",
+    "prev_certified_qty": "227.5",
+    "claimed_qty": "396.5",
+    "measured_qty": "396.5"
+   },
+   {
+    "item": "N050",
+    "description": "Flow-control chamber (vortex valve)",
+    "unit": "ls",
+    "rate_eur": "285000.00",
+    "bill_qty": "1",
+    "prev_certified_qty": "0.77",
+    "claimed_qty": "1",
+    "measured_qty": "1"
+   },
+   {
+    "item": "N051",
+    "description": "Outfall headwall concrete",
+    "unit": "m3",
+    "rate_eur": "900.00",
+    "bill_qty": "85",
+    "prev_certified_qty": "85",
+    "claimed_qty": "85",
+    "measured_qty": "85"
+   },
+   {
+    "item": "N052",
+    "description": "Outfall erosion protection",
+    "unit": "m2",
+    "rate_eur": "95.00",
+    "bill_qty": "220",
+    "prev_certified_qty": "220",
+    "claimed_qty": "220",
+    "measured_qty": "220"
+   }
+  ],
+  "variations": [
+   {
+    "vo_id": "V01",
+    "description": "Additional dewatering for high groundwater in the tank excavation",
+    "unit": "wk",
+    "agreed_rate_or_lump_eur": "6800.00",
+    "prev_certified_qty": "9",
+    "claimed_qty": "9",
+    "measured_or_agreed_qty": "9"
+   },
+   {
+    "vo_id": "V02",
+    "description": "Extra excavation of soft spots under the tank base",
+    "unit": "m3",
+    "agreed_rate_or_lump_eur": "31.00",
+    "prev_certified_qty": "420",
+    "claimed_qty": "420",
+    "measured_or_agreed_qty": "420"
+   },
+   {
+    "vo_id": "V03",
+    "description": "Relocate telecom duct not shown on the drawings",
+    "unit": "ls",
+    "agreed_rate_or_lump_eur": "18500.00",
+    "prev_certified_qty": "0",
+    "claimed_qty": "1",
+    "measured_or_agreed_qty": "0"
+   },
+   {
+    "vo_id": "V04",
+    "description": "Additional manhole MH-B27 on route B",
+    "unit": "nr",
+    "agreed_rate_or_lump_eur": "5600.00",
+    "prev_certified_qty": "1",
+    "claimed_qty": "1",
+    "measured_or_agreed_qty": "1"
+   },
+   {
+    "vo_id": "V05",
+    "description": "Client-requested widening of the access road",
+    "unit": "m2",
+    "agreed_rate_or_lump_eur": "46.00",
+    "prev_certified_qty": "0",
+    "claimed_qty": "380",
+    "measured_or_agreed_qty": "0"
+   },
+   {
+    "vo_id": "V06",
+    "description": "Disposal of contaminated soil (class Z2)",
+    "unit": "t",
+    "agreed_rate_or_lump_eur": "58.00",
+    "prev_certified_qty": "0",
+    "claimed_qty": "260",
+    "measured_or_agreed_qty": "0"
+   }
+  ],
+  "materials": [
+   {
+    "mos_id": "MOS-1",
+    "description": "DN 1000 concrete pipes delivered for route A",
+    "unit": "m",
+    "rate_eur": "310.00",
+    "prev_certified_qty": "0",
+    "claimed_qty": "120",
+    "inspected_qty": "120"
+   },
+   {
+    "mos_id": "MOS-2",
+    "description": "Penstocks delivered  stored in the compound",
+    "unit": "nr",
+    "rate_eur": "24000.00",
+    "prev_certified_qty": "0",
+    "claimed_qty": "3",
+    "inspected_qty": "2"
+   }
+  ],
+  "project": {
+   "project": "Nordtor Stormwater Upgrade (fictional)",
+   "employer": "Abwasserverband Eschenau (fictional)",
+   "contractor": "Brenner und Vogt Tiefbau GmbH (fictional)",
+   "application_no": 9,
+   "valuation_date": "2026-11-30",
+   "previous_certificate_no": 8,
+   "currency": "EUR, exclusive of VAT/USt",
+   "retention_rate": "0.05"
+  }
+ }
+}

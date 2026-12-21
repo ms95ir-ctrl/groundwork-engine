@@ -1,0 +1,1064 @@
+planner.three-week-look-ahead demo (mode=mock, offline, no key)
+run RUN_ID: done
+Answers supplied for human steps: {'confirm_assignments': 'Confirm assignments', 'site_manager_signs': 'Sign look-ahead as working list'}
+  step get_data   [code ] done
+  step normalise  [code ] done
+  step confirm_assignments [human] done
+  step study      [agent] done
+  step calculate  [code ] done
+  step check      [code ] done
+  step draft_note [agent] done
+  step produce    [code ] done
+  step site_manager_signs [human] done
+
+SIGN-OFF 1 ASKED: Crews and materials: confirm the side table, or proceed with blanks flagged. options=['Confirm assignments', 'Proceed with blanks flagged']
+  shows.activities_with_missing_assignment: []
+  shows.selected: [
+     "A005",
+     "A008",
+     "A007",
+     "A009",
+     "A010"
+    ]
+  shows.all_assigned: true
+Answered 'Confirm assignments' -> options were ['Confirm assignments', 'Proceed with blanks flagged']
+
+SIGN-OFF 2 ASKED: Adjust and sign the look-ahead as the working list for the next three weeks. Signing accepts it as a site plan, not a change to the contract programme. options=['Sign look-ahead as working list', 'Send back to planner']
+  shows.activities: [
+     {
+      "constraint_type": null,
+      "crew": "Concrete",
+      "crew_days_by_week": {
+       "W1": 5,
+       "W2": 3
+      },
+      "crew_days_in_window": 8,
+      "critical": true,
+      "early_finish": "2026-05-12",
+      "early_start": "2026-04-23",
+      "id": "A005",
+      "material": "Formwork, ready-mix",
+      "name": "Inlet chamber walls",
+      "need_by": "2026-04-23",
+      "need_by_past": true,
+      "no_crew": false,
+      "remaining_wd": 7,
+      "stated_constraint_date": null,
+      "status": "in_progress",
+      "total_float_wd": -6,
+      "weeks": [
+       "W1",
+       "W2"
+      ]
+     },
+     {
+      "constraint_type": null,
+      "crew": "MEICA",
+      "crew_days_by_week": {
+       "W1": 4
+      },
+      "crew_days_in_window": 4,
+      "critical": false,
+      "early_finish": "2026-05-07",
+      "early_start": "2026-05-04",
+      "id": "A008",
+      "material": "Outlet valves",
+      "name": "Install outlet MEICA",
+      "need_by": "2026-05-04",
+      "need_by_past": false,
+      "no_crew": false,
+      "remaining_wd": 4,
+      "stated_constraint_date": null,
+      "status": "not_started",
+      "total_float_wd": 3,
+      "weeks": [
+       "W1"
+      ]
+     },
+     {
+      "constraint_type": null,
+      "crew": "MEICA",
+      "crew_days_by_week": {
+       "W2": 2,
+       "W3": 4
+      },
+      "crew_days_in_window": 6,
+      "critical": true,
+      "early_finish": "2026-05-20",
+      "early_start": "2026-05-13",
+      "id": "A007",
+      "material": "Inlet pumps, valves",
+      "name": "Install inlet MEICA",
+      "need_by": "2026-05-13",
+      "need_by_past": false,
+      "no_crew": false,
+      "remaining_wd": 6,
+      "stated_constraint_date": null,
+      "status": "not_started",
+      "total_float_wd": -6,
+      "weeks": [
+       "W2",
+       "W3"
+      ]
+     },
+     {
+      "constraint_type": null,
+      "crew": "Concrete",
+      "crew_days_by_week": {
+       "W2": 2,
+       "W3": 3
+      },
+      "crew_days_in_window": 5,
+      "critical": true,
+      "early_finish": "2026-05-19",
+      "early_start": "2026-05-13",
+      "id": "A009",
+      "material": "Precast roof units",
+      "name": "Cast wet well roof",
+      "need_by": "2026-05-13",
+      "need_by_past": false,
+      "no_crew": false,
+      "remaining_wd": 5,
+      "stated_constraint_date": null,
+      "status": "not_started",
+      "total_float_wd": -5,
+      "weeks": [
+       "W2",
+       "W3"
+      ]
+     },
+     {
+      "constraint_type": null,
+      "crew": "Electrical",
+      "crew_days_by_week": {
+       "W3": 2
+      },
+      "crew_days_in_window": 2,
+      "critical": true,
+      "early_finish": "2026-06-01",
+      "early_start": "2026-05-21",
+      "id": "A010",
+      "material": "ICA panels",
+      "name": "Electrical and ICA",
+      "need_by": "2026-05-21",
+      "need_by_past": false,
+      "no_crew": false,
+      "remaining_wd": 8,
+      "stated_constraint_date": null,
+      "status": "not_started",
+      "total_float_wd": -6,
+      "weeks": [
+       "W3"
+      ]
+     }
+    ]
+  shows.constraints: [
+     {
+      "breached": true,
+      "computed_early_finish": "2026-06-08",
+      "computed_early_start": "2026-06-08",
+      "constraint_type": "FNLT",
+      "contractual": true,
+      "contractual_basis": "constraint date equals the key date",
+      "id": "MS12",
+      "name": "Sectional completion",
+      "severity": "high",
+      "slip_calendar_days": 10,
+      "slip_working_days": 6,
+      "stated_constraint_date": "2026-05-29",
+      "total_float_wd": -6
+     }
+    ]
+  shows.crew_loading: [
+     {
+      "activities": 2,
+      "breakdown": "A005 (8 wd), A009 (5 wd)",
+      "crew": "Concrete",
+      "crew_days": 13
+     },
+     {
+      "activities": 2,
+      "breakdown": "A008 (4 wd), A007 (6 wd)",
+      "crew": "MEICA",
+      "crew_days": 10
+     },
+     {
+      "activities": 1,
+      "breakdown": "A010 (2 wd)",
+      "crew": "Electrical",
+      "crew_days": 2
+     }
+    ]
+  shows.weekly_loading: [
+     {
+      "capacity": 4,
+      "crew": "Concrete",
+      "crew_days": 5,
+      "flag": "OVER",
+      "span": "2026-05-01–2026-05-07",
+      "week": "W1"
+     },
+     {
+      "capacity": 4,
+      "crew": "MEICA",
+      "crew_days": 4,
+      "flag": "ok",
+      "span": "2026-05-01–2026-05-07",
+      "week": "W1"
+     },
+     {
+      "capacity": 4,
+      "crew": "Concrete",
+      "crew_days": 5,
+      "flag": "OVER",
+      "span": "2026-05-08–2026-05-14",
+      "week": "W2"
+     },
+     {
+      "capacity": 4,
+      "crew": "MEICA",
+      "crew_days": 2,
+      "flag": "ok",
+      "span": "2026-05-08–2026-05-14",
+      "week": "W2"
+     },
+     {
+      "capacity": 4,
+      "crew": "MEICA",
+      "crew_days": 4,
+      "flag": "ok",
+      "span": "2026-05-15–2026-05-22",
+      "week": "W3"
+     },
+     {
+      "capacity": 4,
+      "crew": "Concrete",
+      "crew_days": 3,
+      "flag": "ok",
+      "span": "2026-05-15–2026-05-22",
+      "week": "W3"
+     },
+     {
+      "capacity": 4,
+      "crew": "Electrical",
+      "crew_days": 2,
+      "flag": "ok",
+      "span": "2026-05-15–2026-05-22",
+      "week": "W3"
+     }
+    ]
+  shows.materials: [
+     {
+      "id": "A005",
+      "material": "Formwork, ready-mix",
+      "need_by": "2026-04-23",
+      "weeks": [
+       "W1",
+       "W2"
+      ]
+     },
+     {
+      "id": "A008",
+      "material": "Outlet valves",
+      "need_by": "2026-05-04",
+      "weeks": [
+       "W1"
+      ]
+     },
+     {
+      "id": "A007",
+      "material": "Inlet pumps, valves",
+      "need_by": "2026-05-13",
+      "weeks": [
+       "W2",
+       "W3"
+      ]
+     },
+     {
+      "id": "A009",
+      "material": "Precast roof units",
+      "need_by": "2026-05-13",
+      "weeks": [
+       "W2",
+       "W3"
+      ]
+     },
+     {
+      "id": "A010",
+      "material": "ICA panels",
+      "need_by": "2026-05-21",
+      "weeks": [
+       "W3"
+      ]
+     }
+    ]
+  shows.draft_note: [mock draft: draft_note] Based on the supplied data only: {"activities": [{"constraint_type": null, "crew": "Concrete", "crew_days_by_week": {"W1": 5, "W2": 3}, "crew_days_in_window": 8, "critical": true, "early_finish": "2026-05-12", "early_start": "2026-04-23", "id": "A005", "material": "Formwork, ready-mix", "name": "Inlet chamber walls", "need_by": "2026-04-23", "need_by_past": true, "no_crew": false, "remaining_wd": 7, "stated_constraint_date": null, "status": "in_progress", "total_float_wd": -6, "weeks": ["W1", "W2"]}, {"constraint_type": null, "crew": "MEICA", "crew_days_by_week": {"W1": 4}, "crew_days_in_window": 4, "critical": false, "early_finish": "2026-05-07", "early_start": "2026-05-04", "id": "A008", "material": "Outlet valves", "name": "Install outlet MEICA", "need_by": "2026-05-04", "need_by_past": false, "no_crew": false, "remaining_wd": 4, "stated_constraint_date": null, "status": "not_started", "total_float_wd": 3, "weeks": ["W1"]}, {"constraint_type": null, "crew": "MEICA", "crew_days_by_week": {"W2": 2, "W3": 4}, "crew_days_in_window": 6, "critical": true, "early_finish": "2026-05-20", "early_start": "2026-05-13", "id": "A007", "material": "Inlet pumps, valves", "name": "Install inlet MEICA", "need_by": "2026-05-13", "need_by_past": false, "no_crew": false, "remaining_wd": 6, "stated_constraint_date": null, "status": "not_started", "total_float_wd": -6, "weeks": ["W2", "W3"]}, {"constraint_type": null, "crew": "Concrete", "crew_days_by_week": {"W2": 2, "W3": 3}, "crew_days_in_window": 5, "critical": true, "early_finish": "2026-05-19", "early_start": "2026-05-13", "id": "A009", "material": "Precast roof units", "name": "Cast wet well roof", "need_by": "2026-05-13", "need_by_past": false, "no_crew": false, "remaining_wd": 5, "stated_constraint_date": null, "status": "not_started", "total_float_wd": -5, "weeks": ["W2", "W3"]}, {"constraint_type": null, "crew": "Electrical", "crew_days_by_week": {"W3": 2}, "crew_days_in_window": 2, "critical": true, "early_finish": "2026-06-01", "early_start": "2026-05-21", "id": "A010", "material": "ICA panels", "name": "Electrical and ICA", "need_by": "2026-05-21", "need_by_past": false, "no_crew": false, "remaining_wd": 8, "stated_constraint_date": null, "status": "not_started", "total_float_wd": -6, "weeks": ["W3"]}], "constraints": [{"breached": true, "computed_early_finish": "2026-06-08", "computed_early_start": "2026-06-08", "constraint_type": "FNLT", "contractual": true, "contractual_basis": "constraint date equals the key date", "id": "MS12", "name": "Sectional completion", "severity": "high", "slip_calendar_days": 10, "slip_working_days": 6, "stated_constraint_date": "2026-05-29", "total_float_wd": -6}], "counts": {"critical": 4, "critical_ids": ["A005", "A007", "A009", "A010"], "in_window": 5, "need_by_past": 1, "no_crew": 0, "over_flags": 2}, "crew_loading": [{"activities": 2, "breakdown": "A005 (8 wd), A009 (5 wd)", "crew": "Concrete", "crew_days": 13}, {"activities": 2, "breakdown": "A008 (4 wd), A007 (6 wd)", "crew": "MEICA", "crew_days": 10}, {"activities": 1, "breakdown": "A010 (2 wd)", "crew": "Electrical", "crew_days": 2}], "flags": {"capacity_over": [{"capacity": 4, "crew": "Concrete", "crew_days": 5, "week": "W1"}, {"capacity": 4, "crew": "Concrete", "crew_days": 5, "week": "W2"}], "need_by_past": [{"id": "A005", "material": "Formwork, ready-mix", "need_by": "2026-04-23"}], "no_crew": []}, "materials": [{"id": "A005", "material": "Formwork, ready-mix", "need_by": "2026-04-23", "weeks": ["W1", "W2"]}, {"id": "A008", "material": "Outlet valves", "need_by": "2026-05-04", "weeks": ["W1"]}, {"id": "A007", "material": "Inlet pumps, valves", "need_by": "2026-05-13", "weeks": ["W2", "W3"]}, {"id": "A009", "material": "Precast roof units", "need_by": "2026-05-13", "weeks": ["W2", "W3"]}, {"id": "A010", "material": "ICA panels", "need_by": "2026-05-21", "weeks": ["W3"]}], "outside_window": ["A011"], "weekly_loading": [{"capacity": 4, "crew": "Concrete", "crew_days": 5, "flag": "OVER", "span": "2026-05-01–2026-05-07", "week": "W1"}, {"capacity": 4, "crew": "MEICA", "crew_days": 4, "flag": "ok", "span": "2026-05-01–2026-05-07", "week": "W1"}, {"capacity": 4, "crew": "Concrete", "crew_days": 5, "flag": "OVER", "span": "2026-05-08–2026-05-14", "week": "W2"}, {"capacity": 4, "crew": "MEICA", "crew_days": 2, "flag": "ok", "span": "2026-05-08–2026-05-14", "week": "W2"}, {"capacity": 4, "crew": "MEICA", "crew_days": 4, "flag": "ok", "span": "2026-05-15–2026-05-22", "week": "W3"}, {"capacity": 4, "crew": "Concrete", "crew_days": 3, "flag": "ok", "span": "2026-05-15–2026-05-22", "week": "W3"}, {"capacity": 4, "crew": "Electrical", "crew_days": 2, "flag": "ok", "span": "2026-05-15–2026-05-22", "week": "W3"}], "window": {"end": "2026-05-22", "start": "2026-05-01", "week_spans": [{"end": "2026-05-07", "start": "2026-05-01", "week": "W1"}, {"end": "2026-05-14", "start": "2026-05-08", "week": "W2"}, {"end": "2026-05-22", "start": "2026-05-15", "week": "W3"}], "weeks": 3}}
+  shows.disclaimer: Dates are recalculated by our own scheduling code; the CPM is not verified against P6.
+  shows.capacity_note: Weekly crew capacity is an assumption unless the user supplied it; an OVER flag is not a P6 resource limit.
+  shows.cpm_differences_from_input: []
+  shows.check_on_site: [
+     {
+      "id": "A005",
+      "material": "Formwork, ready-mix",
+      "need_by": "2026-04-23"
+     }
+    ]
+  shows.outside_the_cut: [
+     "A011"
+    ]
+  shows.review_rules: [
+     {
+      "hits": [],
+      "id": "start_soon_unstarted_predecessor",
+      "ids": [],
+      "limit": 14,
+      "rule": "lookahead.start_soon_unstarted_predecessor",
+      "severity": "medium",
+      "status": "pass",
+      "text": "0 activities start within 14 calendar days of the data date 2026-05-01 while a finish-to-start predecessor has not started: none.",
+      "title": "Starts soon, predecessor not started",
+      "unit": "",
+      "value": 0
+     }
+    ]
+  shows.review_rules_note: Findings rules F: make-ready conventions computed in code from the recomputed network; the limit is an input with a default. A researched summary of public secondary sources (look-ahead practice, Deltek Acumen help); the paid DCMA manual was not bought. Not a contract rule.
+Answered 'Sign look-ahead as working list' -> options were ['Sign look-ahead as working list', 'Send back to planner']
+
+=== RESULTS ===
+{
+ "calculate": {
+  "activities": [
+   {
+    "constraint_type": null,
+    "crew": "Concrete",
+    "crew_days_by_week": {
+     "W1": 5,
+     "W2": 3
+    },
+    "crew_days_in_window": 8,
+    "critical": true,
+    "early_finish": "2026-05-12",
+    "early_start": "2026-04-23",
+    "id": "A005",
+    "material": "Formwork, ready-mix",
+    "name": "Inlet chamber walls",
+    "need_by": "2026-04-23",
+    "need_by_past": true,
+    "no_crew": false,
+    "remaining_wd": 7,
+    "stated_constraint_date": null,
+    "status": "in_progress",
+    "total_float_wd": -6,
+    "weeks": [
+     "W1",
+     "W2"
+    ]
+   },
+   {
+    "constraint_type": null,
+    "crew": "MEICA",
+    "crew_days_by_week": {
+     "W1": 4
+    },
+    "crew_days_in_window": 4,
+    "critical": false,
+    "early_finish": "2026-05-07",
+    "early_start": "2026-05-04",
+    "id": "A008",
+    "material": "Outlet valves",
+    "name": "Install outlet MEICA",
+    "need_by": "2026-05-04",
+    "need_by_past": false,
+    "no_crew": false,
+    "remaining_wd": 4,
+    "stated_constraint_date": null,
+    "status": "not_started",
+    "total_float_wd": 3,
+    "weeks": [
+     "W1"
+    ]
+   },
+   {
+    "constraint_type": null,
+    "crew": "MEICA",
+    "crew_days_by_week": {
+     "W2": 2,
+     "W3": 4
+    },
+    "crew_days_in_window": 6,
+    "critical": true,
+    "early_finish": "2026-05-20",
+    "early_start": "2026-05-13",
+    "id": "A007",
+    "material": "Inlet pumps, valves",
+    "name": "Install inlet MEICA",
+    "need_by": "2026-05-13",
+    "need_by_past": false,
+    "no_crew": false,
+    "remaining_wd": 6,
+    "stated_constraint_date": null,
+    "status": "not_started",
+    "total_float_wd": -6,
+    "weeks": [
+     "W2",
+     "W3"
+    ]
+   },
+   {
+    "constraint_type": null,
+    "crew": "Concrete",
+    "crew_days_by_week": {
+     "W2": 2,
+     "W3": 3
+    },
+    "crew_days_in_window": 5,
+    "critical": true,
+    "early_finish": "2026-05-19",
+    "early_start": "2026-05-13",
+    "id": "A009",
+    "material": "Precast roof units",
+    "name": "Cast wet well roof",
+    "need_by": "2026-05-13",
+    "need_by_past": false,
+    "no_crew": false,
+    "remaining_wd": 5,
+    "stated_constraint_date": null,
+    "status": "not_started",
+    "total_float_wd": -5,
+    "weeks": [
+     "W2",
+     "W3"
+    ]
+   },
+   {
+    "constraint_type": null,
+    "crew": "Electrical",
+    "crew_days_by_week": {
+     "W3": 2
+    },
+    "crew_days_in_window": 2,
+    "critical": true,
+    "early_finish": "2026-06-01",
+    "early_start": "2026-05-21",
+    "id": "A010",
+    "material": "ICA panels",
+    "name": "Electrical and ICA",
+    "need_by": "2026-05-21",
+    "need_by_past": false,
+    "no_crew": false,
+    "remaining_wd": 8,
+    "stated_constraint_date": null,
+    "status": "not_started",
+    "total_float_wd": -6,
+    "weeks": [
+     "W3"
+    ]
+   }
+  ],
+  "capacity_note": "Weekly crew capacity is an assumption unless the user supplied it; an OVER flag is not a P6 resource limit.",
+  "constraints": [
+   {
+    "breached": true,
+    "computed_early_finish": "2026-06-08",
+    "computed_early_start": "2026-06-08",
+    "constraint_type": "FNLT",
+    "contractual": true,
+    "contractual_basis": "constraint date equals the key date",
+    "id": "MS12",
+    "name": "Sectional completion",
+    "severity": "high",
+    "slip_calendar_days": 10,
+    "slip_working_days": 6,
+    "stated_constraint_date": "2026-05-29",
+    "total_float_wd": -6
+   }
+  ],
+  "counts": {
+   "critical": 4,
+   "critical_ids": [
+    "A005",
+    "A007",
+    "A009",
+    "A010"
+   ],
+   "in_window": 5,
+   "need_by_past": 1,
+   "no_crew": 0,
+   "over_flags": 2
+  },
+  "cpm": {
+   "differences_from_input": [],
+   "input_activities_compared": 6,
+   "source": "lib/cpm.py recompute of the network"
+  },
+  "crew_loading": [
+   {
+    "activities": 2,
+    "breakdown": "A005 (8 wd), A009 (5 wd)",
+    "crew": "Concrete",
+    "crew_days": 13
+   },
+   {
+    "activities": 2,
+    "breakdown": "A008 (4 wd), A007 (6 wd)",
+    "crew": "MEICA",
+    "crew_days": 10
+   },
+   {
+    "activities": 1,
+    "breakdown": "A010 (2 wd)",
+    "crew": "Electrical",
+    "crew_days": 2
+   }
+  ],
+  "disclaimer": "Dates are recalculated by our own scheduling code; the CPM is not verified against P6.",
+  "flags": {
+   "capacity_over": [
+    {
+     "capacity": 4,
+     "crew": "Concrete",
+     "crew_days": 5,
+     "week": "W1"
+    },
+    {
+     "capacity": 4,
+     "crew": "Concrete",
+     "crew_days": 5,
+     "week": "W2"
+    }
+   ],
+   "need_by_past": [
+    {
+     "id": "A005",
+     "material": "Formwork, ready-mix",
+     "need_by": "2026-04-23"
+    }
+   ],
+   "no_crew": []
+  },
+  "key_date": "2026-05-29",
+  "materials": [
+   {
+    "id": "A005",
+    "material": "Formwork, ready-mix",
+    "need_by": "2026-04-23",
+    "weeks": [
+     "W1",
+     "W2"
+    ]
+   },
+   {
+    "id": "A008",
+    "material": "Outlet valves",
+    "need_by": "2026-05-04",
+    "weeks": [
+     "W1"
+    ]
+   },
+   {
+    "id": "A007",
+    "material": "Inlet pumps, valves",
+    "need_by": "2026-05-13",
+    "weeks": [
+     "W2",
+     "W3"
+    ]
+   },
+   {
+    "id": "A009",
+    "material": "Precast roof units",
+    "need_by": "2026-05-13",
+    "weeks": [
+     "W2",
+     "W3"
+    ]
+   },
+   {
+    "id": "A010",
+    "material": "ICA panels",
+    "need_by": "2026-05-21",
+    "weeks": [
+     "W3"
+    ]
+   }
+  ],
+  "outside_window": [
+   "A011"
+  ],
+  "rule_checks": {
+   "checks": [
+    {
+     "hits": [],
+     "id": "start_soon_unstarted_predecessor",
+     "ids": [],
+     "limit": 14,
+     "rule": "lookahead.start_soon_unstarted_predecessor",
+     "severity": "medium",
+     "status": "pass",
+     "text": "0 activities start within 14 calendar days of the data date 2026-05-01 while a finish-to-start predecessor has not started: none.",
+     "title": "Starts soon, predecessor not started",
+     "unit": "",
+     "value": 0
+    }
+   ],
+   "note": "Findings rules F: make-ready conventions computed in code from the recomputed network; the limit is an input with a default. A researched summary of public secondary sources (look-ahead practice, Deltek Acumen help); the paid DCMA manual was not bought. Not a contract rule.",
+   "thresholds": {
+    "thr_start_soon_days": 14
+   }
+  },
+  "weekly_loading": [
+   {
+    "capacity": 4,
+    "crew": "Concrete",
+    "crew_days": 5,
+    "flag": "OVER",
+    "span": "2026-05-01–2026-05-07",
+    "week": "W1"
+   },
+   {
+    "capacity": 4,
+    "crew": "MEICA",
+    "crew_days": 4,
+    "flag": "ok",
+    "span": "2026-05-01–2026-05-07",
+    "week": "W1"
+   },
+   {
+    "capacity": 4,
+    "crew": "Concrete",
+    "crew_days": 5,
+    "flag": "OVER",
+    "span": "2026-05-08–2026-05-14",
+    "week": "W2"
+   },
+   {
+    "capacity": 4,
+    "crew": "MEICA",
+    "crew_days": 2,
+    "flag": "ok",
+    "span": "2026-05-08–2026-05-14",
+    "week": "W2"
+   },
+   {
+    "capacity": 4,
+    "crew": "MEICA",
+    "crew_days": 4,
+    "flag": "ok",
+    "span": "2026-05-15–2026-05-22",
+    "week": "W3"
+   },
+   {
+    "capacity": 4,
+    "crew": "Concrete",
+    "crew_days": 3,
+    "flag": "ok",
+    "span": "2026-05-15–2026-05-22",
+    "week": "W3"
+   },
+   {
+    "capacity": 4,
+    "crew": "Electrical",
+    "crew_days": 2,
+    "flag": "ok",
+    "span": "2026-05-15–2026-05-22",
+    "week": "W3"
+   }
+  ],
+  "window": {
+   "end": "2026-05-22",
+   "start": "2026-05-01",
+   "week_spans": [
+    {
+     "end": "2026-05-07",
+     "start": "2026-05-01",
+     "week": "W1"
+    },
+    {
+     "end": "2026-05-14",
+     "start": "2026-05-08",
+     "week": "W2"
+    },
+    {
+     "end": "2026-05-22",
+     "start": "2026-05-15",
+     "week": "W3"
+    }
+   ],
+   "weeks": 3
+  }
+ },
+ "check": {
+  "capacity_over": [
+   {
+    "capacity": 4,
+    "crew": "Concrete",
+    "crew_days": 5,
+    "week": "W1"
+   },
+   {
+    "capacity": 4,
+    "crew": "Concrete",
+    "crew_days": 5,
+    "week": "W2"
+   }
+  ],
+  "need_by_past": [
+   {
+    "id": "A005",
+    "material": "Formwork, ready-mix",
+    "need_by": "2026-04-23"
+   }
+  ],
+  "no_crew": []
+ },
+ "confirm_assignments": {
+  "answer": "Confirm assignments",
+  "note": "",
+  "outcome": "continue",
+  "payload": null
+ },
+ "draft_note": "[mock draft: draft_note] Based on the supplied data only: {\"activities\": [{\"constraint_type\": null, \"crew\": \"Concrete\", \"crew_days_by_week\": {\"W1\": 5, \"W2\": 3}, \"crew_days_in_window\": 8, \"critical\": true, \"early_finish\": \"2026-05-12\", \"early_start\": \"2026-04-23\", \"id\": \"A005\", \"material\": \"Formwork, ready-mix\", \"name\": \"Inlet chamber walls\", \"need_by\": \"2026-04-23\", \"need_by_past\": true, \"no_crew\": false, \"remaining_wd\": 7, \"stated_constraint_date\": null, \"status\": \"in_progress\", \"total_float_wd\": -6, \"weeks\": [\"W1\", \"W2\"]}, {\"constraint_type\": null, \"crew\": \"MEICA\", \"crew_days_by_week\": {\"W1\": 4}, \"crew_days_in_window\": 4, \"critical\": false, \"early_finish\": \"2026-05-07\", \"early_start\": \"2026-05-04\", \"id\": \"A008\", \"material\": \"Outlet valves\", \"name\": \"Install outlet MEICA\", \"need_by\": \"2026-05-04\", \"need_by_past\": false, \"no_crew\": false, \"remaining_wd\": 4, \"stated_constraint_date\": null, \"status\": \"not_started\", \"total_float_wd\": 3, \"weeks\": [\"W1\"]}, {\"constraint_type\": null, \"crew\": \"MEICA\", \"crew_days_by_week\": {\"W2\": 2, \"W3\": 4}, \"crew_days_in_window\": 6, \"critical\": true, \"early_finish\": \"2026-05-20\", \"early_start\": \"2026-05-13\", \"id\": \"A007\", \"material\": \"Inlet pumps, valves\", \"name\": \"Install inlet MEICA\", \"need_by\": \"2026-05-13\", \"need_by_past\": false, \"no_crew\": false, \"remaining_wd\": 6, \"stated_constraint_date\": null, \"status\": \"not_started\", \"total_float_wd\": -6, \"weeks\": [\"W2\", \"W3\"]}, {\"constraint_type\": null, \"crew\": \"Concrete\", \"crew_days_by_week\": {\"W2\": 2, \"W3\": 3}, \"crew_days_in_window\": 5, \"critical\": true, \"early_finish\": \"2026-05-19\", \"early_start\": \"2026-05-13\", \"id\": \"A009\", \"material\": \"Precast roof units\", \"name\": \"Cast wet well roof\", \"need_by\": \"2026-05-13\", \"need_by_past\": false, \"no_crew\": false, \"remaining_wd\": 5, \"stated_constraint_date\": null, \"status\": \"not_started\", \"total_float_wd\": -5, \"weeks\": [\"W2\", \"W3\"]}, {\"constraint_type\": null, \"crew\": \"Electrical\", \"crew_days_by_week\": {\"W3\": 2}, \"crew_days_in_window\": 2, \"critical\": true, \"early_finish\": \"2026-06-01\", \"early_start\": \"2026-05-21\", \"id\": \"A010\", \"material\": \"ICA panels\", \"name\": \"Electrical and ICA\", \"need_by\": \"2026-05-21\", \"need_by_past\": false, \"no_crew\": false, \"remaining_wd\": 8, \"stated_constraint_date\": null, \"status\": \"not_started\", \"total_float_wd\": -6, \"weeks\": [\"W3\"]}], \"constraints\": [{\"breached\": true, \"computed_early_finish\": \"2026-06-08\", \"computed_early_start\": \"2026-06-08\", \"constraint_type\": \"FNLT\", \"contractual\": true, \"contractual_basis\": \"constraint date equals the key date\", \"id\": \"MS12\", \"name\": \"Sectional completion\", \"severity\": \"high\", \"slip_calendar_days\": 10, \"slip_working_days\": 6, \"stated_constraint_date\": \"2026-05-29\", \"total_float_wd\": -6}], \"counts\": {\"critical\": 4, \"critical_ids\": [\"A005\", \"A007\", \"A009\", \"A010\"], \"in_window\": 5, \"need_by_past\": 1, \"no_crew\": 0, \"over_flags\": 2}, \"crew_loading\": [{\"activities\": 2, \"breakdown\": \"A005 (8 wd), A009 (5 wd)\", \"crew\": \"Concrete\", \"crew_days\": 13}, {\"activities\": 2, \"breakdown\": \"A008 (4 wd), A007 (6 wd)\", \"crew\": \"MEICA\", \"crew_days\": 10}, {\"activities\": 1, \"breakdown\": \"A010 (2 wd)\", \"crew\": \"Electrical\", \"crew_days\": 2}], \"flags\": {\"capacity_over\": [{\"capacity\": 4, \"crew\": \"Concrete\", \"crew_days\": 5, \"week\": \"W1\"}, {\"capacity\": 4, \"crew\": \"Concrete\", \"crew_days\": 5, \"week\": \"W2\"}], \"need_by_past\": [{\"id\": \"A005\", \"material\": \"Formwork, ready-mix\", \"need_by\": \"2026-04-23\"}], \"no_crew\": []}, \"materials\": [{\"id\": \"A005\", \"material\": \"Formwork, ready-mix\", \"need_by\": \"2026-04-23\", \"weeks\": [\"W1\", \"W2\"]}, {\"id\": \"A008\", \"material\": \"Outlet valves\", \"need_by\": \"2026-05-04\", \"weeks\": [\"W1\"]}, {\"id\": \"A007\", \"material\": \"Inlet pumps, valves\", \"need_by\": \"2026-05-13\", \"weeks\": [\"W2\", \"W3\"]}, {\"id\": \"A009\", \"material\": \"Precast roof units\", \"need_by\": \"2026-05-13\", \"weeks\": [\"W2\", \"W3\"]}, {\"id\": \"A010\", \"material\": \"ICA panels\", \"need_by\": \"2026-05-21\", \"weeks\": [\"W3\"]}], \"outside_window\": [\"A011\"], \"weekly_loading\": [{\"capacity\": 4, \"crew\": \"Concrete\", \"crew_days\": 5, \"flag\": \"OVER\", \"span\": \"2026-05-01–2026-05-07\", \"week\": \"W1\"}, {\"capacity\": 4, \"crew\": \"MEICA\", \"crew_days\": 4, \"flag\": \"ok\", \"span\": \"2026-05-01–2026-05-07\", \"week\": \"W1\"}, {\"capacity\": 4, \"crew\": \"Concrete\", \"crew_days\": 5, \"flag\": \"OVER\", \"span\": \"2026-05-08–2026-05-14\", \"week\": \"W2\"}, {\"capacity\": 4, \"crew\": \"MEICA\", \"crew_days\": 2, \"flag\": \"ok\", \"span\": \"2026-05-08–2026-05-14\", \"week\": \"W2\"}, {\"capacity\": 4, \"crew\": \"MEICA\", \"crew_days\": 4, \"flag\": \"ok\", \"span\": \"2026-05-15–2026-05-22\", \"week\": \"W3\"}, {\"capacity\": 4, \"crew\": \"Concrete\", \"crew_days\": 3, \"flag\": \"ok\", \"span\": \"2026-05-15–2026-05-22\", \"week\": \"W3\"}, {\"capacity\": 4, \"crew\": \"Electrical\", \"crew_days\": 2, \"flag\": \"ok\", \"span\": \"2026-05-15–2026-05-22\", \"week\": \"W3\"}], \"window\": {\"end\": \"2026-05-22\", \"start\": \"2026-05-01\", \"week_spans\": [{\"end\": \"2026-05-07\", \"start\": \"2026-05-01\", \"week\": \"W1\"}, {\"end\": \"2026-05-14\", \"start\": \"2026-05-08\", \"week\": \"W2\"}, {\"end\": \"2026-05-22\", \"start\": \"2026-05-15\", \"week\": \"W3\"}], \"weeks\": 3}}",
+ "get_data": {
+  "activities_in_file": 7,
+  "capacity": 4,
+  "capacity_source": "assumption (demo): not in the programme file",
+  "data_date": "2026-05-01",
+  "note": "crews and materials from the network's assignment fields; dates recomputed by lib/cpm.py in the calculate step",
+  "weeks": 3,
+  "window": [
+   "2026-05-01",
+   "2026-05-22"
+  ]
+ },
+ "normalise": {
+  "missing": [],
+  "selected": [
+   "A005",
+   "A008",
+   "A007",
+   "A009",
+   "A010"
+  ]
+ },
+ "produce": {
+  "activities": [
+   {
+    "constraint_type": null,
+    "crew": "Concrete",
+    "crew_days_by_week": {
+     "W1": 5,
+     "W2": 3
+    },
+    "crew_days_in_window": 8,
+    "critical": true,
+    "early_finish": "2026-05-12",
+    "early_start": "2026-04-23",
+    "id": "A005",
+    "material": "Formwork, ready-mix",
+    "name": "Inlet chamber walls",
+    "need_by": "2026-04-23",
+    "need_by_past": true,
+    "no_crew": false,
+    "remaining_wd": 7,
+    "stated_constraint_date": null,
+    "status": "in_progress",
+    "total_float_wd": -6,
+    "weeks": [
+     "W1",
+     "W2"
+    ]
+   },
+   {
+    "constraint_type": null,
+    "crew": "MEICA",
+    "crew_days_by_week": {
+     "W1": 4
+    },
+    "crew_days_in_window": 4,
+    "critical": false,
+    "early_finish": "2026-05-07",
+    "early_start": "2026-05-04",
+    "id": "A008",
+    "material": "Outlet valves",
+    "name": "Install outlet MEICA",
+    "need_by": "2026-05-04",
+    "need_by_past": false,
+    "no_crew": false,
+    "remaining_wd": 4,
+    "stated_constraint_date": null,
+    "status": "not_started",
+    "total_float_wd": 3,
+    "weeks": [
+     "W1"
+    ]
+   },
+   {
+    "constraint_type": null,
+    "crew": "MEICA",
+    "crew_days_by_week": {
+     "W2": 2,
+     "W3": 4
+    },
+    "crew_days_in_window": 6,
+    "critical": true,
+    "early_finish": "2026-05-20",
+    "early_start": "2026-05-13",
+    "id": "A007",
+    "material": "Inlet pumps, valves",
+    "name": "Install inlet MEICA",
+    "need_by": "2026-05-13",
+    "need_by_past": false,
+    "no_crew": false,
+    "remaining_wd": 6,
+    "stated_constraint_date": null,
+    "status": "not_started",
+    "total_float_wd": -6,
+    "weeks": [
+     "W2",
+     "W3"
+    ]
+   },
+   {
+    "constraint_type": null,
+    "crew": "Concrete",
+    "crew_days_by_week": {
+     "W2": 2,
+     "W3": 3
+    },
+    "crew_days_in_window": 5,
+    "critical": true,
+    "early_finish": "2026-05-19",
+    "early_start": "2026-05-13",
+    "id": "A009",
+    "material": "Precast roof units",
+    "name": "Cast wet well roof",
+    "need_by": "2026-05-13",
+    "need_by_past": false,
+    "no_crew": false,
+    "remaining_wd": 5,
+    "stated_constraint_date": null,
+    "status": "not_started",
+    "total_float_wd": -5,
+    "weeks": [
+     "W2",
+     "W3"
+    ]
+   },
+   {
+    "constraint_type": null,
+    "crew": "Electrical",
+    "crew_days_by_week": {
+     "W3": 2
+    },
+    "crew_days_in_window": 2,
+    "critical": true,
+    "early_finish": "2026-06-01",
+    "early_start": "2026-05-21",
+    "id": "A010",
+    "material": "ICA panels",
+    "name": "Electrical and ICA",
+    "need_by": "2026-05-21",
+    "need_by_past": false,
+    "no_crew": false,
+    "remaining_wd": 8,
+    "stated_constraint_date": null,
+    "status": "not_started",
+    "total_float_wd": -6,
+    "weeks": [
+     "W3"
+    ]
+   }
+  ],
+  "capacity_note": "Weekly crew capacity is an assumption unless the user supplied it; an OVER flag is not a P6 resource limit.",
+  "check_on_site": [
+   {
+    "id": "A005",
+    "material": "Formwork, ready-mix",
+    "need_by": "2026-04-23"
+   }
+  ],
+  "constraints": [
+   {
+    "breached": true,
+    "computed_early_finish": "2026-06-08",
+    "computed_early_start": "2026-06-08",
+    "constraint_type": "FNLT",
+    "contractual": true,
+    "contractual_basis": "constraint date equals the key date",
+    "id": "MS12",
+    "name": "Sectional completion",
+    "severity": "high",
+    "slip_calendar_days": 10,
+    "slip_working_days": 6,
+    "stated_constraint_date": "2026-05-29",
+    "total_float_wd": -6
+   }
+  ],
+  "cpm": {
+   "differences_from_input": [],
+   "input_activities_compared": 6,
+   "source": "lib/cpm.py recompute of the network"
+  },
+  "crew_loading": [
+   {
+    "activities": 2,
+    "breakdown": "A005 (8 wd), A009 (5 wd)",
+    "crew": "Concrete",
+    "crew_days": 13
+   },
+   {
+    "activities": 2,
+    "breakdown": "A008 (4 wd), A007 (6 wd)",
+    "crew": "MEICA",
+    "crew_days": 10
+   },
+   {
+    "activities": 1,
+    "breakdown": "A010 (2 wd)",
+    "crew": "Electrical",
+    "crew_days": 2
+   }
+  ],
+  "disclaimer": "Dates are recalculated by our own scheduling code; the CPM is not verified against P6.",
+  "draft_note": "[mock draft: draft_note] Based on the supplied data only: {\"activities\": [{\"constraint_type\": null, \"crew\": \"Concrete\", \"crew_days_by_week\": {\"W1\": 5, \"W2\": 3}, \"crew_days_in_window\": 8, \"critical\": true, \"early_finish\": \"2026-05-12\", \"early_start\": \"2026-04-23\", \"id\": \"A005\", \"material\": \"Formwork, ready-mix\", \"name\": \"Inlet chamber walls\", \"need_by\": \"2026-04-23\", \"need_by_past\": true, \"no_crew\": false, \"remaining_wd\": 7, \"stated_constraint_date\": null, \"status\": \"in_progress\", \"total_float_wd\": -6, \"weeks\": [\"W1\", \"W2\"]}, {\"constraint_type\": null, \"crew\": \"MEICA\", \"crew_days_by_week\": {\"W1\": 4}, \"crew_days_in_window\": 4, \"critical\": false, \"early_finish\": \"2026-05-07\", \"early_start\": \"2026-05-04\", \"id\": \"A008\", \"material\": \"Outlet valves\", \"name\": \"Install outlet MEICA\", \"need_by\": \"2026-05-04\", \"need_by_past\": false, \"no_crew\": false, \"remaining_wd\": 4, \"stated_constraint_date\": null, \"status\": \"not_started\", \"total_float_wd\": 3, \"weeks\": [\"W1\"]}, {\"constraint_type\": null, \"crew\": \"MEICA\", \"crew_days_by_week\": {\"W2\": 2, \"W3\": 4}, \"crew_days_in_window\": 6, \"critical\": true, \"early_finish\": \"2026-05-20\", \"early_start\": \"2026-05-13\", \"id\": \"A007\", \"material\": \"Inlet pumps, valves\", \"name\": \"Install inlet MEICA\", \"need_by\": \"2026-05-13\", \"need_by_past\": false, \"no_crew\": false, \"remaining_wd\": 6, \"stated_constraint_date\": null, \"status\": \"not_started\", \"total_float_wd\": -6, \"weeks\": [\"W2\", \"W3\"]}, {\"constraint_type\": null, \"crew\": \"Concrete\", \"crew_days_by_week\": {\"W2\": 2, \"W3\": 3}, \"crew_days_in_window\": 5, \"critical\": true, \"early_finish\": \"2026-05-19\", \"early_start\": \"2026-05-13\", \"id\": \"A009\", \"material\": \"Precast roof units\", \"name\": \"Cast wet well roof\", \"need_by\": \"2026-05-13\", \"need_by_past\": false, \"no_crew\": false, \"remaining_wd\": 5, \"stated_constraint_date\": null, \"status\": \"not_started\", \"total_float_wd\": -5, \"weeks\": [\"W2\", \"W3\"]}, {\"constraint_type\": null, \"crew\": \"Electrical\", \"crew_days_by_week\": {\"W3\": 2}, \"crew_days_in_window\": 2, \"critical\": true, \"early_finish\": \"2026-06-01\", \"early_start\": \"2026-05-21\", \"id\": \"A010\", \"material\": \"ICA panels\", \"name\": \"Electrical and ICA\", \"need_by\": \"2026-05-21\", \"need_by_past\": false, \"no_crew\": false, \"remaining_wd\": 8, \"stated_constraint_date\": null, \"status\": \"not_started\", \"total_float_wd\": -6, \"weeks\": [\"W3\"]}], \"constraints\": [{\"breached\": true, \"computed_early_finish\": \"2026-06-08\", \"computed_early_start\": \"2026-06-08\", \"constraint_type\": \"FNLT\", \"contractual\": true, \"contractual_basis\": \"constraint date equals the key date\", \"id\": \"MS12\", \"name\": \"Sectional completion\", \"severity\": \"high\", \"slip_calendar_days\": 10, \"slip_working_days\": 6, \"stated_constraint_date\": \"2026-05-29\", \"total_float_wd\": -6}], \"counts\": {\"critical\": 4, \"critical_ids\": [\"A005\", \"A007\", \"A009\", \"A010\"], \"in_window\": 5, \"need_by_past\": 1, \"no_crew\": 0, \"over_flags\": 2}, \"crew_loading\": [{\"activities\": 2, \"breakdown\": \"A005 (8 wd), A009 (5 wd)\", \"crew\": \"Concrete\", \"crew_days\": 13}, {\"activities\": 2, \"breakdown\": \"A008 (4 wd), A007 (6 wd)\", \"crew\": \"MEICA\", \"crew_days\": 10}, {\"activities\": 1, \"breakdown\": \"A010 (2 wd)\", \"crew\": \"Electrical\", \"crew_days\": 2}], \"flags\": {\"capacity_over\": [{\"capacity\": 4, \"crew\": \"Concrete\", \"crew_days\": 5, \"week\": \"W1\"}, {\"capacity\": 4, \"crew\": \"Concrete\", \"crew_days\": 5, \"week\": \"W2\"}], \"need_by_past\": [{\"id\": \"A005\", \"material\": \"Formwork, ready-mix\", \"need_by\": \"2026-04-23\"}], \"no_crew\": []}, \"materials\": [{\"id\": \"A005\", \"material\": \"Formwork, ready-mix\", \"need_by\": \"2026-04-23\", \"weeks\": [\"W1\", \"W2\"]}, {\"id\": \"A008\", \"material\": \"Outlet valves\", \"need_by\": \"2026-05-04\", \"weeks\": [\"W1\"]}, {\"id\": \"A007\", \"material\": \"Inlet pumps, valves\", \"need_by\": \"2026-05-13\", \"weeks\": [\"W2\", \"W3\"]}, {\"id\": \"A009\", \"material\": \"Precast roof units\", \"need_by\": \"2026-05-13\", \"weeks\": [\"W2\", \"W3\"]}, {\"id\": \"A010\", \"material\": \"ICA panels\", \"need_by\": \"2026-05-21\", \"weeks\": [\"W3\"]}], \"outside_window\": [\"A011\"], \"weekly_loading\": [{\"capacity\": 4, \"crew\": \"Concrete\", \"crew_days\": 5, \"flag\": \"OVER\", \"span\": \"2026-05-01–2026-05-07\", \"week\": \"W1\"}, {\"capacity\": 4, \"crew\": \"MEICA\", \"crew_days\": 4, \"flag\": \"ok\", \"span\": \"2026-05-01–2026-05-07\", \"week\": \"W1\"}, {\"capacity\": 4, \"crew\": \"Concrete\", \"crew_days\": 5, \"flag\": \"OVER\", \"span\": \"2026-05-08–2026-05-14\", \"week\": \"W2\"}, {\"capacity\": 4, \"crew\": \"MEICA\", \"crew_days\": 2, \"flag\": \"ok\", \"span\": \"2026-05-08–2026-05-14\", \"week\": \"W2\"}, {\"capacity\": 4, \"crew\": \"MEICA\", \"crew_days\": 4, \"flag\": \"ok\", \"span\": \"2026-05-15–2026-05-22\", \"week\": \"W3\"}, {\"capacity\": 4, \"crew\": \"Concrete\", \"crew_days\": 3, \"flag\": \"ok\", \"span\": \"2026-05-15–2026-05-22\", \"week\": \"W3\"}, {\"capacity\": 4, \"crew\": \"Electrical\", \"crew_days\": 2, \"flag\": \"ok\", \"span\": \"2026-05-15–2026-05-22\", \"week\": \"W3\"}], \"window\": {\"end\": \"2026-05-22\", \"start\": \"2026-05-01\", \"week_spans\": [{\"end\": \"2026-05-07\", \"start\": \"2026-05-01\", \"week\": \"W1\"}, {\"end\": \"2026-05-14\", \"start\": \"2026-05-08\", \"week\": \"W2\"}, {\"end\": \"2026-05-22\", \"start\": \"2026-05-15\", \"week\": \"W3\"}], \"weeks\": 3}}",
+  "editable_copy": "adjustments stay on the look-ahead; the master programme is not changed",
+  "materials": [
+   {
+    "id": "A005",
+    "material": "Formwork, ready-mix",
+    "need_by": "2026-04-23",
+    "weeks": [
+     "W1",
+     "W2"
+    ]
+   },
+   {
+    "id": "A008",
+    "material": "Outlet valves",
+    "need_by": "2026-05-04",
+    "weeks": [
+     "W1"
+    ]
+   },
+   {
+    "id": "A007",
+    "material": "Inlet pumps, valves",
+    "need_by": "2026-05-13",
+    "weeks": [
+     "W2",
+     "W3"
+    ]
+   },
+   {
+    "id": "A009",
+    "material": "Precast roof units",
+    "need_by": "2026-05-13",
+    "weeks": [
+     "W2",
+     "W3"
+    ]
+   },
+   {
+    "id": "A010",
+    "material": "ICA panels",
+    "need_by": "2026-05-21",
+    "weeks": [
+     "W3"
+    ]
+   }
+  ],
+  "outside_the_cut": [
+   "A011"
+  ],
+  "review_rules": [
+   {
+    "hits": [],
+    "id": "start_soon_unstarted_predecessor",
+    "ids": [],
+    "limit": 14,
+    "rule": "lookahead.start_soon_unstarted_predecessor",
+    "severity": "medium",
+    "status": "pass",
+    "text": "0 activities start within 14 calendar days of the data date 2026-05-01 while a finish-to-start predecessor has not started: none.",
+    "title": "Starts soon, predecessor not started",
+    "unit": "",
+    "value": 0
+   }
+  ],
+  "review_rules_note": "Findings rules F: make-ready conventions computed in code from the recomputed network; the limit is an input with a default. A researched summary of public secondary sources (look-ahead practice, Deltek Acumen help); the paid DCMA manual was not bought. Not a contract rule.",
+  "weekly_loading": [
+   {
+    "capacity": 4,
+    "crew": "Concrete",
+    "crew_days": 5,
+    "flag": "OVER",
+    "span": "2026-05-01–2026-05-07",
+    "week": "W1"
+   },
+   {
+    "capacity": 4,
+    "crew": "MEICA",
+    "crew_days": 4,
+    "flag": "ok",
+    "span": "2026-05-01–2026-05-07",
+    "week": "W1"
+   },
+   {
+    "capacity": 4,
+    "crew": "Concrete",
+    "crew_days": 5,
+    "flag": "OVER",
+    "span": "2026-05-08–2026-05-14",
+    "week": "W2"
+   },
+   {
+    "capacity": 4,
+    "crew": "MEICA",
+    "crew_days": 2,
+    "flag": "ok",
+    "span": "2026-05-08–2026-05-14",
+    "week": "W2"
+   },
+   {
+    "capacity": 4,
+    "crew": "MEICA",
+    "crew_days": 4,
+    "flag": "ok",
+    "span": "2026-05-15–2026-05-22",
+    "week": "W3"
+   },
+   {
+    "capacity": 4,
+    "crew": "Concrete",
+    "crew_days": 3,
+    "flag": "ok",
+    "span": "2026-05-15–2026-05-22",
+    "week": "W3"
+   },
+   {
+    "capacity": 4,
+    "crew": "Electrical",
+    "crew_days": 2,
+    "flag": "ok",
+    "span": "2026-05-15–2026-05-22",
+    "week": "W3"
+   }
+  ]
+ },
+ "site_manager_signs": {
+  "answer": "Sign look-ahead as working list",
+  "note": "",
+  "outcome": "continue",
+  "payload": null
+ },
+ "study": "[mock draft: study] Based on the supplied data only: {\"activities\": [{\"crew\": \"Concrete\", \"early_start\": \"2026-04-23\", \"id\": \"A005\", \"material\": \"Formwork, ready-mix\", \"name\": \"Inlet chamber walls\"}, {\"crew\": \"MEICA\", \"early_start\": \"2026-05-04\", \"id\": \"A008\", \"material\": \"Outlet valves\", \"name\": \"Install outlet MEICA\"}, {\"crew\": \"MEICA\", \"early_start\": \"2026-05-13\", \"id\": \"A007\", \"material\": \"Inlet pumps, valves\", \"name\": \"Install inlet MEICA\"}, {\"crew\": \"Concrete\", \"early_start\": \"2026-05-13\", \"id\": \"A009\", \"material\": \"Precast roof units\", \"name\": \"Cast wet well roof\"}, {\"crew\": \"Electrical\", \"early_start\": \"2026-05-21\", \"id\": \"A010\", \"material\": \"ICA panels\", \"name\": \"Electrical and ICA\"}], \"crew_on_two\": [{\"activities\": [{\"early_start\": \"2026-04-23\", \"id\": \"A005\"}, {\"early_start\": \"2026-05-13\", \"id\": \"A009\"}], \"crew\": \"Concrete\"}, {\"activities\": [{\"early_start\": \"2026-05-04\", \"id\": \"A008\"}, {\"early_start\": \"2026-05-13\", \"id\": \"A007\"}], \"crew\": \"MEICA\"}], \"data_date\": \"2026-05-01\", \"no_crew\": [], \"no_material\": [], \"started_before\": [{\"early_start\": \"2026-04-23\", \"id\": \"A005\", \"material\": \"Formwork, ready-mix\", \"name\": \"Inlet chamber walls\"}]}"
+}
+findings:
+  [high] MS12 Sectional completion: computed finish 2026-06-08 is 10 calendar days (6 working days) after the FNLT constraint 2026-05-29: Stated constraint 2026-05-29 (FNLT); computed early finish 2026-06-08; total float -6 working days. Contractual: yes (constraint date equals the key date). Dates are recalculated by our own code, not verified against P6.
+  [medium] Concrete over capacity in W1: 5 crew-days against an assumed 4 (assumption, not a P6 limit).
+  [medium] Concrete over capacity in W2: 5 crew-days against an assumed 4 (assumption, not a P6 limit).
+  [medium] A005: material need-by 2026-04-23 is before the data date: Formwork, ready-mix: check it is on site (work already started).
+  [info] 4 of 5 window activities are critical: A005, A007, A009, A010
+  [info] Outside the cut: A011
+cost log total: USD 0.00
+DEMO OK

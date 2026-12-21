@@ -1,0 +1,48 @@
+id: meeting-room.decision-trail
+name: Decision trail
+star: false
+department: meeting-room
+department_display: Meeting room / Project information
+signoff_by: "Director (demo: Mira Lang)"
+status: live   # derived by scripts/derive_status.py; vocabulary there
+spec: specs/meeting-room/decision-trail.md
+line: What was agreed, when, and what is still missing from the file.
+inputs:
+  - topic: question text (demo "What was agreed about omitting the soffit access scaffold at Pier 2?")
+  - documents: mail, minutes, register rows with id, date, type, text
+  - as_of: YYYY-MM-DD (demo 2026-06-15)
+outputs:
+  - dated trail table (date, age, class, id, verified cited text) with explicit not-found rows
+  - counts, days since in-principle agreement / accepted method statement, status paragraph
+steps:
+  - {id: get_data,   title: Get data,   kind: agent, note: "gather candidate documents with ids"}
+  - {id: normalise,  title: Normalise,  kind: agent, note: "agent proposes topic key/alias map; code stores; scope check if ambiguous"}
+  - {id: study,      title: Study,      kind: agent, note: "draft class per document; contradictions kept side by side"}
+  - {id: calculate,  title: Calculate in code, kind: code, note: "order, ages in calendar days, counts by class, dedupe, missing-class flags"}
+  - {id: check,      title: Check cited text, kind: code, note: "each quote must be an exact span of the cited document only"}
+  - {id: produce,    title: Produce output, kind: agent, note: "status paragraph using only code figures"}
+  - {id: director_confirms, title: Director confirms trail, kind: human, note: "options: Confirm trail / Mark row out of scope / Note missing document"}
+signoffs:
+  - who: Director
+    by: Director
+    step: director_confirms
+    options: [Confirm trail, Mark row out of scope, Note missing document]
+    sees: "topic and as-of date; trail table in date order with class, age, id, verified cited text; not-found rows (written instruction); contradiction (site email vs minutes); counts"
+findings:
+  - {severity: high,   rule: "expected class absent (written instruction not found) while a statement of intent exists"}
+  - {severity: medium, rule: "quote fails verification"}
+  - {severity: info,   rule: "expected class absent"}
+  - {severity: medium, rule: "no minutes, or no mail, in the set (flag)"}
+  - {severity: high,   rule: "missing class the director would expect: explicit not found row, not omitted"}
+demo:
+  project: Helmsford Riverside Cycle Bridge (fictional)
+  as_of: 2026-06-15
+  expected:
+    ages: {RCB-EML-0142: 104, RCB-MOM-0009: 97, RCB-EML-0160: 95, RCB-REG-SUB-044: 87, RCB-EML-0188: 82}
+    counts: {documents: 5, in_principle: 1, accepted_ms: 1, instructions: 0, statements_of_intent: 1}
+assumptions:
+  - "ASSUMPTION: document classes come from the agent's draft (step study); code only validates them against the class list and counts them."
+  - "ASSUMPTION: 'age' = as-of minus the document date; for the register row RCB-REG-SUB-044 the date used is the status update date 2026-03-20 (as in the spec table)."
+  - "ASSUMPTION: the first and third quoted spans in the spec are exact leading sentences of their documents; verification is exact-span after whitespace normalisation, case-sensitive."
+  - "ASSUMPTION: contradiction flag = a statement-of-intent document exists next to an in-principle agreement that is qualified by 'written confirmation' while no instruction exists."
+  - "ASSUMPTION: 1 statement of intent in counts line 'sits next to the qualification in the minutes' is counted as statements_of_intent=1."

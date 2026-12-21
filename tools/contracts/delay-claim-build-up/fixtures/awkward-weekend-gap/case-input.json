@@ -1,0 +1,11 @@
+{
+  "desk_date": "2027-01-15",
+  "timezone": "Europe/Berlin",
+  "example_dates": true,
+  "programme_ref": "P-REV-06 (2026-12-01)",
+  "calendar": "lab-weekdays-no-holidays-v1",
+  "method": "TIA-single-event-lab-v1",
+  "notice_status": "notice sent 2026-12-01 (letter C-090)",
+  "letters": ["C-090 (2026-12-01)"],
+  "calendar_notes": ["2026-12-25"]
+}

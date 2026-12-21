@@ -1,0 +1,236 @@
+{
+  "_comment": "The Normalise/Study step's proposed field list per note (what the agent proposes and the resolvers ground). Numbers are kept as the raw strings from the note; calc.py folds them. Synthetic.",
+  "project": "Kronenbach Culvert",
+  "work_date": "2027-06-16",
+  "notes": [
+    {
+      "id": "N-D16-01",
+      "sent": "2027-06-16 16:40",
+      "author": "Lukas Weber, Polier, Bauhof Nord GmbH",
+      "party": "Bauhof Nord GmbH",
+      "zone": "Shaft 4",
+      "labour": [
+        {
+          "trade": "Steel fixers",
+          "people": "8",
+          "hours_each": "8",
+          "activity": "Rebar soffit, Shaft 4"
+        },
+        {
+          "trade": "Carpenters",
+          "people": "2",
+          "hours_each": "8",
+          "activity": "Rebar soffit, Shaft 4"
+        }
+      ],
+      "plant": [
+        {
+          "plant": "Mobile crane",
+          "operating_h": "8",
+          "idle_h": "0",
+          "idle_reason": ""
+        }
+      ],
+      "work": [
+        {
+          "activity": "Rebar soffit, Shaft 4",
+          "qty_raw": "12,4",
+          "unit": "m²"
+        }
+      ],
+      "deliveries": [
+        {
+          "delivery_note": "DN-4418",
+          "supplier": "Stahlwerk Ost",
+          "qty_raw": "4,2",
+          "unit": "t",
+          "item": "reinforcing steel",
+          "to": "Bauhof Nord"
+        }
+      ],
+      "delays": [],
+      "weather": {
+        "place": "Shaft 4 compound station",
+        "time": "14:00",
+        "sky": "cloudy",
+        "temp_raw": "28",
+        "unit": "°C",
+        "source": "labelled logger, logged by A. Keller; also stated in N-D16-01 by Polier Weber",
+        "labelled": true
+      },
+      "safety": "Toolbox 06:30, no injuries",
+      "instructions": [
+        "Site manager: photograph soffit before concreting"
+      ],
+      "photos": [
+        {
+          "id": "PHOTO-1601",
+          "caption": "soffit before pour"
+        }
+      ],
+      "text": "16. Juni 2027, Schacht 4. Wetter laut Baustellenstation, abgelesen 14:00\ndurch Polier Weber: bewölkt, 28 °C. Bewehrung Sohle, 12,4 m².\n8 Eisenflechter je 8 Stunden, 2 Tischler je 8 Stunden.\nAutokran 8 Betriebsstunden, 0 Stillstand.\nLieferung DN-4418: 4,2 t Betonstahl von Stahlwerk Ost.\nToolbox um 06:30, keine Verletzungen.\nAnweisung Bauleiter: Sohle vor dem Betonieren fotografieren\n(Foto PHOTO-1601)."
+    },
+    {
+      "id": "N-D16-02",
+      "sent": "2027-06-16 17:05",
+      "author": "Samir Haddad, Foreman, Al-Nahr Civil LLC",
+      "party": "Al-Nahr Civil LLC",
+      "zone": "Drive 4",
+      "labour": [
+        {
+          "trade": "Miners",
+          "people": "6",
+          "hours_each": "8",
+          "activity": "Pipe jacking, Drive 4"
+        },
+        {
+          "trade": "Fitters",
+          "people": "2",
+          "hours_each": "8",
+          "activity": "Pipe jacking, Drive 4"
+        }
+      ],
+      "plant": [
+        {
+          "plant": "MTBM",
+          "operating_h": "6",
+          "idle_h": "2",
+          "idle_reason": "waiting on segments"
+        }
+      ],
+      "work": [
+        {
+          "activity": "Pipe jacking, Drive 4",
+          "qty_raw": "10.4",
+          "unit": "m"
+        }
+      ],
+      "deliveries": [],
+      "delays": [
+        {
+          "hours_raw": "2",
+          "reason": "waiting on segment delivery",
+          "plant": "MTBM",
+          "place": "Drive 4"
+        }
+      ],
+      "weather": null,
+      "safety": "Toolbox talk held, no injuries",
+      "instructions": [],
+      "photos": [
+        {
+          "id": "PHOTO-1602",
+          "caption": "pipe face"
+        }
+      ],
+      "text": "Drive 4, 16 June 2027. Jacked 10.4 m of 1800 mm pipe.\n6 miners 8 hours each, 2 fitters 8 hours each.\nMTBM operating 6 hours, idle 2 hours waiting on segment delivery.\nToolbox talk held, no injuries. Photo PHOTO-1602 of the pipe face."
+    },
+    {
+      "id": "N-D16-02-DUP",
+      "sent": "2027-06-16 17:22",
+      "author": "Samir Haddad, Foreman, Al-Nahr Civil LLC",
+      "party": "Al-Nahr Civil LLC",
+      "zone": "Drive 4",
+      "labour": [
+        {
+          "trade": "Miners",
+          "people": "6",
+          "hours_each": "8",
+          "activity": "Pipe jacking, Drive 4"
+        },
+        {
+          "trade": "Fitters",
+          "people": "2",
+          "hours_each": "8",
+          "activity": "Pipe jacking, Drive 4"
+        }
+      ],
+      "plant": [
+        {
+          "plant": "MTBM",
+          "operating_h": "6",
+          "idle_h": "2",
+          "idle_reason": "waiting on segments"
+        }
+      ],
+      "work": [
+        {
+          "activity": "Pipe jacking, Drive 4",
+          "qty_raw": "10.4",
+          "unit": "m"
+        }
+      ],
+      "deliveries": [],
+      "delays": [
+        {
+          "hours_raw": "2",
+          "reason": "waiting on segment delivery",
+          "plant": "MTBM",
+          "place": "Drive 4"
+        }
+      ],
+      "weather": null,
+      "safety": "Toolbox talk held, no injuries",
+      "instructions": [],
+      "photos": [
+        {
+          "id": "PHOTO-1602",
+          "caption": "pipe face"
+        }
+      ],
+      "text": "Drive 4, 16 June 2027. Jacked 10.4 m of 1800 mm pipe.\n6 miners 8 hours each, 2 fitters 8 hours each.\nMTBM operating 6 hours, idle 2 hours waiting on segment delivery.\nToolbox talk held, no injuries. Photo PHOTO-1602 of the pipe face."
+    },
+    {
+      "id": "N-D16-03",
+      "sent": "2027-06-16 17:31",
+      "author": "Yusuf Mansour, Foreman, Al-Nahr Civil LLC",
+      "party": "Al-Nahr Civil LLC",
+      "zone": "Column A1",
+      "labour": [
+        {
+          "trade": "Carpenters",
+          "people": "١٢",
+          "hours_each": "٨",
+          "activity": "Concrete, Column A1"
+        }
+      ],
+      "plant": [
+        {
+          "plant": "Concrete pump",
+          "operating_h": "٦",
+          "idle_h": "٢",
+          "idle_reason": "late mixer"
+        }
+      ],
+      "work": [
+        {
+          "activity": "Concrete, Column A1",
+          "qty_raw": "١٤٫٥",
+          "unit": "m³"
+        }
+      ],
+      "deliveries": [],
+      "delays": [
+        {
+          "hours_raw": "٢",
+          "reason": "late concrete mixer",
+          "plant": "Concrete pump",
+          "place": "Column A1"
+        }
+      ],
+      "weather": {
+        "place": "Column A1",
+        "time": "١٣:٠٠",
+        "sky": "sunny",
+        "temp_raw": "٣٤",
+        "unit": "°C",
+        "source": "site supervisor, as stated in N-D16-03",
+        "labelled": false
+      },
+      "safety": "Safety talk held, no injuries",
+      "instructions": [],
+      "photos": [],
+      "text": "السلام عليكم. ١٦ يونيو ٢٠٢٧، العمود أ1.\n١٢ نجار، كل واحد ٨ ساعات.\nصبينا ١٤٫٥ م٣ خرسانة.\nالمضخة اشتغلت ٦ ساعات وتوقفت ٢ ساعة بسبب تأخر الخلاطة.\nالجو: مشمس، ٣٤ درجة، قاله مراقب الموقع الساعة ١٣:٠٠.\nتم عقد حديث السلامة. لا إصابات."
+    }
+  ]
+}

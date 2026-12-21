@@ -1,0 +1,42 @@
+{
+  "project": "Helmsford Riverside Cycle Bridge (fictional)",
+  "package": "TW-P2", "outgoing": "Tom Reeve", "incoming": "Ana Soler",
+  "as_of": "2026-06-15",
+  "registers": {
+    "RFI": [
+      {"id": "RCB-RFI-0061", "title": "MEWP exclusion zone at the east berm", "status": "open", "issued": "2026-05-18", "due": "2026-06-01", "closed_on": null, "owner": "Engineer", "package": "TW-P2"},
+      {"id": "RCB-RFI-0044", "title": "Cofferdam pump discharge point", "status": "closed", "issued": "2026-04-02", "due": "2026-04-16", "closed_on": "2026-04-15", "owner": "Engineer", "package": "TW-P2"}
+    ],
+    "NCR": [
+      {"id": "RCB-NCR-0014", "title": "Missing edge protection on the east berm", "status": "open", "issued": "2026-04-28", "due": "2026-05-20", "closed_on": null, "owner": "Contractor, TW-P2", "package": "TW-P2"}
+    ],
+    "Submittal": [
+      {"id": "RCB-SUB-0077", "title": "Revised MEWP lift plan", "status": "pending review", "issued": "2026-05-22", "due": "2026-06-05", "closed_on": null, "owner": "Engineer review", "package": "TW-P2"}
+    ],
+    "Variation proposal": [
+      {"id": "RCB-VOP-0008", "title": "Omit soffit scaffold at Pier 2", "status": "pending", "issued": "2026-05-04", "due": null, "closed_on": null, "owner": "Engineer", "package": "TW-P2"}
+    ],
+    "Early warning": [
+      {"id": "RCB-EW-0003", "title": "River level may cut east berm access", "status": "open", "issued": "2026-04-15", "due": null, "closed_on": null, "owner": "Contractor", "package": "TW-P2"}
+    ]
+  },
+  "documents": [
+    {"id": "RCB-RFI-0061", "text": "Please confirm the exclusion zone for the MEWP operating from the east berm at Pier 2. Response required by 2026-06-01."},
+    {"id": "RCB-RFI-0044", "text": "Closed row: \"Cofferdam pump discharge point\" answered 2026-04-15, required by 2026-04-16."},
+    {"id": "RCB-NCR-0014", "text": "Edge protection on the east berm access is incomplete. Target close 2026-05-20."},
+    {"id": "RCB-SUB-0077", "text": "Revised MEWP lift plan for Pier 2 submitted for review, due 2026-06-05."},
+    {"id": "RCB-VOP-0008", "text": "Proposal to omit the soffit access scaffold at Pier 2 and to proceed by MEWP, submitted 2026-05-04, awaiting instruction."},
+    {"id": "RCB-EW-0003", "text": "Early warning: a rise in river level may cut the east berm access used by the MEWP."}
+  ],
+  "quotes": {
+    "RCB-RFI-0061": "Please confirm the exclusion zone for the MEWP operating from the east berm at Pier 2. Response required by 2026-06-01.",
+    "RCB-RFI-0044": "Closed row: \"Cofferdam pump discharge point\" answered 2026-04-15, required by 2026-04-16.",
+    "RCB-NCR-0014": "Edge protection on the east berm access is incomplete. Target close 2026-05-20.",
+    "RCB-SUB-0077": "Revised MEWP lift plan for Pier 2 submitted for review, due 2026-06-05.",
+    "RCB-VOP-0008": "Proposal to omit the soffit access scaffold at Pier 2 and to proceed by MEWP, submitted 2026-05-04, awaiting instruction.",
+    "RCB-EW-0003": "Early warning: a rise in river level may cut the east berm access used by the MEWP."
+  },
+  "expected_deliverables": [
+    {"item": "As-built sketch of the east berm platform", "source": "RCB-A-012-01, package start-up note", "found_doc_id": null}
+  ]
+}

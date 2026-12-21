@@ -1,0 +1,25 @@
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/600.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+html, body { background: #F7F5F0; color: #1F2328; font-size: 14px; line-height: 1.5; }
+.font-mono { font-variant-numeric: tabular-nums; }
+@layer components {
+  .panel { @apply bg-sheet border border-line rounded; }
+  .panel-h { @apply px-3 py-2 border-b border-line text-sm font-semibold text-ink flex flex-wrap items-center justify-between gap-x-2; }
+  .panel-h > span { @apply text-xs font-normal text-ink-2; }
+  .btn { @apply px-3 py-1.5 rounded border border-line bg-sheet text-sm text-ink hover:bg-paper disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus; }
+}
+/* No looping animations (spec: fades of 150 ms at most). .pulse is kept as a no-op class. */
+.pulse { animation: none; }
+
+/* <= 767px: every control is at least 44 px tall and wide (touch targets). */
+@media (max-width: 767px) {
+  button, [role=tab], input:not([type=checkbox]):not([type=radio]), select, textarea { min-height: 44px; }
+  button, [role=tab] { min-width: 44px; }
+  a[href] { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+  .btn { padding-top: .625rem; padding-bottom: .625rem; }
+}

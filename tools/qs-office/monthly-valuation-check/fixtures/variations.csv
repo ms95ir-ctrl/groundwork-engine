@@ -1,0 +1,3 @@
+vo_id,description,unit,agreed_rate_or_lump_eur,prev_certified_qty,claimed_qty,measured_or_agreed_qty
+VO-03,Additional silt fence at inlet,item,1850.00,0,1,1
+VO-05,Extra excavation at outlet,m3,22.00,0,40,32

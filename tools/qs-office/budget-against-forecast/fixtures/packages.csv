@@ -1,0 +1,6 @@
+package,description,budget_eur,committed_eur,invoiced_eur,qty_budget,qty_installed,unit,progress_basis
+P-EXC,Earthworks,85000.00,82000.00,51000.00,1200,980,m3,quantity
+P-CON,Concrete,210000.00,225000.00,126000.00,320,280,m3,quantity
+P-RFT,Reinforcement,78000.00,78000.00,58500.00,42.000,38.400,t,quantity
+P-PRE,Precast culvert units,50400.00,50400.00,33600.00,12,8,nr,quantity
+P-PRM,Preliminaries,42000.00,42000.00,28000.00,,,,stated_0.50

@@ -1,0 +1,1143 @@
+{
+ "project": "Mainfeld Data Centre FRA-M1 (fictional)",
+ "data_date": "2026-11-30",
+ "lookahead_weeks": 3,
+ "key_date": "2028-03-21",
+ "capacity_crew_days_per_week": {
+  "Site management": 5,
+  "Earthworks": 5,
+  "Piling": 5,
+  "Concrete gang": 5,
+  "Precast erection": 5,
+  "Steel fixers": 5,
+  "Envelope": 5,
+  "Drywall": 5,
+  "Flooring": 5,
+  "Fit-out": 10,
+  "Electrical": 30,
+  "Mechanical": 25,
+  "-": 5,
+  "HV": 5,
+  "Civils": 5,
+  "Fire": 5,
+  "Controls": 5,
+  "Security": 5,
+  "Landscaping": 5,
+  "Commissioning": 5
+ },
+ "activities": [
+  {
+   "id": "M002",
+   "name": "Site overheads, time-related",
+   "status": "in_progress",
+   "milestone": false,
+   "remaining_wd": 321,
+   "early_start": "2026-04-22",
+   "early_finish": "2028-02-22",
+   "total_float_wd": 5,
+   "crew": "Site management",
+   "material": "As per method statement"
+  },
+  {
+   "id": "M006",
+   "name": "Precast frame erection",
+   "status": "in_progress",
+   "milestone": false,
+   "remaining_wd": 6,
+   "early_start": "2026-09-16",
+   "early_finish": "2026-12-01",
+   "total_float_wd": 0,
+   "crew": "Precast erection",
+   "material": "As per method statement"
+  },
+  {
+   "id": "M007",
+   "name": "Reinforcement to in-situ works",
+   "status": "in_progress",
+   "milestone": false,
+   "remaining_wd": 66,
+   "early_start": "2026-09-16",
+   "early_finish": "2027-03-02",
+   "total_float_wd": 185,
+   "crew": "Steel fixers",
+   "material": "B500B bars, cut and bent"
+  },
+  {
+   "id": "M008",
+   "name": "Roof and cladding",
+   "status": "not_started",
+   "milestone": false,
+   "remaining_wd": 50,
+   "early_start": "2026-12-09",
+   "early_finish": "2027-02-16",
+   "total_float_wd": 0,
+   "crew": "Envelope",
+   "material": "As per method statement"
+  },
+  {
+   "id": "M009",
+   "name": "Internal walls and fire compartments",
+   "status": "not_started",
+   "milestone": false,
+   "remaining_wd": 45,
+   "early_start": "2027-02-17",
+   "early_finish": "2027-04-20",
+   "total_float_wd": 0,
+   "crew": "Drywall",
+   "material": "As per method statement"
+  },
+  {
+   "id": "M010",
+   "name": "Data hall floors and finishes",
+   "status": "not_started",
+   "milestone": false,
+   "remaining_wd": 30,
+   "early_start": "2027-04-21",
+   "early_finish": "2027-06-01",
+   "total_float_wd": 90,
+   "crew": "Flooring",
+   "material": "Floor panels / finishes"
+  },
+  {
+   "id": "M011",
+   "name": "Office and ancillary block",
+   "status": "not_started",
+   "milestone": false,
+   "remaining_wd": 90,
+   "early_start": "2026-12-09",
+   "early_finish": "2027-04-13",
+   "total_float_wd": 230,
+   "crew": "Fit-out",
+   "material": null
+  },
+  {
+   "id": "M012",
+   "name": "Loading bay, goods lift and stores",
+   "status": "not_started",
+   "milestone": false,
+   "remaining_wd": 30,
+   "early_start": "2027-02-17",
+   "early_finish": "2027-03-30",
+   "total_float_wd": 190,
+   "crew": "Fit-out",
+   "material": "As per method statement"
+  },
+  {
+   "id": "M028",
+   "name": "Cable containment and trays",
+   "status": "not_started",
+   "milestone": false,
+   "remaining_wd": 50,
+   "early_start": "2027-04-21",
+   "early_finish": "2027-06-29",
+   "total_float_wd": 5,
+   "crew": "Electrical",
+   "material": "Cable drums, trays"
+  },
+  {
+   "id": "M019",
+   "name": "Transformers 110/20 kV, manufacture and delivery (client pre-order)",
+   "status": "in_progress",
+   "milestone": false,
+   "remaining_wd": 277,
+   "early_start": "2026-04-01",
+   "early_finish": "2027-12-22",
+   "total_float_wd": -21,
+   "crew": "-",
+   "material": "Power transformers"
+  },
+  {
+   "id": "M020",
+   "name": "HV substation 110/20 kV with 2 transformers, install",
+   "status": "not_started",
+   "milestone": false,
+   "remaining_wd": 20,
+   "early_start": "2027-12-23",
+   "early_finish": "2028-01-19",
+   "total_float_wd": -21,
+   "crew": "HV",
+   "material": "Power transformers"
+  },
+  {
+   "id": "M021",
+   "name": "MV switchgear 20 kV",
+   "status": "not_started",
+   "milestone": false,
+   "remaining_wd": 25,
+   "early_start": "2027-04-21",
+   "early_finish": "2027-05-25",
+   "total_float_wd": 0,
+   "crew": "Electrical",
+   "material": "Switchgear panels"
+  },
+  {
+   "id": "M022",
+   "name": "LV switchboards",
+   "status": "not_started",
+   "milestone": false,
+   "remaining_wd": 30,
+   "early_start": "2027-05-26",
+   "early_finish": "2027-07-06",
+   "total_float_wd": 0,
+   "crew": "Electrical",
+   "material": "Switchgear panels"
+  },
+  {
+   "id": "M023",
+   "name": "UPS systems, 10 MW",
+   "status": "not_started",
+   "milestone": false,
+   "remaining_wd": 40,
+   "early_start": "2027-06-02",
+   "early_finish": "2027-07-27",
+   "total_float_wd": 105,
+   "crew": "Electrical",
+   "material": "UPS modules, batteries"
+  },
+  {
+   "id": "M025",
+   "name": "Busbars and power cabling",
+   "status": "not_started",
+   "milestone": false,
+   "remaining_wd": 80,
+   "early_start": "2027-07-07",
+   "early_finish": "2027-10-26",
+   "total_float_wd": 0,
+   "crew": "Electrical",
+   "material": "Cable drums, trays"
+  },
+  {
+   "id": "M026",
+   "name": "Earthing, lightning protection, small power and lighting",
+   "status": "not_started",
+   "milestone": false,
+   "remaining_wd": 60,
+   "early_start": "2027-04-21",
+   "early_finish": "2027-07-13",
+   "total_float_wd": 115,
+   "crew": "Electrical",
+   "material": "As per method statement"
+  },
+  {
+   "id": "M027",
+   "name": "Energisation",
+   "status": "not_started",
+   "milestone": true,
+   "remaining_wd": 0,
+   "early_start": "2028-01-19",
+   "early_finish": "2028-01-19",
+   "total_float_wd": -21,
+   "crew": null,
+   "material": null
+  },
+  {
+   "id": "M030",
+   "name": "Chillers",
+   "status": "not_started",
+   "milestone": false,
+   "remaining_wd": 30,
+   "early_start": "2027-02-17",
+   "early_finish": "2027-03-30",
+   "total_float_wd": 190,
+   "crew": "Mechanical",
+   "material": "Chillers"
+  },
+  {
+   "id": "M031",
+   "name": "Computer-room air handlers",
+   "status": "not_started",
+   "milestone": false,
+   "remaining_wd": 30,
+   "early_start": "2027-06-02",
+   "early_finish": "2027-07-13",
+   "total_float_wd": 90,
+   "crew": "Mechanical",
+   "material": "As per method statement"
+  },
+  {
+   "id": "M032",
+   "name": "Chilled-water pipework",
+   "status": "not_started",
+   "milestone": false,
+   "remaining_wd": 90,
+   "early_start": "2027-02-17",
+   "early_finish": "2027-06-22",
+   "total_float_wd": 90,
+   "crew": "Mechanical",
+   "material": "Concrete pipes, bedding gravel"
+  },
+  {
+   "id": "M033",
+   "name": "Dry coolers",
+   "status": "not_started",
+   "milestone": false,
+   "remaining_wd": 25,
+   "early_start": "2027-02-17",
+   "early_finish": "2027-03-23",
+   "total_float_wd": 195,
+   "crew": "Mechanical",
+   "material": "As per method statement"
+  },
+  {
+   "id": "M034",
+   "name": "Ventilation and smoke extract",
+   "status": "not_started",
+   "milestone": false,
+   "remaining_wd": 40,
+   "early_start": "2027-04-21",
+   "early_finish": "2027-06-15",
+   "total_float_wd": 135,
+   "crew": "Mechanical",
+   "material": "As per method statement"
+  },
+  {
+   "id": "M035",
+   "name": "Water treatment and make-up water",
+   "status": "not_started",
+   "milestone": false,
+   "remaining_wd": 20,
+   "early_start": "2027-06-23",
+   "early_finish": "2027-07-20",
+   "total_float_wd": 110,
+   "crew": "Mechanical",
+   "material": "As per method statement"
+  },
+  {
+   "id": "M036",
+   "name": "Hot-aisle containment",
+   "status": "not_started",
+   "milestone": false,
+   "remaining_wd": 25,
+   "early_start": "2027-07-14",
+   "early_finish": "2027-08-17",
+   "total_float_wd": 90,
+   "crew": "Mechanical",
+   "material": "As per method statement"
+  },
+  {
+   "id": "M044",
+   "name": "Roads, parking and drainage",
+   "status": "not_started",
+   "milestone": false,
+   "remaining_wd": 35,
+   "early_start": "2027-04-28",
+   "early_finish": "2027-06-15",
+   "total_float_wd": 185,
+   "crew": "Civils",
+   "material": "As per method statement"
+  },
+  {
+   "id": "M040",
+   "name": "Fire detection and gas suppression",
+   "status": "not_started",
+   "milestone": false,
+   "remaining_wd": 40,
+   "early_start": "2027-06-02",
+   "early_finish": "2027-07-27",
+   "total_float_wd": 105,
+   "crew": "Fire",
+   "material": "As per method statement"
+  },
+  {
+   "id": "M041",
+   "name": "Building and power management controls",
+   "status": "not_started",
+   "milestone": false,
+   "remaining_wd": 40,
+   "early_start": "2027-10-27",
+   "early_finish": "2027-12-21",
+   "total_float_wd": 0,
+   "crew": "Controls",
+   "material": "As per method statement"
+  },
+  {
+   "id": "M042",
+   "name": "Security and access control",
+   "status": "not_started",
+   "milestone": false,
+   "remaining_wd": 30,
+   "early_start": "2027-04-21",
+   "early_finish": "2027-06-01",
+   "total_float_wd": 145,
+   "crew": "Security",
+   "material": "As per method statement"
+  },
+  {
+   "id": "M043",
+   "name": "External works and fencing",
+   "status": "not_started",
+   "milestone": false,
+   "remaining_wd": 40,
+   "early_start": "2027-03-03",
+   "early_finish": "2027-04-27",
+   "total_float_wd": 185,
+   "crew": "Landscaping",
+   "material": "As per method statement"
+  },
+  {
+   "id": "M050",
+   "name": "Integrated systems test (commissioning levels 1-5)",
+   "status": "not_started",
+   "milestone": false,
+   "remaining_wd": 50,
+   "early_start": "2028-01-20",
+   "early_finish": "2028-03-29",
+   "total_float_wd": -21,
+   "crew": "Commissioning",
+   "material": "As per method statement"
+  },
+  {
+   "id": "M051",
+   "name": "Handover and documentation",
+   "status": "not_started",
+   "milestone": false,
+   "remaining_wd": 15,
+   "early_start": "2028-03-30",
+   "early_finish": "2028-04-19",
+   "total_float_wd": -21,
+   "crew": "Site management",
+   "material": "As per method statement"
+  },
+  {
+   "id": "M052",
+   "name": "Ready for service",
+   "status": "not_started",
+   "milestone": true,
+   "remaining_wd": 0,
+   "early_start": "2028-04-19",
+   "early_finish": "2028-04-19",
+   "total_float_wd": -21,
+   "crew": null,
+   "material": null
+  }
+ ],
+ "network": {
+  "plan_start": "2026-04-01",
+  "data_date": "2026-11-30",
+  "dd_next": true,
+  "activities": [
+   {
+    "id": "M001",
+    "name": "Mobilisation and site setup",
+    "dur": 15,
+    "status": "cp",
+    "rem": 0,
+    "crew": "Site management",
+    "material": "As per method statement",
+    "as": "2026-04-01",
+    "af": "2026-04-21"
+   },
+   {
+    "id": "M002",
+    "name": "Site overheads, time-related",
+    "dur": 480,
+    "status": "ip",
+    "rem": 321,
+    "crew": "Site management",
+    "material": "As per method statement",
+    "as": "2026-04-22",
+    "material_on_site": true
+   },
+   {
+    "id": "M003",
+    "name": "Site clearance and earthworks",
+    "dur": 25,
+    "status": "cp",
+    "rem": 0,
+    "crew": "Earthworks",
+    "material": "As per method statement",
+    "as": "2026-04-22",
+    "af": "2026-05-26"
+   },
+   {
+    "id": "M004",
+    "name": "Bored piles",
+    "dur": 40,
+    "status": "cp",
+    "rem": 0,
+    "crew": "Piling",
+    "material": "Pile cages, concrete",
+    "as": "2026-05-27",
+    "af": "2026-07-21"
+   },
+   {
+    "id": "M005",
+    "name": "Ground beams and ground slab",
+    "dur": 40,
+    "status": "cp",
+    "rem": 0,
+    "crew": "Concrete gang",
+    "material": "As per method statement",
+    "as": "2026-07-22",
+    "af": "2026-09-15"
+   },
+   {
+    "id": "M006",
+    "name": "Precast frame erection",
+    "dur": 60,
+    "status": "ip",
+    "rem": 6,
+    "crew": "Precast erection",
+    "material": "As per method statement",
+    "as": "2026-09-16",
+    "material_on_site": true
+   },
+   {
+    "id": "M007",
+    "name": "Reinforcement to in-situ works",
+    "dur": 120,
+    "status": "ip",
+    "rem": 66,
+    "crew": "Steel fixers",
+    "material": "B500B bars, cut and bent",
+    "as": "2026-09-16",
+    "material_on_site": true
+   },
+   {
+    "id": "M008",
+    "name": "Roof and cladding",
+    "dur": 50,
+    "status": "ns",
+    "rem": 50,
+    "crew": "Envelope",
+    "material": "As per method statement"
+   },
+   {
+    "id": "M009",
+    "name": "Internal walls and fire compartments",
+    "dur": 45,
+    "status": "ns",
+    "rem": 45,
+    "crew": "Drywall",
+    "material": "As per method statement"
+   },
+   {
+    "id": "M010",
+    "name": "Data hall floors and finishes",
+    "dur": 30,
+    "status": "ns",
+    "rem": 30,
+    "crew": "Flooring",
+    "material": "Floor panels / finishes"
+   },
+   {
+    "id": "M011",
+    "name": "Office and ancillary block",
+    "dur": 90,
+    "status": "ns",
+    "rem": 90,
+    "crew": "Fit-out",
+    "material": null
+   },
+   {
+    "id": "M012",
+    "name": "Loading bay, goods lift and stores",
+    "dur": 30,
+    "status": "ns",
+    "rem": 30,
+    "crew": "Fit-out",
+    "material": "As per method statement"
+   },
+   {
+    "id": "M028",
+    "name": "Cable containment and trays",
+    "dur": 50,
+    "status": "ns",
+    "rem": 50,
+    "crew": "Electrical",
+    "material": "Cable drums, trays"
+   },
+   {
+    "id": "M029",
+    "name": "Generator fuel tanks and fuel pipework",
+    "dur": 25,
+    "status": "cp",
+    "rem": 0,
+    "crew": "Mechanical",
+    "material": "Concrete pipes, bedding gravel",
+    "as": "2026-09-16",
+    "af": "2026-10-20"
+   },
+   {
+    "id": "M019",
+    "name": "Transformers 110/20 kV, manufacture and delivery (client pre-order)",
+    "dur": 261,
+    "status": "ip",
+    "rem": 277,
+    "crew": "-",
+    "material": "Power transformers",
+    "as": "2026-04-01",
+    "material_on_site": true
+   },
+   {
+    "id": "M020",
+    "name": "HV substation 110/20 kV with 2 transformers, install",
+    "dur": 20,
+    "status": "ns",
+    "rem": 20,
+    "crew": "HV",
+    "material": "Power transformers"
+   },
+   {
+    "id": "M021",
+    "name": "MV switchgear 20 kV",
+    "dur": 25,
+    "status": "ns",
+    "rem": 25,
+    "crew": "Electrical",
+    "material": "Switchgear panels"
+   },
+   {
+    "id": "M022",
+    "name": "LV switchboards",
+    "dur": 30,
+    "status": "ns",
+    "rem": 30,
+    "crew": "Electrical",
+    "material": "Switchgear panels"
+   },
+   {
+    "id": "M023",
+    "name": "UPS systems, 10 MW",
+    "dur": 40,
+    "status": "ns",
+    "rem": 40,
+    "crew": "Electrical",
+    "material": "UPS modules, batteries"
+   },
+   {
+    "id": "M024",
+    "name": "Standby generators 2.5 MVA",
+    "dur": 30,
+    "status": "cp",
+    "rem": 0,
+    "crew": "Electrical",
+    "material": "Generator sets",
+    "as": "2026-09-16",
+    "af": "2026-10-27"
+   },
+   {
+    "id": "M025",
+    "name": "Busbars and power cabling",
+    "dur": 80,
+    "status": "ns",
+    "rem": 80,
+    "crew": "Electrical",
+    "material": "Cable drums, trays"
+   },
+   {
+    "id": "M026",
+    "name": "Earthing, lightning protection, small power and lighting",
+    "dur": 60,
+    "status": "ns",
+    "rem": 60,
+    "crew": "Electrical",
+    "material": "As per method statement"
+   },
+   {
+    "id": "M027",
+    "name": "Energisation",
+    "dur": 0,
+    "status": "ns",
+    "rem": 0,
+    "crew": null,
+    "material": null,
+    "kind": "ms",
+    "finMs": true
+   },
+   {
+    "id": "M030",
+    "name": "Chillers",
+    "dur": 30,
+    "status": "ns",
+    "rem": 30,
+    "crew": "Mechanical",
+    "material": "Chillers"
+   },
+   {
+    "id": "M031",
+    "name": "Computer-room air handlers",
+    "dur": 30,
+    "status": "ns",
+    "rem": 30,
+    "crew": "Mechanical",
+    "material": "As per method statement"
+   },
+   {
+    "id": "M032",
+    "name": "Chilled-water pipework",
+    "dur": 90,
+    "status": "ns",
+    "rem": 90,
+    "crew": "Mechanical",
+    "material": "Concrete pipes, bedding gravel"
+   },
+   {
+    "id": "M033",
+    "name": "Dry coolers",
+    "dur": 25,
+    "status": "ns",
+    "rem": 25,
+    "crew": "Mechanical",
+    "material": "As per method statement"
+   },
+   {
+    "id": "M034",
+    "name": "Ventilation and smoke extract",
+    "dur": 40,
+    "status": "ns",
+    "rem": 40,
+    "crew": "Mechanical",
+    "material": "As per method statement"
+   },
+   {
+    "id": "M035",
+    "name": "Water treatment and make-up water",
+    "dur": 20,
+    "status": "ns",
+    "rem": 20,
+    "crew": "Mechanical",
+    "material": "As per method statement"
+   },
+   {
+    "id": "M036",
+    "name": "Hot-aisle containment",
+    "dur": 25,
+    "status": "ns",
+    "rem": 25,
+    "crew": "Mechanical",
+    "material": "As per method statement"
+   },
+   {
+    "id": "M044",
+    "name": "Roads, parking and drainage",
+    "dur": 35,
+    "status": "ns",
+    "rem": 35,
+    "crew": "Civils",
+    "material": "As per method statement"
+   },
+   {
+    "id": "M040",
+    "name": "Fire detection and gas suppression",
+    "dur": 40,
+    "status": "ns",
+    "rem": 40,
+    "crew": "Fire",
+    "material": "As per method statement"
+   },
+   {
+    "id": "M041",
+    "name": "Building and power management controls",
+    "dur": 40,
+    "status": "ns",
+    "rem": 40,
+    "crew": "Controls",
+    "material": "As per method statement"
+   },
+   {
+    "id": "M042",
+    "name": "Security and access control",
+    "dur": 30,
+    "status": "ns",
+    "rem": 30,
+    "crew": "Security",
+    "material": "As per method statement"
+   },
+   {
+    "id": "M043",
+    "name": "External works and fencing",
+    "dur": 40,
+    "status": "ns",
+    "rem": 40,
+    "crew": "Landscaping",
+    "material": "As per method statement"
+   },
+   {
+    "id": "M050",
+    "name": "Integrated systems test (commissioning levels 1-5)",
+    "dur": 50,
+    "status": "ns",
+    "rem": 50,
+    "crew": "Commissioning",
+    "material": "As per method statement"
+   },
+   {
+    "id": "M051",
+    "name": "Handover and documentation",
+    "dur": 15,
+    "status": "ns",
+    "rem": 15,
+    "crew": "Site management",
+    "material": "As per method statement"
+   },
+   {
+    "id": "M052",
+    "name": "Ready for service",
+    "dur": 0,
+    "status": "ns",
+    "rem": 0,
+    "crew": null,
+    "material": null,
+    "kind": "ms",
+    "finMs": true,
+    "cstr": {
+     "k": "FB",
+     "d": "2028-03-21",
+     "hard": true,
+     "code": "FNLT"
+    }
+   }
+  ],
+  "relationships": [
+   {
+    "from": "M001",
+    "to": "M002",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M001",
+    "to": "M003",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M003",
+    "to": "M004",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M004",
+    "to": "M005",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M005",
+    "to": "M006",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M005",
+    "to": "M007",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M006",
+    "to": "M008",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M008",
+    "to": "M009",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M009",
+    "to": "M010",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M006",
+    "to": "M011",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M008",
+    "to": "M012",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M009",
+    "to": "M028",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M005",
+    "to": "M029",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M005",
+    "to": "M020",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M019",
+    "to": "M020",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M009",
+    "to": "M021",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M021",
+    "to": "M022",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M010",
+    "to": "M023",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M005",
+    "to": "M024",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M022",
+    "to": "M025",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M028",
+    "to": "M025",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M009",
+    "to": "M026",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M020",
+    "to": "M027",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M021",
+    "to": "M027",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M022",
+    "to": "M027",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M008",
+    "to": "M030",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M010",
+    "to": "M031",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M008",
+    "to": "M032",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M008",
+    "to": "M033",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M009",
+    "to": "M034",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M032",
+    "to": "M035",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M031",
+    "to": "M036",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M043",
+    "to": "M044",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M010",
+    "to": "M040",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M025",
+    "to": "M041",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M032",
+    "to": "M041",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M009",
+    "to": "M042",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M008",
+    "to": "M043",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M007",
+    "to": "M043",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M027",
+    "to": "M050",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M023",
+    "to": "M050",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M024",
+    "to": "M050",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M029",
+    "to": "M050",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M036",
+    "to": "M050",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M041",
+    "to": "M050",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M040",
+    "to": "M050",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M012",
+    "to": "M050",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M026",
+    "to": "M050",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M030",
+    "to": "M050",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M033",
+    "to": "M050",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M034",
+    "to": "M050",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M035",
+    "to": "M050",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M042",
+    "to": "M050",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M050",
+    "to": "M051",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M002",
+    "to": "M051",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M011",
+    "to": "M051",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M044",
+    "to": "M051",
+    "type": "FS",
+    "lag": 0
+   },
+   {
+    "from": "M051",
+    "to": "M052",
+    "type": "FS",
+    "lag": 0
+   }
+  ]
+ }
+}

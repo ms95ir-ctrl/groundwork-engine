@@ -1,0 +1,756 @@
+site-gate.daily-site-report demo (mode=mock, offline, no key)
+run RUN_ID: done
+Answers supplied for human steps: {'signoff': 'sign'}
+  step gather     [code ] done
+  step normalise  [code ] done
+  step study      [agent] done
+  step calculate  [code ] done
+  step check      [code ] done
+  step draft      [agent] done
+  step signoff    [human] done
+  step finalise   [code ] done
+
+SIGN-OFF 1 ASKED: Site manager: sign this daily site report, correct a row, or send a section back? options=['sign', 'correct row', 'send back']
+  shows.report: KRONENBACH CULVERT — DAILY SITE REPORT
+    Work date: 2027-06-16 (Wednesday)
+    Report id: DSR-2027-06-16
+    Status: DRAFT — awaiting site manager sign-off
+    Languages of sources: German, English, Arabic
+    All figures below were computed from the notes and the headcount sheet.
+    N-D16-02-DUP was ignored as a duplicate of N-D16-02 (same author, same figures, sent 17 minutes later).
+    
+    1. Weather (as stated; not combined, not invented)
+       a. Shaft 4 compound station, 14:00, source: labelled logger, logged by A. Keller; also stated in N-D16-01 by Polier Weber. Sky: cloudy. Temperature: 28 °C.
+       b. Column A1, 13:00, source: site supervisor, as stated in N-D16-03. Sky: sunny. Temperature: 34 °C.
+       Flag: two readings, different places and times (28 °C at 14:00; 34 °C at 13:00). This report does not average them and does not invent a site-wide temperature.
+    
+    2. People and labour hours (match the headcount sheet)
+       Bauhof Nord GmbH
+         Steel fixers   8 people × 8 h = 64 h   (N-D16-01, Rebar soffit, Shaft 4)
+         Carpenters     2 people × 8 h = 16 h   (N-D16-01, Rebar soffit, Shaft 4)
+         Subtotal        10 people        80 h
+       Al-Nahr Civil LLC
+         Miners         6 people × 8 h = 48 h   (N-D16-02, Pipe jacking, Drive 4)
+         Fitters        2 people × 8 h = 16 h   (N-D16-02, Pipe jacking, Drive 4)
+         Carpenters     12 people × 8 h = 96 h   (N-D16-03, Concrete, Column A1)
+         Subtotal        20 people        160 h
+       DAY TOTAL         30 people        240 h
+       Check: headcount sheet = 30 people, 240 h. Match.
+    
+    3. Plant (operating and idle hours as stated)
+       Mobile crane   Bauhof Nord        8 h operating   0 h idle   (N-D16-01)
+       MTBM           Al-Nahr Civil      6 h operating   2 h idle   (N-D16-02, waiting on segments)
+       Concrete pump  Al-Nahr Civil      6 h operating   2 h idle   (N-D16-03, late mixer)
+       DAY TOTAL                      20 h operating   4 h idle
+    
+    4. Work done
+       Rebar soffit, Shaft 4          12.4 m²    (N-D16-01, from 12,4)
+       Pipe jacking, Drive 4          10.4 m    (N-D16-02)
+       Concrete, Column A1            14.5 m³    (N-D16-03, from ١٤٫٥)
+    
+    5. Deliveries
+       DN-4418, Stahlwerk Ost, 4.2 t reinforcing steel, to Bauhof Nord
+       (N-D16-01, from 4,2 t). not checked: no purchase-order register in this demo
+    
+    6. Delays (as stated)
+       2 h  waiting on segment delivery   Al-Nahr Civil, MTBM, Drive 4
+       2 h  late concrete mixer   Al-Nahr Civil, Concrete pump, Column A1
+       DAY TOTAL  4 h
+       Check: recorded delay hours (4) match idle plant hours (4) on
+       this day. The two series are totalled separately; they are not forced equal.
+    
+    7. Safety (only as the notes state)
+       Toolbox talk: reported held by Bauhof Nord (N-D16-01) and by Al-Nahr Civil (N-D16-02, N-D16-03).
+       Injuries: 0, stated in all 3 kept notes.
+       No incident was described.
+    
+    8. Instructions
+       Site manager: photograph soffit before concreting (N-D16-01).
+       Photo reference named: PHOTO-1601.
+    
+    9. Photo references (listed only; images were not read)
+       PHOTO-1601  soffit before pour     named in N-D16-01
+       PHOTO-1602  pipe face              named in N-D16-02
+    
+    10. Flags still open for the site manager
+        W1  Two weather readings were not combined (see section 1).
+        I1  Delay present; this report is not a formal notice (section 6).
+        D1  N-D16-02-DUP dropped as a duplicate of N-D16-02.
+    
+    Sign-off
+      Site manager: __________________  Date/time: __________________
+      Signing accepts the figures as the day's site record.
+      It does not issue a contractual notice.
+  shows.flags: [
+     {
+      "code": "headcount_match",
+      "detail": "Sheet 30 people, 240 h; notes 30 people, 240 h.",
+      "severity": "info",
+      "title": "Headcount sheet matches notes"
+     },
+     {
+      "code": "duplicate_note",
+      "detail": "Duplicate of N-D16-02, same author and figures, sent 17 minutes later.",
+      "severity": "info",
+      "title": "N-D16-02-DUP ignored as duplicate"
+     },
+     {
+      "code": "weather_two_readings",
+      "detail": "28 °C at 14:00 (Shaft 4 compound station); 34 °C at 13:00 (Column A1). Not averaged.",
+      "severity": "low",
+      "title": "Two weather readings, different places and times"
+     },
+     {
+      "code": "weather_unlabelled",
+      "detail": "N-D16-03: shown as stated by the foreman, not as a measured reading.",
+      "severity": "info",
+      "title": "Weather reading has no labelled source"
+     },
+     {
+      "code": "delivery_order_unchecked",
+      "detail": "not checked: no purchase-order register in this demo",
+      "severity": "info",
+      "title": "DN-4418: order not checked"
+     },
+     {
+      "code": "not_a_notice",
+      "detail": "A contemporary site record. Not a written hindrance notice (as public VOB/B commentaries describe it) and not a Notice of Claim (as public FIDIC commentaries describe it). Researched summary, not law. Official VOB/B and FIDIC books were not bought or opened.",
+      "severity": "info",
+      "title": "Delay present; this report is not a formal notice"
+     },
+     {
+      "code": "idle_delay_match",
+      "detail": "4 h = 4 h. Totalled separately, not forced equal.",
+      "severity": "info",
+      "title": "Delay hours match idle plant hours"
+     }
+    ]
+  shows.explanation: [mock draft: daily_flags] Based on the supplied data only: {"day_hours": 240, "day_people": 30, "delay_h": 4, "flags": [{"code": "headcount_match", "detail": "Sheet 30 people, 240 h; notes 30 people, 240 h.", "severity": "info", "title": "Headcount sheet matches notes"}, {"code": "duplicate_note", "detail": "Duplicate of N-D16-02, same author and figures, sent 17 minutes later.", "severity": "info", "title": "N-D16-02-DUP ignored as duplicate"}, {"code": "weather_two_readings", "detail": "28 °C at 14:00 (Shaft 4 compound station); 34 °C at 13:00 (Column A1). Not averaged.", "severity": "low", "title": "Two weather readings, different places and times"}, {"code": "weather_unlabelled", "detail": "N-D16-03: shown as stated by the foreman, not as a measured reading.", "severity": "info", "title": "Weather reading has no labelled source"}, {"code": "delivery_order_unchecked", "detail": "not checked: no purchase-order register in this demo", "severity": "info", "title": "DN-4418: order not checked"}, {"code": "not_a_notice", "detail": "A contemporary site record. Not a written hindrance notice (as public VOB/B commentaries describe it) and not a Notice of Claim (as public FIDIC commentaries describe it). Researched summary, not law. Official VOB/B and FIDIC books were not bought or opened.", "severity": "info", "title": "Delay present; this report is not a formal notice"}, {"code": "idle_delay_match", "detail": "4 h = 4 h. Totalled separately, not forced equal.", "severity": "info", "title": "Delay hours match idle plant hours"}], "plant_idle_h": 4, "plant_operating_h": 20, "report_id": "DSR-2027-06-16"}
+  shows.source_lines: each total's source note id is on its line
+Answered 'sign' -> options were ['sign', 'correct row', 'send back']
+
+=== RESULTS ===
+{
+ "calculate": {
+  "day": {
+   "day_hours": 240,
+   "day_people": 30,
+   "delay_h": 4,
+   "delays": [
+    {
+     "hours": 2,
+     "hours_raw": "2",
+     "party": "Al-Nahr Civil LLC",
+     "place": "Drive 4",
+     "plant": "MTBM",
+     "reason": "waiting on segment delivery",
+     "source": "N-D16-02"
+    },
+    {
+     "hours": 2,
+     "hours_raw": "٢",
+     "party": "Al-Nahr Civil LLC",
+     "place": "Column A1",
+     "plant": "Concrete pump",
+     "reason": "late concrete mixer",
+     "source": "N-D16-03"
+    }
+   ],
+   "deliveries": [
+    {
+     "delivery_note": "DN-4418",
+     "item": "reinforcing steel",
+     "order_check": "not checked: no purchase-order register in this demo",
+     "qty": "4.2",
+     "qty_raw": "4,2",
+     "source": "N-D16-01",
+     "supplier": "Stahlwerk Ost",
+     "to": "Bauhof Nord",
+     "unit": "t"
+    }
+   ],
+   "duplicates": [
+    {
+     "author": "Samir Haddad, Foreman, Al-Nahr Civil LLC",
+     "duplicate_of": "N-D16-02",
+     "id": "N-D16-02-DUP",
+     "minutes_later": 17
+    }
+   ],
+   "headcount_sheet": {
+    "hours": 240,
+    "people": 30
+   },
+   "instructions": [
+    {
+     "source": "N-D16-01",
+     "text": "Site manager: photograph soffit before concreting"
+    }
+   ],
+   "note_text": {
+    "N-D16-01": "16. Juni 2027, Schacht 4. Wetter laut Baustellenstation, abgelesen 14:00\ndurch Polier Weber: bewölkt, 28 °C. Bewehrung Sohle, 12,4 m².\n8 Eisenflechter je 8 Stunden, 2 Tischler je 8 Stunden.\nAutokran 8 Betriebsstunden, 0 Stillstand.\nLieferung DN-4418: 4,2 t Betonstahl von Stahlwerk Ost.\nToolbox um 06:30, keine Verletzungen.\nAnweisung Bauleiter: Sohle vor dem Betonieren fotografieren\n(Foto PHOTO-1601).",
+    "N-D16-02": "Drive 4, 16 June 2027. Jacked 10.4 m of 1800 mm pipe.\n6 miners 8 hours each, 2 fitters 8 hours each.\nMTBM operating 6 hours, idle 2 hours waiting on segment delivery.\nToolbox talk held, no injuries. Photo PHOTO-1602 of the pipe face.",
+    "N-D16-03": "السلام عليكم. ١٦ يونيو ٢٠٢٧، العمود أ1.\n١٢ نجار، كل واحد ٨ ساعات.\nصبينا ١٤٫٥ م٣ خرسانة.\nالمضخة اشتغلت ٦ ساعات وتوقفت ٢ ساعة بسبب تأخر الخلاطة.\nالجو: مشمس، ٣٤ درجة، قاله مراقب الموقع الساعة ١٣:٠٠.\nتم عقد حديث السلامة. لا إصابات."
+   },
+   "omitted": [],
+   "parties": {
+    "Al-Nahr Civil LLC": {
+     "hours": 160,
+     "labour": [
+      {
+       "activity": "Pipe jacking, Drive 4",
+       "hours": 48,
+       "hours_each": 8,
+       "people": 6,
+       "source": "N-D16-02",
+       "trade": "Miners"
+      },
+      {
+       "activity": "Pipe jacking, Drive 4",
+       "hours": 16,
+       "hours_each": 8,
+       "people": 2,
+       "source": "N-D16-02",
+       "trade": "Fitters"
+      },
+      {
+       "activity": "Concrete, Column A1",
+       "hours": 96,
+       "hours_each": 8,
+       "people": 12,
+       "source": "N-D16-03",
+       "trade": "Carpenters"
+      }
+     ],
+     "people": 20
+    },
+    "Bauhof Nord GmbH": {
+     "hours": 80,
+     "labour": [
+      {
+       "activity": "Rebar soffit, Shaft 4",
+       "hours": 64,
+       "hours_each": 8,
+       "people": 8,
+       "source": "N-D16-01",
+       "trade": "Steel fixers"
+      },
+      {
+       "activity": "Rebar soffit, Shaft 4",
+       "hours": 16,
+       "hours_each": 8,
+       "people": 2,
+       "source": "N-D16-01",
+       "trade": "Carpenters"
+      }
+     ],
+     "people": 10
+    }
+   },
+   "photos": [
+    {
+     "caption": "soffit before pour",
+     "id": "PHOTO-1601",
+     "source": "N-D16-01"
+    },
+    {
+     "caption": "pipe face",
+     "id": "PHOTO-1602",
+     "source": "N-D16-02"
+    }
+   ],
+   "plant": [
+    {
+     "idle_h": 0,
+     "idle_reason": "",
+     "operating_h": 8,
+     "party": "Bauhof Nord GmbH",
+     "plant": "Mobile crane",
+     "source": "N-D16-01"
+    },
+    {
+     "idle_h": 2,
+     "idle_reason": "waiting on segments",
+     "operating_h": 6,
+     "party": "Al-Nahr Civil LLC",
+     "plant": "MTBM",
+     "source": "N-D16-02"
+    },
+    {
+     "idle_h": 2,
+     "idle_reason": "late mixer",
+     "operating_h": 6,
+     "party": "Al-Nahr Civil LLC",
+     "plant": "Concrete pump",
+     "source": "N-D16-03"
+    }
+   ],
+   "plant_idle_h": 4,
+   "plant_operating_h": 20,
+   "project": "Kronenbach Culvert",
+   "report_id": "DSR-2027-06-16",
+   "safety": [
+    {
+     "injuries": 0,
+     "note": "N-D16-01",
+     "party": "Bauhof Nord GmbH",
+     "text": "Toolbox 06:30, no injuries"
+    },
+    {
+     "injuries": 0,
+     "note": "N-D16-02",
+     "party": "Al-Nahr Civil LLC",
+     "text": "Toolbox talk held, no injuries"
+    },
+    {
+     "injuries": 0,
+     "note": "N-D16-03",
+     "party": "Al-Nahr Civil LLC",
+     "text": "Safety talk held, no injuries"
+    }
+   ],
+   "weather": [
+    {
+     "labelled": true,
+     "note": "N-D16-01",
+     "place": "Shaft 4 compound station",
+     "sky": "cloudy",
+     "source": "labelled logger, logged by A. Keller; also stated in N-D16-01 by Polier Weber",
+     "temp": 28,
+     "time": "14:00",
+     "unit": "°C"
+    },
+    {
+     "labelled": false,
+     "note": "N-D16-03",
+     "place": "Column A1",
+     "sky": "sunny",
+     "source": "site supervisor, as stated in N-D16-03",
+     "temp": 34,
+     "time": "13:00",
+     "unit": "°C"
+    }
+   ],
+   "weekday": "Wednesday",
+   "work": [
+    {
+     "activity": "Rebar soffit, Shaft 4",
+     "as_written": "12,4",
+     "qty": "12.4",
+     "source": "N-D16-01",
+     "unit": "m²"
+    },
+    {
+     "activity": "Pipe jacking, Drive 4",
+     "as_written": "10.4",
+     "qty": "10.4",
+     "source": "N-D16-02",
+     "unit": "m"
+    },
+    {
+     "activity": "Concrete, Column A1",
+     "as_written": "١٤٫٥",
+     "qty": "14.5",
+     "source": "N-D16-03",
+     "unit": "m³"
+    }
+   ],
+   "work_date": "2027-06-16"
+  },
+  "flags": [
+   {
+    "code": "headcount_match",
+    "detail": "Sheet 30 people, 240 h; notes 30 people, 240 h.",
+    "severity": "info",
+    "title": "Headcount sheet matches notes"
+   },
+   {
+    "code": "duplicate_note",
+    "detail": "Duplicate of N-D16-02, same author and figures, sent 17 minutes later.",
+    "severity": "info",
+    "title": "N-D16-02-DUP ignored as duplicate"
+   },
+   {
+    "code": "weather_two_readings",
+    "detail": "28 °C at 14:00 (Shaft 4 compound station); 34 °C at 13:00 (Column A1). Not averaged.",
+    "severity": "low",
+    "title": "Two weather readings, different places and times"
+   },
+   {
+    "code": "weather_unlabelled",
+    "detail": "N-D16-03: shown as stated by the foreman, not as a measured reading.",
+    "severity": "info",
+    "title": "Weather reading has no labelled source"
+   },
+   {
+    "code": "delivery_order_unchecked",
+    "detail": "not checked: no purchase-order register in this demo",
+    "severity": "info",
+    "title": "DN-4418: order not checked"
+   },
+   {
+    "code": "not_a_notice",
+    "detail": "A contemporary site record. Not a written hindrance notice (as public VOB/B commentaries describe it) and not a Notice of Claim (as public FIDIC commentaries describe it). Researched summary, not law. Official VOB/B and FIDIC books were not bought or opened.",
+    "severity": "info",
+    "title": "Delay present; this report is not a formal notice"
+   },
+   {
+    "code": "idle_delay_match",
+    "detail": "4 h = 4 h. Totalled separately, not forced equal.",
+    "severity": "info",
+    "title": "Delay hours match idle plant hours"
+   }
+  ],
+  "report": "KRONENBACH CULVERT — DAILY SITE REPORT\nWork date: 2027-06-16 (Wednesday)\nReport id: DSR-2027-06-16\nStatus: DRAFT — awaiting site manager sign-off\nLanguages of sources: German, English, Arabic\nAll figures below were computed from the notes and the headcount sheet.\nN-D16-02-DUP was ignored as a duplicate of N-D16-02 (same author, same figures, sent 17 minutes later).\n\n1. Weather (as stated; not combined, not invented)\n   a. Shaft 4 compound station, 14:00, source: labelled logger, logged by A. Keller; also stated in N-D16-01 by Polier Weber. Sky: cloudy. Temperature: 28 °C.\n   b. Column A1, 13:00, source: site supervisor, as stated in N-D16-03. Sky: sunny. Temperature: 34 °C.\n   Flag: two readings, different places and times (28 °C at 14:00; 34 °C at 13:00). This report does not average them and does not invent a site-wide temperature.\n\n2. People and labour hours (match the headcount sheet)\n   Bauhof Nord GmbH\n     Steel fixers   8 people × 8 h = 64 h   (N-D16-01, Rebar soffit, Shaft 4)\n     Carpenters     2 people × 8 h = 16 h   (N-D16-01, Rebar soffit, Shaft 4)\n     Subtotal        10 people        80 h\n   Al-Nahr Civil LLC\n     Miners         6 people × 8 h = 48 h   (N-D16-02, Pipe jacking, Drive 4)\n     Fitters        2 people × 8 h = 16 h   (N-D16-02, Pipe jacking, Drive 4)\n     Carpenters     12 people × 8 h = 96 h   (N-D16-03, Concrete, Column A1)\n     Subtotal        20 people        160 h\n   DAY TOTAL         30 people        240 h\n   Check: headcount sheet = 30 people, 240 h. Match.\n\n3. Plant (operating and idle hours as stated)\n   Mobile crane   Bauhof Nord        8 h operating   0 h idle   (N-D16-01)\n   MTBM           Al-Nahr Civil      6 h operating   2 h idle   (N-D16-02, waiting on segments)\n   Concrete pump  Al-Nahr Civil      6 h operating   2 h idle   (N-D16-03, late mixer)\n   DAY TOTAL                      20 h operating   4 h idle\n\n4. Work done\n   Rebar soffit, Shaft 4          12.4 m²    (N-D16-01, from 12,4)\n   Pipe jacking, Drive 4          10.4 m    (N-D16-02)\n   Concrete, Column A1            14.5 m³    (N-D16-03, from ١٤٫٥)\n\n5. Deliveries\n   DN-4418, Stahlwerk Ost, 4.2 t reinforcing steel, to Bauhof Nord\n   (N-D16-01, from 4,2 t). not checked: no purchase-order register in this demo\n\n6. Delays (as stated)\n   2 h  waiting on segment delivery   Al-Nahr Civil, MTBM, Drive 4\n   2 h  late concrete mixer   Al-Nahr Civil, Concrete pump, Column A1\n   DAY TOTAL  4 h\n   Check: recorded delay hours (4) match idle plant hours (4) on\n   this day. The two series are totalled separately; they are not forced equal.\n\n7. Safety (only as the notes state)\n   Toolbox talk: reported held by Bauhof Nord (N-D16-01) and by Al-Nahr Civil (N-D16-02, N-D16-03).\n   Injuries: 0, stated in all 3 kept notes.\n   No incident was described.\n\n8. Instructions\n   Site manager: photograph soffit before concreting (N-D16-01).\n   Photo reference named: PHOTO-1601.\n\n9. Photo references (listed only; images were not read)\n   PHOTO-1601  soffit before pour     named in N-D16-01\n   PHOTO-1602  pipe face              named in N-D16-02\n\n10. Flags still open for the site manager\n    W1  Two weather readings were not combined (see section 1).\n    I1  Delay present; this report is not a formal notice (section 6).\n    D1  N-D16-02-DUP dropped as a duplicate of N-D16-02.\n\nSign-off\n  Site manager: __________________  Date/time: __________________\n  Signing accepts the figures as the day's site record.\n  It does not issue a contractual notice."
+ },
+ "check": {
+  "count": 7,
+  "flags": [
+   {
+    "code": "headcount_match",
+    "detail": "Sheet 30 people, 240 h; notes 30 people, 240 h.",
+    "severity": "info",
+    "title": "Headcount sheet matches notes"
+   },
+   {
+    "code": "duplicate_note",
+    "detail": "Duplicate of N-D16-02, same author and figures, sent 17 minutes later.",
+    "severity": "info",
+    "title": "N-D16-02-DUP ignored as duplicate"
+   },
+   {
+    "code": "weather_two_readings",
+    "detail": "28 °C at 14:00 (Shaft 4 compound station); 34 °C at 13:00 (Column A1). Not averaged.",
+    "severity": "low",
+    "title": "Two weather readings, different places and times"
+   },
+   {
+    "code": "weather_unlabelled",
+    "detail": "N-D16-03: shown as stated by the foreman, not as a measured reading.",
+    "severity": "info",
+    "title": "Weather reading has no labelled source"
+   },
+   {
+    "code": "delivery_order_unchecked",
+    "detail": "not checked: no purchase-order register in this demo",
+    "severity": "info",
+    "title": "DN-4418: order not checked"
+   },
+   {
+    "code": "not_a_notice",
+    "detail": "A contemporary site record. Not a written hindrance notice (as public VOB/B commentaries describe it) and not a Notice of Claim (as public FIDIC commentaries describe it). Researched summary, not law. Official VOB/B and FIDIC books were not bought or opened.",
+    "severity": "info",
+    "title": "Delay present; this report is not a formal notice"
+   },
+   {
+    "code": "idle_delay_match",
+    "detail": "4 h = 4 h. Totalled separately, not forced equal.",
+    "severity": "info",
+    "title": "Delay hours match idle plant hours"
+   }
+  ]
+ },
+ "draft": "[mock draft: daily_flags] Based on the supplied data only: {\"day_hours\": 240, \"day_people\": 30, \"delay_h\": 4, \"flags\": [{\"code\": \"headcount_match\", \"detail\": \"Sheet 30 people, 240 h; notes 30 people, 240 h.\", \"severity\": \"info\", \"title\": \"Headcount sheet matches notes\"}, {\"code\": \"duplicate_note\", \"detail\": \"Duplicate of N-D16-02, same author and figures, sent 17 minutes later.\", \"severity\": \"info\", \"title\": \"N-D16-02-DUP ignored as duplicate\"}, {\"code\": \"weather_two_readings\", \"detail\": \"28 °C at 14:00 (Shaft 4 compound station); 34 °C at 13:00 (Column A1). Not averaged.\", \"severity\": \"low\", \"title\": \"Two weather readings, different places and times\"}, {\"code\": \"weather_unlabelled\", \"detail\": \"N-D16-03: shown as stated by the foreman, not as a measured reading.\", \"severity\": \"info\", \"title\": \"Weather reading has no labelled source\"}, {\"code\": \"delivery_order_unchecked\", \"detail\": \"not checked: no purchase-order register in this demo\", \"severity\": \"info\", \"title\": \"DN-4418: order not checked\"}, {\"code\": \"not_a_notice\", \"detail\": \"A contemporary site record. Not a written hindrance notice (as public VOB/B commentaries describe it) and not a Notice of Claim (as public FIDIC commentaries describe it). Researched summary, not law. Official VOB/B and FIDIC books were not bought or opened.\", \"severity\": \"info\", \"title\": \"Delay present; this report is not a formal notice\"}, {\"code\": \"idle_delay_match\", \"detail\": \"4 h = 4 h. Totalled separately, not forced equal.\", \"severity\": \"info\", \"title\": \"Delay hours match idle plant hours\"}], \"plant_idle_h\": 4, \"plant_operating_h\": 20, \"report_id\": \"DSR-2027-06-16\"}",
+ "finalise": {
+  "note": "Read-only until a named person reopens it. Signing accepts the figures as the day's site record. It does not issue a contractual notice.",
+  "report_id": "DSR-2027-06-16",
+  "signed_by": "Site manager (demo)",
+  "status": "SIGNED"
+ },
+ "gather": {
+  "extracted": {
+   "_comment": "The Normalise/Study step's proposed field list per note (what the agent proposes and the resolvers ground). Numbers are kept as the raw strings from the note; calc.py folds them. Synthetic.",
+   "notes": [
+    {
+     "author": "Lukas Weber, Polier, Bauhof Nord GmbH",
+     "delays": [],
+     "deliveries": [
+      {
+       "delivery_note": "DN-4418",
+       "item": "reinforcing steel",
+       "qty_raw": "4,2",
+       "supplier": "Stahlwerk Ost",
+       "to": "Bauhof Nord",
+       "unit": "t"
+      }
+     ],
+     "id": "N-D16-01",
+     "instructions": [
+      "Site manager: photograph soffit before concreting"
+     ],
+     "labour": [
+      {
+       "activity": "Rebar soffit, Shaft 4",
+       "hours_each": "8",
+       "people": "8",
+       "trade": "Steel fixers"
+      },
+      {
+       "activity": "Rebar soffit, Shaft 4",
+       "hours_each": "8",
+       "people": "2",
+       "trade": "Carpenters"
+      }
+     ],
+     "party": "Bauhof Nord GmbH",
+     "photos": [
+      {
+       "caption": "soffit before pour",
+       "id": "PHOTO-1601"
+      }
+     ],
+     "plant": [
+      {
+       "idle_h": "0",
+       "idle_reason": "",
+       "operating_h": "8",
+       "plant": "Mobile crane"
+      }
+     ],
+     "safety": "Toolbox 06:30, no injuries",
+     "sent": "2027-06-16 16:40",
+     "text": "16. Juni 2027, Schacht 4. Wetter laut Baustellenstation, abgelesen 14:00\ndurch Polier Weber: bewölkt, 28 °C. Bewehrung Sohle, 12,4 m².\n8 Eisenflechter je 8 Stunden, 2 Tischler je 8 Stunden.\nAutokran 8 Betriebsstunden, 0 Stillstand.\nLieferung DN-4418: 4,2 t Betonstahl von Stahlwerk Ost.\nToolbox um 06:30, keine Verletzungen.\nAnweisung Bauleiter: Sohle vor dem Betonieren fotografieren\n(Foto PHOTO-1601).",
+     "weather": {
+      "labelled": true,
+      "place": "Shaft 4 compound station",
+      "sky": "cloudy",
+      "source": "labelled logger, logged by A. Keller; also stated in N-D16-01 by Polier Weber",
+      "temp_raw": "28",
+      "time": "14:00",
+      "unit": "°C"
+     },
+     "work": [
+      {
+       "activity": "Rebar soffit, Shaft 4",
+       "qty_raw": "12,4",
+       "unit": "m²"
+      }
+     ],
+     "zone": "Shaft 4"
+    },
+    {
+     "author": "Samir Haddad, Foreman, Al-Nahr Civil LLC",
+     "delays": [
+      {
+       "hours_raw": "2",
+       "place": "Drive 4",
+       "plant": "MTBM",
+       "reason": "waiting on segment delivery"
+      }
+     ],
+     "deliveries": [],
+     "id": "N-D16-02",
+     "instructions": [],
+     "labour": [
+      {
+       "activity": "Pipe jacking, Drive 4",
+       "hours_each": "8",
+       "people": "6",
+       "trade": "Miners"
+      },
+      {
+       "activity": "Pipe jacking, Drive 4",
+       "hours_each": "8",
+       "people": "2",
+       "trade": "Fitters"
+      }
+     ],
+     "party": "Al-Nahr Civil LLC",
+     "photos": [
+      {
+       "caption": "pipe face",
+       "id": "PHOTO-1602"
+      }
+     ],
+     "plant": [
+      {
+       "idle_h": "2",
+       "idle_reason": "waiting on segments",
+       "operating_h": "6",
+       "plant": "MTBM"
+      }
+     ],
+     "safety": "Toolbox talk held, no injuries",
+     "sent": "2027-06-16 17:05",
+     "text": "Drive 4, 16 June 2027. Jacked 10.4 m of 1800 mm pipe.\n6 miners 8 hours each, 2 fitters 8 hours each.\nMTBM operating 6 hours, idle 2 hours waiting on segment delivery.\nToolbox talk held, no injuries. Photo PHOTO-1602 of the pipe face.",
+     "weather": null,
+     "work": [
+      {
+       "activity": "Pipe jacking, Drive 4",
+       "qty_raw": "10.4",
+       "unit": "m"
+      }
+     ],
+     "zone": "Drive 4"
+    },
+    {
+     "author": "Samir Haddad, Foreman, Al-Nahr Civil LLC",
+     "delays": [
+      {
+       "hours_raw": "2",
+       "place": "Drive 4",
+       "plant": "MTBM",
+       "reason": "waiting on segment delivery"
+      }
+     ],
+     "deliveries": [],
+     "id": "N-D16-02-DUP",
+     "instructions": [],
+     "labour": [
+      {
+       "activity": "Pipe jacking, Drive 4",
+       "hours_each": "8",
+       "people": "6",
+       "trade": "Miners"
+      },
+      {
+       "activity": "Pipe jacking, Drive 4",
+       "hours_each": "8",
+       "people": "2",
+       "trade": "Fitters"
+      }
+     ],
+     "party": "Al-Nahr Civil LLC",
+     "photos": [
+      {
+       "caption": "pipe face",
+       "id": "PHOTO-1602"
+      }
+     ],
+     "plant": [
+      {
+       "idle_h": "2",
+       "idle_reason": "waiting on segments",
+       "operating_h": "6",
+       "plant": "MTBM"
+      }
+     ],
+     "safety": "Toolbox talk held, no injuries",
+     "sent": "2027-06-16 17:22",
+     "text": "Drive 4, 16 June 2027. Jacked 10.4 m of 1800 mm pipe.\n6 miners 8 hours each, 2 fitters 8 hours each.\nMTBM operating 6 hours, idle 2 hours waiting on segment delivery.\nToolbox talk held, no injuries. Photo PHOTO-1602 of the pipe face.",
+     "weather": null,
+     "work": [
+      {
+       "activity": "Pipe jacking, Drive 4",
+       "qty_raw": "10.4",
+       "unit": "m"
+      }
+     ],
+     "zone": "Drive 4"
+    },
+    {
+     "author": "Yusuf Mansour, Foreman, Al-Nahr Civil LLC",
+     "delays": [
+      {
+       "hours_raw": "٢",
+       "place": "Column A1",
+       "plant": "Concrete pump",
+       "reason": "late concrete mixer"
+      }
+     ],
+     "deliveries": [],
+     "id": "N-D16-03",
+     "instructions": [],
+     "labour": [
+      {
+       "activity": "Concrete, Column A1",
+       "hours_each": "٨",
+       "people": "١٢",
+       "trade": "Carpenters"
+      }
+     ],
+     "party": "Al-Nahr Civil LLC",
+     "photos": [],
+     "plant": [
+      {
+       "idle_h": "٢",
+       "idle_reason": "late mixer",
+       "operating_h": "٦",
+       "plant": "Concrete pump"
+      }
+     ],
+     "safety": "Safety talk held, no injuries",
+     "sent": "2027-06-16 17:31",
+     "text": "السلام عليكم. ١٦ يونيو ٢٠٢٧، العمود أ1.\n١٢ نجار، كل واحد ٨ ساعات.\nصبينا ١٤٫٥ م٣ خرسانة.\nالمضخة اشتغلت ٦ ساعات وتوقفت ٢ ساعة بسبب تأخر الخلاطة.\nالجو: مشمس، ٣٤ درجة، قاله مراقب الموقع الساعة ١٣:٠٠.\nتم عقد حديث السلامة. لا إصابات.",
+     "weather": {
+      "labelled": false,
+      "place": "Column A1",
+      "sky": "sunny",
+      "source": "site supervisor, as stated in N-D16-03",
+      "temp_raw": "٣٤",
+      "time": "١٣:٠٠",
+      "unit": "°C"
+     },
+     "work": [
+      {
+       "activity": "Concrete, Column A1",
+       "qty_raw": "١٤٫٥",
+       "unit": "m³"
+      }
+     ],
+     "zone": "Column A1"
+    }
+   ],
+   "project": "Kronenbach Culvert",
+   "work_date": "2027-06-16"
+  },
+  "headcount_csv": "date,party,trade,headcount,hours_each\n2027-06-16,Bauhof Nord GmbH,Steel fixers,8,8\n2027-06-16,Bauhof Nord GmbH,Carpenters,2,8\n2027-06-16,Al-Nahr Civil LLC,Miners,6,8\n2027-06-16,Al-Nahr Civil LLC,Fitters,2,8\n2027-06-16,Al-Nahr Civil LLC,Carpenters,12,8\n",
+  "headcount_rows": 5,
+  "notes": [
+   {
+    "author": "Lukas Weber, Polier, Bauhof Nord GmbH",
+    "id": "N-D16-01",
+    "sent": "2027-06-16 16:40"
+   },
+   {
+    "author": "Samir Haddad, Foreman, Al-Nahr Civil LLC",
+    "id": "N-D16-02",
+    "sent": "2027-06-16 17:05"
+   },
+   {
+    "author": "Samir Haddad, Foreman, Al-Nahr Civil LLC",
+    "id": "N-D16-02-DUP",
+    "sent": "2027-06-16 17:22"
+   },
+   {
+    "author": "Yusuf Mansour, Foreman, Al-Nahr Civil LLC",
+    "id": "N-D16-03",
+    "sent": "2027-06-16 17:31"
+   }
+  ],
+  "project": "Kronenbach Culvert",
+  "work_date": "2027-06-16"
+ },
+ "normalise": {
+  "duplicates": [
+   {
+    "author": "Samir Haddad, Foreman, Al-Nahr Civil LLC",
+    "duplicate_of": "N-D16-02",
+    "id": "N-D16-02-DUP",
+    "minutes_later": 17
+   }
+  ],
+  "kept": [
+   "N-D16-01",
+   "N-D16-02",
+   "N-D16-03"
+  ]
+ },
+ "signoff": {
+  "answer": "sign",
+  "note": "",
+  "outcome": "continue",
+  "payload": null
+ },
+ "study": "[mock draft: daily_study] Based on the supplied data only: {\"duplicates\": [{\"author\": \"Samir Haddad, Foreman, Al-Nahr Civil LLC\", \"duplicate_of\": \"N-D16-02\", \"id\": \"N-D16-02-DUP\", \"minutes_later\": 17}], \"notes\": [{\"author\": \"Lukas Weber, Polier, Bauhof Nord GmbH\", \"id\": \"N-D16-01\", \"sent\": \"2027-06-16 16:40\"}, {\"author\": \"Samir Haddad, Foreman, Al-Nahr Civil LLC\", \"id\": \"N-D16-02\", \"sent\": \"2027-06-16 17:05\"}, {\"author\": \"Samir Haddad, Foreman, Al-Nahr Civil LLC\", \"id\": \"N-D16-02-DUP\", \"sent\": \"2027-06-16 17:22\"}, {\"author\": \"Yusuf Mansour, Foreman, Al-Nahr Civil LLC\", \"id\": \"N-D16-03\", \"sent\": \"2027-06-16 17:31\"}]}"
+}
+findings:
+  [info] N-D16-02-DUP ignored as duplicate: Duplicate of N-D16-02, same author and figures, sent 17 minutes later.
+  [info] Headcount sheet matches notes: Sheet 30 people, 240 h; notes 30 people, 240 h.
+  [low] Two weather readings, different places and times: 28 °C at 14:00 (Shaft 4 compound station); 34 °C at 13:00 (Column A1). Not averaged.
+  [info] Weather reading has no labelled source: N-D16-03: shown as stated by the foreman, not as a measured reading.
+  [info] DN-4418: order not checked: not checked: no purchase-order register in this demo
+  [info] Delay present; this report is not a formal notice: A contemporary site record. Not a written hindrance notice (as public VOB/B commentaries describe it) and not a Notice of Claim (as public FIDIC commentaries describe it). Researched summary, not law. Official VOB/B and FIDIC books were not bought or opened.
+  [info] Delay hours match idle plant hours: 4 h = 4 h. Totalled separately, not forced equal.
+cost log total: USD 0.00
+DEMO OK

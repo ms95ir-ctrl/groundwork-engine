@@ -1,0 +1,6 @@
+date,signed,rebar_m2,jacking_m,concrete_m3,people,labour_h,plant_op_h,plant_idle_h,delay_h,delay_notes
+2027-06-14,yes,11.0,9.6,15.0,28,224,23,1,1,"mobile crane idle 1 h waiting on rebar (Bauhof Nord)"
+2027-06-15,yes,12.2,10.0,16.0,29,232,24,0,0,""
+2027-06-16,yes,12.4,10.4,14.5,30,240,20,4,4,"MTBM idle 2 h waiting on segments; pump idle 2 h late mixer (Al-Nahr)"
+2027-06-17,yes,13.0,8.2,18.0,30,240,21,3,3,"MTBM idle 3 h in wind (Al-Nahr)"
+2027-06-18,yes,11.8,11.0,16.5,31,248,22,2,2,"pump idle 2 h late mixer (Al-Nahr)"

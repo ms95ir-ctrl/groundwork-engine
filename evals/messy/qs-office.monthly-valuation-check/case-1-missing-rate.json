@@ -1,0 +1,58 @@
+{
+  "bundle": {
+    "project": {
+      "project": "SYN-Mistle Wharf Culvert (synthetic)",
+      "employer": "Brindle Haven Conservancy (fictional)",
+      "contractor": "Quince & Sett Civils Ltd (fictional)",
+      "application_no": 5,
+      "valuation_date": "2026-08-31",
+      "previous_certificate_no": 4,
+      "currency": "EUR, exclusive of VAT/USt",
+      "retention_rate": "0.05"
+    },
+    "works": [
+      {
+        "item": "MW-7.4.12",
+        "description": "In-situ concrete C30/37 in culvert invert",
+        "unit": "m3",
+        "rate_eur": "",
+        "bill_qty": "520",
+        "prev_certified_qty": "180",
+        "claimed_qty": "416.5",
+        "measured_qty": "402.0"
+      },
+      {
+        "item": "MW-7.4.18",
+        "description": "Formwork to culvert invert",
+        "unit": "m2",
+        "rate_eur": "42.00",
+        "bill_qty": "860",
+        "prev_certified_qty": "300",
+        "claimed_qty": "640",
+        "measured_qty": "640"
+      }
+    ],
+    "variations": [
+      {
+        "vo_id": "VO-MW-09",
+        "description": "Temporary cofferdam extension at the inlet",
+        "unit": "item",
+        "agreed_rate_or_lump_eur": "8750.00",
+        "prev_certified_qty": "0",
+        "claimed_qty": "1",
+        "measured_or_agreed_qty": "1"
+      }
+    ],
+    "materials": [
+      {
+        "mos_id": "MOS-MW-2",
+        "description": "Unfixed culvert joint seals",
+        "unit": "nr",
+        "rate_eur": "95.00",
+        "prev_certified_qty": "4",
+        "claimed_qty": "12",
+        "inspected_qty": "10"
+      }
+    ]
+  }
+}

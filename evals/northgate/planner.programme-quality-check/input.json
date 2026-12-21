@@ -1,0 +1,7 @@
+{
+  "tool_id": "planner.programme-quality-check",
+  "name": "northgate-stormwater-upgrade.csv",
+  "key_date": "2026-07-06",
+  "csv_file": "programme.csv",
+  "note": "Pass the contents of programme.csv as csv_text (or path), and key_date 2026-07-06. Do not omit key_date: the CSV reader defaults to 2026-05-29, which is the old pumping-station demo date, not this project's contractual finish. plan_start for a CSV is 2026-03-02, which matches facts.yaml."
+}

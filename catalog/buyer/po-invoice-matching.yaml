@@ -1,0 +1,46 @@
+id: buyer.po-invoice-matching
+name: Purchase order and invoice matching (three-way match)
+department: buyer
+star: false
+signoff_by: Accounts payable (with the project buyer if a flag is raised)
+status: live   # derived by scripts/derive_status.py; vocabulary there
+spec: specs/buyer/po-invoice-matching.md   # source: PR #60, workflows/procurement/03-po-invoice-matching.md
+summary: Line-by-line, cumulative match of PO, delivery notes and supplier invoices; flags and a recommended payable.
+inputs:
+  - po: purchase order lines (qty, rate), supplier, price tolerance
+  - delivery_notes: dn, date, line, qty
+  - invoices: invoice number, date, line, qty, rate, amount
+outputs:
+  - match report per invoice and PO residual (ordered, received, claimed)
+  - findings (price, quantity, missing-delivery, duplicate-invoice)
+steps:
+  - {id: get-data,  title: Get data,          kind: agent}
+  - {id: normalise, title: Normalise,         kind: agent}
+  - {id: study,     title: Study,             kind: agent}
+  - {id: calculate, title: Calculate in code, kind: code}
+  - {id: check,     title: Check,             kind: agent}
+  - {id: output,    title: Produce output,    kind: code}
+  - {id: display,   title: Display,           kind: code}
+  - {id: signoff,   title: "Accounts approve, hold or part-pay", kind: human}
+signoff:
+  by: Accounts payable
+  shows: PO line, received quantity, invoice quantity and rate, variances, flags, matched amount at PO rates, recommended payable
+  options: [approve, hold, part-pay, release-price-difference, reject-duplicate, wait-for-delivery-note]
+findings_rules:
+  - {severity: high,   when: duplicate-invoice (same supplier and invoice number)}
+  - {severity: high,   when: invoice quantity above goods received (quantity, missing-delivery)}
+  - {severity: medium, when: unit price differs from PO by more than EUR 0.01}
+  - {severity: medium, when: cumulative claimed quantity exceeds the ordered quantity}
+  - {severity: low,    when: an invoice amount does not foot to qty x rate, or a line is not on the PO}
+  - {severity: info,   when: an invoice held for a price flag still occupies its claimed quantity, so a second invoice cannot be paid for the same goods}
+not_doing: [releasing payment, posting to accounts, late-payment interest, subcontractor pay applications, creating or amending POs, GAEB invoice files]
+assumptions:
+  - "ASSUMPTION: unit price tolerance is EUR 0.01, no percentage tolerance (spec open question 2)."
+  - "ASSUMPTION: a price flag holds the whole invoice at recommended 0.00, matched amount still shown (spec open question 1)."
+  - "ASSUMPTION: input is typed or structured quantities; delivery-ticket photos are out (spec open question 4)."
+  - "ASSUMPTION: invoice amounts are computed as qty x rate; a stated amount that disagrees is reported as an issue."
+  - "ASSUMPTION: a duplicate document is flagged only duplicate-invoice and its lines are not matched."
+  - "ASSUMPTION: where several action texts could apply to one invoice, duplicate comes first, then price, then missing-delivery, then quantity."
+  - "ASSUMPTION: PO residual notes: over-claimed names the first invoice that pushed the claim past the ordered quantity; price-held and missing-delivery notes are per line."
+  - "Researched summary, not law: Directive 2011/7/EU and VOB/B section 16 are cited in the spec for context only; no paid standard (Beuth/DIN VOB/B) was bought; no interest or due dates are computed."
+  - "ASSUMPTION: the spec's Check step (a held invoice still occupies its claimed quantity) is computed in code (calc.match held_claims) and shown as an info finding per held line with the room left; it changes no payable figure. Only price-held invoices count; a duplicate never claims quantity."

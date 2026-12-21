@@ -1,0 +1,119 @@
+{
+ "project": "Nordtor Stormwater Upgrade",
+ "package": "NO-SEWER-A",
+ "outgoing": "Jonas Reiter",
+ "incoming": "Holger Brandt",
+ "contract_form": "VOB/B unit-price contract (Einheitspreisvertrag)",
+ "as_of": "2026-11-30",
+ "registers": {
+  "RFI": [
+   {
+    "id": "NO-RFI-0088",
+    "title": "Setting-out detail at Route A DN 1000, ch 0-650, trench and pipe",
+    "status": "open",
+    "issued": "2026-10-26",
+    "due": "2026-11-09",
+    "closed_on": null,
+    "owner": "Engineer",
+    "package": "NO-SEWER-A"
+   },
+   {
+    "id": "NO-RFI-0071",
+    "title": "Embedded items at Route A DN 1000, ch 0-650, trench and pipe",
+    "status": "closed",
+    "issued": "2026-09-14",
+    "due": "2026-09-28",
+    "closed_on": "2026-09-25",
+    "owner": "Engineer",
+    "package": "NO-SEWER-A"
+   }
+  ],
+  "NCR": [
+   {
+    "id": "NO-NCR-0009",
+    "title": "Cover to reinforcement below specification at Route A DN 1000, ch 0-650, trench and pipe",
+    "status": "closed",
+    "issued": "2026-10-12",
+    "due": "2026-10-30",
+    "closed_on": null,
+    "owner": "Contractor",
+    "package": "NO-SEWER-A"
+   },
+   {
+    "id": "NO-NCR-0011",
+    "title": "Damaged edge protection at Route A DN 1000, ch 0-650, trench and pipe",
+    "status": "open",
+    "issued": "2026-11-10",
+    "due": "2026-11-20",
+    "closed_on": null,
+    "owner": "Contractor",
+    "package": "NO-SEWER-A"
+   }
+  ],
+  "Submittal": [
+   {
+    "id": "NO-SUB-0130",
+    "title": "Method statement for Route A DN 1000, ch 0-650, trench and pipe, revision 2",
+    "status": "pending review",
+    "issued": "2026-11-23",
+    "due": "2026-12-07",
+    "closed_on": null,
+    "owner": "Engineer review",
+    "package": "NO-SEWER-A"
+   }
+  ],
+  "Variation proposal": [
+   {
+    "id": "NO-VOP-V03",
+    "title": "Relocate telecom duct not shown on the drawings",
+    "status": "pending",
+    "issued": "2026-04-20",
+    "due": null,
+    "closed_on": null,
+    "owner": "Engineer",
+    "package": "NO-SEWER-A"
+   }
+  ]
+ },
+ "documents": [
+  {
+   "id": "NO-RFI-0088",
+   "text": "Setting-out detail at Route A DN 1000, ch 0-650, trench and pipe. Status open, issued 2026-10-26, due 2026-11-09."
+  },
+  {
+   "id": "NO-RFI-0071",
+   "text": "Embedded items at Route A DN 1000, ch 0-650, trench and pipe. Status closed, issued 2026-09-14, due 2026-09-28, closed 2026-09-25."
+  },
+  {
+   "id": "NO-NCR-0009",
+   "text": "Cover to reinforcement below specification at Route A DN 1000, ch 0-650, trench and pipe. Status closed, issued 2026-10-12, due 2026-10-30."
+  },
+  {
+   "id": "NO-NCR-0011",
+   "text": "Damaged edge protection at Route A DN 1000, ch 0-650, trench and pipe. Status open, issued 2026-11-10, due 2026-11-20."
+  },
+  {
+   "id": "NO-SUB-0130",
+   "text": "Method statement for Route A DN 1000, ch 0-650, trench and pipe, revision 2. Status pending review, issued 2026-11-23, due 2026-12-07."
+  },
+  {
+   "id": "NO-VOP-V03",
+   "text": "Relocate telecom duct not shown on the drawings. Status pending, issued 2026-04-20."
+  }
+ ],
+ "quotes": {
+  "NO-RFI-0088": "Setting-out detail at Route A DN 1000, ch 0-650, trench and pipe. Status open, issued 2026-10-26, due 2026-11-09.",
+  "NO-RFI-0071": "Embedded items at Route A DN 1000, ch 0-650, trench and pipe. Status closed, issued 2026-09-14, due 2026-09-28, closed 2026-09-25.",
+  "NO-NCR-0009": "Cover to reinforcement below specification at Route A DN 1000, ch 0-650, trench and pipe. Status closed, issued 2026-10-12, due 2026-10-30.",
+  "NO-NCR-0011": "Damaged edge protection at Route A DN 1000, ch 0-650, trench and pipe. Status open, issued 2026-11-10, due 2026-11-20.",
+  "NO-SUB-0130": "Method statement for Route A DN 1000, ch 0-650, trench and pipe, revision 2. Status pending review, issued 2026-11-23, due 2026-12-07.",
+  "NO-VOP-V03": "Relocate telecom duct not shown on the drawings. Status pending, issued 2026-04-20."
+ },
+ "expected_deliverables": [
+  {
+   "item": "As-built survey of Route A DN 1000, ch 0-650, trench and pipe",
+   "source": "NO-SEWER-A start-up note",
+   "found_doc_id": null
+  }
+ ]
+}

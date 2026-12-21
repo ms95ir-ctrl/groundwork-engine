@@ -1,0 +1,168 @@
+{
+ "package": "dry lining package",
+ "currency": "EUR",
+ "scope": [
+  {
+   "item": "PW-01",
+   "description": "Metal stud dry lining",
+   "qty": "1200",
+   "unit": "m2",
+   "short": "dry lining"
+  },
+  {
+   "item": "PW-02",
+   "description": "Mobilisation and welfare share",
+   "qty": "1",
+   "unit": "ls",
+   "short": "mobilisation"
+  },
+  {
+   "item": "PW-03",
+   "description": "Fire stopping at penetrations",
+   "qty": "1",
+   "unit": "ls",
+   "short": "fire stopping"
+  },
+  {
+   "item": "PW-04",
+   "description": "Specified testing and certificates",
+   "qty": "1",
+   "unit": "ls",
+   "short": "testing"
+  },
+  {
+   "item": "PW-05",
+   "description": "Scaffold and access",
+   "qty": "1",
+   "unit": "ls",
+   "short": "scaffold"
+  }
+ ],
+ "allowances": {
+  "PW-03": "9000.00",
+  "PW-04": "2500.00",
+  "PW-05": "4000.00"
+ },
+ "quotes": [
+  {
+   "quoter": "NordFit",
+   "item": "PW-01",
+   "status": "included",
+   "qty": "1100",
+   "rate": "48.00",
+   "amount": "52800.00"
+  },
+  {
+   "quoter": "NordFit",
+   "item": "PW-02",
+   "status": "included",
+   "qty": "1",
+   "rate": "4500.00",
+   "amount": "4500.00"
+  },
+  {
+   "quoter": "NordFit",
+   "item": "PW-03",
+   "status": "excluded",
+   "qty": null,
+   "rate": null,
+   "amount": "0.00"
+  },
+  {
+   "quoter": "NordFit",
+   "item": "PW-04",
+   "status": "silent",
+   "qty": null,
+   "rate": null,
+   "amount": "0.00"
+  },
+  {
+   "quoter": "NordFit",
+   "item": "PW-05",
+   "status": "included",
+   "qty": "1",
+   "rate": "3200.00",
+   "amount": "3200.00"
+  },
+  {
+   "quoter": "WallCraft",
+   "item": "PW-01",
+   "status": "included",
+   "qty": "1200",
+   "rate": "46.00",
+   "amount": "55200.00"
+  },
+  {
+   "quoter": "WallCraft",
+   "item": "PW-02",
+   "status": "included",
+   "qty": "1",
+   "rate": "5000.00",
+   "amount": "5000.00"
+  },
+  {
+   "quoter": "WallCraft",
+   "item": "PW-03",
+   "status": "included",
+   "qty": "1",
+   "rate": "8400.00",
+   "amount": "8400.00"
+  },
+  {
+   "quoter": "WallCraft",
+   "item": "PW-04",
+   "status": "included",
+   "qty": "1",
+   "rate": "2100.00",
+   "amount": "2100.00"
+  },
+  {
+   "quoter": "WallCraft",
+   "item": "PW-05",
+   "status": "excluded",
+   "qty": null,
+   "rate": null,
+   "amount": "0.00"
+  },
+  {
+   "quoter": "PutzPartner",
+   "item": "PW-01",
+   "status": "included",
+   "qty": "1200",
+   "rate": "52.00",
+   "amount": "62400.00"
+  },
+  {
+   "quoter": "PutzPartner",
+   "item": "PW-02",
+   "status": "included",
+   "qty": "1",
+   "rate": "4200.00",
+   "amount": "4200.00"
+  },
+  {
+   "quoter": "PutzPartner",
+   "item": "PW-03",
+   "status": "included",
+   "qty": "1",
+   "rate": "7800.00",
+   "amount": "7800.00"
+  },
+  {
+   "quoter": "PutzPartner",
+   "item": "PW-04",
+   "status": "included",
+   "qty": "1",
+   "rate": "2400.00",
+   "amount": "2400.00"
+  },
+  {
+   "quoter": "PutzPartner",
+   "item": "PW-05",
+   "status": "included",
+   "qty": "1",
+   "rate": "3600.00",
+   "amount": "3600.00"
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+  "project": "Helmsford Riverside Cycle Bridge (fictional)",
+  "package": "TW-P2",
+  "outgoing": "Tom Reeve",
+  "incoming": "Ana Soler",
+  "as_of": "2026-06-15",
+  "registers": {
+    "RFI": [
+      {
+        "id": "RCB-RFI-0088",
+        "title": "East berm haul-road width at Pier 2",
+        "status": "open",
+        "issued": "2026-05-01",
+        "due": "2026-05-15",
+        "closed_on": "2026-05-20",
+        "owner": "Engineer",
+        "package": "TW-P2"
+      },
+      {
+        "id": "RCB-RFI-0090",
+        "title": "MEWP exclusion-zone radius at the east berm",
+        "status": "open",
+        "issued": "2026-05-20",
+        "due": "2026-06-01",
+        "closed_on": null,
+        "owner": "Engineer",
+        "package": "TW-P2"
+      }
+    ]
+  },
+  "documents": [
+    {
+      "id": "RCB-RFI-0088",
+      "text": "Please confirm the haul-road width on the east berm at Pier 2. Response required by 2026-05-15. Answered 2026-05-20; the register status was left open."
+    },
+    {
+      "id": "RCB-RFI-0090",
+      "text": "Please confirm the exclusion-zone radius for the MEWP on the east berm. Response required by 2026-06-01."
+    }
+  ],
+  "quotes": {
+    "RCB-RFI-0088": "Please confirm the haul-road width on the east berm at Pier 2. Response required by 2026-05-15. Answered 2026-05-20; the register status was left open.",
+    "RCB-RFI-0090": "Please confirm the exclusion-zone radius for the MEWP on the east berm. Response required by 2026-06-01."
+  },
+  "expected_deliverables": []
+}

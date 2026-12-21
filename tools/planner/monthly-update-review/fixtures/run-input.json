@@ -1,0 +1,3 @@
+{"project": "Northgate Pumping Station (fictional)", "plan_start": "2026-03-02", "key_date": "2026-05-29",
+ "key_milestone": "MS12", "rev03_data_date": "2026-04-03", "rev04_data_date": "2026-05-01",
+ "float_threshold": 0, "logic_mode": "ask", "example_dates": true, "timezone": "Europe/Berlin"}

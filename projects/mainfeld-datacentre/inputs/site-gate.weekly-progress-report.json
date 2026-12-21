@@ -1,0 +1,38 @@
+{
+ "project": "Mainfeld Data Centre FRA-M1",
+ "plan_csv": "period_start,period_end,activity,zone,planned_qty,unit\n2026-11-23,2026-11-27,Reinforcement to in-situ works,Shell and core,54.2,t\n",
+ "dailies_csv": "date,signed,people,labour_h,plant_op_h,plant_idle_h,delay_h,delay_notes\n2026-11-23,yes,18,144,8,0,0,\"\"\n2026-11-24,yes,18,144,8,0,0,\"\"\n2026-11-25,yes,18,144,8,0,0,\"\"\n2026-11-26,no,18,144,8,0,0,\"\"\n2026-11-27,yes,18,144,6,2,2,\"Crawler crane 300 t idle 2 h rain\"\n",
+ "photos_csv": "date,photo_id,named_in,caption_as_filed\n2026-11-23,PHOTO-112301,DSR-2026-11-23,Precast frame erection\n2026-11-23,PHOTO-112302,DSR-2026-11-23,Reinforcement to in-situ works\n2026-11-24,PHOTO-112401,DSR-2026-11-24,Precast frame erection\n2026-11-24,PHOTO-112402,DSR-2026-11-24,Reinforcement to in-situ works\n2026-11-25,PHOTO-112501,DSR-2026-11-25,Precast frame erection\n2026-11-25,PHOTO-112502,DSR-2026-11-25,Reinforcement to in-situ works\n2026-11-26,PHOTO-112601,DSR-2026-11-26,Precast frame erection\n2026-11-26,PHOTO-112602,DSR-2026-11-26,Reinforcement to in-situ works\n2026-11-27,PHOTO-112701,DSR-2026-11-27,Precast frame erection\n2026-11-27,PHOTO-112702,DSR-2026-11-27,Reinforcement to in-situ works\n",
+ "quantities": [
+  {
+   "date": "2026-11-23",
+   "activity": "Reinforcement to in-situ works",
+   "qty": "10.8",
+   "unit": "kg"
+  },
+  {
+   "date": "2026-11-24",
+   "activity": "Reinforcement to in-situ works",
+   "qty": "10.8",
+   "unit": "t"
+  },
+  {
+   "date": "2026-11-25",
+   "activity": "Reinforcement to in-situ works",
+   "qty": "10.8",
+   "unit": "t"
+  },
+  {
+   "date": "2026-11-26",
+   "activity": "Reinforcement to in-situ works",
+   "qty": "10.8",
+   "unit": "t"
+  },
+  {
+   "date": "2026-11-27",
+   "activity": "Reinforcement to in-situ works",
+   "qty": "8.1",
+   "unit": "t"
+  }
+ ]
+}

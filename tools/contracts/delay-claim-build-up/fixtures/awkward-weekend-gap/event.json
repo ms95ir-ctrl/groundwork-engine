@@ -1,0 +1,10 @@
+{
+  "event_id": "EV-11",
+  "name": "Late access to the Cedar Marsh outfall",
+  "withholds_activity": "C",
+  "window_start": "2026-12-25",
+  "window_finish": "2026-12-30",
+  "unit": "working_day",
+  "site_record_id": "SITE-090",
+  "stated_in": ["C-090 (2026-12-01)", "SITE-090 (2026-12-25)"]
+}

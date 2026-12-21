@@ -1,0 +1,18 @@
+{
+  "bundle": {
+    "project": {
+      "project": "SYN-Pebble Dyke Sluice (synthetic)",
+      "employer": "Wren Fen Conservancy (fictional)",
+      "contractor": "Nettle & Coombe Ltd (fictional)",
+      "application_no": 3,
+      "valuation_date": "2026-07-31",
+      "previous_certificate_no": 2,
+      "currency": "EUR, exclusive of VAT/USt",
+      "retention_rate": "0.05",
+      "note": "Near-empty pack: project header only; no works, variations or materials lines."
+    },
+    "works": [],
+    "variations": [],
+    "materials": []
+  }
+}

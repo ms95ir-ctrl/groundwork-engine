@@ -1,0 +1,65 @@
+id: meeting-room.minutes-action-tracker
+name: Meeting-minutes action tracker
+star: true
+department: meeting-room
+department_display: Meeting room / Project information
+signoff_by: "Chair (demo: Priya Nair, Kite & Rowan)"
+status: live   # derived by scripts/derive_status.py; vocabulary there
+spec: specs/meeting-room/minutes-action-tracker.md
+line: Finds every meeting action, matches the replies, flags what's still open.
+inputs:
+  - minutes: one meeting's minutes text with a document id (demo RCB-MOM-0012, 2026-05-04)
+  - correspondence: later mail, letters and register rows up to the as-of date, each with id, date, text
+  - as_of: YYYY-MM-DD (demo 2026-06-15)
+outputs:
+  - action table (status, dates, days vs due, overdue days, document ids, cited text)
+  - counts line (code), findings, draft next-agenda section, chair decisions
+steps:
+  - {id: read_minutes,       title: "Read minutes, list actions",  kind: agent, note: "proposes actions with owner/due/cited text; skips discussion item 6.4; tag ai"}
+  - {id: match_replies,      title: Match replies to actions,     kind: agent, note: "proposes a candidate document + cited text per action, or none; tag ai"}
+  - {id: check_cited_text,   title: Check cited text,             kind: code,  note: "calculated by code: each cited text must be an exact span of the document it cites (bound to that document, no joined haystack; no minimum-length skip)"}
+  - {id: count_overdue,      title: Count overdue days,           kind: code,  note: "calculated by code: calendar days from due date and reply date as of the as-of date"}
+  - {id: chair_1,            title: Chair decides matched action 1, kind: human, note: "Confirm closure / Reject (stays open). One decision per action with candidate evidence, in the minutes' order (demo: 12.1)"}
+  - {id: chair_2,            title: Chair decides matched action 2, kind: human, note: "Confirm closure / Reject (stays open) (demo: 12.2). chair_3 and chair_4 run only when there are that many candidates"}
+  - {id: recalc_after_chair, title: Recount after chair decisions, kind: code, note: "calculated by code: closed/open/overdue and the count line for the chosen combination"}
+  - {id: draft_agenda,       title: Draft next agenda,            kind: agent, note: "agent drafts the open-actions agenda section; only figures from the code result (checked by test); chair confirms before it is used"}
+  - {id: chair_agenda,       title: Chair confirms agenda,        kind: human, note: "options: Confirm agenda / Edit later; both end the run"}
+signoffs:
+  - who: Chair
+    by: Chair
+    step: chair_1
+    options: [Confirm closure, Reject match (stays open)]
+    sees: "per action: minutes quote, owner, due date, candidate evidence with its date and verified cited text, computed days early/late; options Confirm closure / Reject"
+  - who: Chair
+    by: Chair
+    step: chair_2
+    options: [Confirm closure, Reject match (stays open)]
+    sees: "per action: minutes quote, owner, due date, candidate evidence with its date and verified cited text, computed days early/late; options Confirm closure / Reject"
+  - who: Chair
+    by: Chair
+    step: chair_agenda
+    options: [Confirm agenda, Edit later]
+    sees: "draft open-actions agenda section: each open action with owner, due date, overdue days"
+findings:
+  - {severity: high,   rule: "open action overdue 28 days or more"}
+  - {severity: medium, rule: "open action overdue 1 to 27 days"}
+  - {severity: medium, rule: "a proposed match whose cited text fails the check is dropped"}
+  - {severity: low,    rule: "due date could not be parsed: shown as 'due date not found', no overdue figure"}
+  - {severity: info,   rule: "evidence not found for an action"}
+demo:
+  project: Helmsford Riverside Cycle Bridge (fictional)
+  meeting: RCB-MOM-0012
+  as_of: 2026-06-15
+  headline_path: confirm 12.1, reject 12.2
+  expected:
+    before_chair: {extracted: 4, candidates: 2, early: 1, late: 1, open_not_found: 2, overdue: {"12.3": 21, "12.4": 14}, closed: 0}
+    reject_12_1_overdue: 35
+    reject_12_2_overdue: 28
+assumptions:
+  - "ASSUMPTION: the spec sketch (PR #55) gives overdue 28 for a rejected 12.2 only; the v2 file adds 12.1 rejected -> 35. Both reproduce as asOf minus original due date; no conflict."
+  - "ASSUMPTION: v2 splits spec step 4 into 'Check cited text' and 'Count overdue days'; the sketch's steps 1-3 are merged into read_minutes + match_replies (v2). Sketch step 2 'normalise' is done inside calc.parse_due (ISO dates only; anything else -> due date not found)."
+  - "ASSUMPTION: the agenda is drafted by the agent and confirmed by the chair (v2), not produced in the sketch's 'Produce output' step."
+  - "Human steps are one per action with candidate evidence (chair_1..chair_4, in the minutes' order; the demo has two: 12.1 and 12.2). Steps beyond the number of candidates are skipped."
+  - "ASSUMPTION: 12.4 uses the action's due date from the minutes (2026-06-01), not the NCR target date (2026-05-20); an open register row is not evidence of close-out (v2 trap)."
+  - "ASSUMPTION: sketch open questions (delegated confirmation, German/Arabic minutes, rolling log) are not answered; v1 = one meeting, English, named chair only."
+  - "ASSUMPTION: 'days vs due' = reply date minus due date (negative = early); overdue only when as-of is after due."

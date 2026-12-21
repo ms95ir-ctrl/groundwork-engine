@@ -1,0 +1,1108 @@
+planner.monthly-update-review demo (mode=mock, offline, no key)
+run RUN_ID: done
+Answers supplied for human steps: {'signoff': 'Sign off', 'pm_ack': 'Acknowledge'}
+  step get_data   [agent] done
+  step normalise  [code ] done
+  step study      [agent] done
+  step logic_choice [human] skipped
+  step calculate  [code ] done
+  step check      [code ] done
+  step narrative  [agent] done
+  step produce    [code ] done
+  step signoff    [human] done
+  step pm_ack     [human] done
+
+SIGN-OFF 1 ASKED: Planner: sign off, send back or annotate the narrative? Signing off accepts the comparison as the update record. It is not an award of time and not a contractual or legal determination. options=['Sign off', 'Send back', 'Annotate']
+  shows.forecast_finish: {
+     "baseline": "2026-05-22",
+     "last_month": "2026-06-01",
+     "this_month": "2026-06-08"
+    }
+  shows.slip: {
+     "vs_baseline_cal": 17,
+     "vs_baseline_wd": 11,
+     "vs_last_month": {
+      "cal": 7,
+      "wd": 5
+     }
+    }
+  shows.margin_to_key_date_cal: -10
+  shows.key_date: 2026-05-29
+  shows.driving_path_with_slip: [
+     {
+      "earlier_ef": "2026-05-05",
+      "id": "A005",
+      "name": "Inlet chamber walls",
+      "remaining_wd_now": 7,
+      "slip_cal": 7,
+      "this_ef": "2026-05-12"
+     },
+     {
+      "earlier_ef": "2026-05-13",
+      "id": "A007",
+      "name": "Install inlet MEICA",
+      "slip_cal": 7,
+      "this_ef": "2026-05-20"
+     },
+     {
+      "earlier_ef": "2026-05-25",
+      "id": "A010",
+      "name": "Electrical and ICA",
+      "slip_cal": 7,
+      "this_ef": "2026-06-01"
+     },
+     {
+      "earlier_ef": "2026-06-01",
+      "id": "A011",
+      "name": "Testing and commissioning",
+      "slip_cal": 7,
+      "this_ef": "2026-06-08"
+     },
+     {
+      "earlier_ef": "2026-06-01",
+      "id": "MS12",
+      "name": "Sectional completion",
+      "slip_cal": 7,
+      "this_ef": "2026-06-08"
+     }
+    ]
+  shows.wbs_rollup: [
+     {
+      "activities": 6,
+      "largest_on": "A005",
+      "largest_slip_cal": 7,
+      "slipped": 5,
+      "wbs": "1.2 Civils"
+     },
+     {
+      "activities": 4,
+      "largest_on": "A007",
+      "largest_slip_cal": 7,
+      "slipped": 4,
+      "wbs": "1.3 MEICA"
+     }
+    ]
+  shows.review_rules: [
+     {
+      "id": "finish_movement",
+      "ids": [
+       "MS12"
+      ],
+      "limit": 5,
+      "rule": "monthly.finish_movement",
+      "severity": "high",
+      "status": "fail",
+      "text": "The forecast finish of MS12 moved 5 working days (7 calendar days) since last month, from 2026-06-01 to 2026-06-08; flagged at 5 working days or more.",
+      "title": "Forecast finish movement",
+      "unit": "wd",
+      "value": 5
+     },
+     {
+      "id": "duration_grew",
+      "ids": [
+       "A003",
+       "A004",
+       "A005"
+      ],
+      "limit": 1,
+      "rule": "monthly.duration_grew",
+      "severity": "medium",
+      "status": "fail",
+      "text": "3 activities grew by more than 1 working day against the planned duration (worked days to the data date plus remaining for in-progress work, actual days for work completed since last month): A003 10 to 17 wd (+7); A004 6 to 8 wd (+2); A005 12 to 14 wd (+2).",
+      "title": "Duration grew",
+      "unit": "",
+      "value": 3
+     },
+     {
+      "id": "not_started_late",
+      "ids": [
+       "A007",
+       "A008",
+       "A009"
+      ],
+      "limit": 0,
+      "rule": "monthly.not_started_late",
+      "severity": "medium",
+      "status": "fail",
+      "text": "3 activities should have started by the data date 2026-05-01 on the baseline but have no actual start: A007 (baseline start 2026-04-28); A008 (baseline start 2026-04-22); A009 (baseline start 2026-04-28).",
+      "title": "Missing actual start",
+      "unit": "",
+      "value": 3
+     },
+     {
+      "id": "missed_tasks",
+      "ids": [
+       "A005",
+       "A008"
+      ],
+      "limit": 5,
+      "rule": "monthly.missed_tasks",
+      "severity": "medium",
+      "status": "fail",
+      "text": "2 of 8 activities due to finish by the data date on the baseline are not complete (25%); limit 5%. A005 (baseline finish 2026-04-27); A008 (baseline finish 2026-04-27).",
+      "title": "Missed tasks",
+      "unit": "%",
+      "value": 25.0
+     }
+    ]
+  shows.review_rules_note: Findings rules F: review conventions computed in code from the three files; thresholds are inputs with defaults. Missed tasks follow the usual schedule-review idea (baseline finish before the data date, not complete), a researched summary of public secondary sources (Deltek Acumen help, SOMA and Humphreys guides); the paid DCMA manual was not bought. None of these limits is a contract rule.
+  shows.spi_t: {
+     "label": "SPI(t) and SV(t) are time-performance measures against the baseline. They are not a CPM finish forecast and not a finish date.",
+     "sv_t_wd": -9.5,
+     "value": 0.79
+    }
+  shows.draft_narrative: At the data date 2026-05-01 the recalculated forecast for Sectional completion (MS12) is 2026-06-08. That is 7 calendar days / 5 working days later than last month's forecast of 2026-06-01, and 17 calendar days / 11 working days later than the baseline finish of 2026-05-22. The margin to the key date 2026-05-29 is -10 calendar days (late). The driving path is A005 → A007 → A010 → A011 → MS12. The largest slip on that path versus last month is A005 Inlet chamber walls, 7 calendar days (early finish moves from 2026-05-05 to 2026-05-12; remaining duration 7 working days). Most of the new slip sits in WBS 1.2 Civils. Duration-weighted SPI(t) at this data date is 0.79 and SV(t) is -9.5 working days; those figures measure earned time against the baseline, not the CPM finish. This comparison is not a determination of entitlement.
+  shows.pack: Monthly update review. Calculator `monthly-update-lab-0.1`.
+    These dates are Groundwork's working-day recalculation (Monday to Friday, no holidays), not a P6 F9 reprint; the calculation is not verified against P6. Not an award of time and not a contractual or legal determination.
+    Example dates: all dates in this output are synthetic example dates from the fictional Northgate Pumping Station demo (March to June 2026), not real events.
+    
+    Finish movement (key milestone MS12, key date 2026-05-29):
+    
+    | File | Data date | Forecast finish | Slip v baseline (cal d) | Slip v baseline (wd) | Margin to key date (cal d) |
+    | --- | --- | --- | ---: | ---: | ---: |
+    | Rev 02 (baseline logic) | 2026-03-02 | 2026-05-22 | 0 | 0 | 7 |
+    | Rev 03 (last month) | 2026-04-03 | 2026-06-01 | 10 | 6 | -3 |
+    | Rev 04 (this month) | 2026-05-01 | 2026-06-08 | 17 | 11 | -10 |
+    
+    Rev 04 versus rev 03: +7 calendar days, +5 working days. Newly critical: none. Dropped off the critical set while incomplete: none.
+    
+    | ID | Name | Status now | Earlier EF | This EF | Slip (cal d) | Slip (wd) | Earlier TF | This TF | Crit then | Crit now |
+    | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
+    | A001 | Site establishment | cp | 2026-03-06 | 2026-03-06 | 0 | 0 | 0 | 0 |  |  |
+    | A002 | Excavate wet well | cp | 2026-03-18 | 2026-03-18 | 0 | 0 | 0 | 0 |  |  |
+    | A003 | Drive piles | cp | 2026-04-09 | 2026-04-10 | 1 | 1 | -1 | 0 | Y |  |
+    | A004 | Cast pile caps | cp | 2026-04-17 | 2026-04-22 | 5 | 3 | -1 | 0 | Y |  |
+    | A005 | Inlet chamber walls | ip | 2026-05-05 | 2026-05-12 | 7 | 5 | -1 | -6 | Y | Y |
+    | A006 | Outlet chamber walls | cp | 2026-04-29 | 2026-05-01 | 2 | 2 | 4 | 0 |  |  |
+    | A007 | Install inlet MEICA | ns | 2026-05-13 | 2026-05-20 | 7 | 5 | -1 | -6 | Y | Y |
+    | A008 | Install outlet MEICA | ns | 2026-05-05 | 2026-05-07 | 2 | 2 | 5 | 3 |  |  |
+    | A009 | Cast wet well roof | ns | 2026-05-12 | 2026-05-19 | 7 | 5 | 0 | -5 | Y | Y |
+    | A010 | Electrical and ICA | ns | 2026-05-25 | 2026-06-01 | 7 | 5 | -1 | -6 | Y | Y |
+    | A011 | Testing and commissioning | ns | 2026-06-01 | 2026-06-08 | 7 | 5 | -1 | -6 | Y | Y |
+    | A013 | Landscaping and make-good | cp | 2026-03-16 | 2026-03-16 | 0 | 0 | 0 | 0 |  |  |
+    | MS12 | Sectional completion | ns | 2026-06-01 | 2026-06-08 | 7 | 5 | -1 | -6 | Y | Y |
+    
+    | WBS | Slipped | Activities | Largest slip (cal d) | Largest on |
+    | --- | ---: | ---: | ---: | --- |
+    | 1.2 Civils | 5 | 6 | 7 | A005 |
+    | 1.3 MEICA | 4 | 4 | 7 | A007 |
+    
+    Driving path in rev 04 (slip against rev 03): A005 (+7) → A007 (+7) → A010 (+7) → A011 (+7) → MS12 (+7)
+    
+    Earned schedule (duration-weighted). SPI(t) and SV(t) are time-performance measures against the baseline. They are not a CPM finish forecast and not a finish date.
+    
+    | Data date | Elapsed (wd) | Planned % (PV) | Earned % (EV) | ES (wd) | SPI(t) | SV(t) (wd) |
+    | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+    | 2026-04-03 | 25 | 37.3 | 30.1 | 19 | 0.76 | -6 |
+    | 2026-05-01 | 45 | 80.7 | 57.8 | 35.5 | 0.79 | -9.5 |
+    
+    Draft narrative (every figure is from the calculation above):
+    
+    At the data date 2026-05-01 the recalculated forecast for Sectional completion (MS12) is 2026-06-08. That is 7 calendar days / 5 working days later than last month's forecast of 2026-06-01, and 17 calendar days / 11 working days later than the baseline finish of 2026-05-22. The margin to the key date 2026-05-29 is -10 calendar days (late). The driving path is A005 → A007 → A010 → A011 → MS12. The largest slip on that path versus last month is A005 Inlet chamber walls, 7 calendar days (early finish moves from 2026-05-05 to 2026-05-12; remaining duration 7 working days). Most of the new slip sits in WBS 1.2 Civils. Duration-weighted SPI(t) at this data date is 0.79 and SV(t) is -9.5 working days; those figures measure earned time against the baseline, not the CPM finish. This comparison is not a determination of entitlement.
+  shows.input_checks: {
+     "actuals_after_data_date": [],
+     "calendar_note": "Calendar-reading note: the comparison uses the lab Monday–Friday calendar with no public holidays. No project calendar was read from a file; hours-versus-days, exceptions and multiple calendars are not applied.",
+     "hours_vs_days_note": "Durations are read as working days; no hours-per-day conversion was needed.",
+     "logic_loop": null,
+     "missing_ids": [],
+     "out_of_sequence": {
+      "rev03": [],
+      "rev04": []
+     }
+    }
+  shows.disclaimer: These dates are Groundwork's working-day recalculation (Monday to Friday, no holidays), not a P6 F9 reprint; the calculation is not verified against P6. Not an award of time and not a contractual or legal determination.
+  shows.example_dates: Example dates: all dates in this output are synthetic example dates from the fictional Northgate Pumping Station demo (March to June 2026), not real events.
+Answered 'Sign off' -> options were ['Sign off', 'Send back', 'Annotate']
+
+SIGN-OFF 2 ASKED: Project manager: acknowledge the signed pack? (You see the finish, margin and short narrative, not the relationship table. You do not recalculate dates.) options=['Acknowledge']
+  shows.forecast_finish: 2026-06-08
+  shows.margin_to_key_date_cal: -10
+  shows.key_date: 2026-05-29
+  shows.narrative: At the data date 2026-05-01 the recalculated forecast for Sectional completion (MS12) is 2026-06-08. That is 7 calendar days / 5 working days later than last month's forecast of 2026-06-01, and 17 calendar days / 11 working days later than the baseline finish of 2026-05-22. The margin to the key date 2026-05-29 is -10 calendar days (late). The driving path is A005 → A007 → A010 → A011 → MS12. The largest slip on that path versus last month is A005 Inlet chamber walls, 7 calendar days (early finish moves from 2026-05-05 to 2026-05-12; remaining duration 7 working days). Most of the new slip sits in WBS 1.2 Civils. Duration-weighted SPI(t) at this data date is 0.79 and SV(t) is -9.5 working days; those figures measure earned time against the baseline, not the CPM finish. This comparison is not a determination of entitlement.
+  shows.disclaimer: These dates are Groundwork's working-day recalculation (Monday to Friday, no holidays), not a P6 F9 reprint; the calculation is not verified against P6. Not an award of time and not a contractual or legal determination.
+  shows.example_dates: Example dates: all dates in this output are synthetic example dates from the fictional Northgate Pumping Station demo (March to June 2026), not real events.
+Answered 'Acknowledge' -> options were ['Acknowledge']
+
+=== RESULTS ===
+{
+ "calculate": {
+  "activities": [
+   {
+    "crit_now": false,
+    "crit_then": false,
+    "earlier_ef": "2026-03-06",
+    "earlier_tf": 0,
+    "id": "A001",
+    "name": "Site establishment",
+    "slip_cal": 0,
+    "slip_wd": 0,
+    "status_now": "cp",
+    "this_ef": "2026-03-06",
+    "this_tf": 0,
+    "wbs": "1.1 Preliminaries"
+   },
+   {
+    "crit_now": false,
+    "crit_then": false,
+    "earlier_ef": "2026-03-18",
+    "earlier_tf": 0,
+    "id": "A002",
+    "name": "Excavate wet well",
+    "slip_cal": 0,
+    "slip_wd": 0,
+    "status_now": "cp",
+    "this_ef": "2026-03-18",
+    "this_tf": 0,
+    "wbs": "1.2 Civils"
+   },
+   {
+    "crit_now": false,
+    "crit_then": true,
+    "earlier_ef": "2026-04-09",
+    "earlier_tf": -1,
+    "id": "A003",
+    "name": "Drive piles",
+    "slip_cal": 1,
+    "slip_wd": 1,
+    "status_now": "cp",
+    "this_ef": "2026-04-10",
+    "this_tf": 0,
+    "wbs": "1.2 Civils"
+   },
+   {
+    "crit_now": false,
+    "crit_then": true,
+    "earlier_ef": "2026-04-17",
+    "earlier_tf": -1,
+    "id": "A004",
+    "name": "Cast pile caps",
+    "slip_cal": 5,
+    "slip_wd": 3,
+    "status_now": "cp",
+    "this_ef": "2026-04-22",
+    "this_tf": 0,
+    "wbs": "1.2 Civils"
+   },
+   {
+    "crit_now": true,
+    "crit_then": true,
+    "earlier_ef": "2026-05-05",
+    "earlier_tf": -1,
+    "id": "A005",
+    "name": "Inlet chamber walls",
+    "slip_cal": 7,
+    "slip_wd": 5,
+    "status_now": "ip",
+    "this_ef": "2026-05-12",
+    "this_tf": -6,
+    "wbs": "1.2 Civils"
+   },
+   {
+    "crit_now": false,
+    "crit_then": false,
+    "earlier_ef": "2026-04-29",
+    "earlier_tf": 4,
+    "id": "A006",
+    "name": "Outlet chamber walls",
+    "slip_cal": 2,
+    "slip_wd": 2,
+    "status_now": "cp",
+    "this_ef": "2026-05-01",
+    "this_tf": 0,
+    "wbs": "1.2 Civils"
+   },
+   {
+    "crit_now": true,
+    "crit_then": true,
+    "earlier_ef": "2026-05-13",
+    "earlier_tf": -1,
+    "id": "A007",
+    "name": "Install inlet MEICA",
+    "slip_cal": 7,
+    "slip_wd": 5,
+    "status_now": "ns",
+    "this_ef": "2026-05-20",
+    "this_tf": -6,
+    "wbs": "1.3 MEICA"
+   },
+   {
+    "crit_now": false,
+    "crit_then": false,
+    "earlier_ef": "2026-05-05",
+    "earlier_tf": 5,
+    "id": "A008",
+    "name": "Install outlet MEICA",
+    "slip_cal": 2,
+    "slip_wd": 2,
+    "status_now": "ns",
+    "this_ef": "2026-05-07",
+    "this_tf": 3,
+    "wbs": "1.3 MEICA"
+   },
+   {
+    "crit_now": true,
+    "crit_then": true,
+    "earlier_ef": "2026-05-12",
+    "earlier_tf": 0,
+    "id": "A009",
+    "name": "Cast wet well roof",
+    "slip_cal": 7,
+    "slip_wd": 5,
+    "status_now": "ns",
+    "this_ef": "2026-05-19",
+    "this_tf": -5,
+    "wbs": "1.2 Civils"
+   },
+   {
+    "crit_now": true,
+    "crit_then": true,
+    "earlier_ef": "2026-05-25",
+    "earlier_tf": -1,
+    "id": "A010",
+    "name": "Electrical and ICA",
+    "slip_cal": 7,
+    "slip_wd": 5,
+    "status_now": "ns",
+    "this_ef": "2026-06-01",
+    "this_tf": -6,
+    "wbs": "1.3 MEICA"
+   },
+   {
+    "crit_now": true,
+    "crit_then": true,
+    "earlier_ef": "2026-06-01",
+    "earlier_tf": -1,
+    "id": "A011",
+    "name": "Testing and commissioning",
+    "slip_cal": 7,
+    "slip_wd": 5,
+    "status_now": "ns",
+    "this_ef": "2026-06-08",
+    "this_tf": -6,
+    "wbs": "1.3 MEICA"
+   },
+   {
+    "crit_now": false,
+    "crit_then": false,
+    "earlier_ef": "2026-03-16",
+    "earlier_tf": 0,
+    "id": "A013",
+    "name": "Landscaping and make-good",
+    "slip_cal": 0,
+    "slip_wd": 0,
+    "status_now": "cp",
+    "this_ef": "2026-03-16",
+    "this_tf": 0,
+    "wbs": "1.4 External"
+   },
+   {
+    "crit_now": true,
+    "crit_then": true,
+    "earlier_ef": "2026-06-01",
+    "earlier_tf": -1,
+    "id": "MS12",
+    "name": "Sectional completion",
+    "slip_cal": 7,
+    "slip_wd": 5,
+    "status_now": "ns",
+    "this_ef": "2026-06-08",
+    "this_tf": -6,
+    "wbs": "1.5 Completion"
+   }
+  ],
+  "calculator_version": "monthly-update-lab-0.1",
+  "disclaimer": "These dates are Groundwork's working-day recalculation (Monday to Friday, no holidays), not a P6 F9 reprint; the calculation is not verified against P6. Not an award of time and not a contractual or legal determination.",
+  "driving_path": [
+   {
+    "earlier_ef": "2026-05-05",
+    "id": "A005",
+    "name": "Inlet chamber walls",
+    "remaining_wd_now": 7,
+    "slip_cal": 7,
+    "this_ef": "2026-05-12"
+   },
+   {
+    "earlier_ef": "2026-05-13",
+    "id": "A007",
+    "name": "Install inlet MEICA",
+    "slip_cal": 7,
+    "this_ef": "2026-05-20"
+   },
+   {
+    "earlier_ef": "2026-05-25",
+    "id": "A010",
+    "name": "Electrical and ICA",
+    "slip_cal": 7,
+    "this_ef": "2026-06-01"
+   },
+   {
+    "earlier_ef": "2026-06-01",
+    "id": "A011",
+    "name": "Testing and commissioning",
+    "slip_cal": 7,
+    "this_ef": "2026-06-08"
+   },
+   {
+    "earlier_ef": "2026-06-01",
+    "id": "MS12",
+    "name": "Sectional completion",
+    "slip_cal": 7,
+    "this_ef": "2026-06-08"
+   }
+  ],
+  "dropped_critical": [],
+  "earned_schedule": {
+   "rev03": {
+    "data_date": "2026-04-03",
+    "earned_pct": "30.1",
+    "elapsed_wd": 25,
+    "es_wd": 19.0,
+    "ev_units": 25,
+    "note": "SPI(t) and SV(t) are time-performance measures against the baseline. They are not a CPM finish forecast and not a finish date.",
+    "planned_pct": "37.3",
+    "pv_units": 31,
+    "spi_t": 0.76,
+    "sv_t_wd": -6.0,
+    "total_units": 83,
+    "weight": "duration (the demo file has no cost loading)"
+   },
+   "rev04": {
+    "data_date": "2026-05-01",
+    "earned_pct": "57.8",
+    "elapsed_wd": 45,
+    "es_wd": 35.5,
+    "ev_units": 48,
+    "note": "SPI(t) and SV(t) are time-performance measures against the baseline. They are not a CPM finish forecast and not a finish date.",
+    "planned_pct": "80.7",
+    "pv_units": 67,
+    "spi_t": 0.79,
+    "sv_t_wd": -9.5,
+    "total_units": 83,
+    "weight": "duration (the demo file has no cost loading)"
+   }
+  },
+  "files": {
+   "rev02": {
+    "data_date": "2026-03-02",
+    "forecast_finish": "2026-05-22",
+    "margin_to_key_date_cal": 7,
+    "slip_vs_baseline_cal": 0,
+    "slip_vs_baseline_wd": 0
+   },
+   "rev03": {
+    "data_date": "2026-04-03",
+    "forecast_finish": "2026-06-01",
+    "margin_to_key_date_cal": -3,
+    "slip_vs_baseline_cal": 10,
+    "slip_vs_baseline_wd": 6
+   },
+   "rev04": {
+    "data_date": "2026-05-01",
+    "forecast_finish": "2026-06-08",
+    "margin_to_key_date_cal": -10,
+    "slip_vs_baseline_cal": 17,
+    "slip_vs_baseline_wd": 11
+   }
+  },
+  "float_threshold": 0,
+  "key_date": "2026-05-29",
+  "key_milestone": "MS12",
+  "key_name": "Sectional completion",
+  "largest_on_path": {
+   "earlier_ef": "2026-05-05",
+   "id": "A005",
+   "name": "Inlet chamber walls",
+   "remaining_wd_now": 7,
+   "slip_cal": 7,
+   "this_ef": "2026-05-12"
+  },
+  "logic_mode": "retained",
+  "main_wbs_for_new_slip": "1.2 Civils",
+  "newly_critical": [],
+  "only_in_one_file": [],
+  "rev04_vs_rev03": {
+   "cal": 7,
+   "wd": 5
+  },
+  "rule_checks": [
+   {
+    "id": "finish_movement",
+    "ids": [
+     "MS12"
+    ],
+    "limit": 5,
+    "rule": "monthly.finish_movement",
+    "severity": "high",
+    "status": "fail",
+    "text": "The forecast finish of MS12 moved 5 working days (7 calendar days) since last month, from 2026-06-01 to 2026-06-08; flagged at 5 working days or more.",
+    "title": "Forecast finish movement",
+    "unit": "wd",
+    "value": 5
+   },
+   {
+    "id": "duration_grew",
+    "ids": [
+     "A003",
+     "A004",
+     "A005"
+    ],
+    "limit": 1,
+    "rule": "monthly.duration_grew",
+    "severity": "medium",
+    "status": "fail",
+    "text": "3 activities grew by more than 1 working day against the planned duration (worked days to the data date plus remaining for in-progress work, actual days for work completed since last month): A003 10 to 17 wd (+7); A004 6 to 8 wd (+2); A005 12 to 14 wd (+2).",
+    "title": "Duration grew",
+    "unit": "",
+    "value": 3
+   },
+   {
+    "id": "not_started_late",
+    "ids": [
+     "A007",
+     "A008",
+     "A009"
+    ],
+    "limit": 0,
+    "rule": "monthly.not_started_late",
+    "severity": "medium",
+    "status": "fail",
+    "text": "3 activities should have started by the data date 2026-05-01 on the baseline but have no actual start: A007 (baseline start 2026-04-28); A008 (baseline start 2026-04-22); A009 (baseline start 2026-04-28).",
+    "title": "Missing actual start",
+    "unit": "",
+    "value": 3
+   },
+   {
+    "id": "missed_tasks",
+    "ids": [
+     "A005",
+     "A008"
+    ],
+    "limit": 5,
+    "rule": "monthly.missed_tasks",
+    "severity": "medium",
+    "status": "fail",
+    "text": "2 of 8 activities due to finish by the data date on the baseline are not complete (25%); limit 5%. A005 (baseline finish 2026-04-27); A008 (baseline finish 2026-04-27).",
+    "title": "Missed tasks",
+    "unit": "%",
+    "value": 25.0
+   }
+  ],
+  "rule_thresholds": {
+   "thr_dur_growth_wd": 1,
+   "thr_finish_move_wd": 5,
+   "thr_late_start_wd": 0,
+   "thr_missed_pct": 5
+  },
+  "rules_note": "Findings rules F: review conventions computed in code from the three files; thresholds are inputs with defaults. Missed tasks follow the usual schedule-review idea (baseline finish before the data date, not complete), a researched summary of public secondary sources (Deltek Acumen help, SOMA and Humphreys guides); the paid DCMA manual was not bought. None of these limits is a contract rule.",
+  "slip_by_wbs": [
+   {
+    "activities": 6,
+    "largest_on": "A005",
+    "largest_slip_cal": 7,
+    "slipped": 5,
+    "wbs": "1.2 Civils"
+   },
+   {
+    "activities": 4,
+    "largest_on": "A007",
+    "largest_slip_cal": 7,
+    "slipped": 4,
+    "wbs": "1.3 MEICA"
+   }
+  ]
+ },
+ "check": {
+  "actuals_after_data_date": [],
+  "calendar_note": "Calendar-reading note: the comparison uses the lab Monday–Friday calendar with no public holidays. No project calendar was read from a file; hours-versus-days, exceptions and multiple calendars are not applied.",
+  "hours_vs_days_note": "Durations are read as working days; no hours-per-day conversion was needed.",
+  "logic_loop": null,
+  "missing_ids": [],
+  "out_of_sequence": {
+   "rev03": [],
+   "rev04": []
+  }
+ },
+ "get_data": {
+  "data_dates": {
+   "rev03": "2026-04-03",
+   "rev04": "2026-05-01"
+  },
+  "files": [
+   "northgate-rev02-activities.csv",
+   "northgate-rev03-progress.csv",
+   "northgate-rev04-progress.csv"
+  ],
+  "missing": [
+   "no separate baseline file: the rev 02 logic file is the comparison baseline",
+   "no cost loading: earned schedule is duration-weighted"
+  ]
+ },
+ "narrative": {
+  "source": "agent (figure check passed)",
+  "text": "At the data date 2026-05-01 the recalculated forecast for Sectional completion (MS12) is 2026-06-08. That is 7 calendar days / 5 working days later than last month's forecast of 2026-06-01, and 17 calendar days / 11 working days later than the baseline finish of 2026-05-22. The margin to the key date 2026-05-29 is -10 calendar days (late). The driving path is A005 → A007 → A010 → A011 → MS12. The largest slip on that path versus last month is A005 Inlet chamber walls, 7 calendar days (early finish moves from 2026-05-05 to 2026-05-12; remaining duration 7 working days). Most of the new slip sits in WBS 1.2 Civils. Duration-weighted SPI(t) at this data date is 0.79 and SV(t) is -9.5 working days; those figures measure earned time against the baseline, not the CPM finish. This comparison is not a determination of entitlement."
+ },
+ "normalise": {
+  "activities": 13,
+  "data_dates": {
+   "rev03_data_date": "2026-04-03",
+   "rev04_data_date": "2026-05-01"
+  },
+  "ids": [
+   "A001",
+   "A002",
+   "A003",
+   "A004",
+   "A005",
+   "A006",
+   "A007",
+   "A008",
+   "A009",
+   "A010",
+   "A011",
+   "A013",
+   "MS12"
+  ],
+  "key_date": "2026-05-29",
+  "nrm": [
+   "calendar Monday to Friday, no holidays",
+   "durations read as working days",
+   "only finish-to-start logic with no lag is implemented"
+  ],
+  "out_of_sequence": {
+   "rev03": [],
+   "rev04": []
+  },
+  "progress_rows": {
+   "rev03": 4,
+   "rev04": 7
+  },
+  "project": "Northgate Pumping Station (fictional)"
+ },
+ "pm_ack": {
+  "answer": "Acknowledge",
+  "note": "",
+  "outcome": "continue",
+  "payload": null
+ },
+ "produce": {
+  "disclaimer": "These dates are Groundwork's working-day recalculation (Monday to Friday, no holidays), not a P6 F9 reprint; the calculation is not verified against P6. Not an award of time and not a contractual or legal determination.",
+  "example_dates": "Example dates: all dates in this output are synthetic example dates from the fictional Northgate Pumping Station demo (March to June 2026), not real events.",
+  "pack": "Monthly update review. Calculator `monthly-update-lab-0.1`.\nThese dates are Groundwork's working-day recalculation (Monday to Friday, no holidays), not a P6 F9 reprint; the calculation is not verified against P6. Not an award of time and not a contractual or legal determination.\nExample dates: all dates in this output are synthetic example dates from the fictional Northgate Pumping Station demo (March to June 2026), not real events.\n\nFinish movement (key milestone MS12, key date 2026-05-29):\n\n| File | Data date | Forecast finish | Slip v baseline (cal d) | Slip v baseline (wd) | Margin to key date (cal d) |\n| --- | --- | --- | ---: | ---: | ---: |\n| Rev 02 (baseline logic) | 2026-03-02 | 2026-05-22 | 0 | 0 | 7 |\n| Rev 03 (last month) | 2026-04-03 | 2026-06-01 | 10 | 6 | -3 |\n| Rev 04 (this month) | 2026-05-01 | 2026-06-08 | 17 | 11 | -10 |\n\nRev 04 versus rev 03: +7 calendar days, +5 working days. Newly critical: none. Dropped off the critical set while incomplete: none.\n\n| ID | Name | Status now | Earlier EF | This EF | Slip (cal d) | Slip (wd) | Earlier TF | This TF | Crit then | Crit now |\n| --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- | --- |\n| A001 | Site establishment | cp | 2026-03-06 | 2026-03-06 | 0 | 0 | 0 | 0 |  |  |\n| A002 | Excavate wet well | cp | 2026-03-18 | 2026-03-18 | 0 | 0 | 0 | 0 |  |  |\n| A003 | Drive piles | cp | 2026-04-09 | 2026-04-10 | 1 | 1 | -1 | 0 | Y |  |\n| A004 | Cast pile caps | cp | 2026-04-17 | 2026-04-22 | 5 | 3 | -1 | 0 | Y |  |\n| A005 | Inlet chamber walls | ip | 2026-05-05 | 2026-05-12 | 7 | 5 | -1 | -6 | Y | Y |\n| A006 | Outlet chamber walls | cp | 2026-04-29 | 2026-05-01 | 2 | 2 | 4 | 0 |  |  |\n| A007 | Install inlet MEICA | ns | 2026-05-13 | 2026-05-20 | 7 | 5 | -1 | -6 | Y | Y |\n| A008 | Install outlet MEICA | ns | 2026-05-05 | 2026-05-07 | 2 | 2 | 5 | 3 |  |  |\n| A009 | Cast wet well roof | ns | 2026-05-12 | 2026-05-19 | 7 | 5 | 0 | -5 | Y | Y |\n| A010 | Electrical and ICA | ns | 2026-05-25 | 2026-06-01 | 7 | 5 | -1 | -6 | Y | Y |\n| A011 | Testing and commissioning | ns | 2026-06-01 | 2026-06-08 | 7 | 5 | -1 | -6 | Y | Y |\n| A013 | Landscaping and make-good | cp | 2026-03-16 | 2026-03-16 | 0 | 0 | 0 | 0 |  |  |\n| MS12 | Sectional completion | ns | 2026-06-01 | 2026-06-08 | 7 | 5 | -1 | -6 | Y | Y |\n\n| WBS | Slipped | Activities | Largest slip (cal d) | Largest on |\n| --- | ---: | ---: | ---: | --- |\n| 1.2 Civils | 5 | 6 | 7 | A005 |\n| 1.3 MEICA | 4 | 4 | 7 | A007 |\n\nDriving path in rev 04 (slip against rev 03): A005 (+7) → A007 (+7) → A010 (+7) → A011 (+7) → MS12 (+7)\n\nEarned schedule (duration-weighted). SPI(t) and SV(t) are time-performance measures against the baseline. They are not a CPM finish forecast and not a finish date.\n\n| Data date | Elapsed (wd) | Planned % (PV) | Earned % (EV) | ES (wd) | SPI(t) | SV(t) (wd) |\n| --- | ---: | ---: | ---: | ---: | ---: | ---: |\n| 2026-04-03 | 25 | 37.3 | 30.1 | 19 | 0.76 | -6 |\n| 2026-05-01 | 45 | 80.7 | 57.8 | 35.5 | 0.79 | -9.5 |\n\nDraft narrative (every figure is from the calculation above):\n\nAt the data date 2026-05-01 the recalculated forecast for Sectional completion (MS12) is 2026-06-08. That is 7 calendar days / 5 working days later than last month's forecast of 2026-06-01, and 17 calendar days / 11 working days later than the baseline finish of 2026-05-22. The margin to the key date 2026-05-29 is -10 calendar days (late). The driving path is A005 → A007 → A010 → A011 → MS12. The largest slip on that path versus last month is A005 Inlet chamber walls, 7 calendar days (early finish moves from 2026-05-05 to 2026-05-12; remaining duration 7 working days). Most of the new slip sits in WBS 1.2 Civils. Duration-weighted SPI(t) at this data date is 0.79 and SV(t) is -9.5 working days; those figures measure earned time against the baseline, not the CPM finish. This comparison is not a determination of entitlement.",
+  "pack_json": {
+   "activities": [
+    {
+     "crit_now": false,
+     "crit_then": false,
+     "earlier_ef": "2026-03-06",
+     "earlier_tf": 0,
+     "id": "A001",
+     "name": "Site establishment",
+     "slip_cal": 0,
+     "slip_wd": 0,
+     "status_now": "cp",
+     "this_ef": "2026-03-06",
+     "this_tf": 0,
+     "wbs": "1.1 Preliminaries"
+    },
+    {
+     "crit_now": false,
+     "crit_then": false,
+     "earlier_ef": "2026-03-18",
+     "earlier_tf": 0,
+     "id": "A002",
+     "name": "Excavate wet well",
+     "slip_cal": 0,
+     "slip_wd": 0,
+     "status_now": "cp",
+     "this_ef": "2026-03-18",
+     "this_tf": 0,
+     "wbs": "1.2 Civils"
+    },
+    {
+     "crit_now": false,
+     "crit_then": true,
+     "earlier_ef": "2026-04-09",
+     "earlier_tf": -1,
+     "id": "A003",
+     "name": "Drive piles",
+     "slip_cal": 1,
+     "slip_wd": 1,
+     "status_now": "cp",
+     "this_ef": "2026-04-10",
+     "this_tf": 0,
+     "wbs": "1.2 Civils"
+    },
+    {
+     "crit_now": false,
+     "crit_then": true,
+     "earlier_ef": "2026-04-17",
+     "earlier_tf": -1,
+     "id": "A004",
+     "name": "Cast pile caps",
+     "slip_cal": 5,
+     "slip_wd": 3,
+     "status_now": "cp",
+     "this_ef": "2026-04-22",
+     "this_tf": 0,
+     "wbs": "1.2 Civils"
+    },
+    {
+     "crit_now": true,
+     "crit_then": true,
+     "earlier_ef": "2026-05-05",
+     "earlier_tf": -1,
+     "id": "A005",
+     "name": "Inlet chamber walls",
+     "slip_cal": 7,
+     "slip_wd": 5,
+     "status_now": "ip",
+     "this_ef": "2026-05-12",
+     "this_tf": -6,
+     "wbs": "1.2 Civils"
+    },
+    {
+     "crit_now": false,
+     "crit_then": false,
+     "earlier_ef": "2026-04-29",
+     "earlier_tf": 4,
+     "id": "A006",
+     "name": "Outlet chamber walls",
+     "slip_cal": 2,
+     "slip_wd": 2,
+     "status_now": "cp",
+     "this_ef": "2026-05-01",
+     "this_tf": 0,
+     "wbs": "1.2 Civils"
+    },
+    {
+     "crit_now": true,
+     "crit_then": true,
+     "earlier_ef": "2026-05-13",
+     "earlier_tf": -1,
+     "id": "A007",
+     "name": "Install inlet MEICA",
+     "slip_cal": 7,
+     "slip_wd": 5,
+     "status_now": "ns",
+     "this_ef": "2026-05-20",
+     "this_tf": -6,
+     "wbs": "1.3 MEICA"
+    },
+    {
+     "crit_now": false,
+     "crit_then": false,
+     "earlier_ef": "2026-05-05",
+     "earlier_tf": 5,
+     "id": "A008",
+     "name": "Install outlet MEICA",
+     "slip_cal": 2,
+     "slip_wd": 2,
+     "status_now": "ns",
+     "this_ef": "2026-05-07",
+     "this_tf": 3,
+     "wbs": "1.3 MEICA"
+    },
+    {
+     "crit_now": true,
+     "crit_then": true,
+     "earlier_ef": "2026-05-12",
+     "earlier_tf": 0,
+     "id": "A009",
+     "name": "Cast wet well roof",
+     "slip_cal": 7,
+     "slip_wd": 5,
+     "status_now": "ns",
+     "this_ef": "2026-05-19",
+     "this_tf": -5,
+     "wbs": "1.2 Civils"
+    },
+    {
+     "crit_now": true,
+     "crit_then": true,
+     "earlier_ef": "2026-05-25",
+     "earlier_tf": -1,
+     "id": "A010",
+     "name": "Electrical and ICA",
+     "slip_cal": 7,
+     "slip_wd": 5,
+     "status_now": "ns",
+     "this_ef": "2026-06-01",
+     "this_tf": -6,
+     "wbs": "1.3 MEICA"
+    },
+    {
+     "crit_now": true,
+     "crit_then": true,
+     "earlier_ef": "2026-06-01",
+     "earlier_tf": -1,
+     "id": "A011",
+     "name": "Testing and commissioning",
+     "slip_cal": 7,
+     "slip_wd": 5,
+     "status_now": "ns",
+     "this_ef": "2026-06-08",
+     "this_tf": -6,
+     "wbs": "1.3 MEICA"
+    },
+    {
+     "crit_now": false,
+     "crit_then": false,
+     "earlier_ef": "2026-03-16",
+     "earlier_tf": 0,
+     "id": "A013",
+     "name": "Landscaping and make-good",
+     "slip_cal": 0,
+     "slip_wd": 0,
+     "status_now": "cp",
+     "this_ef": "2026-03-16",
+     "this_tf": 0,
+     "wbs": "1.4 External"
+    },
+    {
+     "crit_now": true,
+     "crit_then": true,
+     "earlier_ef": "2026-06-01",
+     "earlier_tf": -1,
+     "id": "MS12",
+     "name": "Sectional completion",
+     "slip_cal": 7,
+     "slip_wd": 5,
+     "status_now": "ns",
+     "this_ef": "2026-06-08",
+     "this_tf": -6,
+     "wbs": "1.5 Completion"
+    }
+   ],
+   "calculator_version": "monthly-update-lab-0.1",
+   "disclaimer": "These dates are Groundwork's working-day recalculation (Monday to Friday, no holidays), not a P6 F9 reprint; the calculation is not verified against P6. Not an award of time and not a contractual or legal determination.",
+   "driving_path": [
+    {
+     "earlier_ef": "2026-05-05",
+     "id": "A005",
+     "name": "Inlet chamber walls",
+     "remaining_wd_now": 7,
+     "slip_cal": 7,
+     "this_ef": "2026-05-12"
+    },
+    {
+     "earlier_ef": "2026-05-13",
+     "id": "A007",
+     "name": "Install inlet MEICA",
+     "slip_cal": 7,
+     "this_ef": "2026-05-20"
+    },
+    {
+     "earlier_ef": "2026-05-25",
+     "id": "A010",
+     "name": "Electrical and ICA",
+     "slip_cal": 7,
+     "this_ef": "2026-06-01"
+    },
+    {
+     "earlier_ef": "2026-06-01",
+     "id": "A011",
+     "name": "Testing and commissioning",
+     "slip_cal": 7,
+     "this_ef": "2026-06-08"
+    },
+    {
+     "earlier_ef": "2026-06-01",
+     "id": "MS12",
+     "name": "Sectional completion",
+     "slip_cal": 7,
+     "this_ef": "2026-06-08"
+    }
+   ],
+   "dropped_critical": [],
+   "earned_schedule": {
+    "rev03": {
+     "data_date": "2026-04-03",
+     "earned_pct": "30.1",
+     "elapsed_wd": 25,
+     "es_wd": 19.0,
+     "ev_units": 25,
+     "note": "SPI(t) and SV(t) are time-performance measures against the baseline. They are not a CPM finish forecast and not a finish date.",
+     "planned_pct": "37.3",
+     "pv_units": 31,
+     "spi_t": 0.76,
+     "sv_t_wd": -6.0,
+     "total_units": 83,
+     "weight": "duration (the demo file has no cost loading)"
+    },
+    "rev04": {
+     "data_date": "2026-05-01",
+     "earned_pct": "57.8",
+     "elapsed_wd": 45,
+     "es_wd": 35.5,
+     "ev_units": 48,
+     "note": "SPI(t) and SV(t) are time-performance measures against the baseline. They are not a CPM finish forecast and not a finish date.",
+     "planned_pct": "80.7",
+     "pv_units": 67,
+     "spi_t": 0.79,
+     "sv_t_wd": -9.5,
+     "total_units": 83,
+     "weight": "duration (the demo file has no cost loading)"
+    }
+   },
+   "files": {
+    "rev02": {
+     "data_date": "2026-03-02",
+     "forecast_finish": "2026-05-22",
+     "margin_to_key_date_cal": 7,
+     "slip_vs_baseline_cal": 0,
+     "slip_vs_baseline_wd": 0
+    },
+    "rev03": {
+     "data_date": "2026-04-03",
+     "forecast_finish": "2026-06-01",
+     "margin_to_key_date_cal": -3,
+     "slip_vs_baseline_cal": 10,
+     "slip_vs_baseline_wd": 6
+    },
+    "rev04": {
+     "data_date": "2026-05-01",
+     "forecast_finish": "2026-06-08",
+     "margin_to_key_date_cal": -10,
+     "slip_vs_baseline_cal": 17,
+     "slip_vs_baseline_wd": 11
+    }
+   },
+   "float_threshold": 0,
+   "key_date": "2026-05-29",
+   "key_milestone": "MS12",
+   "key_name": "Sectional completion",
+   "largest_on_path": {
+    "earlier_ef": "2026-05-05",
+    "id": "A005",
+    "name": "Inlet chamber walls",
+    "remaining_wd_now": 7,
+    "slip_cal": 7,
+    "this_ef": "2026-05-12"
+   },
+   "logic_mode": "retained",
+   "main_wbs_for_new_slip": "1.2 Civils",
+   "newly_critical": [],
+   "only_in_one_file": [],
+   "rev04_vs_rev03": {
+    "cal": 7,
+    "wd": 5
+   },
+   "rule_checks": [
+    {
+     "id": "finish_movement",
+     "ids": [
+      "MS12"
+     ],
+     "limit": 5,
+     "rule": "monthly.finish_movement",
+     "severity": "high",
+     "status": "fail",
+     "text": "The forecast finish of MS12 moved 5 working days (7 calendar days) since last month, from 2026-06-01 to 2026-06-08; flagged at 5 working days or more.",
+     "title": "Forecast finish movement",
+     "unit": "wd",
+     "value": 5
+    },
+    {
+     "id": "duration_grew",
+     "ids": [
+      "A003",
+      "A004",
+      "A005"
+     ],
+     "limit": 1,
+     "rule": "monthly.duration_grew",
+     "severity": "medium",
+     "status": "fail",
+     "text": "3 activities grew by more than 1 working day against the planned duration (worked days to the data date plus remaining for in-progress work, actual days for work completed since last month): A003 10 to 17 wd (+7); A004 6 to 8 wd (+2); A005 12 to 14 wd (+2).",
+     "title": "Duration grew",
+     "unit": "",
+     "value": 3
+    },
+    {
+     "id": "not_started_late",
+     "ids": [
+      "A007",
+      "A008",
+      "A009"
+     ],
+     "limit": 0,
+     "rule": "monthly.not_started_late",
+     "severity": "medium",
+     "status": "fail",
+     "text": "3 activities should have started by the data date 2026-05-01 on the baseline but have no actual start: A007 (baseline start 2026-04-28); A008 (baseline start 2026-04-22); A009 (baseline start 2026-04-28).",
+     "title": "Missing actual start",
+     "unit": "",
+     "value": 3
+    },
+    {
+     "id": "missed_tasks",
+     "ids": [
+      "A005",
+      "A008"
+     ],
+     "limit": 5,
+     "rule": "monthly.missed_tasks",
+     "severity": "medium",
+     "status": "fail",
+     "text": "2 of 8 activities due to finish by the data date on the baseline are not complete (25%); limit 5%. A005 (baseline finish 2026-04-27); A008 (baseline finish 2026-04-27).",
+     "title": "Missed tasks",
+     "unit": "%",
+     "value": 25.0
+    }
+   ],
+   "rule_thresholds": {
+    "thr_dur_growth_wd": 1,
+    "thr_finish_move_wd": 5,
+    "thr_late_start_wd": 0,
+    "thr_missed_pct": 5
+   },
+   "rules_note": "Findings rules F: review conventions computed in code from the three files; thresholds are inputs with defaults. Missed tasks follow the usual schedule-review idea (baseline finish before the data date, not complete), a researched summary of public secondary sources (Deltek Acumen help, SOMA and Humphreys guides); the paid DCMA manual was not bought. None of these limits is a contract rule.",
+   "slip_by_wbs": [
+    {
+     "activities": 6,
+     "largest_on": "A005",
+     "largest_slip_cal": 7,
+     "slipped": 5,
+     "wbs": "1.2 Civils"
+    },
+    {
+     "activities": 4,
+     "largest_on": "A007",
+     "largest_slip_cal": 7,
+     "slipped": 4,
+     "wbs": "1.3 MEICA"
+    }
+   ]
+  }
+ },
+ "signoff": {
+  "answer": "Sign off",
+  "note": "accepts the comparison as the update record; not an award of time",
+  "outcome": "continue",
+  "payload": null
+ },
+ "study": {
+  "changes": {
+   "likely_key_date_milestones": [
+    "MS12"
+   ],
+   "only_in_one_file": [],
+   "out_of_sequence_progress": []
+  },
+  "requests": []
+ }
+}
+findings:
+  [low] Missing input: No separate baseline file: no separate baseline file: the rev 02 logic file is the comparison baseline
+  [low] Missing input: No cost loading: no cost loading: earned schedule is duration-weighted
+  [high] Forecast finish is 10 calendar days after the key date: MS12 forecast 2026-06-08 against key date 2026-05-29 (recalculated, example dates).
+  [medium] Finish moved 7 calendar days / 5 working days later since last month: 2026-06-01 to 2026-06-08.
+  [info] Driving path: A005 → A007 → A010 → A011 → MS12
+  [high] Rule failed: Forecast finish movement: The forecast finish of MS12 moved 5 working days (7 calendar days) since last month, from 2026-06-01 to 2026-06-08; flagged at 5 working days or more. (rule monthly.finish_movement)
+  [medium] Rule failed: Duration grew: 3 activities grew by more than 1 working day against the planned duration (worked days to the data date plus remaining for in-progress work, actual days for work completed since last month): A003 10 to 17 wd (+7); A004 6 to 8 wd (+2); A005 12 to 14 wd (+2). (rule monthly.duration_grew)
+  [medium] Rule failed: Missing actual start: 3 activities should have started by the data date 2026-05-01 on the baseline but have no actual start: A007 (baseline start 2026-04-28); A008 (baseline start 2026-04-22); A009 (baseline start 2026-04-28). (rule monthly.not_started_late)
+  [medium] Rule failed: Missed tasks: 2 of 8 activities due to finish by the data date on the baseline are not complete (25%); limit 5%. A005 (baseline finish 2026-04-27); A008 (baseline finish 2026-04-27). (rule monthly.missed_tasks)
+  [medium] SPI(t) 0.79: Earned time against the baseline. Not a finish forecast.
+  [info] Calendar-reading note: Calendar-reading note: the comparison uses the lab Monday–Friday calendar with no public holidays. No project calendar was read from a file; hours-versus-days, exceptions and multiple calendars are not applied.
+cost log total: USD 0.00
+DEMO OK

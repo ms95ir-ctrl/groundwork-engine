@@ -1,0 +1,169 @@
+{
+ "project": "Mainfeld Data Centre FRA-M1",
+ "package": "standby generator package",
+ "currency": "EUR",
+ "scope": [
+  {
+   "item": "GN-01",
+   "description": "Generator set 2.5 MVA, containerised",
+   "qty": "6",
+   "unit": "nr",
+   "short": "generator sets"
+  },
+  {
+   "item": "GN-02",
+   "description": "Load-bank testing and commissioning",
+   "qty": "1",
+   "unit": "ls",
+   "short": "load-bank test"
+  },
+  {
+   "item": "GN-03",
+   "description": "Delivery, offloading and setting in place",
+   "qty": "1",
+   "unit": "ls",
+   "short": "delivery"
+  },
+  {
+   "item": "GN-04",
+   "description": "Exhaust stacks and silencers",
+   "qty": "6",
+   "unit": "nr",
+   "short": "exhaust stacks"
+  },
+  {
+   "item": "GN-05",
+   "description": "Five-year maintenance and warranty",
+   "qty": "1",
+   "unit": "ls",
+   "short": "warranty"
+  }
+ ],
+ "allowances": {
+  "GN-02": "85000.00",
+  "GN-04": "228000.00",
+  "GN-05": "240000.00"
+ },
+ "quotes": [
+  {
+   "quoter": "Aggregatebau Hessen",
+   "item": "GN-01",
+   "status": "included",
+   "qty": "6",
+   "rate": "1050000.00",
+   "amount": "6300000.00"
+  },
+  {
+   "quoter": "Aggregatebau Hessen",
+   "item": "GN-02",
+   "status": "included",
+   "qty": "1",
+   "rate": "85000.00",
+   "amount": "85000.00"
+  },
+  {
+   "quoter": "Aggregatebau Hessen",
+   "item": "GN-03",
+   "status": "included",
+   "qty": "1",
+   "rate": "60000.00",
+   "amount": "60000.00"
+  },
+  {
+   "quoter": "Aggregatebau Hessen",
+   "item": "GN-04",
+   "status": "included",
+   "qty": "6",
+   "rate": "38000.00",
+   "amount": "228000.00"
+  },
+  {
+   "quoter": "Aggregatebau Hessen",
+   "item": "GN-05",
+   "status": "included",
+   "qty": "1",
+   "rate": "240000.00",
+   "amount": "240000.00"
+  },
+  {
+   "quoter": "PowerGen Werke Süd",
+   "item": "GN-01",
+   "status": "included",
+   "qty": "6",
+   "rate": "997500.00",
+   "amount": "5985000.00"
+  },
+  {
+   "quoter": "PowerGen Werke Süd",
+   "item": "GN-02",
+   "status": "included",
+   "qty": "1",
+   "rate": "80750.00",
+   "amount": "80750.00"
+  },
+  {
+   "quoter": "PowerGen Werke Süd",
+   "item": "GN-03",
+   "status": "included",
+   "qty": "1",
+   "rate": "57000.00",
+   "amount": "57000.00"
+  },
+  {
+   "quoter": "PowerGen Werke Süd",
+   "item": "GN-04",
+   "status": "excluded",
+   "qty": null,
+   "rate": null,
+   "amount": "0.00"
+  },
+  {
+   "quoter": "PowerGen Werke Süd",
+   "item": "GN-05",
+   "status": "excluded",
+   "qty": null,
+   "rate": null,
+   "amount": "0.00"
+  },
+  {
+   "quoter": "Notstrom Rheinmain",
+   "item": "GN-01",
+   "status": "included",
+   "qty": "6",
+   "rate": "1092000.00",
+   "amount": "6552000.00"
+  },
+  {
+   "quoter": "Notstrom Rheinmain",
+   "item": "GN-02",
+   "status": "included",
+   "qty": "1",
+   "rate": "88400.00",
+   "amount": "88400.00"
+  },
+  {
+   "quoter": "Notstrom Rheinmain",
+   "item": "GN-03",
+   "status": "included",
+   "qty": "1",
+   "rate": "62400.00",
+   "amount": "62400.00"
+  },
+  {
+   "quoter": "Notstrom Rheinmain",
+   "item": "GN-04",
+   "status": "included",
+   "qty": "6",
+   "rate": "39520.00",
+   "amount": "237120.00"
+  },
+  {
+   "quoter": "Notstrom Rheinmain",
+   "item": "GN-05",
+   "status": "included",
+   "qty": "1",
+   "rate": "249600.00",
+   "amount": "249600.00"
+  }
+ ]
+}

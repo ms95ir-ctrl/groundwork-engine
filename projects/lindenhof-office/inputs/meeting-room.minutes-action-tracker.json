@@ -1,0 +1,94 @@
+{
+ "project": "Lindenhof Office Building",
+ "as_of": "2026-11-30",
+ "minutes": {
+  "id": "LI-MOM-0012",
+  "date": "2026-11-02",
+  "chair": "Clemens Pfeiffer",
+  "text": "Action 12.1 — Contractor to issue the revised method statement for Roofing and green roof by 2026-11-09.\nAction 12.2 — Engineer to confirm the instruction for lobby flooring upgraded to natural stone by 2026-11-13.\nAction 12.3 — Client to give a decision on client layout change on floors 3 and 4 (partitions moved) by 2026-11-16.\nAction 12.4 — Contractor to close out NCR-LI-0007 at External works and landscaping by 2026-11-06.\nAction 12.5 — Contractor to issue the next interim payment application by 2026-12-04.\nItem 6.2 (discussion only, not listed under Actions): The weather outlook for December was discussed."
+ },
+ "documents": [
+  {
+   "id": "LI-LET-0412",
+   "date": "2026-11-06",
+   "kind": "letter",
+   "text": "Please find attached the revised method statement for Roofing and green roof, issued in response to Action 12.1 of Progress Meeting 12."
+  },
+  {
+   "id": "LI-LET-0419",
+   "date": "2026-11-18",
+   "kind": "letter",
+   "text": "We confirm the instruction for lobby flooring upgraded to natural stone, in response to Action 12.2."
+  },
+  {
+   "id": "LI-NCR-0007",
+   "date": "2026-11-30",
+   "kind": "register",
+   "text": "LI-NCR-0007 at External works and landscaping, status open, target close 2026-11-06."
+  }
+ ],
+ "replay": {
+  "read_minutes": {
+   "actions": [
+    {
+     "id": "12.1",
+     "owner": "Contractor",
+     "due": "2026-11-09",
+     "quote": "Contractor to issue the revised method statement for Roofing and green roof by 2026-11-09."
+    },
+    {
+     "id": "12.2",
+     "owner": "Engineer",
+     "due": "2026-11-13",
+     "quote": "Engineer to confirm the instruction for lobby flooring upgraded to natural stone by 2026-11-13."
+    },
+    {
+     "id": "12.3",
+     "owner": "Client",
+     "due": "2026-11-16",
+     "quote": "Client to give a decision on client layout change on floors 3 and 4 (partitions moved) by 2026-11-16."
+    },
+    {
+     "id": "12.4",
+     "owner": "Contractor",
+     "due": "2026-11-06",
+     "quote": "Contractor to close out NCR-LI-0007 at External works and landscaping by 2026-11-06."
+    },
+    {
+     "id": "12.5",
+     "owner": "Contractor",
+     "due": "2026-12-04",
+     "quote": "Contractor to issue the next interim payment application by 2026-12-04."
+    }
+   ],
+   "skipped": [
+    {
+     "item": "6.2",
+     "reason": "discussion only: no owner, no due date"
+    }
+   ]
+  },
+  "match_replies": {
+   "matches": [
+    {
+     "action_id": "12.1",
+     "doc_id": "LI-LET-0412",
+     "completes": true,
+     "quote": "Please find attached the revised method statement for Roofing and green roof, issued in response to Action 12.1 of Progress Meeting 12."
+    },
+    {
+     "action_id": "12.2",
+     "doc_id": "LI-LET-0419",
+     "completes": true,
+     "quote": "We confirm the instruction for lobby flooring upgraded to natural stone, in response to Action 12.2."
+    },
+    {
+     "action_id": "12.4",
+     "doc_id": "LI-NCR-0007",
+     "completes": false,
+     "quote": "status open, target close 2026-11-06"
+    }
+   ]
+  }
+ }
+}

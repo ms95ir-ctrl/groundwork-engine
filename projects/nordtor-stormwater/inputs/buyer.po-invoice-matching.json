@@ -1,0 +1,205 @@
+{
+ "project": "Nordtor Stormwater Upgrade",
+ "as_of": "2026-11-30",
+ "po": {
+  "po": "PO-NT-2214",
+  "supplier": "Transportbeton Eschenau GmbH",
+  "currency": "EUR",
+  "price_tolerance": "0.01",
+  "lines": [
+   {
+    "line": "L1",
+    "description": "Ready-mix C30/37 XC4 XF1",
+    "unit": "m3",
+    "qty": "1050",
+    "rate": "198.00"
+   },
+   {
+    "line": "L2",
+    "description": "Superplasticiser additive",
+    "unit": "m3",
+    "qty": "1050",
+    "rate": "5.50"
+   },
+   {
+    "line": "L3",
+    "description": "Concrete pump hire per pour",
+    "unit": "ls",
+    "qty": "6",
+    "rate": "950.00"
+   }
+  ]
+ },
+ "delivery_notes": [
+  {
+   "dn": "DN-NT001",
+   "date": "2026-11-02",
+   "line": "L1",
+   "qty": "63.6"
+  },
+  {
+   "dn": "DN-NT001",
+   "date": "2026-11-02",
+   "line": "L2",
+   "qty": "63.6"
+  },
+  {
+   "dn": "DN-NT001",
+   "date": "2026-11-02",
+   "line": "L3",
+   "qty": "1"
+  },
+  {
+   "dn": "DN-NT002",
+   "date": "2026-11-09",
+   "line": "L1",
+   "qty": "75.5"
+  },
+  {
+   "dn": "DN-NT002",
+   "date": "2026-11-09",
+   "line": "L2",
+   "qty": "75.5"
+  },
+  {
+   "dn": "DN-NT002",
+   "date": "2026-11-09",
+   "line": "L3",
+   "qty": "1"
+  },
+  {
+   "dn": "DN-NT003",
+   "date": "2026-11-16",
+   "line": "L1",
+   "qty": "75.5"
+  },
+  {
+   "dn": "DN-NT003",
+   "date": "2026-11-16",
+   "line": "L2",
+   "qty": "75.5"
+  },
+  {
+   "dn": "DN-NT003",
+   "date": "2026-11-16",
+   "line": "L3",
+   "qty": "1"
+  },
+  {
+   "dn": "DN-NT004",
+   "date": "2026-11-23",
+   "line": "L1",
+   "qty": "75.5"
+  },
+  {
+   "dn": "DN-NT004",
+   "date": "2026-11-23",
+   "line": "L2",
+   "qty": "75.5"
+  },
+  {
+   "dn": "DN-NT004",
+   "date": "2026-11-23",
+   "line": "L3",
+   "qty": "1"
+  }
+ ],
+ "invoices": [
+  {
+   "invoice": "RE-NT-0001",
+   "date": "2026-11-05",
+   "line": "L1",
+   "qty": "63.6",
+   "rate": "198.00",
+   "amount": "12592.80"
+  },
+  {
+   "invoice": "RE-NT-0001",
+   "date": "2026-11-05",
+   "line": "L2",
+   "qty": "63.6",
+   "rate": "5.50",
+   "amount": "349.80"
+  },
+  {
+   "invoice": "RE-NT-0001",
+   "date": "2026-11-05",
+   "line": "L3",
+   "qty": "1",
+   "rate": "950.00",
+   "amount": "950.00"
+  },
+  {
+   "invoice": "RE-NT-0002",
+   "date": "2026-11-12",
+   "line": "L1",
+   "qty": "75.5",
+   "rate": "212.00",
+   "amount": "16006.00"
+  },
+  {
+   "invoice": "RE-NT-0002",
+   "date": "2026-11-12",
+   "line": "L2",
+   "qty": "75.5",
+   "rate": "5.50",
+   "amount": "415.25"
+  },
+  {
+   "invoice": "RE-NT-0002",
+   "date": "2026-11-12",
+   "line": "L3",
+   "qty": "1",
+   "rate": "950.00",
+   "amount": "950.00"
+  },
+  {
+   "invoice": "RE-NT-0003",
+   "date": "2026-11-19",
+   "line": "L1",
+   "qty": "75.5",
+   "rate": "198.00",
+   "amount": "14949.00"
+  },
+  {
+   "invoice": "RE-NT-0003",
+   "date": "2026-11-19",
+   "line": "L2",
+   "qty": "75.5",
+   "rate": "5.50",
+   "amount": "415.25"
+  },
+  {
+   "invoice": "RE-NT-0003",
+   "date": "2026-11-19",
+   "line": "L3",
+   "qty": "1",
+   "rate": "950.00",
+   "amount": "950.00"
+  },
+  {
+   "invoice": "RE-NT-0004",
+   "date": "2026-11-26",
+   "line": "L1",
+   "qty": "93.5",
+   "rate": "198.00",
+   "amount": "18513.00"
+  },
+  {
+   "invoice": "RE-NT-0004",
+   "date": "2026-11-26",
+   "line": "L2",
+   "qty": "75.5",
+   "rate": "5.50",
+   "amount": "415.25"
+  },
+  {
+   "invoice": "RE-NT-0004",
+   "date": "2026-11-26",
+   "line": "L3",
+   "qty": "1",
+   "rate": "950.00",
+   "amount": "950.00"
+  }
+ ]
+}

@@ -1,0 +1,172 @@
+{
+ "project": "Lindenhof Office Building",
+ "extracted": {
+  "project": "Lindenhof Office Building",
+  "work_date": "2026-11-30",
+  "notes": [
+   {
+    "id": "N-LI-1130-01",
+    "sent": "2026-11-30 16:30",
+    "author": "Polier, Bodentechnik Arndt GmbH",
+    "party": "Bodentechnik Arndt GmbH",
+    "zone": "Raised access floor",
+    "labour": [
+     {
+      "trade": "Floor layers",
+      "people": "6",
+      "hours_each": "8",
+      "activity": "Raised access floor"
+     }
+    ],
+    "plant": [],
+    "work": [
+     {
+      "activity": "Raised access floor",
+      "qty_raw": "195,0",
+      "unit": "m²"
+     }
+    ],
+    "deliveries": [],
+    "delays": [],
+    "weather": {
+     "place": "site station",
+     "time": "14:00",
+     "sky": "dry, cloudy",
+     "temp_raw": "4",
+     "unit": "°C",
+     "source": "labelled site logger",
+     "labelled": true
+    },
+    "safety": "Toolbox 07:00, no injuries",
+    "instructions": [],
+    "photos": [
+     {
+      "id": "PHOTO-113001",
+      "caption": "Raised access floor"
+     }
+    ],
+    "text": "30.11.2026, Raised access floor. Wetter laut Baustellenstation 14:00: dry, cloudy, 4 °C.\n6 Floor layers je 8 Stunden (Raised access floor).\nLeistung: 195,0 m² Raised access floor."
+   },
+   {
+    "id": "N-LI-1130-02",
+    "sent": "2026-11-30 16:30",
+    "author": "Polier, Dachbau Liebig GmbH",
+    "party": "Dachbau Liebig GmbH",
+    "zone": "Roofing and green roof",
+    "labour": [
+     {
+      "trade": "Roofers",
+      "people": "5",
+      "hours_each": "8",
+      "activity": "Roofing and green roof"
+     }
+    ],
+    "plant": [],
+    "work": [
+     {
+      "activity": "Roofing and green roof",
+      "qty_raw": "84,0",
+      "unit": "m²"
+     }
+    ],
+    "deliveries": [],
+    "delays": [],
+    "weather": null,
+    "safety": "Toolbox 07:00, no injuries",
+    "instructions": [],
+    "photos": [
+     {
+      "id": "PHOTO-113002",
+      "caption": "Roofing and green roof"
+     }
+    ],
+    "text": "30.11.2026, Roofing and green roof.\n5 Roofers je 8 Stunden (Roofing and green roof).\nLeistung: 84,0 m² Roofing and green roof."
+   },
+   {
+    "id": "N-LI-1130-03",
+    "sent": "2026-11-30 16:30",
+    "author": "Polier, Grünbau Hollmann GmbH",
+    "party": "Grünbau Hollmann GmbH",
+    "zone": "External works and landscaping",
+    "labour": [
+     {
+      "trade": "Landscapers",
+      "people": "4",
+      "hours_each": "8",
+      "activity": "External works and landscaping"
+     }
+    ],
+    "plant": [
+     {
+      "plant": "Mini excavator",
+      "operating_h": "8",
+      "idle_h": "0",
+      "idle_reason": ""
+     }
+    ],
+    "work": [
+     {
+      "activity": "External works and landscaping",
+      "qty_raw": "65,0",
+      "unit": "m²"
+     }
+    ],
+    "deliveries": [],
+    "delays": [
+     {
+      "hours_raw": "2",
+      "reason": "waiting for paving delivery",
+      "plant": "Mini excavator",
+      "place": "External works and landscaping"
+     }
+    ],
+    "weather": null,
+    "safety": "Toolbox 07:00, no injuries",
+    "instructions": [],
+    "photos": [
+     {
+      "id": "PHOTO-113003",
+      "caption": "External works and landscaping"
+     }
+    ],
+    "text": "30.11.2026, External works and landscaping.\n4 Landscapers je 8 Stunden (External works and landscaping).\nMini excavator 8 Betriebsstunden, 0 Stillstand.\nLeistung: 65,0 m² External works and landscaping.\nBehinderung 2 h: waiting for paving delivery."
+   },
+   {
+    "id": "N-LI-1130-04",
+    "sent": "2026-11-30 16:30",
+    "author": "Polier, Trockenbau Petersen GmbH",
+    "party": "Trockenbau Petersen GmbH",
+    "zone": "Drywall partitions",
+    "labour": [
+     {
+      "trade": "Drywall fitters",
+      "people": "12",
+      "hours_each": "8",
+      "activity": "Drywall partitions"
+     }
+    ],
+    "plant": [],
+    "work": [
+     {
+      "activity": "Drywall partitions",
+      "qty_raw": "171,9",
+      "unit": "m²"
+     }
+    ],
+    "deliveries": [],
+    "delays": [],
+    "weather": null,
+    "safety": "Toolbox 07:00, no injuries",
+    "instructions": [],
+    "photos": [
+     {
+      "id": "PHOTO-113004",
+      "caption": "Drywall partitions"
+     }
+    ],
+    "text": "30.11.2026, Drywall partitions.\n12 Drywall fitters je 8 Stunden (Drywall partitions).\nLeistung: 171,9 m² Drywall partitions."
+   }
+  ]
+ },
+ "headcount_csv": "date,party,trade,headcount,hours_each\n2026-11-30,Bodentechnik Arndt GmbH,Floor layers,6,8\n2026-11-30,Dachbau Liebig GmbH,Roofers,5,8\n2026-11-30,Grünbau Hollmann GmbH,Landscapers,4,8\n2026-11-30,Trockenbau Petersen GmbH,Drywall fitters,15,8\n"
+}

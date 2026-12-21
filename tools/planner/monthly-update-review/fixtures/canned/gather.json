@@ -1,0 +1,1 @@
+{"files":["northgate-rev02-activities.csv","northgate-rev03-progress.csv","northgate-rev04-progress.csv"],"data_dates":{"rev03":"2026-04-03","rev04":"2026-05-01"},"missing":["no separate baseline file: the rev 02 logic file is the comparison baseline","no cost loading: earned schedule is duration-weighted"]}

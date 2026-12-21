@@ -1,0 +1,75 @@
+{
+ "project": "Mainfeld Data Centre FRA-M1",
+ "programme_csv": "activity_id,name,duration_wd,planned_start,planned_finish,predecessor\nM001,Mobilisation and site setup,15,2026-04-01,2026-04-21,\"\"\nM002,Site overheads  time-related,480,2026-04-22,2028-02-22,\"M001\"\nM003,Site clearance and earthworks,25,2026-04-22,2026-05-26,\"M001\"\nM004,Bored piles,40,2026-05-27,2026-07-21,\"M003\"\nM005,Ground beams and ground slab,40,2026-07-22,2026-09-15,\"M004\"\nM006,Precast frame erection,60,2026-09-16,2026-12-08,\"M005\"\nM007,Reinforcement to in-situ works,120,2026-09-16,2027-03-02,\"M005\"\nM008,Roof and cladding,50,2026-12-09,2027-02-16,\"M006\"\nM009,Internal walls and fire compartments,45,2027-02-17,2027-04-20,\"M008\"\nM010,Data hall floors and finishes,30,2027-04-21,2027-06-01,\"M009\"\nM011,Office and ancillary block,90,2026-12-09,2027-04-13,\"M006\"\nM012,Loading bay  goods lift and stores,30,2027-02-17,2027-03-30,\"M008\"\nM028,Cable containment and trays,50,2027-04-21,2027-06-29,\"M009\"\nM029,Generator fuel tanks and fuel pipework,25,2026-09-16,2026-10-20,\"M005\"\nM019,Transformers 110/20 kV  manufacture and delivery (client pre-order),261,2026-04-01,2027-03-31,\"\"\nM020,HV substation 110/20 kV with 2 transformers  install,20,2027-04-01,2027-04-28,\"M005,M019\"\nM021,MV switchgear 20 kV,25,2027-04-21,2027-05-25,\"M009\"\nM022,LV switchboards,30,2027-05-26,2027-07-06,\"M021\"\nM023,UPS systems  10 MW,40,2027-06-02,2027-07-27,\"M010\"\nM024,Standby generators 2.5 MVA,30,2026-09-16,2026-10-27,\"M005\"\nM025,Busbars and power cabling,80,2027-07-07,2027-10-26,\"M022,M028\"\nM026,Earthing  lightning protection  small power and lighting,60,2027-04-21,2027-07-13,\"M009\"\nM027,Energisation,0,2027-07-06,2027-07-06,\"M020,M021,M022\"\nM030,Chillers,30,2027-02-17,2027-03-30,\"M008\"\nM031,Computer-room air handlers,30,2027-06-02,2027-07-13,\"M010\"\nM032,Chilled-water pipework,90,2027-02-17,2027-06-22,\"M008\"\nM033,Dry coolers,25,2027-02-17,2027-03-23,\"M008\"\nM034,Ventilation and smoke extract,40,2027-04-21,2027-06-15,\"M009\"\nM035,Water treatment and make-up water,20,2027-06-23,2027-07-20,\"M032\"\nM036,Hot-aisle containment,25,2027-07-14,2027-08-17,\"M031\"\nM044,Roads  parking and drainage,35,2027-04-28,2027-06-15,\"M043\"\nM040,Fire detection and gas suppression,40,2027-06-02,2027-07-27,\"M010\"\nM041,Building and power management controls,40,2027-10-27,2027-12-21,\"M025,M032\"\nM042,Security and access control,30,2027-04-21,2027-06-01,\"M009\"\nM043,External works and fencing,40,2027-03-03,2027-04-27,\"M008,M007\"\nM050,Integrated systems test (commissioning levels 1-5),50,2027-12-22,2028-02-29,\"M027,M023,M024,M029,M036,M041,M040,M012,M026,M030,M033,M034,M035,M042\"\nM051,Handover and documentation,15,2028-03-01,2028-03-21,\"M050,M002,M011,M044\"\nM052,Ready for service,0,2028-03-21,2028-03-21,\"M051\"\n",
+ "event": {
+  "event_id": "EV-02",
+  "name": "Unsuitable ground at the piling area",
+  "withholds_activity": "M004",
+  "window_start": "2026-05-27",
+  "window_finish": "2026-06-03",
+  "unit": "working_day",
+  "stated_in": [
+   "SITE-MF-0603 (2026-06-03)",
+   "SITE-M004 (2026-05-27)"
+  ],
+  "site_record_id": "SITE-M004"
+ },
+ "cost_rates_csv": "item,unit,rate_eur,source\nSite preliminaries (time-related),working_day,14285.71,M002 monthly rate / 21.7\nPiling rig standing,working_day,3900.00,plant-hire-sheet\nHead-office overhead,working_day,,not in file\n",
+ "site_records_csv": "date,resource,status\n2026-05-27,Piling rig,standing - unsuitable ground at the piling area\n2026-05-28,Piling rig,standing - unsuitable ground at the piling area\n",
+ "case_input": {
+  "desk_date": "2026-11-30",
+  "timezone": "Europe/Berlin",
+  "example_dates": true,
+  "programme_ref": "mainfeld-datacentre baseline (2026-04-01)",
+  "calendar": "lab-weekdays-no-holidays-v1",
+  "method": "TIA-single-event-lab-v1",
+  "notice_status": "sent",
+  "letters": [
+   "SITE-MF-0603 (2026-06-03)"
+  ],
+  "calendar_notes": []
+ },
+ "desk_date": "2026-11-30",
+ "timezone": "Europe/Berlin",
+ "example_dates": true,
+ "replay": {
+  "gather": {
+   "files": [
+    "programme.csv",
+    "event.json",
+    "cost-rates.csv",
+    "SITE-M004.csv"
+   ],
+   "missing": [
+    "head-office overhead rate",
+    "disruption records"
+   ]
+  },
+  "normalise": {
+   "desk_date": "2026-11-30",
+   "timezone": "Europe/Berlin",
+   "example_dates": true,
+   "programme_ref": "mainfeld-datacentre baseline (2026-04-01)",
+   "calendar": "lab-weekdays-no-holidays-v1",
+   "method": "TIA-single-event-lab-v1",
+   "notice_status": "sent",
+   "letters": [
+    "SITE-MF-0603 (2026-06-03)"
+   ],
+   "calendar_notes": []
+  },
+  "study": {
+   "method": "TIA-single-event-lab-v1",
+   "affected_activities": [
+    {
+     "activity": "M004",
+     "record": "SITE-M004"
+    }
+   ],
+   "questions": [
+    "Is a head-office overhead rate available?",
+    "Are disruption records available?"
+   ]
+  }
+ }
+}

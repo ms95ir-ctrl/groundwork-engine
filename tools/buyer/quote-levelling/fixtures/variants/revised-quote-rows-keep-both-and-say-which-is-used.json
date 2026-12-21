@@ -1,0 +1,108 @@
+{
+ "package": "flat roof package (revised quotes)",
+ "currency": "EUR",
+ "scope": [
+  {
+   "item": "RF-01",
+   "description": "Flat roof membrane",
+   "qty": "800",
+   "unit": "m2",
+   "short": "membrane"
+  },
+  {
+   "item": "RF-02",
+   "description": "Roof edge protection",
+   "qty": "1",
+   "unit": "ls",
+   "short": "edge protection"
+  },
+  {
+   "item": "RF-03",
+   "description": "Rooflight upstands",
+   "qty": "40",
+   "unit": "m",
+   "short": "upstands"
+  }
+ ],
+ "allowances": {},
+ "quotes": [
+  {
+   "quoter": "Oakley",
+   "item": "RF-01",
+   "status": "included",
+   "qty": "800",
+   "rate": "40.00",
+   "amount": "32000.00",
+   "revision": "2",
+   "date": "2027-01-12"
+  },
+  {
+   "quoter": "Oakley",
+   "item": "RF-01",
+   "status": "included",
+   "qty": "800",
+   "rate": "44.00",
+   "amount": "35200.00",
+   "revision": "1",
+   "date": "2027-01-05"
+  },
+  {
+   "quoter": "Oakley",
+   "item": "RF-02",
+   "status": "included",
+   "qty": "1",
+   "rate": "2500.00",
+   "amount": "2500.00"
+  },
+  {
+   "quoter": "Oakley",
+   "item": "RF-03",
+   "status": "included",
+   "qty": "40",
+   "rate": "90.00",
+   "amount": "3600.00"
+  },
+  {
+   "quoter": "Pine",
+   "item": "RF-01",
+   "status": "included",
+   "qty": "800",
+   "rate": "41.00",
+   "amount": "32800.00"
+  },
+  {
+   "quoter": "Pine",
+   "item": "RF-02",
+   "status": "included",
+   "qty": "1",
+   "rate": "2500.00",
+   "amount": "2500.00"
+  },
+  {
+   "quoter": "Pine",
+   "item": "RF-02",
+   "status": "included",
+   "qty": "1",
+   "rate": "2300.00",
+   "amount": "2300.00"
+  },
+  {
+   "quoter": "Pine",
+   "item": "RF-03",
+   "status": "included",
+   "qty": "40",
+   "rate": "85.00",
+   "amount": "3400.00",
+   "date": "2027-01-14"
+  },
+  {
+   "quoter": "Pine",
+   "item": "RF-03",
+   "status": "included",
+   "qty": "40",
+   "rate": "92.00",
+   "amount": "3680.00",
+   "date": "2027-01-08"
+  }
+ ]
+}

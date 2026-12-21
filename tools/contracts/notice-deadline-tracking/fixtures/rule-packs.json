@@ -1,0 +1,27 @@
+{
+  "FIDIC-2017-20.2-lab-v1": {
+    "notice_days": 28,
+    "particulars_days": 84,
+    "unit": "calendar_day",
+    "period_type": "event_exclusive",
+    "rollover": "none",
+    "source_note": "Lab pack modelled on public summaries of unamended FIDIC 2017 Sub-Clause 20.2. Not the contract text."
+  },
+  "NEC4-ECC-61.3-lab-v1": {
+    "notice_weeks": 8,
+    "unit": "calendar_week",
+    "period_type": "event_exclusive",
+    "rollover": "none",
+    "source_note": "Lab pack modelled on public summaries of unamended NEC4 ECC 61.3. Not the contract text. First-day rule is authored in this pack."
+  },
+  "VOB-B-2016-para6-lab-v1": {
+    "obligation": "unverzueglich_written_notice",
+    "unit": "no_fixed_day_count",
+    "source_note": "Lab pack records the obligation only. Unverzüglich is not converted into a number of days."
+  },
+  "JCT-SBC-2.27-lab-v1": {
+    "obligation": "forthwith_when_delay_reasonably_apparent",
+    "unit": "no_fixed_day_count",
+    "source_note": "Lab pack records the obligation only. The unamended JCT first notice is not given a day count here."
+  }
+}

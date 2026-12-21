@@ -1,0 +1,75 @@
+{
+ "project": "Nordtor Stormwater Upgrade",
+ "programme_csv": "activity_id,name,duration_wd,planned_start,planned_finish,predecessor\nN001,Mobilisation and site compound,10,2026-03-02,2026-03-13,\"\"\nN002,Site overheads  time-related,290,2026-03-16,2027-04-23,\"N001\"\nN003,Traffic management and fencing,5,2026-03-16,2026-03-20,\"N001\"\nN004,Topographic and utility survey,8,2026-03-16,2026-03-25,\"N001\"\nN005,Topsoil strip and stockpile,6,2026-03-23,2026-03-30,\"N003\"\nN006,Utility diversions (water  telecom),25,2026-03-26,2026-04-29,\"N004\"\nN010,Sheet piling to tank excavation,30,2026-03-31,2026-05-11,\"N005\"\nN011,Dewatering wells  install and run,10,2026-05-12,2026-05-25,\"N010\"\nN012,Bulk excavation  tank,35,2026-05-26,2026-07-13,\"N011\"\nN013,Blinding concrete,5,2026-07-14,2026-07-20,\"N012\"\nN014,Reinforcement to tank  supply and fix,110,2026-07-21,2026-12-21,\"N013\"\nN015,Base slab concrete incl. formwork,30,2026-07-21,2026-08-31,\"N013\"\nN016,Tank walls concrete incl. formwork,60,2026-09-01,2026-11-23,\"N015\"\nN017,Roof slab concrete incl. formwork,40,2026-11-24,2027-01-18,\"N016\"\nN018,Waterproofing and protection board,20,2027-01-19,2027-02-15,\"N017\"\nN019,Penstocks  screens and MEICA install,25,2027-01-19,2027-02-22,\"N017\"\nN020,Vents and access covers,10,2027-02-23,2027-03-08,\"N019\"\nN021,Watertightness test,15,2027-03-16,2027-04-05,\"N018,N020,N014,N023,N024\"\nN022,Backfill around tank,20,2027-04-06,2027-05-03,\"N021\"\nN023,Tank benching concrete,15,2027-01-19,2027-02-08,\"N017\"\nN024,Tank inlet and outlet pipework,15,2027-02-23,2027-03-15,\"N019\"\nN030,Route B DN 600  ch 0-550  trench and pipe,55,2026-04-30,2026-07-15,\"N006\"\nN031,Route B DN 600  ch 550-1100  trench and pipe,55,2026-07-16,2026-09-30,\"N030\"\nN032,Route B manholes DN 1000,30,2026-07-16,2026-08-26,\"N030\"\nN033,Route B road reinstatement,35,2026-10-01,2026-11-18,\"N031,N032,N035\"\nN034,Route B CCTV survey,5,2026-11-19,2026-11-25,\"N033\"\nN035,Route B house connections,20,2026-08-27,2026-09-23,\"N032\"\nN040,Route A DN 1000  ch 0-650  trench and pipe,75,2026-10-01,2027-01-13,\"N031\"\nN041,Route A manholes DN 1500,25,2027-01-28,2027-03-03,\"N040,N044\"\nN042,Route A road reinstatement,30,2027-03-04,2027-04-14,\"N041\"\nN043,Route A CCTV survey,5,2027-04-15,2027-04-21,\"N042\"\nN044,Route A over-pumping during tie-in,10,2027-01-14,2027-01-27,\"N040\"\nN050,Flow-control chamber (vortex valve),35,2026-09-01,2026-10-19,\"N015\"\nN051,Outfall headwall concrete,20,2026-04-30,2026-05-27,\"N006\"\nN052,Outfall erosion protection,10,2026-05-28,2026-06-10,\"N051\"\nN053,Connect route A to tank and outfall,10,2027-05-04,2027-05-17,\"N043,N050,N022,N052\"\nN060,Landscaping and seeding,20,2027-05-04,2027-05-31,\"N022\"\nN061,Commissioning and flow test,10,2027-05-18,2027-05-31,\"N053,N034\"\nN062,Handover and demobilisation,10,2027-06-01,2027-06-14,\"N060,N061,N002\"\nN063,Completion,0,2027-06-14,2027-06-14,\"N062\"\n",
+ "event": {
+  "event_id": "EV-01",
+  "name": "Groundwater above the design level in the tank excavation",
+  "withholds_activity": "N012",
+  "window_start": "2026-05-26",
+  "window_finish": "2026-06-18",
+  "unit": "working_day",
+  "stated_in": [
+   "SITE-NT-0615 (2026-06-15)",
+   "SITE-N012 (2026-05-26)"
+  ],
+  "site_record_id": "SITE-N012"
+ },
+ "cost_rates_csv": "item,unit,rate_eur,source\nSite preliminaries (time-related),working_day,1566.82,N002 monthly rate / 21.7\nExcavator 25 t standing,working_day,1450.00,plant-hire-sheet\nHead-office overhead,working_day,,not in file\n",
+ "site_records_csv": "date,resource,status\n2026-05-26,Excavator 25 t,standing - groundwater above the design level in the tank excavation\n2026-05-27,Excavator 25 t,standing - groundwater above the design level in the tank excavation\n2026-05-28,Excavator 25 t,standing - groundwater above the design level in the tank excavation\n2026-05-29,Excavator 25 t,standing - groundwater above the design level in the tank excavation\n2026-06-01,Excavator 25 t,standing - groundwater above the design level in the tank excavation\n",
+ "case_input": {
+  "desk_date": "2026-11-30",
+  "timezone": "Europe/Berlin",
+  "example_dates": true,
+  "programme_ref": "nordtor-stormwater baseline (2026-03-02)",
+  "calendar": "lab-weekdays-no-holidays-v1",
+  "method": "TIA-single-event-lab-v1",
+  "notice_status": "sent",
+  "letters": [
+   "SITE-NT-0615 (2026-06-15)"
+  ],
+  "calendar_notes": []
+ },
+ "desk_date": "2026-11-30",
+ "timezone": "Europe/Berlin",
+ "example_dates": true,
+ "replay": {
+  "gather": {
+   "files": [
+    "programme.csv",
+    "event.json",
+    "cost-rates.csv",
+    "SITE-N012.csv"
+   ],
+   "missing": [
+    "head-office overhead rate",
+    "disruption records"
+   ]
+  },
+  "normalise": {
+   "desk_date": "2026-11-30",
+   "timezone": "Europe/Berlin",
+   "example_dates": true,
+   "programme_ref": "nordtor-stormwater baseline (2026-03-02)",
+   "calendar": "lab-weekdays-no-holidays-v1",
+   "method": "TIA-single-event-lab-v1",
+   "notice_status": "sent",
+   "letters": [
+    "SITE-NT-0615 (2026-06-15)"
+   ],
+   "calendar_notes": []
+  },
+  "study": {
+   "method": "TIA-single-event-lab-v1",
+   "affected_activities": [
+    {
+     "activity": "N012",
+     "record": "SITE-N012"
+    }
+   ],
+   "questions": [
+    "Is a head-office overhead rate available?",
+    "Are disruption records available?"
+   ]
+  }
+ }
+}

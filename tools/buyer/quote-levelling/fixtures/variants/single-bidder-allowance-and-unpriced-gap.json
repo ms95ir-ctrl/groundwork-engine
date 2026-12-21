@@ -1,0 +1,56 @@
+{
+ "package": "flat roof package (single bidder)",
+ "currency": "EUR",
+ "scope": [
+  {
+   "item": "RF-01",
+   "description": "Flat roof membrane",
+   "qty": "800",
+   "unit": "m2",
+   "short": "membrane"
+  },
+  {
+   "item": "RF-02",
+   "description": "Roof edge protection",
+   "qty": "1",
+   "unit": "ls",
+   "short": "edge protection"
+  },
+  {
+   "item": "RF-03",
+   "description": "Rooflight upstands",
+   "qty": "1",
+   "unit": "ls",
+   "short": "upstands"
+  }
+ ],
+ "allowances": {
+  "RF-02": "3000.00"
+ },
+ "quotes": [
+  {
+   "quoter": "Dachwerk Test",
+   "item": "RF-01",
+   "status": "included",
+   "qty": "800",
+   "rate": "41.00",
+   "amount": "32800.00"
+  },
+  {
+   "quoter": "Dachwerk Test",
+   "item": "RF-02",
+   "status": "excluded",
+   "qty": null,
+   "rate": null,
+   "amount": "0.00"
+  },
+  {
+   "quoter": "Dachwerk Test",
+   "item": "RF-03",
+   "status": "silent",
+   "qty": null,
+   "rate": null,
+   "amount": "0.00"
+  }
+ ]
+}
